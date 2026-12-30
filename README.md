@@ -39,8 +39,15 @@
 ## UI 꾸미기
 스튜디오의 `StarterGui > MallangiUI`에서 색, 크기, 위치, 글꼴을 바꿉니다. 코드가 이름으로 찾으므로 **이름(Name)은 바꾸지 마세요.**
 
+## 박스 리젠
+둥지의 박스는 `MallangiConfig`의 `NestRegen`초(기본 600 = 10분)마다 한꺼번에 새로 채워집니다. 가져간 둥지는 그때까지 비어 있습니다.
+
 ## 개발용 설정
 `MallangiConfig`의 `DevShowAll`이 켜져 있으면 도감에서 모으지 않은 말랑이도 보입니다. **출시 전에 끄세요.** (`build_world.py`의 `DEV_SHOW_ALL`)
+
+## 함께 작업할 때
+1. 시작하기 전에 `git pull`로 최신 버전을 받습니다. 옛 파일로 덮어쓰면 상대가 고친 내용이 사라집니다.
+2. `build_world.py`의 `FLOOR_GRID`, `DEV_SHOW_ALL`, `NestRegen`, 몬스터 집 위치는 지우지 마세요.
 
 ## 파일 다시 만들기
 아래 명령은 월드와 UI를 처음 상태로 다시 만듭니다. 스튜디오에서 꾸민 내용은 들어가지 않습니다.

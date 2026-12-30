@@ -98,7 +98,7 @@ local function drawActors(dt: number)
 		local lookAt = if a.look.Magnitude > 0.05 then a.look else Vector3.new(0, 0, 1)
 		Avatars.move(a.body, a.pos, lookAt, walking, a.bob)
 		if a.label then
-			local extra = folder:GetAttribute("Extra")
+			local extra = folder:GetAttribute("Extra") :: number
 			local info = Catalog.monstersByZone[extra // 10][extra % 10] or Catalog.monsters[extra // 10]
 			local mode = folder:GetAttribute("Mode")
 			a.label.Text = if mode == "alert" then "!" elseif mode == "chase" then "!" elseif mode == "sleep" then info.name .. " Zzz" else info.name
@@ -193,7 +193,26 @@ end
 for _, f in items:GetChildren() do addSquish(f) end
 items.ChildAdded:Connect(addSquish)
 
+-- 빈 둥지 위에 다음 박스까지 남은 시간을 보여줍니다
+local waits: { [Instance]: { part: Part, label: TextLabel } } = {}
+local function drawWait(folder: Instance)
+	local empty = folder:GetAttribute("Phase") == "gone"
+	local w = waits[folder]
+	if not w then
+		if not empty then return end
+		local part = Looks.ball(visuals, "NestTimer", Vector3.one, Color3.new(1, 1, 1), CFrame.new(folder:GetAttribute("Rest") :: Vector3))
+		part.Transparency = 1
+		w = { part = part, label = tag(part, "", 1.5, 1.8) }
+		waits[folder] = w
+	end
+	w.part.Parent = if empty then visuals else nil
+	if empty then
+		local left = math.max(0, math.ceil(((items:GetAttribute("NextRegen") or 0) :: number) - workspace:GetServerTimeNow()))
+		w.label.Text = string.format("다음 박스 %d:%02d", left // 60, left % 60)
+	end
+end
 local function drawSquish(q: Squish, dt: number, eye: Vector3)
+	drawWait(q.folder)
 	local folder = q.folder
 	local phase = folder:GetAttribute("Phase")
 	local rest = folder:GetAttribute("Rest") :: Vector3

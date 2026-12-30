@@ -11,7 +11,10 @@ local Carry = require(script.Parent:WaitForChild("Carry")) :: any
 type Monster = { zone: number, variant: number, home: Vector3, pos: Vector3, mode: string, timer: number, speed: number, pattern: string, reach: number, wake: number, age: number, guards: number }
 local Monsters = { list = {} :: { Monster } }
 local SAFE_Z = -3 -- 이 선을 넘어 마을로는 들어오지 못합니다
-local function cfg(name: string): number return config:GetAttribute(name) :: number end
+-- 월드 파일에 설정이 빠져도 퇴로를 막지 않도록 기본값을 코드에 둡니다
+local DEFAULT: { [string]: number } = { MonsterJoinGap = 28, MonsterJoinSpeed = 0.85 }
+local GUARDS: { [string]: number } = { Den = 3, Den2 = 2, Den3 = 1 } -- 집 이름 -> 지키는 둥지 번호
+local function cfg(name: string): number return (config:GetAttribute(name) or DEFAULT[name]) :: number end
 local function flat(a: Vector3, b: Vector3): number return Vector3.new(a.X - b.X, 0, a.Z - b.Z).Magnitude end
 
 function Monsters.add(part: BasePart, zone: number, variant: number?)
@@ -19,7 +22,7 @@ function Monsters.add(part: BasePart, zone: number, variant: number?)
 	local kinds = Catalog.monstersByZone[zone]
 	local v = ((variant or 1) - 1) % #kinds + 1
 	local info = kinds[v]
-	table.insert(Monsters.list, { zone = zone, variant = v, home = home, pos = home, mode = "sleep", timer = 0, speed = info.speed, pattern = info.pattern, reach = info.reach, wake = info.wake, age = 0, guards = (part:GetAttribute("Guards") or 0) :: number })
+	table.insert(Monsters.list, { zone = zone, variant = v, home = home, pos = home, mode = "sleep", timer = 0, speed = info.speed, pattern = info.pattern, reach = info.reach, wake = info.wake, age = 0, guards = (part:GetAttribute("Guards") or GUARDS[part.Name] or 0) :: number })
 end
 -- 돌려주는 값: 목표 위치, 말랑이, 지키는 주인인지
 local function quarry(m: Monster): (Vector3?, any, boolean)

@@ -8,7 +8,7 @@ local Rules = require(Shared:WaitForChild("Rules")) :: any
 local config = Shared:WaitForChild("MallangiConfig")
 export type Item = {
 	folder: Folder, grab: Part, kind: any, zone: number, nest: Vector3, phase: string, a: number, b: number, ai: boolean,
-	stretching: boolean, pos: Vector3, wait: number, slip: number, free: number, stolen: boolean, boxed: boolean, luck: number, place: number,
+	stretching: boolean, pos: Vector3, wait: number, slip: number, free: number, stolen: boolean, boxed: boolean, luck: number, place: number, due: boolean,
 }
 local Carry = { items = {} :: { Item }, partners = {} :: { [number]: Vector3 } }
 Carry.onDelivered = nil :: any
@@ -120,7 +120,7 @@ function Carry.addNest(part: BasePart, zone: number)
 	local luck = (part:GetAttribute("Luck") or 1) :: number
 	local item: Item = {
 		folder = f, grab = g, kind = Catalog.pick(zone, math.random(), luck), zone = zone, nest = nest, phase = "nest", a = 0, b = 0,
-		ai = false, stretching = false, pos = nest, wait = 0, slip = 0, free = 0, stolen = false, boxed = true, luck = luck, place = tonumber(string.match(part.Name, "%d+")) or 1,
+		ai = false, stretching = false, pos = nest, wait = 0, slip = 0, free = 0, stolen = false, boxed = true, luck = luck, place = tonumber(string.match(part.Name, "%d+")) or 1, due = false,
 	}
 	table.insert(Carry.items, item)
 	publish(item)
@@ -147,7 +147,29 @@ local function friendNear(item: Item): boolean
 end
 local function flat(a: Vector3, b: Vector3): number return Vector3.new(a.X - b.X, 0, a.Z - b.Z).Magnitude end
 
+local function refill(item: Item)
+	item.kind = Catalog.pick(item.zone, math.random(), item.luck)
+	item.stolen, item.due = false, false
+	clear(item, "nest", item.nest)
+end
+-- 정해진 시간마다 모든 둥지의 박스를 새로 채웁니다. 가져가지 않은 박스도 새것으로 바뀝니다.
+local regenLeft = -1
+local function regen(dt: number)
+	local every = (config:GetAttribute("NestRegen") or 600) :: number
+	if regenLeft < 0 or regenLeft > every then
+		regenLeft = every
+		folder:SetAttribute("NextRegen", workspace:GetServerTimeNow() + every)
+	end
+	regenLeft -= dt
+	if regenLeft > 0 then return end
+	regenLeft = every
+	folder:SetAttribute("NextRegen", workspace:GetServerTimeNow() + every)
+	for _, item in Carry.items do
+		if item.phase == "nest" or item.phase == "gone" then refill(item) else item.due = true end
+	end
+end
 function Carry.update(dt: number)
+	regen(dt)
 	local rest, clump = cfg("RestLength"), cfg("ClumpSpeed")
 	-- 짐이 없는 AI 동료는 주인을 따라다닙니다
 	for _, player in Players:GetPlayers() do
@@ -165,12 +187,9 @@ function Carry.update(dt: number)
 	end
 	for _, item in Carry.items do
 		if item.phase == "gone" then
+			-- 빈 둥지는 다음 리젠까지 비어 있습니다. 들고 있는 동안 리젠이 지나갔으면 바로 채웁니다.
 			item.wait += dt
-			if item.wait > cfg("NestRespawn") then
-				item.kind = Catalog.pick(item.zone, math.random(), item.luck)
-				item.stolen = false
-				clear(item, "nest", item.nest)
-			end
+			if item.due and item.wait > 3 then refill(item) end
 		elseif item.phase == "free" then
 			item.free += dt
 			if item.free > 25 then Carry.returnToNest(item) end
