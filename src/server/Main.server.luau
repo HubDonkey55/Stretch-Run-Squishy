@@ -28,13 +28,18 @@ Carry.onDelivered = function(humans: { number }, kind: any)
 		end
 	end
 end
+-- 둥지·몬스터 집은 정확한 이름으로만 찾습니다.
+-- 접두사로 찾으면 DenMat/DenRoof/NestRim 같은 장식까지 몬스터·둥지로 세어져
+-- 종류 번호(variant)가 밀리고 경비견 같은 3번 몬스터가 화면에 안 나옵니다.
+local NESTS = { Nest1 = true, Nest2 = true, Nest3 = true }
+local DENS = { Den = 1, Den2 = 2, Den3 = 3 } -- 이름 -> Catalog.monstersByZone[zone] 번호
 for zone = 1, 4 do
 	local area = world:WaitForChild("Zone" .. zone)
-	local denCount = 0
 	for _, part in area:GetChildren() do
 		if part:IsA("BasePart") then
-			if string.sub(part.Name, 1, 4) == "Nest" then Carry.addNest(part, zone) end
-			if string.sub(part.Name, 1, 3) == "Den" then denCount += 1; Monsters.add(part, zone, denCount) end
+			if NESTS[part.Name] then Carry.addNest(part, zone) end
+			local variant = DENS[part.Name]
+			if variant then Monsters.add(part, zone, variant) end
 		end
 	end
 end
