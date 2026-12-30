@@ -18,7 +18,8 @@ deco={"$className":"Folder"}
 for s,n in((-1,"L"),(1,"R")):
     deco["Fence"+n]=P([3,12,LOBBY_LEN],[s*(LOBBY_HALF+1.5),6,LOBBY_LEN/2],(100,85,72),"WoodPlanks")
     deco["FenceTop"+n]=border([3,50,LOBBY_LEN],[s*(LOBBY_HALF+1.5),37,LOBBY_LEN/2])
-    deco["Front"+n]=P([LOBBY_HALF-HALF,WALL_H,6],[s*(LOBBY_HALF+HALF)/2,WALL_H/2,-3],(100,85,72),"Ground");deco["FrontCap"+n]=P([LOBBY_HALF-HALF,3,8],[s*(LOBBY_HALF+HALF)/2,WALL_H+1.5,-3],(86,100,76),"Grass")
+    fw=LOBBY_HALF-HALF-6;fx=s*(LOBBY_HALF+HALF+6)/2 # 1구역 벽과 겹쳐 깜빡이지 않게 벽 두께만큼 비웁니다
+    deco["Front"+n]=P([fw,WALL_H,6],[fx,WALL_H/2,-3],(100,85,72),"Ground");deco["FrontCap"+n]=P([fw,3,8],[fx,WALL_H+1.5,-3],(86,100,76),"Grass")
     for j,z in enumerate((12,85,155,225)):
         x=s*(LOBBY_HALF-9);deco[f"Tree{n}{j}"]=P([3,13,3],[x,6.5,z],(88,73,62),"Wood");deco[f"Leaf{n}{j}"]=P([14,11,14],[x,16,z],(91,106,82),"LeafyGrass")
 deco["FenceBack"]=P([LOBBY_HALF*2,12,3],[0,6,LOBBY_LEN+1.5],(100,85,72),"WoodPlanks");deco["FenceBackTop"]=border([LOBBY_HALF*2,50,3],[0,37,LOBBY_LEN+1.5])
@@ -51,9 +52,10 @@ for i,(name,floor,wall,cap,rib) in enumerate(Z):
             if i==3: f[f"Gem{n}{k}"]=R([2.4,7,2.4],[s*(HALF-5),4+k%3*6,zz-18],(155,138,182),30*k,s*32,"SmoothPlastic",CanCollide=False)
     f["Line"]=P([HALF*2,0.14,3],[0,0.12,z0-1.5],rib[0],rib[1],CanCollide=False)
     f["SignPost"]=P([1.5,8,1.5],[-34,4,z0-6],(88,73,62),"Wood");f["Sign"]=P([14,6,1],[-34,10,z0-6],(166,157,140),"Wood",attrs={"Label":f"{i+1}구역 · {name}","LabelHeight":5,"LabelSize":3})
-    f["Den"]=P([22,1,18],[0,0.5,z0-238],*rib)
-    f["Den2"]=P([18,1,16],[-48,0.5,z0-150],*rib) # 구역 몬스터 2번째 집
-    f["Den3"]=P([18,1,16],[48,0.5,z0-95],*rib) # 구역 몬스터 3번째 집
+    # 몬스터 집은 자기가 지키는 둥지보다 안쪽(출구 반대편)에 둡니다. 앞을 막지 않고 뒤에서 쫓게 하려는 배치입니다.
+    f["Den"]=P([22,1,18],[0,0.5,z0-238],*rib,attrs={"Guards":3})
+    f["Den2"]=P([18,1,16],[50,0.5,z0-186],*rib,attrs={"Guards":2})
+    f["Den3"]=P([18,1,16],[-50,0.5,z0-136],*rib,attrs={"Guards":1})
     for j,(nx,nz,luck) in enumerate(((-25,-105,1),(25,-155,1.6),(0,-205,2.6))): f[f"Nest{j+1}"]=P([13,1.4,13],[nx,0.7,z0+nz],(117,97,79),"Wood",attrs={"Luck":luck})
     for j,(dx,dz) in enumerate(((-52,-45),(54,-72),(-56,-128),(50,-190),(16,-60),(-14,-132))): # 도망칠 때 피해야 하는 장애물
         n=f"Deco{j+1}"
@@ -89,14 +91,15 @@ for i in range(6):
     plots[f"Plot{i+1}"]=p
 W["Plots"]=plots
 F=lambda v:{"Float64":v}
-cfg={"RestLength":8,"RestRadius":2.6,"SlipGrace":0.15,"BaseSpeed":22,"SpeedPerLevel":1.2,"MaxLevel":25,"ClumpSpeed":0.62,"TugForce":55,"SnapKick":32,"MonsterSpeed":1,"MonsterWake":0.8,"MonsterReach":6,"MonsterCatchUp":1.3,"MonsterCatchDistance":45,"ScreenShake":1,"SpeedLines":1,"SpeedView":1,"NestRespawn":6,"AiWait":4,"ZoneHalfWidth":HALF}
+cfg={"RestLength":8,"RestRadius":2.6,"SlipGrace":0.15,"BaseSpeed":22,"SpeedPerLevel":1.2,"MaxLevel":25,"ClumpSpeed":0.62,"TugForce":55,"SnapKick":32,"MonsterSpeed":1,"MonsterWake":0.8,"MonsterReach":6,"MonsterCatchUp":1.3,"MonsterJoinGap":28,"MonsterJoinSpeed":0.85,"MonsterCatchDistance":45,"ScreenShake":1,"SpeedLines":1,"SpeedView":1,"NestRespawn":6,"AiWait":4,"ZoneHalfWidth":HALF}
+DEV_SHOW_ALL=True # 개발 중에는 도감에서 모든 말랑이를 볼 수 있습니다. 출시 전에 False로 바꾸세요.
 L=lambda f:{"$path":"src/"+f}
 # 로블록스 공식 계정이 올린 소리(2026-12-30 확인). 0은 빈 자리: 스튜디오에서 SoundId를 넣으면 재생됩니다.
 SOUNDS={"Click":(15675059323,0.4,False),"Open":(15675028888,0.35,False),"Grab":(15675055424,0.6,False),"Stretch":(12222106,0.5,False),"Slip":(12222103,0.7,False),
  "MonsterWake":(9120031442,0.7,False),"Heartbeat":(12221944,0.6,False),"Wind":(15675021174,0.5,True),"Deliver":(12222253,0.5,False),"Coin":(127645268874265,0.4,False),"Buy":(10066947742,0.5,False),
  "LobbyMusic":(15675069601,0.25,True),"ChaseMusic":(0,0.5,True),"Death":(0,0.6,False)}
 proj={"name":"MallangiStage2","tree":{"$className":"DataModel",
-"ReplicatedStorage":{"$className":"ReplicatedStorage","Shared":{"$className":"Folder","Catalog":L("shared/Catalog.luau"),"Rules":L("shared/Rules.luau"),"Looks":L("shared/Looks.luau"),"MallangiConfig":{"$className":"Configuration","$attributes":{**{k:F(v) for k,v in cfg.items()},"CurrencyName":{"String":"코인"}}}}},
+"ReplicatedStorage":{"$className":"ReplicatedStorage","Shared":{"$className":"Folder","Catalog":L("shared/Catalog.luau"),"Rules":L("shared/Rules.luau"),"Looks":L("shared/Looks.luau"),"MallangiConfig":{"$className":"Configuration","$attributes":{**{k:F(v) for k,v in cfg.items()},"CurrencyName":{"String":"코인"},"DevShowAll":{"Bool":DEV_SHOW_ALL}}}}},
 "ServerScriptService":{"$className":"ServerScriptService","Mallangi":{"$className":"Folder","Main":L("server/Main.server.luau"),"Carry":L("server/Carry.luau"),"Monsters":L("server/Monsters.luau"),"Shop":L("server/Shop.luau")}},
 "StarterPlayer":{"$className":"StarterPlayer","$properties":{"CharacterWalkSpeed":22},"StarterPlayerScripts":{"$className":"StarterPlayerScripts","Visuals":L("client/Visuals.client.luau"),"Hud":L("client/Hud.client.luau"),"Avatars":L("client/Avatars.luau"),"Portrait":L("client/Portrait.luau"),"Effects":L("client/Effects.client.luau")}},
 "StarterGui":{"$className":"StarterGui","MallangiUI":ui()},

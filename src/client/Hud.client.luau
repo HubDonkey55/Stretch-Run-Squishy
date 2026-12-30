@@ -79,6 +79,7 @@ refreshMoney()
 local grid, template, badge = find("IndexPanel/List"), find("IndexPanel/Template"), find("Hud/IndexButton/Badge")
 template.Visible = false
 local fresh, known = 0, {} :: { [string]: boolean }
+local showAll = config:GetAttribute("DevShowAll") == true -- 개발용: 모으지 않은 말랑이도 보여줍니다
 local zoneShown = 0 -- 0이면 전체
 local function refreshTitle()
 	local count, total = 0, 0
@@ -105,7 +106,7 @@ for i, kind in Catalog.list do
 		local bright = rarity.color.R * 0.3 + rarity.color.G * 0.59 + rarity.color.B * 0.11 > 0.55
 		rarityText.TextColor3 = if bright then Color3.fromRGB(42, 23, 38) else Color3.new(1, 1, 1)
 		picture.BackgroundColor3 = rarity.color:Lerp(Color3.new(0, 0, 0), 0.35)
-		picture:WaitForChild("Mark").Visible = type(stars) ~= "number"
+		picture:WaitForChild("Mark").Visible = type(stars) ~= "number" and not showAll
 		if type(stars) == "number" then
 			if not known[kind.id] then Portrait.fill(picture, kind) end
 			title.Text = kind.name
@@ -114,6 +115,10 @@ for i, kind in Catalog.list do
 				known[kind.id] = true
 				fresh += 1
 			end
+		elseif showAll then
+			Portrait.fill(picture, kind)
+			title.Text = kind.name
+			detail.Text = string.format("미수집 +%s/초\n%s\n%s", Rules.short(kind.income), kind.desc, kind.study)
 		else
 			title.Text = "???"
 			detail.Text = string.format("%s\n훔쳐오면 사전이 열려요", kind.home)

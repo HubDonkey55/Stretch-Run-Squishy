@@ -98,7 +98,7 @@ local function drawActors(dt: number)
 		local lookAt = if a.look.Magnitude > 0.05 then a.look else Vector3.new(0, 0, 1)
 		Avatars.move(a.body, a.pos, lookAt, walking, a.bob)
 		if a.label then
-			local extra = folder:GetAttribute("Extra")
+			local extra = folder:GetAttribute("Extra") :: number
 			local info = Catalog.monstersByZone[extra // 10][extra % 10] or Catalog.monsters[extra // 10]
 			local mode = folder:GetAttribute("Mode")
 			a.label.Text = if mode == "alert" then "!" elseif mode == "chase" then "!" elseif mode == "sleep" then info.name .. " Zzz" else info.name
