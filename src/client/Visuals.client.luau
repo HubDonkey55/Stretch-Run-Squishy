@@ -1,0 +1,356 @@
+--!strict
+-- 말랑이, 몬스터, AI 동료, 손님, 문의 모습을 그립니다. 판정은 하지 않습니다.
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+local Shared = ReplicatedStorage:WaitForChild("Shared")
+local Catalog = require(Shared:WaitForChild("Catalog")) :: any
+local Rules = require(Shared:WaitForChild("Rules")) :: any
+local Looks = require(Shared:WaitForChild("Looks")) :: any
+local config = Shared:WaitForChild("MallangiConfig")
+local items = ReplicatedStorage:WaitForChild("Items")
+local actorFolder = ReplicatedStorage:WaitForChild("Actors")
+local world = workspace:WaitForChild("World")
+local player = Players.LocalPlayer
+local NODES, VIEW = 15, 220
+local function cfg(name: string): number return config:GetAttribute(name) :: number end
+local visuals = Instance.new("Folder")
+visuals.Name = "Visuals"
+visuals.Parent = workspace
+
+local function tag(adornee: Instance, text: string, height: number, size: number): TextLabel
+	local gui = Instance.new("BillboardGui")
+	gui.Name = "Tag"
+	gui.Size = UDim2.fromScale(size * 5, size)
+	gui.StudsOffsetWorldSpace = Vector3.new(0, height, 0)
+	gui.MaxDistance = 170
+	gui.LightInfluence = 0
+	local label = Instance.new("TextLabel")
+	label.Size = UDim2.fromScale(1, 1)
+	label.BackgroundTransparency = 1
+	label.Font = Enum.Font.GothamBold
+	label.TextScaled = true
+	label.TextColor3 = Color3.new(1, 1, 1)
+	label.TextStrokeColor3 = Looks.INK
+	label.TextStrokeTransparency = 0
+	label.Text = text
+	label.Parent = gui
+	gui.Parent = adornee
+	return label
+end
+
+-- 배우(몬스터, AI 동료)
+type Actor = { folder: Instance, model: Model, pos: Vector3, look: Vector3, label: TextLabel?, bob: number, angry: boolean }
+local actors: { [Instance]: Actor } = {}
+local function addActor(folder: Instance)
+	local pos = folder:GetAttribute("Pos") :: Vector3
+	local extra = folder:GetAttribute("Extra") :: number
+	local model: Model
+	local label: TextLabel? = nil
+	if folder:GetAttribute("Role") == "monster" then
+		local info = Catalog.monsters[extra]
+		local size = 1.7 + extra * 0.35
+		model = Looks.actor("monster", info.color, size)
+		label = tag(model.PrimaryPart :: BasePart, info.name, 4.4 * size, 3.6)
+	else
+		model = Looks.actor("partner", Color3.fromRGB(28, 143, 209), 0.9)
+	end
+	model.Parent = visuals
+	actors[folder] = { folder = folder, model = model, pos = pos, look = Vector3.new(0, 0, 1), label = label, bob = 0, angry = false }
+end
+for _, f in actorFolder:GetChildren() do addActor(f) end
+actorFolder.ChildAdded:Connect(addActor)
+actorFolder.ChildRemoved:Connect(function(f: Instance)
+	if actors[f] then actors[f].model:Destroy() end
+	actors[f] = nil
+end)
+local function drawActors(dt: number)
+	for folder, a in actors do
+		local goal = folder:GetAttribute("Pos") :: Vector3
+		local move = goal - a.pos
+		if move.Magnitude > 40 then a.pos = goal else a.pos += move * math.min(1, dt * 14) end
+		local flat = Vector3.new(move.X, 0, move.Z)
+		local walking = flat.Magnitude > 0.15
+		if walking then a.look = a.look:Lerp(flat.Unit, math.min(1, dt * 10)) end
+		a.bob += dt * (if walking then 16 else 2)
+		local hop = if walking then math.abs(math.sin(a.bob)) * 0.7 else 0
+		local lookAt = if a.look.Magnitude > 0.05 then a.look else Vector3.new(0, 0, 1)
+		a.model:PivotTo(CFrame.lookAt(a.pos, a.pos + lookAt) * CFrame.new(0, hop + (a.model.PrimaryPart :: BasePart).Size.Y / 2, 0))
+		if a.label then
+			local info = Catalog.monsters[folder:GetAttribute("Extra")]
+			local mode = folder:GetAttribute("Mode")
+			a.label.Text = if mode == "alert" then "!" elseif mode == "chase" then "!" elseif mode == "sleep" then info.name .. " Zzz" else info.name
+			local angry = mode == "alert" or mode == "chase"
+			a.label.TextColor3 = if angry then Color3.fromRGB(255, 60, 70) else Color3.new(1, 1, 1)
+			if angry ~= a.angry then
+				a.angry = angry -- 화나면 눈이 빨갛게 빛납니다
+				for _, part in a.model:GetChildren() do
+					if part.Name == "Eye" and part:IsA("BasePart") then
+						part.Color = if angry then Color3.fromRGB(255, 40, 40) else Looks.INK
+						part.Material = if angry then Enum.Material.Neon else Enum.Material.SmoothPlastic
+					end
+				end
+			end
+		end
+	end
+end
+
+-- 손의 위치
+local function rootOf(userId: number): BasePart?
+	local other = Players:GetPlayerByUserId(userId)
+	local character = other and other.Character
+	return if character then character:FindFirstChild("HumanoidRootPart") :: BasePart? else nil
+end
+local function partnerHand(userId: number): Vector3?
+	local folder = actorFolder:FindFirstChild("Partner" .. userId)
+	local a = folder and actors[folder]
+	return if a then a.pos + Vector3.new(0, 2.6, 0) else nil
+end
+local function hands(folder: Instance): (Vector3?, Vector3?)
+	local a, b = rootOf(folder:GetAttribute("A") :: number), nil :: Vector3?
+	if folder:GetAttribute("Ai") then
+		b = partnerHand(folder:GetAttribute("A") :: number)
+	else
+		local rb = rootOf(folder:GetAttribute("B") :: number)
+		b = if rb then rb.Position else nil
+	end
+	return if a then a.Position else nil, b
+end
+
+-- 말랑이
+type Node = { pos: Vector3, vel: Vector3, part: Part }
+type Squish = { folder: Instance, model: Model, nodes: { Node }, eyes: { Part }, cheeks: { Part }, radius: number, kind: any, label: TextLabel, shown: boolean }
+local squishes: { Squish } = {}
+local function paint(q: Squish)
+	q.kind = Catalog.byId[q.folder:GetAttribute("Kind")]
+	for i, node in q.nodes do
+		local t = math.abs((i - 1) / (NODES - 1) * 2 - 1)
+		node.part.Color = q.kind.color:Lerp(q.kind.tip, t ^ 2)
+		node.part.Material = if q.kind.glow then Enum.Material.Neon else Enum.Material.SmoothPlastic
+	end
+	q.label.Text = q.kind.name
+end
+local function addSquish(folder: Instance)
+	local model = Instance.new("Model")
+	model.Name = folder.Name
+	local rest = folder:GetAttribute("Rest") :: Vector3
+	local nodes: { Node } = {}
+	for i = 1, NODES do
+		nodes[i] = { pos = rest, vel = Vector3.zero, part = Looks.ball(model, "Node", Vector3.one, Color3.new(1, 1, 1), CFrame.new(rest)) }
+	end
+	local function pair(name: string, color: Color3): { Part }
+		return { Looks.ball(model, name, Vector3.one, color, CFrame.new(rest)), Looks.ball(model, name, Vector3.one, color, CFrame.new(rest)) }
+	end
+	local q: Squish = {
+		folder = folder, model = model, nodes = nodes, eyes = pair("Eye", Looks.INK), cheeks = pair("Cheek", Looks.CHEEK),
+		radius = cfg("RestRadius"), kind = Catalog.list[1], label = tag(nodes[(NODES + 1) // 2].part, "", 4.5, 1.6), shown = false,
+	}
+	paint(q)
+	folder:GetAttributeChangedSignal("Kind"):Connect(function() paint(q) end)
+	table.insert(squishes, q)
+end
+for _, f in items:GetChildren() do addSquish(f) end
+items.ChildAdded:Connect(addSquish)
+
+local function drawSquish(q: Squish, dt: number, eye: Vector3)
+	local folder = q.folder
+	local phase = folder:GetAttribute("Phase")
+	local rest = folder:GetAttribute("Rest") :: Vector3
+	local a, b = nil :: Vector3?, nil :: Vector3?
+	if phase == "held" then a, b = hands(folder) end
+	local visible = phase ~= "gone" and ((if a then a else rest) - eye).Magnitude < VIEW
+	if visible ~= q.shown then
+		q.shown = visible
+		q.model.Parent = if visible then visuals else nil
+		if visible then
+			for _, node in q.nodes do node.pos, node.vel = rest, Vector3.zero end
+		end
+	end
+	if not visible then return end
+	local restRadius = cfg("RestRadius") * q.kind.scale
+	local s = if a and b then Rules.stretch((a - b).Magnitude, cfg("RestLength")) else 1
+	local wanted = if a and b then Rules.radius(s, restRadius) else restRadius
+	local steps = math.max(1, math.ceil(dt * 120))
+	local h, k = dt / steps, q.kind.stiffness
+	local damp = math.exp(-q.kind.damping * h)
+	local floor = rest.Y - 2.4
+	for _ = 1, steps do
+		q.radius += (wanted - q.radius) * math.min(1, h * k / 12)
+		for i, node in q.nodes do
+			local t = (i - 1) / (NODES - 1)
+			local target = if a and b
+				then a:Lerp(b, t) - Vector3.new(0, math.max(0, 1.6 - s) * 1.6 * math.sin(math.pi * t), 0)
+				else rest + Vector3.new((t - 0.5) * 3.4 * q.kind.scale, 0, 0)
+			node.vel = (node.vel + (target - node.pos) * k * h) * damp
+			node.pos += node.vel * h
+			local r = q.radius * Rules.profile(t)
+			if not (a and b) and node.pos.Y < floor + r then
+				node.pos = Vector3.new(node.pos.X, floor + r, node.pos.Z)
+				node.vel = Vector3.new(node.vel.X, math.abs(node.vel.Y) * 0.3, node.vel.Z)
+			end
+		end
+	end
+	for i, node in q.nodes do
+		node.part.Size = Vector3.one * q.radius * Rules.profile((i - 1) / (NODES - 1)) * 2
+		node.part.CFrame = CFrame.new(node.pos)
+	end
+	local center = q.nodes[(NODES + 1) // 2].pos
+	if (eye - center).Magnitude < 0.1 then return end
+	local face, r = CFrame.lookAt(center, eye), q.radius
+	local function place(p: Part, x: number, y: number, size: Vector3)
+		p.Size = size * r
+		p.CFrame = face * CFrame.new(x * r, y * r, -math.sqrt(1 - x * x - y * y) * r)
+	end
+	local wide = if phase == "held" and s > Rules.dangerFrom(q.kind.slipAt) then 0.32 else 0.22
+	for i, side in { -1, 1 } do
+		place(q.eyes[i], side * 0.28, 0.15, Vector3.one * wide)
+		place(q.cheeks[i], side * 0.52, -0.12, Vector3.new(0.28, 0.18, 0.12))
+	end
+end
+
+-- 문: 덜 늘린 말랑이를 든 사람에게만 막힙니다
+local films: { BasePart } = {}
+for _, film in world:WaitForChild("Gates"):GetChildren() do
+	if film:IsA("BasePart") then
+		table.insert(films, film)
+		tag(film, string.format("%.1f배로 늘려야 통과", film:GetAttribute("Need") :: number), 9, 3)
+	end
+end
+local function myStretch(): number?
+	for _, q in squishes do
+		local f = q.folder
+		if f:GetAttribute("Phase") == "held" and (f:GetAttribute("A") == player.UserId or (f:GetAttribute("B") == player.UserId and not f:GetAttribute("Ai"))) then
+			local a, b = hands(f)
+			return if a and b then Rules.stretch((a - b).Magnitude, cfg("RestLength")) else nil
+		end
+	end
+	return nil
+end
+local function drawGates()
+	local s, root = myStretch(), rootOf(player.UserId)
+	for _, film in films do
+		local closed = s ~= nil and s < (film:GetAttribute("Need") :: number)
+		if closed and root and math.abs(root.Position.Z - film.Position.Z) < 2 then closed = film.CanCollide end
+		film.CanCollide = closed
+		film.Color = if closed then Color3.fromRGB(240, 66, 47) else Color3.fromRGB(89, 196, 141)
+	end
+end
+
+-- 진열된 말랑이 위로 버는 돈이 떠오릅니다
+type Pop = { model: Model, label: TextLabel, gui: BillboardGui, phase: number }
+local pops: { [Instance]: Pop } = {}
+local popClock = 0
+local function drawPops(dt: number, eye: Vector3)
+	popClock += dt
+	for model, pop in pops do
+		local base = pop.model.PrimaryPart
+		if not model.Parent or not base then
+			(pops :: any)[model] = nil
+			continue
+		end
+		local t = (popClock + pop.phase) % 1
+		pop.gui.Enabled = (base.Position - eye).Magnitude < 90
+		pop.gui.StudsOffsetWorldSpace = Vector3.new(2.2, 1 + t * 3, 0)
+		pop.label.Text = "+" .. Rules.short((model:GetAttribute("PerSecond") or 0) :: number)
+		pop.label.TextTransparency, pop.label.TextStrokeTransparency = t * t, t * t
+	end
+end
+
+-- 이름표가 붙은 물체(구역 안내, 진열된 말랑이, 가게 간판)
+local function watchLabel(part: Instance)
+	if not part:IsA("BasePart") and not part:IsA("Model") then return end
+	local label: TextLabel? = nil
+	local function refresh()
+		local text = part:GetAttribute("Label")
+		if type(text) ~= "string" then return end
+		if not label then
+			local base = if part:IsA("Model") then part.PrimaryPart or part else part
+			local made = tag(base, text, (part:GetAttribute("LabelHeight") or 3) :: number, (part:GetAttribute("LabelSize") or 1.1) :: number)
+			made.RichText = true
+			label = made
+			if part:IsA("Model") and part:GetAttribute("PerSecond") and part.PrimaryPart then
+				local money = tag(part.PrimaryPart, "", 1, 1.2)
+				money.TextColor3 = Color3.fromRGB(110, 255, 110)
+				pops[part] = { model = part, label = money, gui = money.Parent :: BillboardGui, phase = math.random() }
+			end
+		end
+		(label :: TextLabel).Text = text
+	end
+	refresh()
+	part:GetAttributeChangedSignal("Label"):Connect(refresh)
+end
+for _, part in world:GetDescendants() do watchLabel(part) end
+world.DescendantAdded:Connect(watchLabel)
+
+-- 가게 간판과 손님(연출). 수입은 서버가 초마다 계산합니다.
+local plots = world:WaitForChild("Plots")
+for _, plot in plots:GetChildren() do
+	local sign = plot:WaitForChild("Sign")
+	local label = tag(sign, "빈 가게", 3.5, 2)
+	local function refresh()
+		local owned = (plot:GetAttribute("Owner") or 0) ~= 0
+		label.Text = if owned then string.format("%s의 말랑이 가게\n초당 %s%s", (plot:GetAttribute("OwnerName") or "") :: string, Rules.short(plot:GetAttribute("Income") or 0), config:GetAttribute("CurrencyName") :: string) else "빈 가게"
+	end
+	refresh()
+	for _, name in { "Owner", "OwnerName", "Income" } do plot:GetAttributeChangedSignal(name):Connect(refresh) end
+end
+type Guest = { model: Model, pos: Vector3, goal: Vector3, plot: Instance?, stage: string, timer: number, label: TextLabel, bob: number }
+local guests: { Guest } = {}
+local random = Random.new()
+local colors = { Color3.fromRGB(240, 120, 90), Color3.fromRGB(120, 190, 110), Color3.fromRGB(240, 190, 70), Color3.fromRGB(150, 120, 210), Color3.fromRGB(240, 140, 190) }
+for i = 1, 8 do
+	local model = Looks.actor("guest", colors[(i - 1) % #colors + 1], 0.85)
+	local pos = Vector3.new(random:NextNumber(-10, 10), 0, random:NextNumber(20, 130))
+	model.Parent = visuals
+	guests[i] = { model = model, pos = pos, goal = pos, plot = nil, stage = "idle", timer = i * 0.7, label = tag(model.PrimaryPart :: BasePart, "", 4.5, 1.4), bob = i }
+end
+local function openShops(): { Instance }
+	local list = {}
+	for _, plot in plots:GetChildren() do if ((plot:GetAttribute("Income") or 0) :: number) > 0 then table.insert(list, plot) end end
+	return list
+end
+local function drawGuests(dt: number)
+	for _, g in guests do
+		if g.stage == "walk" then
+			local move = Vector3.new(g.goal.X - g.pos.X, 0, g.goal.Z - g.pos.Z)
+			if move.Magnitude < 0.3 then
+				g.stage, g.timer = if g.plot then "look" else "idle", random:NextNumber(1, 2)
+				if g.plot then g.label.Text = "음, 말랑해 보여!" end
+			else
+				g.pos += move.Unit * math.min(move.Magnitude, 8 * dt)
+				g.bob += dt * 14
+				g.model:PivotTo(CFrame.lookAt(g.pos, g.pos + move) * CFrame.new(0, 1.4 + math.abs(math.sin(g.bob)) * 0.4, 0))
+			end
+		else
+			g.timer -= dt
+			if g.timer <= 0 then
+				if g.stage == "look" and g.plot then
+					g.label.Text = string.format("샀다! +%s", Rules.short(((g.plot:GetAttribute("Income") or 0) :: number) * 3))
+					g.stage, g.timer, g.plot = "bought", 1.5, nil
+				else
+					g.label.Text = ""
+					local shops = openShops()
+					if #shops > 0 and random:NextNumber() < 0.75 then
+						local plot = shops[random:NextInteger(1, #shops)]
+						local front = (plot:WaitForChild("Front") :: BasePart).Position
+						g.plot, g.goal = plot, Vector3.new(front.X, 0, front.Z + random:NextNumber(-6, 6))
+					else
+						g.plot, g.goal = nil, Vector3.new(random:NextNumber(-12, 12), 0, random:NextNumber(15, 135))
+					end
+					g.stage = "walk"
+				end
+			end
+		end
+	end
+end
+
+RunService.RenderStepped:Connect(function(dt: number)
+	dt = math.min(dt, 1 / 20)
+	local camera = workspace.CurrentCamera
+	if not camera then return end
+	drawActors(dt)
+	for _, q in squishes do drawSquish(q, dt, camera.CFrame.Position) end
+	drawGates()
+	drawPops(dt, camera.CFrame.Position)
+	drawGuests(dt)
+end)

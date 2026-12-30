@@ -1,0 +1,102 @@
+--!strict
+-- 시작점: 월드의 둥지·몬스터·문을 읽어 시스템을 연결합니다.
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+local Carry = require(script.Parent:WaitForChild("Carry")) :: any
+local Monsters = require(script.Parent:WaitForChild("Monsters")) :: any
+local Shop = require(script.Parent:WaitForChild("Shop")) :: any
+local world = workspace:WaitForChild("World")
+Players.RespawnTime = 3
+
+local remote = Instance.new("RemoteEvent")
+remote.Name = "MallangiInput"
+local notice = Instance.new("RemoteEvent")
+notice.Name = "MallangiNotice"
+notice.Parent = ReplicatedStorage
+
+local gates = world:WaitForChild("Gates")
+for _, film in gates:GetChildren() do
+	if film:IsA("BasePart") then
+		table.insert(Carry.gates, { x = film.Position.X, z = film.Position.Z, half = film.Size.X / 2, need = film:GetAttribute("Need") })
+	end
+end
+Carry.speedOf = function(userId: number): number
+	local player = Players:GetPlayerByUserId(userId)
+	return if player then Shop.speed(player) else 16
+end
+Carry.onDelivered = function(humans: { number }, kind: any)
+	for _, id in humans do
+		local player = Players:GetPlayerByUserId(id)
+		if player then
+			local stars, reward = Shop.collect(player, kind, #humans > 1)
+			notice:FireClient(player, kind.id, stars, reward, #humans > 1)
+		end
+	end
+end
+for zone = 1, 4 do
+	local area = world:WaitForChild("Zone" .. zone)
+	for _, part in area:GetChildren() do
+		if part:IsA("BasePart") then
+			if string.sub(part.Name, 1, 4) == "Nest" then Carry.addNest(part, zone) end
+			if part.Name == "Den" then Monsters.add(part, zone) end
+		end
+	end
+end
+
+-- 몬스터와 AI 동료의 위치만 보내고, 모습은 각자의 화면에서 그립니다
+local actors = Instance.new("Folder")
+actors.Name = "Actors"
+actors.Parent = ReplicatedStorage
+local function actor(name: string, role: string, pos: Vector3, extra: number): Folder
+	local f = actors:FindFirstChild(name) :: Folder
+	if not f then
+		f = Instance.new("Folder")
+		f.Name = name
+		f:SetAttribute("Role", role)
+		f:SetAttribute("Extra", extra)
+		f:SetAttribute("Pos", pos)
+		f.Parent = actors
+	end
+	f:SetAttribute("Pos", pos)
+	return f
+end
+
+local lastAction: { [Player]: number } = {}
+remote.OnServerEvent:Connect(function(player: Player, action: unknown)
+	local now = os.clock()
+	if now - (lastAction[player] or 0) < 0.08 then return end
+	lastAction[player] = now
+	if action == "upgrade" then Shop.upgrade(player) else Carry.input(player, action) end
+end)
+remote.Parent = ReplicatedStorage
+Players.PlayerAdded:Connect(Shop.join)
+for _, player in Players:GetPlayers() do Shop.join(player) end
+Players.PlayerRemoving:Connect(function(player: Player)
+	Carry.leave(player.UserId)
+	Shop.leave(player)
+	lastAction[player] = nil
+	local f = actors:FindFirstChild("Partner" .. player.UserId)
+	if f then f:Destroy() end
+end)
+
+local sendTimer = 0
+RunService.Heartbeat:Connect(function(dt: number)
+	dt = math.min(dt, 0.1)
+	Carry.update(dt)
+	Monsters.update(dt)
+	Shop.update(dt)
+	for _, player in Players:GetPlayers() do
+		local root = Carry.root(player.UserId)
+		local humanoid = root and (root.Parent :: Instance):FindFirstChildOfClass("Humanoid")
+		if humanoid then
+			local speed = Carry.walkSpeed(player.UserId)
+			if math.abs(humanoid.WalkSpeed - speed) > 0.25 then humanoid.WalkSpeed = speed end
+		end
+	end
+	sendTimer += dt
+	if sendTimer < 1 / 20 then return end
+	sendTimer = 0
+	for i, m in Monsters.list do actor("Monster" .. i, "monster", m.pos, m.zone):SetAttribute("Mode", m.mode) end
+	for id, pos in Carry.partners do actor("Partner" .. id, "partner", pos, id) end
+end)
