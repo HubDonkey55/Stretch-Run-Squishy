@@ -98,6 +98,15 @@ def bush(f, name, x, z, leaf, flower, scale=1.0):
         f[f"{name}Flower{j}"] = B([1.1 * s] * 3, [x + dx * s, y * s, z + dz * s], flower, CanCollide=False)
 
 
+# ── Blender 모델 ────────────────────────────────────────────────────────
+# 자리 표시 상자를 놓으면 src/client/Models.client.luau가 그 자리에 모델을 그립니다.
+# 상자는 부딪히는 용도로 남고 보이지 않습니다. 모델을 못 그리면 상자가 대신 보입니다.
+USE_MODELS = True  # False면 예전의 네모·공 모양으로 돌아갑니다.
+def model(f, name, kind, x, z, box, face=0, scale=(1, 1, 1), color=(228, 190, 200)):
+    """kind: assets/blender의 모델 이름, box: 부딪히는 상자 크기, face: 앞면이 보는 방향(0=바깥 -z, 180=집 쪽, -90=오른쪽, 90=왼쪽)"""
+    f[name] = R(list(box), [x, box[1] / 2, z], color, face, 0, Transparency=1, CastShadow=False,
+                attrs={"Model": kind, "ScaleX": scale[0], "ScaleY": scale[1], "ScaleZ": scale[2]})
+
 # ── 베이커리 소품 (참고 릴스 결: 큰 간판·테마 구역·밝은 카툰) ──────────
 def awning(f, name, x, z, w, c1=(228, 161, 182), c2=(250, 243, 230)):
     # 줄무늬 차양: 기울인 판을 번갈아 붙이고 앞단에 scallop 구슬
@@ -266,7 +275,14 @@ for i, (name, floor, road, wall, stripe, cap, rib, glass) in enumerate(Z):
     floor_tiles(f, "Floor", 0, mid, HALF * 2 + 12, ZONE_LEN, 17, floor[0], floor[1], floor[2],
                 mat="Grass" if i == 1 else "SmoothPlastic")
     road_strip(f, "Path", mid, ZONE_LEN, 26, road[0], road[1], road[2])
+    bakery = USE_MODELS and i == 0
     for s, n in ((-1, "L"), (1, "R")):
+        if bakery:  # 벽 6칸과 이음새마다 초콜릿 기둥
+            step = ZONE_LEN / 6
+            for k in range(6):
+                model(f, f"BakeryWall{n}{k}", "BakeryWall", s * (HALF + 3), z0 - step * (k + 0.5), (step, WALL_H, 6), s * 90, (step / 42, 1, 1))
+                model(f, f"BakeryPillar{n}{k}", "BakeryPillar", s * (HALF - 0.5), z0 - step * k - (5 if k == 0 else 0), (9, WALL_H, 5), s * 90, color=(150, 118, 100))
+            continue
         wx = s * (HALF + 3)
         f["WallBase" + n] = P([7, 4, ZONE_LEN], [wx, 2, mid], shade(wall, 0.8), "Ground")
         f["Wall" + n] = P([6, WALL_H, ZONE_LEN], [wx, WALL_H / 2, mid], wall)
@@ -317,7 +333,10 @@ for i, (name, floor, road, wall, stripe, cap, rib, glass) in enumerate(Z):
             f[f"CushionBead{j + 1}_{q}"] = B([1.5, 1.5, 1.5], [nx + math.cos(q * 0.785) * 6.4, 1.9, z0 + nz + math.sin(q * 0.785) * 6.4], stripe, CanCollide=False)
     for j, (dx, dz) in enumerate(((-52, -45), (54, -72), (-56, -128), (50, -190), (16, -60), (-14, -132))):
         n = f"Deco{j + 1}"
-        if i == 0:  # 거대 디저트: 받침+기둥+본체+아이싱+체리
+        if bakery:  # 컵케이크 나무 4그루와 케이크 받침대 2개. 길 가까이의 것은 살짝 바깥으로
+            if j < 4: model(f, n, "CupcakeTree", dx * (1.06 if j == 3 else 1), z0 + (-52, -72, -160, -158)[j], (4, 14, 4), j * 70)  # 몬스터 집과 겹치지 않는 자리
+            else: model(f, n, "CakeStand", dx + (6 if dx > 0 else -8), z0 + dz, (3, 15, 3), j * 50)
+        elif i == 0:  # 거대 디저트: 받침+기둥+본체+아이싱+체리
             cols = [(231, 174, 193), (231, 212, 174), (189, 219, 236), (205, 240, 213), (229, 193, 166), (229, 212, 243)]
             f[n + "Base"] = B([8, 1.2, 8], [dx, 0.6, z0 + dz], (196, 164, 132), "Wood")
             f[n] = P([3, 11, 3], [dx, 5.5, z0 + dz], (244, 238, 228))
@@ -343,7 +362,14 @@ for i, (name, floor, road, wall, stripe, cap, rib, glass) in enumerate(Z):
     for j, (dx, dz) in enumerate(((-20, -35), (20, -85), (-20, -170), (20, -220))):
         bush(f, f"Pot{j}", dx, z0 + dz, shade(stripe, 0.9) if i != 1 else (140, 186, 128), cap, 0.9)
 
-    if i == 0:  # 1구역 베이커리 마을: 진열대·오븐·포대·차양·케이크 (길·둥지·집 동선은 비움)
+    if bakery:  # 앞면이 가운데 길을 보게 놓음
+        model(f, "BakeryCaseA", "DisplayCase", -56, z0 - 26, (19, 9.8, 8), -90)
+        model(f, "BakeryCaseB", "DisplayCase", 56, z0 - 214, (19, 9.8, 8), 90)
+        model(f, "BakeryOvenA", "BakeryOven", 57, z0 - 40, (15, 12, 13), 90)
+        model(f, "BakeryFlourA", "FlourSacks", -58, z0 - 205, (11, 8, 6.5), -90)
+        model(f, "BakeryFlourB", "FlourSacks", 60, z0 - 56, (11, 8, 6.5), 90)
+        model(f, "BakeryCakeA", "CakeStand", -56, z0 - 88, (3, 15, 3), 0)
+    if i == 0 and not bakery:  # 1구역 베이커리 마을: 진열대·오븐·포대·차양·케이크 (길·둥지·집 동선은 비움)
         display_case(f, "BakeryCaseA", -52, z0 - 30)
         display_case(f, "BakeryCaseB", 52, z0 - 178)
         awning(f, "BakeryAwningA", -52, z0 - 24, 30)
@@ -355,6 +381,10 @@ for i, (name, floor, road, wall, stripe, cap, rib, glass) in enumerate(Z):
                              attrs={"Label": "경비견 주의!\n말랑이를 훔쳐라", "LabelHeight": 6, "LabelSize": 2.2})
         f["BakeryMenuFrameA"] = P([14.5, 10.5, 0.7], [40, 8, z0 - 17.4], (150, 124, 100), "Wood")
     W[f"Zone{i + 1}"] = f
+    if bakery:
+        f["BakeryMenuA"] = P([13, 9, 1], [40, 8, z0 - 18], (150, 124, 110),
+                             attrs={"Label": "경비견 주의!\n말랑이를 훔쳐라", "LabelHeight": 6, "LabelSize": 2.2})
+        f["BakeryMenuFrameA"] = P([14.5, 10.5, 0.7], [40, 8, z0 - 17.4], (150, 124, 100), "Wood")
 
 f = W["Zone4"]
 f["EndWallBase"] = P([HALF * 2 + 12, 5, 7], [0, 2.5, end - 3], (66, 58, 88), "Basalt")
@@ -409,14 +439,14 @@ SOUNDS = {"Click": (15675059323, 0.4, False), "Open": (15675028888, 0.35, False)
           "ChaseMusic": (0, 0.5, True), "Death": (0, 0.6, False)}
 proj = {"name": "MallangiStage2", "tree": {"$className": "DataModel",
     "ReplicatedStorage": {"$className": "ReplicatedStorage", "Shared": {"$className": "Folder", "Catalog": L("shared/Catalog.luau"),
-        "Rules": L("shared/Rules.luau"), "Looks": L("shared/Looks.luau"),
+        "Rules": L("shared/Rules.luau"), "Looks": L("shared/Looks.luau"), "Models": {"$path": "src/models"},
         "MallangiConfig": {"$className": "Configuration", "$attributes": {**{k: F(v) for k, v in cfg.items()}, "CurrencyName": {"String": "코인"}, "DevShowAll": {"Bool": DEV_SHOW_ALL}}}}},
     "ServerScriptService": {"$className": "ServerScriptService", "Mallangi": {"$className": "Folder", "Main": L("server/Main.server.luau"),
         "Carry": L("server/Carry.luau"), "Monsters": L("server/Monsters.luau"), "Shop": L("server/Shop.luau")}},
     "StarterPlayer": {"$className": "StarterPlayer", "$properties": {"CharacterWalkSpeed": 22},
         "StarterPlayerScripts": {"$className": "StarterPlayerScripts", "Visuals": L("client/Visuals.client.luau"),
             "Hud": L("client/Hud.client.luau"), "Avatars": L("client/Avatars.luau"), "Portrait": L("client/Portrait.luau"),
-            "Effects": L("client/Effects.client.luau")}},
+            "Effects": L("client/Effects.client.luau"), "Models": L("client/Models.client.luau")}},
     "StarterGui": {"$className": "StarterGui", "MallangiUI": ui()},
     # 바닥이 하얗게 날아가지 않게 주변광·밝기를 한 단계 낮춤 (V7.1 파스텔 유지)
     "Lighting": {"$className": "Lighting", "$properties": {"Ambient": [0.47, 0.45, 0.47], "OutdoorAmbient": [0.58, 0.56, 0.58],

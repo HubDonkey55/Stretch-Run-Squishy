@@ -1144,7 +1144,7 @@ def ui():
             "TextLabel",
             U(1, -116, 1, -30),
             U(0, 102, 0, 22),
-            "v11 · Bakery",
+            "v12 · Bakery",
             12,
             {"Corner": corner(999), "Outline": stroke(PLUM, 2)},
             BackgroundTransparency=0.25,

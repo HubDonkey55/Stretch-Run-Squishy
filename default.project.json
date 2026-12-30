@@ -15,6 +15,9 @@
     "Looks": {
      "$path": "src/shared/Looks.luau"
     },
+    "Models": {
+     "$path": "src/models"
+    },
     "MallangiConfig": {
      "$className": "Configuration",
      "$attributes": {
@@ -133,6 +136,9 @@
     },
     "Effects": {
      "$path": "src/client/Effects.client.luau"
+    },
+    "Models": {
+     "$path": "src/client/Models.client.luau"
     }
    }
   },
@@ -3862,7 +3868,7 @@
        ]
       },
       "BorderSizePixel": 0,
-      "Text": "v11 · Bakery",
+      "Text": "v12 · Bakery",
       "TextSize": 12,
       "TextColor3": [
        1.0,
@@ -30774,4102 +30780,1180 @@
        "CastShadow": false
       }
      },
-     "WallBaseL": {
+     "BakeryWallL0": {
       "$className": "Part",
       "$properties": {
        "Anchored": true,
        "Size": [
-        7,
-        4,
-        255
-       ],
-       "CFrame": [
-        -78,
-        2,
-        -127.5,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.6941,
-        0.5804,
-        0.6078
-       ],
-       "Material": "Ground",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth"
-      }
-     },
-     "WallL": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        6,
+        42.5,
         34,
-        255
+        6
        ],
        "CFrame": [
         -78,
         17.0,
-        -127.5,
-        1,
+        -21.25,
+        0.0,
+        -0.0,
+        -1.0,
+        0.0,
+        1.0,
         0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
+        1.0,
+        -0.0,
+        0.0
        ],
        "Color": [
-        0.8706,
-        0.7294,
-        0.7608
+        0.8941,
+        0.7451,
+        0.7843
        ],
        "Material": "SmoothPlastic",
        "TopSurface": "Smooth",
-       "BottomSurface": "Smooth"
+       "BottomSurface": "Smooth",
+       "Transparency": 1,
+       "CastShadow": false
+      },
+      "$attributes": {
+       "Model": {
+        "String": "BakeryWall"
+       },
+       "ScaleX": {
+        "Float64": 1.0119047619047619
+       },
+       "ScaleY": {
+        "Float64": 1
+       },
+       "ScaleZ": {
+        "Float64": 1
+       }
       }
      },
-     "WallStripeL": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        6.8,
-        3,
-        255
-       ],
-       "CFrame": [
-        -78,
-        24,
-        -127.5,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.9412,
-        0.8784,
-        0.8078
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth"
-      }
-     },
-     "WallStripeLowL": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        6.8,
-        1.5,
-        255
-       ],
-       "CFrame": [
-        -78,
-        6.5,
-        -127.5,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.9412,
-        0.8784,
-        0.8078
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth"
-      }
-     },
-     "CapL": {
+     "BakeryPillarL0": {
       "$className": "Part",
       "$properties": {
        "Anchored": true,
        "Size": [
         9,
-        3,
-        255
-       ],
-       "CFrame": [
-        -78.5,
-        35.5,
-        -127.5,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.9647,
-        0.9255,
-        0.8706
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth"
-      }
-     },
-     "RibL0": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        5,
-        30,
-        9
-       ],
-       "CFrame": [
-        -74,
-        15.0,
-        -22,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.6902,
-        0.5569,
-        0.4549
-       ],
-       "Material": "Wood",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth"
-      }
-     },
-     "RibBaseL0": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        6.5,
-        3,
-        10.5
-       ],
-       "CFrame": [
-        -74,
-        1.5,
-        -22,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.5647,
-        0.4549,
-        0.3725
-       ],
-       "Material": "Ground",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth"
-      }
-     },
-     "RibCapL0": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        6.5,
-        2,
-        10.5
-       ],
-       "CFrame": [
-        -74,
-        31,
-        -22,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.9647,
-        0.9255,
-        0.8706
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth"
-      }
-     },
-     "RibBallL0": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        3.4,
-        3.4,
-        3.4
-       ],
-       "CFrame": [
-        -74,
-        33.6,
-        -22,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.9412,
-        0.8784,
-        0.8078
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      },
-      "Mesh": {
-       "$className": "SpecialMesh",
-       "$properties": {
-        "MeshType": "Sphere"
-       }
-      }
-     },
-     "RibL1": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        5,
-        30,
-        9
-       ],
-       "CFrame": [
-        -74,
-        15.0,
-        -64,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.6902,
-        0.5569,
-        0.4549
-       ],
-       "Material": "Wood",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth"
-      }
-     },
-     "RibBaseL1": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        6.5,
-        3,
-        10.5
-       ],
-       "CFrame": [
-        -74,
-        1.5,
-        -64,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.5647,
-        0.4549,
-        0.3725
-       ],
-       "Material": "Ground",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth"
-      }
-     },
-     "RibCapL1": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        6.5,
-        2,
-        10.5
-       ],
-       "CFrame": [
-        -74,
-        31,
-        -64,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.9647,
-        0.9255,
-        0.8706
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth"
-      }
-     },
-     "RibBallL1": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        3.4,
-        3.4,
-        3.4
-       ],
-       "CFrame": [
-        -74,
-        33.6,
-        -64,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.9412,
-        0.8784,
-        0.8078
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      },
-      "Mesh": {
-       "$className": "SpecialMesh",
-       "$properties": {
-        "MeshType": "Sphere"
-       }
-      }
-     },
-     "RibL2": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        5,
-        30,
-        9
-       ],
-       "CFrame": [
-        -74,
-        15.0,
-        -106,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.6902,
-        0.5569,
-        0.4549
-       ],
-       "Material": "Wood",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth"
-      }
-     },
-     "RibBaseL2": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        6.5,
-        3,
-        10.5
-       ],
-       "CFrame": [
-        -74,
-        1.5,
-        -106,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.5647,
-        0.4549,
-        0.3725
-       ],
-       "Material": "Ground",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth"
-      }
-     },
-     "RibCapL2": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        6.5,
-        2,
-        10.5
-       ],
-       "CFrame": [
-        -74,
-        31,
-        -106,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.9647,
-        0.9255,
-        0.8706
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth"
-      }
-     },
-     "RibBallL2": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        3.4,
-        3.4,
-        3.4
-       ],
-       "CFrame": [
-        -74,
-        33.6,
-        -106,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.9412,
-        0.8784,
-        0.8078
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      },
-      "Mesh": {
-       "$className": "SpecialMesh",
-       "$properties": {
-        "MeshType": "Sphere"
-       }
-      }
-     },
-     "RibL3": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        5,
-        30,
-        9
-       ],
-       "CFrame": [
-        -74,
-        15.0,
-        -148,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.6902,
-        0.5569,
-        0.4549
-       ],
-       "Material": "Wood",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth"
-      }
-     },
-     "RibBaseL3": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        6.5,
-        3,
-        10.5
-       ],
-       "CFrame": [
-        -74,
-        1.5,
-        -148,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.5647,
-        0.4549,
-        0.3725
-       ],
-       "Material": "Ground",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth"
-      }
-     },
-     "RibCapL3": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        6.5,
-        2,
-        10.5
-       ],
-       "CFrame": [
-        -74,
-        31,
-        -148,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.9647,
-        0.9255,
-        0.8706
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth"
-      }
-     },
-     "RibBallL3": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        3.4,
-        3.4,
-        3.4
-       ],
-       "CFrame": [
-        -74,
-        33.6,
-        -148,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.9412,
-        0.8784,
-        0.8078
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      },
-      "Mesh": {
-       "$className": "SpecialMesh",
-       "$properties": {
-        "MeshType": "Sphere"
-       }
-      }
-     },
-     "RibL4": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        5,
-        30,
-        9
-       ],
-       "CFrame": [
-        -74,
-        15.0,
-        -190,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.6902,
-        0.5569,
-        0.4549
-       ],
-       "Material": "Wood",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth"
-      }
-     },
-     "RibBaseL4": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        6.5,
-        3,
-        10.5
-       ],
-       "CFrame": [
-        -74,
-        1.5,
-        -190,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.5647,
-        0.4549,
-        0.3725
-       ],
-       "Material": "Ground",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth"
-      }
-     },
-     "RibCapL4": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        6.5,
-        2,
-        10.5
-       ],
-       "CFrame": [
-        -74,
-        31,
-        -190,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.9647,
-        0.9255,
-        0.8706
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth"
-      }
-     },
-     "RibBallL4": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        3.4,
-        3.4,
-        3.4
-       ],
-       "CFrame": [
-        -74,
-        33.6,
-        -190,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.9412,
-        0.8784,
-        0.8078
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      },
-      "Mesh": {
-       "$className": "SpecialMesh",
-       "$properties": {
-        "MeshType": "Sphere"
-       }
-      }
-     },
-     "RibL5": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        5,
-        30,
-        9
-       ],
-       "CFrame": [
-        -74,
-        15.0,
-        -232,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.6902,
-        0.5569,
-        0.4549
-       ],
-       "Material": "Wood",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth"
-      }
-     },
-     "RibBaseL5": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        6.5,
-        3,
-        10.5
-       ],
-       "CFrame": [
-        -74,
-        1.5,
-        -232,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.5647,
-        0.4549,
-        0.3725
-       ],
-       "Material": "Ground",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth"
-      }
-     },
-     "RibCapL5": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        6.5,
-        2,
-        10.5
-       ],
-       "CFrame": [
-        -74,
-        31,
-        -232,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.9647,
-        0.9255,
-        0.8706
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth"
-      }
-     },
-     "RibBallL5": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        3.4,
-        3.4,
-        3.4
-       ],
-       "CFrame": [
-        -74,
-        33.6,
-        -232,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.9412,
-        0.8784,
-        0.8078
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      },
-      "Mesh": {
-       "$className": "SpecialMesh",
-       "$properties": {
-        "MeshType": "Sphere"
-       }
-      }
-     },
-     "WinFrameL0": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        0.8,
-        14,
-        13
-       ],
-       "CFrame": [
-        -74.6,
-        15.5,
-        -43,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.9647,
-        0.9255,
-        0.8706
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      }
-     },
-     "WinGlassL0": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        0.6,
-        12,
-        11
-       ],
-       "CFrame": [
-        -74.15,
-        15.5,
-        -43,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.6588,
-        0.7765,
-        0.8471
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      }
-     },
-     "WinBarVL0": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        0.5,
-        12,
-        0.8
-       ],
-       "CFrame": [
-        -73.75,
-        15.5,
-        -43,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.9647,
-        0.9255,
-        0.8706
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      }
-     },
-     "WinBarHL0": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        0.5,
-        0.8,
-        11
-       ],
-       "CFrame": [
-        -73.75,
-        15.5,
-        -43,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.9647,
-        0.9255,
-        0.8706
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      }
-     },
-     "WinArchL0": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        1,
-        6,
-        13.5
-       ],
-       "CFrame": [
-        -74.6,
-        23.5,
-        -43,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.9412,
-        0.8784,
-        0.8078
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      },
-      "Mesh": {
-       "$className": "SpecialMesh",
-       "$properties": {
-        "MeshType": "Sphere"
-       }
-      }
-     },
-     "WinSillL0": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        1.8,
-        1.2,
-        14.5
-       ],
-       "CFrame": [
-        -74.3,
-        8,
-        -43,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.9647,
-        0.9255,
-        0.8706
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      }
-     },
-     "WinFrameL1": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        0.8,
-        14,
-        13
-       ],
-       "CFrame": [
-        -74.6,
-        15.5,
-        -85,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.9647,
-        0.9255,
-        0.8706
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      }
-     },
-     "WinGlassL1": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        0.6,
-        12,
-        11
-       ],
-       "CFrame": [
-        -74.15,
-        15.5,
-        -85,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.6588,
-        0.7765,
-        0.8471
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      }
-     },
-     "WinBarVL1": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        0.5,
-        12,
-        0.8
-       ],
-       "CFrame": [
-        -73.75,
-        15.5,
-        -85,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.9647,
-        0.9255,
-        0.8706
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      }
-     },
-     "WinBarHL1": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        0.5,
-        0.8,
-        11
-       ],
-       "CFrame": [
-        -73.75,
-        15.5,
-        -85,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.9647,
-        0.9255,
-        0.8706
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      }
-     },
-     "WinArchL1": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        1,
-        6,
-        13.5
-       ],
-       "CFrame": [
-        -74.6,
-        23.5,
-        -85,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.9412,
-        0.8784,
-        0.8078
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      },
-      "Mesh": {
-       "$className": "SpecialMesh",
-       "$properties": {
-        "MeshType": "Sphere"
-       }
-      }
-     },
-     "WinSillL1": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        1.8,
-        1.2,
-        14.5
-       ],
-       "CFrame": [
-        -74.3,
-        8,
-        -85,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.9647,
-        0.9255,
-        0.8706
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      }
-     },
-     "WinFrameL2": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        0.8,
-        14,
-        13
-       ],
-       "CFrame": [
-        -74.6,
-        15.5,
-        -127,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.9647,
-        0.9255,
-        0.8706
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      }
-     },
-     "WinGlassL2": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        0.6,
-        12,
-        11
-       ],
-       "CFrame": [
-        -74.15,
-        15.5,
-        -127,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.6588,
-        0.7765,
-        0.8471
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      }
-     },
-     "WinBarVL2": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        0.5,
-        12,
-        0.8
-       ],
-       "CFrame": [
-        -73.75,
-        15.5,
-        -127,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.9647,
-        0.9255,
-        0.8706
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      }
-     },
-     "WinBarHL2": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        0.5,
-        0.8,
-        11
-       ],
-       "CFrame": [
-        -73.75,
-        15.5,
-        -127,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.9647,
-        0.9255,
-        0.8706
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      }
-     },
-     "WinArchL2": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        1,
-        6,
-        13.5
-       ],
-       "CFrame": [
-        -74.6,
-        23.5,
-        -127,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.9412,
-        0.8784,
-        0.8078
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      },
-      "Mesh": {
-       "$className": "SpecialMesh",
-       "$properties": {
-        "MeshType": "Sphere"
-       }
-      }
-     },
-     "WinSillL2": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        1.8,
-        1.2,
-        14.5
-       ],
-       "CFrame": [
-        -74.3,
-        8,
-        -127,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.9647,
-        0.9255,
-        0.8706
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      }
-     },
-     "WinFrameL3": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        0.8,
-        14,
-        13
-       ],
-       "CFrame": [
-        -74.6,
-        15.5,
-        -169,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.9647,
-        0.9255,
-        0.8706
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      }
-     },
-     "WinGlassL3": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        0.6,
-        12,
-        11
-       ],
-       "CFrame": [
-        -74.15,
-        15.5,
-        -169,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.6588,
-        0.7765,
-        0.8471
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      }
-     },
-     "WinBarVL3": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        0.5,
-        12,
-        0.8
-       ],
-       "CFrame": [
-        -73.75,
-        15.5,
-        -169,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.9647,
-        0.9255,
-        0.8706
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      }
-     },
-     "WinBarHL3": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        0.5,
-        0.8,
-        11
-       ],
-       "CFrame": [
-        -73.75,
-        15.5,
-        -169,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.9647,
-        0.9255,
-        0.8706
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      }
-     },
-     "WinArchL3": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        1,
-        6,
-        13.5
-       ],
-       "CFrame": [
-        -74.6,
-        23.5,
-        -169,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.9412,
-        0.8784,
-        0.8078
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      },
-      "Mesh": {
-       "$className": "SpecialMesh",
-       "$properties": {
-        "MeshType": "Sphere"
-       }
-      }
-     },
-     "WinSillL3": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        1.8,
-        1.2,
-        14.5
-       ],
-       "CFrame": [
-        -74.3,
-        8,
-        -169,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.9647,
-        0.9255,
-        0.8706
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      }
-     },
-     "WinFrameL4": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        0.8,
-        14,
-        13
-       ],
-       "CFrame": [
-        -74.6,
-        15.5,
-        -211,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.9647,
-        0.9255,
-        0.8706
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      }
-     },
-     "WinGlassL4": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        0.6,
-        12,
-        11
-       ],
-       "CFrame": [
-        -74.15,
-        15.5,
-        -211,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.6588,
-        0.7765,
-        0.8471
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      }
-     },
-     "WinBarVL4": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        0.5,
-        12,
-        0.8
-       ],
-       "CFrame": [
-        -73.75,
-        15.5,
-        -211,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.9647,
-        0.9255,
-        0.8706
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      }
-     },
-     "WinBarHL4": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        0.5,
-        0.8,
-        11
-       ],
-       "CFrame": [
-        -73.75,
-        15.5,
-        -211,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.9647,
-        0.9255,
-        0.8706
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      }
-     },
-     "WinArchL4": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        1,
-        6,
-        13.5
-       ],
-       "CFrame": [
-        -74.6,
-        23.5,
-        -211,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.9412,
-        0.8784,
-        0.8078
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      },
-      "Mesh": {
-       "$className": "SpecialMesh",
-       "$properties": {
-        "MeshType": "Sphere"
-       }
-      }
-     },
-     "WinSillL4": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        1.8,
-        1.2,
-        14.5
-       ],
-       "CFrame": [
-        -74.3,
-        8,
-        -211,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.9647,
-        0.9255,
-        0.8706
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      }
-     },
-     "WallBaseR": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        7,
-        4,
-        255
-       ],
-       "CFrame": [
-        78,
-        2,
-        -127.5,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.6941,
-        0.5804,
-        0.6078
-       ],
-       "Material": "Ground",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth"
-      }
-     },
-     "WallR": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        6,
         34,
-        255
+        5
        ],
        "CFrame": [
-        78,
+        -74.5,
         17.0,
-        -127.5,
-        1,
+        -5.0,
+        0.0,
+        -0.0,
+        -1.0,
+        0.0,
+        1.0,
         0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
+        1.0,
+        -0.0,
+        0.0
        ],
        "Color": [
-        0.8706,
-        0.7294,
-        0.7608
+        0.5882,
+        0.4627,
+        0.3922
        ],
        "Material": "SmoothPlastic",
        "TopSurface": "Smooth",
-       "BottomSurface": "Smooth"
+       "BottomSurface": "Smooth",
+       "Transparency": 1,
+       "CastShadow": false
+      },
+      "$attributes": {
+       "Model": {
+        "String": "BakeryPillar"
+       },
+       "ScaleX": {
+        "Float64": 1
+       },
+       "ScaleY": {
+        "Float64": 1
+       },
+       "ScaleZ": {
+        "Float64": 1
+       }
       }
      },
-     "WallStripeR": {
+     "BakeryWallL1": {
       "$className": "Part",
       "$properties": {
        "Anchored": true,
        "Size": [
-        6.8,
-        3,
-        255
+        42.5,
+        34,
+        6
        ],
        "CFrame": [
-        78,
-        24,
-        -127.5,
-        1,
+        -78,
+        17.0,
+        -63.75,
+        0.0,
+        -0.0,
+        -1.0,
+        0.0,
+        1.0,
         0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
+        1.0,
+        -0.0,
+        0.0
        ],
        "Color": [
-        0.9412,
-        0.8784,
-        0.8078
+        0.8941,
+        0.7451,
+        0.7843
        ],
        "Material": "SmoothPlastic",
        "TopSurface": "Smooth",
-       "BottomSurface": "Smooth"
+       "BottomSurface": "Smooth",
+       "Transparency": 1,
+       "CastShadow": false
+      },
+      "$attributes": {
+       "Model": {
+        "String": "BakeryWall"
+       },
+       "ScaleX": {
+        "Float64": 1.0119047619047619
+       },
+       "ScaleY": {
+        "Float64": 1
+       },
+       "ScaleZ": {
+        "Float64": 1
+       }
       }
      },
-     "WallStripeLowR": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        6.8,
-        1.5,
-        255
-       ],
-       "CFrame": [
-        78,
-        6.5,
-        -127.5,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.9412,
-        0.8784,
-        0.8078
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth"
-      }
-     },
-     "CapR": {
+     "BakeryPillarL1": {
       "$className": "Part",
       "$properties": {
        "Anchored": true,
        "Size": [
         9,
-        3,
-        255
+        34,
+        5
        ],
        "CFrame": [
-        78.5,
-        35.5,
+        -74.5,
+        17.0,
+        -42.5,
+        0.0,
+        -0.0,
+        -1.0,
+        0.0,
+        1.0,
+        0,
+        1.0,
+        -0.0,
+        0.0
+       ],
+       "Color": [
+        0.5882,
+        0.4627,
+        0.3922
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "Transparency": 1,
+       "CastShadow": false
+      },
+      "$attributes": {
+       "Model": {
+        "String": "BakeryPillar"
+       },
+       "ScaleX": {
+        "Float64": 1
+       },
+       "ScaleY": {
+        "Float64": 1
+       },
+       "ScaleZ": {
+        "Float64": 1
+       }
+      }
+     },
+     "BakeryWallL2": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        42.5,
+        34,
+        6
+       ],
+       "CFrame": [
+        -78,
+        17.0,
+        -106.25,
+        0.0,
+        -0.0,
+        -1.0,
+        0.0,
+        1.0,
+        0,
+        1.0,
+        -0.0,
+        0.0
+       ],
+       "Color": [
+        0.8941,
+        0.7451,
+        0.7843
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "Transparency": 1,
+       "CastShadow": false
+      },
+      "$attributes": {
+       "Model": {
+        "String": "BakeryWall"
+       },
+       "ScaleX": {
+        "Float64": 1.0119047619047619
+       },
+       "ScaleY": {
+        "Float64": 1
+       },
+       "ScaleZ": {
+        "Float64": 1
+       }
+      }
+     },
+     "BakeryPillarL2": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        9,
+        34,
+        5
+       ],
+       "CFrame": [
+        -74.5,
+        17.0,
+        -85.0,
+        0.0,
+        -0.0,
+        -1.0,
+        0.0,
+        1.0,
+        0,
+        1.0,
+        -0.0,
+        0.0
+       ],
+       "Color": [
+        0.5882,
+        0.4627,
+        0.3922
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "Transparency": 1,
+       "CastShadow": false
+      },
+      "$attributes": {
+       "Model": {
+        "String": "BakeryPillar"
+       },
+       "ScaleX": {
+        "Float64": 1
+       },
+       "ScaleY": {
+        "Float64": 1
+       },
+       "ScaleZ": {
+        "Float64": 1
+       }
+      }
+     },
+     "BakeryWallL3": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        42.5,
+        34,
+        6
+       ],
+       "CFrame": [
+        -78,
+        17.0,
+        -148.75,
+        0.0,
+        -0.0,
+        -1.0,
+        0.0,
+        1.0,
+        0,
+        1.0,
+        -0.0,
+        0.0
+       ],
+       "Color": [
+        0.8941,
+        0.7451,
+        0.7843
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "Transparency": 1,
+       "CastShadow": false
+      },
+      "$attributes": {
+       "Model": {
+        "String": "BakeryWall"
+       },
+       "ScaleX": {
+        "Float64": 1.0119047619047619
+       },
+       "ScaleY": {
+        "Float64": 1
+       },
+       "ScaleZ": {
+        "Float64": 1
+       }
+      }
+     },
+     "BakeryPillarL3": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        9,
+        34,
+        5
+       ],
+       "CFrame": [
+        -74.5,
+        17.0,
         -127.5,
-        1,
+        0.0,
+        -0.0,
+        -1.0,
+        0.0,
+        1.0,
         0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
+        1.0,
+        -0.0,
+        0.0
        ],
        "Color": [
-        0.9647,
-        0.9255,
-        0.8706
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth"
-      }
-     },
-     "RibR0": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        5,
-        30,
-        9
-       ],
-       "CFrame": [
-        74,
-        15.0,
-        -22,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.6902,
-        0.5569,
-        0.4549
-       ],
-       "Material": "Wood",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth"
-      }
-     },
-     "RibBaseR0": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        6.5,
-        3,
-        10.5
-       ],
-       "CFrame": [
-        74,
-        1.5,
-        -22,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.5647,
-        0.4549,
-        0.3725
-       ],
-       "Material": "Ground",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth"
-      }
-     },
-     "RibCapR0": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        6.5,
-        2,
-        10.5
-       ],
-       "CFrame": [
-        74,
-        31,
-        -22,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.9647,
-        0.9255,
-        0.8706
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth"
-      }
-     },
-     "RibBallR0": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        3.4,
-        3.4,
-        3.4
-       ],
-       "CFrame": [
-        74,
-        33.6,
-        -22,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.9412,
-        0.8784,
-        0.8078
+        0.5882,
+        0.4627,
+        0.3922
        ],
        "Material": "SmoothPlastic",
        "TopSurface": "Smooth",
        "BottomSurface": "Smooth",
-       "CanCollide": false
+       "Transparency": 1,
+       "CastShadow": false
       },
-      "Mesh": {
-       "$className": "SpecialMesh",
-       "$properties": {
-        "MeshType": "Sphere"
+      "$attributes": {
+       "Model": {
+        "String": "BakeryPillar"
+       },
+       "ScaleX": {
+        "Float64": 1
+       },
+       "ScaleY": {
+        "Float64": 1
+       },
+       "ScaleZ": {
+        "Float64": 1
        }
       }
      },
-     "RibR1": {
+     "BakeryWallL4": {
       "$className": "Part",
       "$properties": {
        "Anchored": true,
        "Size": [
-        5,
-        30,
-        9
+        42.5,
+        34,
+        6
        ],
        "CFrame": [
-        74,
-        15.0,
-        -64,
-        1,
+        -78,
+        17.0,
+        -191.25,
+        0.0,
+        -0.0,
+        -1.0,
+        0.0,
+        1.0,
         0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
+        1.0,
+        -0.0,
+        0.0
        ],
        "Color": [
-        0.6902,
-        0.5569,
-        0.4549
-       ],
-       "Material": "Wood",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth"
-      }
-     },
-     "RibBaseR1": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        6.5,
-        3,
-        10.5
-       ],
-       "CFrame": [
-        74,
-        1.5,
-        -64,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.5647,
-        0.4549,
-        0.3725
-       ],
-       "Material": "Ground",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth"
-      }
-     },
-     "RibCapR1": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        6.5,
-        2,
-        10.5
-       ],
-       "CFrame": [
-        74,
-        31,
-        -64,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.9647,
-        0.9255,
-        0.8706
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth"
-      }
-     },
-     "RibBallR1": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        3.4,
-        3.4,
-        3.4
-       ],
-       "CFrame": [
-        74,
-        33.6,
-        -64,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.9412,
-        0.8784,
-        0.8078
+        0.8941,
+        0.7451,
+        0.7843
        ],
        "Material": "SmoothPlastic",
        "TopSurface": "Smooth",
        "BottomSurface": "Smooth",
-       "CanCollide": false
+       "Transparency": 1,
+       "CastShadow": false
       },
-      "Mesh": {
-       "$className": "SpecialMesh",
-       "$properties": {
-        "MeshType": "Sphere"
+      "$attributes": {
+       "Model": {
+        "String": "BakeryWall"
+       },
+       "ScaleX": {
+        "Float64": 1.0119047619047619
+       },
+       "ScaleY": {
+        "Float64": 1
+       },
+       "ScaleZ": {
+        "Float64": 1
        }
       }
      },
-     "RibR2": {
+     "BakeryPillarL4": {
       "$className": "Part",
       "$properties": {
        "Anchored": true,
        "Size": [
-        5,
-        30,
-        9
+        9,
+        34,
+        5
        ],
        "CFrame": [
-        74,
-        15.0,
-        -106,
-        1,
+        -74.5,
+        17.0,
+        -170.0,
+        0.0,
+        -0.0,
+        -1.0,
+        0.0,
+        1.0,
         0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
+        1.0,
+        -0.0,
+        0.0
        ],
        "Color": [
-        0.6902,
-        0.5569,
-        0.4549
-       ],
-       "Material": "Wood",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth"
-      }
-     },
-     "RibBaseR2": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        6.5,
-        3,
-        10.5
-       ],
-       "CFrame": [
-        74,
-        1.5,
-        -106,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.5647,
-        0.4549,
-        0.3725
-       ],
-       "Material": "Ground",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth"
-      }
-     },
-     "RibCapR2": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        6.5,
-        2,
-        10.5
-       ],
-       "CFrame": [
-        74,
-        31,
-        -106,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.9647,
-        0.9255,
-        0.8706
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth"
-      }
-     },
-     "RibBallR2": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        3.4,
-        3.4,
-        3.4
-       ],
-       "CFrame": [
-        74,
-        33.6,
-        -106,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.9412,
-        0.8784,
-        0.8078
+        0.5882,
+        0.4627,
+        0.3922
        ],
        "Material": "SmoothPlastic",
        "TopSurface": "Smooth",
        "BottomSurface": "Smooth",
-       "CanCollide": false
+       "Transparency": 1,
+       "CastShadow": false
       },
-      "Mesh": {
-       "$className": "SpecialMesh",
-       "$properties": {
-        "MeshType": "Sphere"
+      "$attributes": {
+       "Model": {
+        "String": "BakeryPillar"
+       },
+       "ScaleX": {
+        "Float64": 1
+       },
+       "ScaleY": {
+        "Float64": 1
+       },
+       "ScaleZ": {
+        "Float64": 1
        }
       }
      },
-     "RibR3": {
+     "BakeryWallL5": {
       "$className": "Part",
       "$properties": {
        "Anchored": true,
        "Size": [
-        5,
-        30,
-        9
+        42.5,
+        34,
+        6
        ],
        "CFrame": [
-        74,
-        15.0,
-        -148,
-        1,
+        -78,
+        17.0,
+        -233.75,
+        0.0,
+        -0.0,
+        -1.0,
+        0.0,
+        1.0,
         0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
+        1.0,
+        -0.0,
+        0.0
        ],
        "Color": [
-        0.6902,
-        0.5569,
-        0.4549
-       ],
-       "Material": "Wood",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth"
-      }
-     },
-     "RibBaseR3": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        6.5,
-        3,
-        10.5
-       ],
-       "CFrame": [
-        74,
-        1.5,
-        -148,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.5647,
-        0.4549,
-        0.3725
-       ],
-       "Material": "Ground",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth"
-      }
-     },
-     "RibCapR3": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        6.5,
-        2,
-        10.5
-       ],
-       "CFrame": [
-        74,
-        31,
-        -148,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.9647,
-        0.9255,
-        0.8706
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth"
-      }
-     },
-     "RibBallR3": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        3.4,
-        3.4,
-        3.4
-       ],
-       "CFrame": [
-        74,
-        33.6,
-        -148,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.9412,
-        0.8784,
-        0.8078
+        0.8941,
+        0.7451,
+        0.7843
        ],
        "Material": "SmoothPlastic",
        "TopSurface": "Smooth",
        "BottomSurface": "Smooth",
-       "CanCollide": false
+       "Transparency": 1,
+       "CastShadow": false
       },
-      "Mesh": {
-       "$className": "SpecialMesh",
-       "$properties": {
-        "MeshType": "Sphere"
+      "$attributes": {
+       "Model": {
+        "String": "BakeryWall"
+       },
+       "ScaleX": {
+        "Float64": 1.0119047619047619
+       },
+       "ScaleY": {
+        "Float64": 1
+       },
+       "ScaleZ": {
+        "Float64": 1
        }
       }
      },
-     "RibR4": {
+     "BakeryPillarL5": {
       "$className": "Part",
       "$properties": {
        "Anchored": true,
        "Size": [
-        5,
-        30,
-        9
+        9,
+        34,
+        5
        ],
        "CFrame": [
-        74,
-        15.0,
-        -190,
-        1,
+        -74.5,
+        17.0,
+        -212.5,
+        0.0,
+        -0.0,
+        -1.0,
+        0.0,
+        1.0,
         0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
+        1.0,
+        -0.0,
+        0.0
        ],
        "Color": [
-        0.6902,
-        0.5569,
-        0.4549
-       ],
-       "Material": "Wood",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth"
-      }
-     },
-     "RibBaseR4": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        6.5,
-        3,
-        10.5
-       ],
-       "CFrame": [
-        74,
-        1.5,
-        -190,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.5647,
-        0.4549,
-        0.3725
-       ],
-       "Material": "Ground",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth"
-      }
-     },
-     "RibCapR4": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        6.5,
-        2,
-        10.5
-       ],
-       "CFrame": [
-        74,
-        31,
-        -190,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.9647,
-        0.9255,
-        0.8706
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth"
-      }
-     },
-     "RibBallR4": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        3.4,
-        3.4,
-        3.4
-       ],
-       "CFrame": [
-        74,
-        33.6,
-        -190,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.9412,
-        0.8784,
-        0.8078
+        0.5882,
+        0.4627,
+        0.3922
        ],
        "Material": "SmoothPlastic",
        "TopSurface": "Smooth",
        "BottomSurface": "Smooth",
-       "CanCollide": false
+       "Transparency": 1,
+       "CastShadow": false
       },
-      "Mesh": {
-       "$className": "SpecialMesh",
-       "$properties": {
-        "MeshType": "Sphere"
+      "$attributes": {
+       "Model": {
+        "String": "BakeryPillar"
+       },
+       "ScaleX": {
+        "Float64": 1
+       },
+       "ScaleY": {
+        "Float64": 1
+       },
+       "ScaleZ": {
+        "Float64": 1
        }
       }
      },
-     "RibR5": {
+     "BakeryWallR0": {
       "$className": "Part",
       "$properties": {
        "Anchored": true,
        "Size": [
-        5,
-        30,
-        9
+        42.5,
+        34,
+        6
        ],
        "CFrame": [
-        74,
-        15.0,
-        -232,
-        1,
+        78,
+        17.0,
+        -21.25,
+        0.0,
+        -0.0,
+        1.0,
+        0.0,
+        1.0,
         0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
+        -1.0,
+        0.0,
+        0.0
        ],
        "Color": [
-        0.6902,
-        0.5569,
-        0.4549
-       ],
-       "Material": "Wood",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth"
-      }
-     },
-     "RibBaseR5": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        6.5,
-        3,
-        10.5
-       ],
-       "CFrame": [
-        74,
-        1.5,
-        -232,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.5647,
-        0.4549,
-        0.3725
-       ],
-       "Material": "Ground",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth"
-      }
-     },
-     "RibCapR5": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        6.5,
-        2,
-        10.5
-       ],
-       "CFrame": [
-        74,
-        31,
-        -232,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.9647,
-        0.9255,
-        0.8706
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth"
-      }
-     },
-     "RibBallR5": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        3.4,
-        3.4,
-        3.4
-       ],
-       "CFrame": [
-        74,
-        33.6,
-        -232,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.9412,
-        0.8784,
-        0.8078
+        0.8941,
+        0.7451,
+        0.7843
        ],
        "Material": "SmoothPlastic",
        "TopSurface": "Smooth",
        "BottomSurface": "Smooth",
-       "CanCollide": false
+       "Transparency": 1,
+       "CastShadow": false
       },
-      "Mesh": {
-       "$className": "SpecialMesh",
-       "$properties": {
-        "MeshType": "Sphere"
+      "$attributes": {
+       "Model": {
+        "String": "BakeryWall"
+       },
+       "ScaleX": {
+        "Float64": 1.0119047619047619
+       },
+       "ScaleY": {
+        "Float64": 1
+       },
+       "ScaleZ": {
+        "Float64": 1
        }
       }
      },
-     "WinFrameR0": {
+     "BakeryPillarR0": {
       "$className": "Part",
       "$properties": {
        "Anchored": true,
        "Size": [
-        0.8,
-        14,
-        13
+        9,
+        34,
+        5
        ],
        "CFrame": [
-        74.6,
-        15.5,
-        -43,
-        1,
+        74.5,
+        17.0,
+        -5.0,
+        0.0,
+        -0.0,
+        1.0,
+        0.0,
+        1.0,
         0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
+        -1.0,
+        0.0,
+        0.0
        ],
        "Color": [
-        0.9647,
-        0.9255,
-        0.8706
+        0.5882,
+        0.4627,
+        0.3922
        ],
        "Material": "SmoothPlastic",
        "TopSurface": "Smooth",
        "BottomSurface": "Smooth",
-       "CanCollide": false
-      }
-     },
-     "WinGlassR0": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        0.6,
-        12,
-        11
-       ],
-       "CFrame": [
-        74.15,
-        15.5,
-        -43,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.6588,
-        0.7765,
-        0.8471
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      }
-     },
-     "WinBarVR0": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        0.5,
-        12,
-        0.8
-       ],
-       "CFrame": [
-        73.75,
-        15.5,
-        -43,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.9647,
-        0.9255,
-        0.8706
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      }
-     },
-     "WinBarHR0": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        0.5,
-        0.8,
-        11
-       ],
-       "CFrame": [
-        73.75,
-        15.5,
-        -43,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.9647,
-        0.9255,
-        0.8706
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      }
-     },
-     "WinArchR0": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        1,
-        6,
-        13.5
-       ],
-       "CFrame": [
-        74.6,
-        23.5,
-        -43,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.9412,
-        0.8784,
-        0.8078
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
+       "Transparency": 1,
+       "CastShadow": false
       },
-      "Mesh": {
-       "$className": "SpecialMesh",
-       "$properties": {
-        "MeshType": "Sphere"
+      "$attributes": {
+       "Model": {
+        "String": "BakeryPillar"
+       },
+       "ScaleX": {
+        "Float64": 1
+       },
+       "ScaleY": {
+        "Float64": 1
+       },
+       "ScaleZ": {
+        "Float64": 1
        }
       }
      },
-     "WinSillR0": {
+     "BakeryWallR1": {
       "$className": "Part",
       "$properties": {
        "Anchored": true,
        "Size": [
-        1.8,
-        1.2,
-        14.5
+        42.5,
+        34,
+        6
        ],
        "CFrame": [
-        74.3,
-        8,
-        -43,
-        1,
+        78,
+        17.0,
+        -63.75,
+        0.0,
+        -0.0,
+        1.0,
+        0.0,
+        1.0,
         0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
+        -1.0,
+        0.0,
+        0.0
        ],
        "Color": [
-        0.9647,
-        0.9255,
-        0.8706
+        0.8941,
+        0.7451,
+        0.7843
        ],
        "Material": "SmoothPlastic",
        "TopSurface": "Smooth",
        "BottomSurface": "Smooth",
-       "CanCollide": false
-      }
-     },
-     "WinFrameR1": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        0.8,
-        14,
-        13
-       ],
-       "CFrame": [
-        74.6,
-        15.5,
-        -85,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.9647,
-        0.9255,
-        0.8706
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      }
-     },
-     "WinGlassR1": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        0.6,
-        12,
-        11
-       ],
-       "CFrame": [
-        74.15,
-        15.5,
-        -85,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.6588,
-        0.7765,
-        0.8471
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      }
-     },
-     "WinBarVR1": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        0.5,
-        12,
-        0.8
-       ],
-       "CFrame": [
-        73.75,
-        15.5,
-        -85,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.9647,
-        0.9255,
-        0.8706
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      }
-     },
-     "WinBarHR1": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        0.5,
-        0.8,
-        11
-       ],
-       "CFrame": [
-        73.75,
-        15.5,
-        -85,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.9647,
-        0.9255,
-        0.8706
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      }
-     },
-     "WinArchR1": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        1,
-        6,
-        13.5
-       ],
-       "CFrame": [
-        74.6,
-        23.5,
-        -85,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.9412,
-        0.8784,
-        0.8078
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
+       "Transparency": 1,
+       "CastShadow": false
       },
-      "Mesh": {
-       "$className": "SpecialMesh",
-       "$properties": {
-        "MeshType": "Sphere"
+      "$attributes": {
+       "Model": {
+        "String": "BakeryWall"
+       },
+       "ScaleX": {
+        "Float64": 1.0119047619047619
+       },
+       "ScaleY": {
+        "Float64": 1
+       },
+       "ScaleZ": {
+        "Float64": 1
        }
       }
      },
-     "WinSillR1": {
+     "BakeryPillarR1": {
       "$className": "Part",
       "$properties": {
        "Anchored": true,
        "Size": [
-        1.8,
-        1.2,
-        14.5
+        9,
+        34,
+        5
        ],
        "CFrame": [
-        74.3,
-        8,
-        -85,
-        1,
+        74.5,
+        17.0,
+        -42.5,
+        0.0,
+        -0.0,
+        1.0,
+        0.0,
+        1.0,
         0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
+        -1.0,
+        0.0,
+        0.0
        ],
        "Color": [
-        0.9647,
-        0.9255,
-        0.8706
+        0.5882,
+        0.4627,
+        0.3922
        ],
        "Material": "SmoothPlastic",
        "TopSurface": "Smooth",
        "BottomSurface": "Smooth",
-       "CanCollide": false
-      }
-     },
-     "WinFrameR2": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        0.8,
-        14,
-        13
-       ],
-       "CFrame": [
-        74.6,
-        15.5,
-        -127,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.9647,
-        0.9255,
-        0.8706
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      }
-     },
-     "WinGlassR2": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        0.6,
-        12,
-        11
-       ],
-       "CFrame": [
-        74.15,
-        15.5,
-        -127,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.6588,
-        0.7765,
-        0.8471
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      }
-     },
-     "WinBarVR2": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        0.5,
-        12,
-        0.8
-       ],
-       "CFrame": [
-        73.75,
-        15.5,
-        -127,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.9647,
-        0.9255,
-        0.8706
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      }
-     },
-     "WinBarHR2": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        0.5,
-        0.8,
-        11
-       ],
-       "CFrame": [
-        73.75,
-        15.5,
-        -127,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.9647,
-        0.9255,
-        0.8706
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      }
-     },
-     "WinArchR2": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        1,
-        6,
-        13.5
-       ],
-       "CFrame": [
-        74.6,
-        23.5,
-        -127,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.9412,
-        0.8784,
-        0.8078
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
+       "Transparency": 1,
+       "CastShadow": false
       },
-      "Mesh": {
-       "$className": "SpecialMesh",
-       "$properties": {
-        "MeshType": "Sphere"
+      "$attributes": {
+       "Model": {
+        "String": "BakeryPillar"
+       },
+       "ScaleX": {
+        "Float64": 1
+       },
+       "ScaleY": {
+        "Float64": 1
+       },
+       "ScaleZ": {
+        "Float64": 1
        }
       }
      },
-     "WinSillR2": {
+     "BakeryWallR2": {
       "$className": "Part",
       "$properties": {
        "Anchored": true,
        "Size": [
-        1.8,
-        1.2,
-        14.5
+        42.5,
+        34,
+        6
        ],
        "CFrame": [
-        74.3,
-        8,
-        -127,
-        1,
+        78,
+        17.0,
+        -106.25,
+        0.0,
+        -0.0,
+        1.0,
+        0.0,
+        1.0,
         0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
+        -1.0,
+        0.0,
+        0.0
        ],
        "Color": [
-        0.9647,
-        0.9255,
-        0.8706
+        0.8941,
+        0.7451,
+        0.7843
        ],
        "Material": "SmoothPlastic",
        "TopSurface": "Smooth",
        "BottomSurface": "Smooth",
-       "CanCollide": false
-      }
-     },
-     "WinFrameR3": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        0.8,
-        14,
-        13
-       ],
-       "CFrame": [
-        74.6,
-        15.5,
-        -169,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.9647,
-        0.9255,
-        0.8706
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      }
-     },
-     "WinGlassR3": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        0.6,
-        12,
-        11
-       ],
-       "CFrame": [
-        74.15,
-        15.5,
-        -169,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.6588,
-        0.7765,
-        0.8471
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      }
-     },
-     "WinBarVR3": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        0.5,
-        12,
-        0.8
-       ],
-       "CFrame": [
-        73.75,
-        15.5,
-        -169,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.9647,
-        0.9255,
-        0.8706
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      }
-     },
-     "WinBarHR3": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        0.5,
-        0.8,
-        11
-       ],
-       "CFrame": [
-        73.75,
-        15.5,
-        -169,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.9647,
-        0.9255,
-        0.8706
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      }
-     },
-     "WinArchR3": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        1,
-        6,
-        13.5
-       ],
-       "CFrame": [
-        74.6,
-        23.5,
-        -169,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.9412,
-        0.8784,
-        0.8078
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
+       "Transparency": 1,
+       "CastShadow": false
       },
-      "Mesh": {
-       "$className": "SpecialMesh",
-       "$properties": {
-        "MeshType": "Sphere"
+      "$attributes": {
+       "Model": {
+        "String": "BakeryWall"
+       },
+       "ScaleX": {
+        "Float64": 1.0119047619047619
+       },
+       "ScaleY": {
+        "Float64": 1
+       },
+       "ScaleZ": {
+        "Float64": 1
        }
       }
      },
-     "WinSillR3": {
+     "BakeryPillarR2": {
       "$className": "Part",
       "$properties": {
        "Anchored": true,
        "Size": [
-        1.8,
-        1.2,
-        14.5
+        9,
+        34,
+        5
        ],
        "CFrame": [
-        74.3,
-        8,
-        -169,
-        1,
+        74.5,
+        17.0,
+        -85.0,
+        0.0,
+        -0.0,
+        1.0,
+        0.0,
+        1.0,
         0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
+        -1.0,
+        0.0,
+        0.0
        ],
        "Color": [
-        0.9647,
-        0.9255,
-        0.8706
+        0.5882,
+        0.4627,
+        0.3922
        ],
        "Material": "SmoothPlastic",
        "TopSurface": "Smooth",
        "BottomSurface": "Smooth",
-       "CanCollide": false
-      }
-     },
-     "WinFrameR4": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        0.8,
-        14,
-        13
-       ],
-       "CFrame": [
-        74.6,
-        15.5,
-        -211,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.9647,
-        0.9255,
-        0.8706
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      }
-     },
-     "WinGlassR4": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        0.6,
-        12,
-        11
-       ],
-       "CFrame": [
-        74.15,
-        15.5,
-        -211,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.6588,
-        0.7765,
-        0.8471
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      }
-     },
-     "WinBarVR4": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        0.5,
-        12,
-        0.8
-       ],
-       "CFrame": [
-        73.75,
-        15.5,
-        -211,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.9647,
-        0.9255,
-        0.8706
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      }
-     },
-     "WinBarHR4": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        0.5,
-        0.8,
-        11
-       ],
-       "CFrame": [
-        73.75,
-        15.5,
-        -211,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.9647,
-        0.9255,
-        0.8706
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      }
-     },
-     "WinArchR4": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        1,
-        6,
-        13.5
-       ],
-       "CFrame": [
-        74.6,
-        23.5,
-        -211,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.9412,
-        0.8784,
-        0.8078
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
+       "Transparency": 1,
+       "CastShadow": false
       },
-      "Mesh": {
-       "$className": "SpecialMesh",
-       "$properties": {
-        "MeshType": "Sphere"
+      "$attributes": {
+       "Model": {
+        "String": "BakeryPillar"
+       },
+       "ScaleX": {
+        "Float64": 1
+       },
+       "ScaleY": {
+        "Float64": 1
+       },
+       "ScaleZ": {
+        "Float64": 1
        }
       }
      },
-     "WinSillR4": {
+     "BakeryWallR3": {
       "$className": "Part",
       "$properties": {
        "Anchored": true,
        "Size": [
-        1.8,
-        1.2,
-        14.5
+        42.5,
+        34,
+        6
        ],
        "CFrame": [
-        74.3,
-        8,
-        -211,
-        1,
+        78,
+        17.0,
+        -148.75,
+        0.0,
+        -0.0,
+        1.0,
+        0.0,
+        1.0,
         0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
+        -1.0,
+        0.0,
+        0.0
        ],
        "Color": [
-        0.9647,
-        0.9255,
-        0.8706
+        0.8941,
+        0.7451,
+        0.7843
        ],
        "Material": "SmoothPlastic",
        "TopSurface": "Smooth",
        "BottomSurface": "Smooth",
-       "CanCollide": false
+       "Transparency": 1,
+       "CastShadow": false
+      },
+      "$attributes": {
+       "Model": {
+        "String": "BakeryWall"
+       },
+       "ScaleX": {
+        "Float64": 1.0119047619047619
+       },
+       "ScaleY": {
+        "Float64": 1
+       },
+       "ScaleZ": {
+        "Float64": 1
+       }
+      }
+     },
+     "BakeryPillarR3": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        9,
+        34,
+        5
+       ],
+       "CFrame": [
+        74.5,
+        17.0,
+        -127.5,
+        0.0,
+        -0.0,
+        1.0,
+        0.0,
+        1.0,
+        0,
+        -1.0,
+        0.0,
+        0.0
+       ],
+       "Color": [
+        0.5882,
+        0.4627,
+        0.3922
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "Transparency": 1,
+       "CastShadow": false
+      },
+      "$attributes": {
+       "Model": {
+        "String": "BakeryPillar"
+       },
+       "ScaleX": {
+        "Float64": 1
+       },
+       "ScaleY": {
+        "Float64": 1
+       },
+       "ScaleZ": {
+        "Float64": 1
+       }
+      }
+     },
+     "BakeryWallR4": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        42.5,
+        34,
+        6
+       ],
+       "CFrame": [
+        78,
+        17.0,
+        -191.25,
+        0.0,
+        -0.0,
+        1.0,
+        0.0,
+        1.0,
+        0,
+        -1.0,
+        0.0,
+        0.0
+       ],
+       "Color": [
+        0.8941,
+        0.7451,
+        0.7843
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "Transparency": 1,
+       "CastShadow": false
+      },
+      "$attributes": {
+       "Model": {
+        "String": "BakeryWall"
+       },
+       "ScaleX": {
+        "Float64": 1.0119047619047619
+       },
+       "ScaleY": {
+        "Float64": 1
+       },
+       "ScaleZ": {
+        "Float64": 1
+       }
+      }
+     },
+     "BakeryPillarR4": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        9,
+        34,
+        5
+       ],
+       "CFrame": [
+        74.5,
+        17.0,
+        -170.0,
+        0.0,
+        -0.0,
+        1.0,
+        0.0,
+        1.0,
+        0,
+        -1.0,
+        0.0,
+        0.0
+       ],
+       "Color": [
+        0.5882,
+        0.4627,
+        0.3922
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "Transparency": 1,
+       "CastShadow": false
+      },
+      "$attributes": {
+       "Model": {
+        "String": "BakeryPillar"
+       },
+       "ScaleX": {
+        "Float64": 1
+       },
+       "ScaleY": {
+        "Float64": 1
+       },
+       "ScaleZ": {
+        "Float64": 1
+       }
+      }
+     },
+     "BakeryWallR5": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        42.5,
+        34,
+        6
+       ],
+       "CFrame": [
+        78,
+        17.0,
+        -233.75,
+        0.0,
+        -0.0,
+        1.0,
+        0.0,
+        1.0,
+        0,
+        -1.0,
+        0.0,
+        0.0
+       ],
+       "Color": [
+        0.8941,
+        0.7451,
+        0.7843
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "Transparency": 1,
+       "CastShadow": false
+      },
+      "$attributes": {
+       "Model": {
+        "String": "BakeryWall"
+       },
+       "ScaleX": {
+        "Float64": 1.0119047619047619
+       },
+       "ScaleY": {
+        "Float64": 1
+       },
+       "ScaleZ": {
+        "Float64": 1
+       }
+      }
+     },
+     "BakeryPillarR5": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        9,
+        34,
+        5
+       ],
+       "CFrame": [
+        74.5,
+        17.0,
+        -212.5,
+        0.0,
+        -0.0,
+        1.0,
+        0.0,
+        1.0,
+        0,
+        -1.0,
+        0.0,
+        0.0
+       ],
+       "Color": [
+        0.5882,
+        0.4627,
+        0.3922
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "Transparency": 1,
+       "CastShadow": false
+      },
+      "$attributes": {
+       "Model": {
+        "String": "BakeryPillar"
+       },
+       "ScaleX": {
+        "Float64": 1
+       },
+       "ScaleY": {
+        "Float64": 1
+       },
+       "ScaleZ": {
+        "Float64": 1
+       }
       }
      },
      "Line": {
@@ -37169,234 +34253,52 @@
        }
       }
      },
-     "Deco1Base": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        8,
-        1.2,
-        8
-       ],
-       "CFrame": [
-        -52,
-        0.6,
-        -45,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.7686,
-        0.6431,
-        0.5176
-       ],
-       "Material": "Wood",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth"
-      },
-      "Mesh": {
-       "$className": "SpecialMesh",
-       "$properties": {
-        "MeshType": "Sphere"
-       }
-      }
-     },
      "Deco1": {
       "$className": "Part",
       "$properties": {
        "Anchored": true,
        "Size": [
-        3,
-        11,
-        3
+        4,
+        14,
+        4
        ],
        "CFrame": [
         -52,
-        5.5,
-        -45,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.9569,
-        0.9333,
-        0.8941
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth"
-      }
-     },
-     "Deco1Top": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        11,
-        7,
-        11
-       ],
-       "CFrame": [
+        7.0,
         -52,
-        13,
-        -45,
-        1,
+        1.0,
+        -0.0,
+        0.0,
+        0.0,
+        1.0,
         0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
+        -0.0,
+        0.0,
+        1.0
        ],
        "Color": [
-        0.9059,
-        0.6824,
-        0.7569
+        0.8941,
+        0.7451,
+        0.7843
        ],
        "Material": "SmoothPlastic",
        "TopSurface": "Smooth",
        "BottomSurface": "Smooth",
-       "CanCollide": false
+       "Transparency": 1,
+       "CastShadow": false
       },
-      "Mesh": {
-       "$className": "SpecialMesh",
-       "$properties": {
-        "MeshType": "Sphere"
-       }
-      }
-     },
-     "Deco1Icing": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        11.6,
-        3,
-        11.6
-       ],
-       "CFrame": [
-        -52,
-        15.4,
-        -45,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.9804,
-        0.9373,
-        0.9529
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      },
-      "Mesh": {
-       "$className": "SpecialMesh",
-       "$properties": {
-        "MeshType": "Sphere"
-       }
-      }
-     },
-     "Deco1Cherry": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        2.6,
-        2.6,
-        2.6
-       ],
-       "CFrame": [
-        -52,
-        17.6,
-        -45,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.8,
-        0.4784,
-        0.5059
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      },
-      "Mesh": {
-       "$className": "SpecialMesh",
-       "$properties": {
-        "MeshType": "Sphere"
-       }
-      }
-     },
-     "Deco2Base": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        8,
-        1.2,
-        8
-       ],
-       "CFrame": [
-        54,
-        0.6,
-        -72,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.7686,
-        0.6431,
-        0.5176
-       ],
-       "Material": "Wood",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth"
-      },
-      "Mesh": {
-       "$className": "SpecialMesh",
-       "$properties": {
-        "MeshType": "Sphere"
+      "$attributes": {
+       "Model": {
+        "String": "CupcakeTree"
+       },
+       "ScaleX": {
+        "Float64": 1
+       },
+       "ScaleY": {
+        "Float64": 1
+       },
+       "ScaleZ": {
+        "Float64": 1
        }
       }
      },
@@ -37405,190 +34307,47 @@
       "$properties": {
        "Anchored": true,
        "Size": [
-        3,
-        11,
-        3
+        4,
+        14,
+        4
        ],
        "CFrame": [
         54,
-        5.5,
+        7.0,
         -72,
-        1,
+        0.34202,
+        -0.0,
+        0.93969,
+        0.0,
+        1.0,
         0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
+        -0.93969,
+        0.0,
+        0.34202
        ],
        "Color": [
-        0.9569,
-        0.9333,
-        0.8941
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth"
-      }
-     },
-     "Deco2Top": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        11,
-        7,
-        11
-       ],
-       "CFrame": [
-        54,
-        13,
-        -72,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.9059,
-        0.8314,
-        0.6824
+        0.8941,
+        0.7451,
+        0.7843
        ],
        "Material": "SmoothPlastic",
        "TopSurface": "Smooth",
        "BottomSurface": "Smooth",
-       "CanCollide": false
+       "Transparency": 1,
+       "CastShadow": false
       },
-      "Mesh": {
-       "$className": "SpecialMesh",
-       "$properties": {
-        "MeshType": "Sphere"
-       }
-      }
-     },
-     "Deco2Icing": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        11.6,
-        3,
-        11.6
-       ],
-       "CFrame": [
-        54,
-        15.4,
-        -72,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.9804,
-        0.9373,
-        0.9529
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      },
-      "Mesh": {
-       "$className": "SpecialMesh",
-       "$properties": {
-        "MeshType": "Sphere"
-       }
-      }
-     },
-     "Deco2Cherry": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        2.6,
-        2.6,
-        2.6
-       ],
-       "CFrame": [
-        54,
-        17.6,
-        -72,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.8,
-        0.4784,
-        0.5059
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      },
-      "Mesh": {
-       "$className": "SpecialMesh",
-       "$properties": {
-        "MeshType": "Sphere"
-       }
-      }
-     },
-     "Deco3Base": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        8,
-        1.2,
-        8
-       ],
-       "CFrame": [
-        -56,
-        0.6,
-        -128,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.7686,
-        0.6431,
-        0.5176
-       ],
-       "Material": "Wood",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth"
-      },
-      "Mesh": {
-       "$className": "SpecialMesh",
-       "$properties": {
-        "MeshType": "Sphere"
+      "$attributes": {
+       "Model": {
+        "String": "CupcakeTree"
+       },
+       "ScaleX": {
+        "Float64": 1
+       },
+       "ScaleY": {
+        "Float64": 1
+       },
+       "ScaleZ": {
+        "Float64": 1
        }
       }
      },
@@ -37597,190 +34356,47 @@
       "$properties": {
        "Anchored": true,
        "Size": [
-        3,
-        11,
-        3
+        4,
+        14,
+        4
        ],
        "CFrame": [
         -56,
-        5.5,
-        -128,
-        1,
+        7.0,
+        -160,
+        -0.76604,
+        0.0,
+        0.64279,
+        0.0,
+        1.0,
         0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
+        -0.64279,
+        0.0,
+        -0.76604
        ],
        "Color": [
-        0.9569,
-        0.9333,
-        0.8941
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth"
-      }
-     },
-     "Deco3Top": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        11,
-        7,
-        11
-       ],
-       "CFrame": [
-        -56,
-        13,
-        -128,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.7412,
-        0.8588,
-        0.9255
+        0.8941,
+        0.7451,
+        0.7843
        ],
        "Material": "SmoothPlastic",
        "TopSurface": "Smooth",
        "BottomSurface": "Smooth",
-       "CanCollide": false
+       "Transparency": 1,
+       "CastShadow": false
       },
-      "Mesh": {
-       "$className": "SpecialMesh",
-       "$properties": {
-        "MeshType": "Sphere"
-       }
-      }
-     },
-     "Deco3Icing": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        11.6,
-        3,
-        11.6
-       ],
-       "CFrame": [
-        -56,
-        15.4,
-        -128,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.9804,
-        0.9373,
-        0.9529
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      },
-      "Mesh": {
-       "$className": "SpecialMesh",
-       "$properties": {
-        "MeshType": "Sphere"
-       }
-      }
-     },
-     "Deco3Cherry": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        2.6,
-        2.6,
-        2.6
-       ],
-       "CFrame": [
-        -56,
-        17.6,
-        -128,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.8,
-        0.4784,
-        0.5059
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      },
-      "Mesh": {
-       "$className": "SpecialMesh",
-       "$properties": {
-        "MeshType": "Sphere"
-       }
-      }
-     },
-     "Deco4Base": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        8,
-        1.2,
-        8
-       ],
-       "CFrame": [
-        50,
-        0.6,
-        -190,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.7686,
-        0.6431,
-        0.5176
-       ],
-       "Material": "Wood",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth"
-      },
-      "Mesh": {
-       "$className": "SpecialMesh",
-       "$properties": {
-        "MeshType": "Sphere"
+      "$attributes": {
+       "Model": {
+        "String": "CupcakeTree"
+       },
+       "ScaleX": {
+        "Float64": 1
+       },
+       "ScaleY": {
+        "Float64": 1
+       },
+       "ScaleZ": {
+        "Float64": 1
        }
       }
      },
@@ -37789,190 +34405,47 @@
       "$properties": {
        "Anchored": true,
        "Size": [
-        3,
-        11,
-        3
+        4,
+        14,
+        4
        ],
        "CFrame": [
-        50,
-        5.5,
-        -190,
-        1,
+        53.0,
+        7.0,
+        -158,
+        -0.86603,
+        0.0,
+        -0.5,
+        0.0,
+        1.0,
         0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
+        0.5,
+        -0.0,
+        -0.86603
        ],
        "Color": [
-        0.9569,
-        0.9333,
-        0.8941
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth"
-      }
-     },
-     "Deco4Top": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        11,
-        7,
-        11
-       ],
-       "CFrame": [
-        50,
-        13,
-        -190,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.8039,
-        0.9412,
-        0.8353
+        0.8941,
+        0.7451,
+        0.7843
        ],
        "Material": "SmoothPlastic",
        "TopSurface": "Smooth",
        "BottomSurface": "Smooth",
-       "CanCollide": false
+       "Transparency": 1,
+       "CastShadow": false
       },
-      "Mesh": {
-       "$className": "SpecialMesh",
-       "$properties": {
-        "MeshType": "Sphere"
-       }
-      }
-     },
-     "Deco4Icing": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        11.6,
-        3,
-        11.6
-       ],
-       "CFrame": [
-        50,
-        15.4,
-        -190,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.9804,
-        0.9373,
-        0.9529
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      },
-      "Mesh": {
-       "$className": "SpecialMesh",
-       "$properties": {
-        "MeshType": "Sphere"
-       }
-      }
-     },
-     "Deco4Cherry": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        2.6,
-        2.6,
-        2.6
-       ],
-       "CFrame": [
-        50,
-        17.6,
-        -190,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.8,
-        0.4784,
-        0.5059
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      },
-      "Mesh": {
-       "$className": "SpecialMesh",
-       "$properties": {
-        "MeshType": "Sphere"
-       }
-      }
-     },
-     "Deco5Base": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        8,
-        1.2,
-        8
-       ],
-       "CFrame": [
-        16,
-        0.6,
-        -60,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.7686,
-        0.6431,
-        0.5176
-       ],
-       "Material": "Wood",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth"
-      },
-      "Mesh": {
-       "$className": "SpecialMesh",
-       "$properties": {
-        "MeshType": "Sphere"
+      "$attributes": {
+       "Model": {
+        "String": "CupcakeTree"
+       },
+       "ScaleX": {
+        "Float64": 1
+       },
+       "ScaleY": {
+        "Float64": 1
+       },
+       "ScaleZ": {
+        "Float64": 1
        }
       }
      },
@@ -37982,189 +34455,46 @@
        "Anchored": true,
        "Size": [
         3,
-        11,
+        15,
         3
        ],
        "CFrame": [
-        16,
-        5.5,
+        22,
+        7.5,
         -60,
-        1,
+        -0.93969,
+        0.0,
+        -0.34202,
+        0.0,
+        1.0,
         0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
+        0.34202,
+        -0.0,
+        -0.93969
        ],
        "Color": [
-        0.9569,
-        0.9333,
-        0.8941
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth"
-      }
-     },
-     "Deco5Top": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        11,
-        7,
-        11
-       ],
-       "CFrame": [
-        16,
-        13,
-        -60,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.898,
-        0.7569,
-        0.651
+        0.8941,
+        0.7451,
+        0.7843
        ],
        "Material": "SmoothPlastic",
        "TopSurface": "Smooth",
        "BottomSurface": "Smooth",
-       "CanCollide": false
+       "Transparency": 1,
+       "CastShadow": false
       },
-      "Mesh": {
-       "$className": "SpecialMesh",
-       "$properties": {
-        "MeshType": "Sphere"
-       }
-      }
-     },
-     "Deco5Icing": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        11.6,
-        3,
-        11.6
-       ],
-       "CFrame": [
-        16,
-        15.4,
-        -60,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.9804,
-        0.9373,
-        0.9529
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      },
-      "Mesh": {
-       "$className": "SpecialMesh",
-       "$properties": {
-        "MeshType": "Sphere"
-       }
-      }
-     },
-     "Deco5Cherry": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        2.6,
-        2.6,
-        2.6
-       ],
-       "CFrame": [
-        16,
-        17.6,
-        -60,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.8,
-        0.4784,
-        0.5059
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      },
-      "Mesh": {
-       "$className": "SpecialMesh",
-       "$properties": {
-        "MeshType": "Sphere"
-       }
-      }
-     },
-     "Deco6Base": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        8,
-        1.2,
-        8
-       ],
-       "CFrame": [
-        -14,
-        0.6,
-        -132,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.7686,
-        0.6431,
-        0.5176
-       ],
-       "Material": "Wood",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth"
-      },
-      "Mesh": {
-       "$className": "SpecialMesh",
-       "$properties": {
-        "MeshType": "Sphere"
+      "$attributes": {
+       "Model": {
+        "String": "CakeStand"
+       },
+       "ScaleX": {
+        "Float64": 1
+       },
+       "ScaleY": {
+        "Float64": 1
+       },
+       "ScaleZ": {
+        "Float64": 1
        }
       }
      },
@@ -38174,150 +34504,46 @@
        "Anchored": true,
        "Size": [
         3,
-        11,
+        15,
         3
        ],
        "CFrame": [
-        -14,
-        5.5,
+        -22,
+        7.5,
         -132,
-        1,
+        -0.34202,
+        0.0,
+        -0.93969,
+        0.0,
+        1.0,
         0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
+        0.93969,
+        -0.0,
+        -0.34202
        ],
        "Color": [
-        0.9569,
-        0.9333,
-        0.8941
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth"
-      }
-     },
-     "Deco6Top": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        11,
-        7,
-        11
-       ],
-       "CFrame": [
-        -14,
-        13,
-        -132,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.898,
-        0.8314,
-        0.9529
+        0.8941,
+        0.7451,
+        0.7843
        ],
        "Material": "SmoothPlastic",
        "TopSurface": "Smooth",
        "BottomSurface": "Smooth",
-       "CanCollide": false
+       "Transparency": 1,
+       "CastShadow": false
       },
-      "Mesh": {
-       "$className": "SpecialMesh",
-       "$properties": {
-        "MeshType": "Sphere"
-       }
-      }
-     },
-     "Deco6Icing": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        11.6,
-        3,
-        11.6
-       ],
-       "CFrame": [
-        -14,
-        15.4,
-        -132,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.9804,
-        0.9373,
-        0.9529
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      },
-      "Mesh": {
-       "$className": "SpecialMesh",
-       "$properties": {
-        "MeshType": "Sphere"
-       }
-      }
-     },
-     "Deco6Cherry": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        2.6,
-        2.6,
-        2.6
-       ],
-       "CFrame": [
-        -14,
-        17.6,
-        -132,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.8,
-        0.4784,
-        0.5059
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      },
-      "Mesh": {
-       "$className": "SpecialMesh",
-       "$properties": {
-        "MeshType": "Sphere"
+      "$attributes": {
+       "Model": {
+        "String": "CakeStand"
+       },
+       "ScaleX": {
+        "Float64": 1
+       },
+       "ScaleY": {
+        "Float64": 1
+       },
+       "ScaleZ": {
+        "Float64": 1
        }
       }
      },
@@ -39705,3558 +35931,297 @@
        }
       }
      },
-     "BakeryCaseACounter": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        18,
-        4.5,
-        7
-       ],
-       "CFrame": [
-        -52,
-        2.25,
-        -30,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.7686,
-        0.6431,
-        0.5176
-       ],
-       "Material": "WoodPlanks",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth"
-      }
-     },
-     "BakeryCaseACounterTop": {
+     "BakeryCaseA": {
       "$className": "Part",
       "$properties": {
        "Anchored": true,
        "Size": [
         19,
-        0.7,
+        9.8,
         8
        ],
        "CFrame": [
-        -52,
-        4.85,
-        -30,
-        1,
+        -56,
+        4.9,
+        -26,
+        0.0,
+        -0.0,
+        -1.0,
+        0.0,
+        1.0,
         0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.9804,
-        0.9529,
-        0.902
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth"
-      }
-     },
-     "BakeryCaseAGlass": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        17,
-        4.5,
-        6
-       ],
-       "CFrame": [
-        -52,
-        7.4,
-        -30,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.8039,
-        0.902,
-        0.9412
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "Transparency": 0.45,
-       "CanCollide": false
-      }
-     },
-     "BakeryCaseAShelf": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        16.5,
-        0.4,
-        5.5
-       ],
-       "CFrame": [
-        -52,
-        7.2,
-        -30,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.9412,
-        0.9098,
-        0.8549
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      }
-     },
-     "BakeryCaseABread0": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        2.3,
-        1.7,
-        2.3
-       ],
-       "CFrame": [
-        -58.5,
-        6.1,
-        -30,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.9059,
-        0.7804,
-        0.6275
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      },
-      "Mesh": {
-       "$className": "SpecialMesh",
-       "$properties": {
-        "MeshType": "Sphere"
-       }
-      }
-     },
-     "BakeryCaseACherry0": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        0.8,
-        0.8,
-        0.8
-       ],
-       "CFrame": [
-        -58.5,
-        7.2,
-        -30,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.8,
-        0.4784,
-        0.5059
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      },
-      "Mesh": {
-       "$className": "SpecialMesh",
-       "$properties": {
-        "MeshType": "Sphere"
-       }
-      }
-     },
-     "BakeryCaseABread1": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        2.3,
-        1.7,
-        2.3
-       ],
-       "CFrame": [
-        -55.9,
-        8.3,
-        -30,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
+        1.0,
+        -0.0,
+        0.0
        ],
        "Color": [
         0.8941,
-        0.6314,
-        0.7137
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      },
-      "Mesh": {
-       "$className": "SpecialMesh",
-       "$properties": {
-        "MeshType": "Sphere"
-       }
-      }
-     },
-     "BakeryCaseACherry1": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        0.8,
-        0.8,
-        0.8
-       ],
-       "CFrame": [
-        -55.9,
-        9.4,
-        -30,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.8,
-        0.4784,
-        0.5059
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      },
-      "Mesh": {
-       "$className": "SpecialMesh",
-       "$properties": {
-        "MeshType": "Sphere"
-       }
-      }
-     },
-     "BakeryCaseABread2": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        2.3,
-        1.7,
-        2.3
-       ],
-       "CFrame": [
-        -53.3,
-        6.1,
-        -30,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.9804,
-        0.9412,
-        0.8627
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      },
-      "Mesh": {
-       "$className": "SpecialMesh",
-       "$properties": {
-        "MeshType": "Sphere"
-       }
-      }
-     },
-     "BakeryCaseACherry2": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        0.8,
-        0.8,
-        0.8
-       ],
-       "CFrame": [
-        -53.3,
-        7.2,
-        -30,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.8,
-        0.4784,
-        0.5059
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      },
-      "Mesh": {
-       "$className": "SpecialMesh",
-       "$properties": {
-        "MeshType": "Sphere"
-       }
-      }
-     },
-     "BakeryCaseABread3": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        2.3,
-        1.7,
-        2.3
-       ],
-       "CFrame": [
-        -50.7,
-        8.3,
-        -30,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.8078,
-        0.6863,
-        0.5412
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      },
-      "Mesh": {
-       "$className": "SpecialMesh",
-       "$properties": {
-        "MeshType": "Sphere"
-       }
-      }
-     },
-     "BakeryCaseACherry3": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        0.8,
-        0.8,
-        0.8
-       ],
-       "CFrame": [
-        -50.7,
-        9.4,
-        -30,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.8,
-        0.4784,
-        0.5059
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      },
-      "Mesh": {
-       "$className": "SpecialMesh",
-       "$properties": {
-        "MeshType": "Sphere"
-       }
-      }
-     },
-     "BakeryCaseABread4": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        2.3,
-        1.7,
-        2.3
-       ],
-       "CFrame": [
-        -48.1,
-        6.1,
-        -30,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.9412,
-        0.8235,
-        0.6667
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      },
-      "Mesh": {
-       "$className": "SpecialMesh",
-       "$properties": {
-        "MeshType": "Sphere"
-       }
-      }
-     },
-     "BakeryCaseACherry4": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        0.8,
-        0.8,
-        0.8
-       ],
-       "CFrame": [
-        -48.1,
-        7.2,
-        -30,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.8,
-        0.4784,
-        0.5059
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      },
-      "Mesh": {
-       "$className": "SpecialMesh",
-       "$properties": {
-        "MeshType": "Sphere"
-       }
-      }
-     },
-     "BakeryCaseABread5": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        2.3,
-        1.7,
-        2.3
-       ],
-       "CFrame": [
-        -45.5,
-        8.3,
-        -30,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.8706,
         0.7451,
-        0.8039
+        0.7843
        ],
        "Material": "SmoothPlastic",
        "TopSurface": "Smooth",
        "BottomSurface": "Smooth",
-       "CanCollide": false
+       "Transparency": 1,
+       "CastShadow": false
       },
-      "Mesh": {
-       "$className": "SpecialMesh",
-       "$properties": {
-        "MeshType": "Sphere"
+      "$attributes": {
+       "Model": {
+        "String": "DisplayCase"
+       },
+       "ScaleX": {
+        "Float64": 1
+       },
+       "ScaleY": {
+        "Float64": 1
+       },
+       "ScaleZ": {
+        "Float64": 1
        }
       }
      },
-     "BakeryCaseACherry5": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        0.8,
-        0.8,
-        0.8
-       ],
-       "CFrame": [
-        -45.5,
-        9.4,
-        -30,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.8,
-        0.4784,
-        0.5059
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      },
-      "Mesh": {
-       "$className": "SpecialMesh",
-       "$properties": {
-        "MeshType": "Sphere"
-       }
-      }
-     },
-     "BakeryCaseBCounter": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        18,
-        4.5,
-        7
-       ],
-       "CFrame": [
-        52,
-        2.25,
-        -178,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.7686,
-        0.6431,
-        0.5176
-       ],
-       "Material": "WoodPlanks",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth"
-      }
-     },
-     "BakeryCaseBCounterTop": {
+     "BakeryCaseB": {
       "$className": "Part",
       "$properties": {
        "Anchored": true,
        "Size": [
         19,
-        0.7,
+        9.8,
         8
        ],
        "CFrame": [
-        52,
-        4.85,
-        -178,
-        1,
+        56,
+        4.9,
+        -214,
+        0.0,
+        -0.0,
+        1.0,
+        0.0,
+        1.0,
         0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.9804,
-        0.9529,
-        0.902
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth"
-      }
-     },
-     "BakeryCaseBGlass": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        17,
-        4.5,
-        6
-       ],
-       "CFrame": [
-        52,
-        7.4,
-        -178,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.8039,
-        0.902,
-        0.9412
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "Transparency": 0.45,
-       "CanCollide": false
-      }
-     },
-     "BakeryCaseBShelf": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        16.5,
-        0.4,
-        5.5
-       ],
-       "CFrame": [
-        52,
-        7.2,
-        -178,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.9412,
-        0.9098,
-        0.8549
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      }
-     },
-     "BakeryCaseBBread0": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        2.3,
-        1.7,
-        2.3
-       ],
-       "CFrame": [
-        45.5,
-        6.1,
-        -178,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.9059,
-        0.7804,
-        0.6275
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      },
-      "Mesh": {
-       "$className": "SpecialMesh",
-       "$properties": {
-        "MeshType": "Sphere"
-       }
-      }
-     },
-     "BakeryCaseBCherry0": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        0.8,
-        0.8,
-        0.8
-       ],
-       "CFrame": [
-        45.5,
-        7.2,
-        -178,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.8,
-        0.4784,
-        0.5059
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      },
-      "Mesh": {
-       "$className": "SpecialMesh",
-       "$properties": {
-        "MeshType": "Sphere"
-       }
-      }
-     },
-     "BakeryCaseBBread1": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        2.3,
-        1.7,
-        2.3
-       ],
-       "CFrame": [
-        48.1,
-        8.3,
-        -178,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
+        -1.0,
+        0.0,
+        0.0
        ],
        "Color": [
         0.8941,
-        0.6314,
-        0.7137
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      },
-      "Mesh": {
-       "$className": "SpecialMesh",
-       "$properties": {
-        "MeshType": "Sphere"
-       }
-      }
-     },
-     "BakeryCaseBCherry1": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        0.8,
-        0.8,
-        0.8
-       ],
-       "CFrame": [
-        48.1,
-        9.4,
-        -178,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.8,
-        0.4784,
-        0.5059
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      },
-      "Mesh": {
-       "$className": "SpecialMesh",
-       "$properties": {
-        "MeshType": "Sphere"
-       }
-      }
-     },
-     "BakeryCaseBBread2": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        2.3,
-        1.7,
-        2.3
-       ],
-       "CFrame": [
-        50.7,
-        6.1,
-        -178,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.9804,
-        0.9412,
-        0.8627
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      },
-      "Mesh": {
-       "$className": "SpecialMesh",
-       "$properties": {
-        "MeshType": "Sphere"
-       }
-      }
-     },
-     "BakeryCaseBCherry2": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        0.8,
-        0.8,
-        0.8
-       ],
-       "CFrame": [
-        50.7,
-        7.2,
-        -178,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.8,
-        0.4784,
-        0.5059
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      },
-      "Mesh": {
-       "$className": "SpecialMesh",
-       "$properties": {
-        "MeshType": "Sphere"
-       }
-      }
-     },
-     "BakeryCaseBBread3": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        2.3,
-        1.7,
-        2.3
-       ],
-       "CFrame": [
-        53.3,
-        8.3,
-        -178,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.8078,
-        0.6863,
-        0.5412
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      },
-      "Mesh": {
-       "$className": "SpecialMesh",
-       "$properties": {
-        "MeshType": "Sphere"
-       }
-      }
-     },
-     "BakeryCaseBCherry3": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        0.8,
-        0.8,
-        0.8
-       ],
-       "CFrame": [
-        53.3,
-        9.4,
-        -178,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.8,
-        0.4784,
-        0.5059
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      },
-      "Mesh": {
-       "$className": "SpecialMesh",
-       "$properties": {
-        "MeshType": "Sphere"
-       }
-      }
-     },
-     "BakeryCaseBBread4": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        2.3,
-        1.7,
-        2.3
-       ],
-       "CFrame": [
-        55.9,
-        6.1,
-        -178,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.9412,
-        0.8235,
-        0.6667
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      },
-      "Mesh": {
-       "$className": "SpecialMesh",
-       "$properties": {
-        "MeshType": "Sphere"
-       }
-      }
-     },
-     "BakeryCaseBCherry4": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        0.8,
-        0.8,
-        0.8
-       ],
-       "CFrame": [
-        55.9,
-        7.2,
-        -178,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.8,
-        0.4784,
-        0.5059
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      },
-      "Mesh": {
-       "$className": "SpecialMesh",
-       "$properties": {
-        "MeshType": "Sphere"
-       }
-      }
-     },
-     "BakeryCaseBBread5": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        2.3,
-        1.7,
-        2.3
-       ],
-       "CFrame": [
-        58.5,
-        8.3,
-        -178,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.8706,
         0.7451,
-        0.8039
+        0.7843
        ],
        "Material": "SmoothPlastic",
        "TopSurface": "Smooth",
        "BottomSurface": "Smooth",
-       "CanCollide": false
+       "Transparency": 1,
+       "CastShadow": false
       },
-      "Mesh": {
-       "$className": "SpecialMesh",
-       "$properties": {
-        "MeshType": "Sphere"
+      "$attributes": {
+       "Model": {
+        "String": "DisplayCase"
+       },
+       "ScaleX": {
+        "Float64": 1
+       },
+       "ScaleY": {
+        "Float64": 1
+       },
+       "ScaleZ": {
+        "Float64": 1
        }
       }
      },
-     "BakeryCaseBCherry5": {
+     "BakeryOvenA": {
       "$className": "Part",
       "$properties": {
        "Anchored": true,
        "Size": [
-        0.8,
-        0.8,
-        0.8
-       ],
-       "CFrame": [
-        58.5,
-        9.4,
-        -178,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.8,
-        0.4784,
-        0.5059
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      },
-      "Mesh": {
-       "$className": "SpecialMesh",
-       "$properties": {
-        "MeshType": "Sphere"
-       }
-      }
-     },
-     "BakeryAwningAStripe0": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        3.9,
-        0.5,
-        9
-       ],
-       "CFrame": [
-        -65.125,
-        15.5,
-        -24,
-        1.0,
-        -0.0,
-        0.0,
-        0.0,
-        1.0,
-        0,
-        -0.0,
-        0.0,
-        1.0
-       ],
-       "Color": [
-        0.8941,
-        0.6314,
-        0.7137
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth"
-      }
-     },
-     "BakeryAwningAScallop0": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        3.75,
-        1.6,
-        1.6
-       ],
-       "CFrame": [
-        -65.125,
-        14.2,
-        -28.5,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.8941,
-        0.6314,
-        0.7137
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      },
-      "Mesh": {
-       "$className": "SpecialMesh",
-       "$properties": {
-        "MeshType": "Sphere"
-       }
-      }
-     },
-     "BakeryAwningAStripe1": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        3.9,
-        0.5,
-        9
-       ],
-       "CFrame": [
-        -61.375,
-        15.5,
-        -24,
-        1.0,
-        -0.0,
-        0.0,
-        0.0,
-        1.0,
-        0,
-        -0.0,
-        0.0,
-        1.0
-       ],
-       "Color": [
-        0.9804,
-        0.9529,
-        0.902
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth"
-      }
-     },
-     "BakeryAwningAScallop1": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        3.75,
-        1.6,
-        1.6
-       ],
-       "CFrame": [
-        -61.375,
-        14.2,
-        -28.5,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.9804,
-        0.9529,
-        0.902
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      },
-      "Mesh": {
-       "$className": "SpecialMesh",
-       "$properties": {
-        "MeshType": "Sphere"
-       }
-      }
-     },
-     "BakeryAwningAStripe2": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        3.9,
-        0.5,
-        9
-       ],
-       "CFrame": [
-        -57.625,
-        15.5,
-        -24,
-        1.0,
-        -0.0,
-        0.0,
-        0.0,
-        1.0,
-        0,
-        -0.0,
-        0.0,
-        1.0
-       ],
-       "Color": [
-        0.8941,
-        0.6314,
-        0.7137
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth"
-      }
-     },
-     "BakeryAwningAScallop2": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        3.75,
-        1.6,
-        1.6
-       ],
-       "CFrame": [
-        -57.625,
-        14.2,
-        -28.5,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.8941,
-        0.6314,
-        0.7137
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      },
-      "Mesh": {
-       "$className": "SpecialMesh",
-       "$properties": {
-        "MeshType": "Sphere"
-       }
-      }
-     },
-     "BakeryAwningAStripe3": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        3.9,
-        0.5,
-        9
-       ],
-       "CFrame": [
-        -53.875,
-        15.5,
-        -24,
-        1.0,
-        -0.0,
-        0.0,
-        0.0,
-        1.0,
-        0,
-        -0.0,
-        0.0,
-        1.0
-       ],
-       "Color": [
-        0.9804,
-        0.9529,
-        0.902
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth"
-      }
-     },
-     "BakeryAwningAScallop3": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        3.75,
-        1.6,
-        1.6
-       ],
-       "CFrame": [
-        -53.875,
-        14.2,
-        -28.5,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.9804,
-        0.9529,
-        0.902
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      },
-      "Mesh": {
-       "$className": "SpecialMesh",
-       "$properties": {
-        "MeshType": "Sphere"
-       }
-      }
-     },
-     "BakeryAwningAStripe4": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        3.9,
-        0.5,
-        9
-       ],
-       "CFrame": [
-        -50.125,
-        15.5,
-        -24,
-        1.0,
-        -0.0,
-        0.0,
-        0.0,
-        1.0,
-        0,
-        -0.0,
-        0.0,
-        1.0
-       ],
-       "Color": [
-        0.8941,
-        0.6314,
-        0.7137
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth"
-      }
-     },
-     "BakeryAwningAScallop4": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        3.75,
-        1.6,
-        1.6
-       ],
-       "CFrame": [
-        -50.125,
-        14.2,
-        -28.5,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.8941,
-        0.6314,
-        0.7137
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      },
-      "Mesh": {
-       "$className": "SpecialMesh",
-       "$properties": {
-        "MeshType": "Sphere"
-       }
-      }
-     },
-     "BakeryAwningAStripe5": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        3.9,
-        0.5,
-        9
-       ],
-       "CFrame": [
-        -46.375,
-        15.5,
-        -24,
-        1.0,
-        -0.0,
-        0.0,
-        0.0,
-        1.0,
-        0,
-        -0.0,
-        0.0,
-        1.0
-       ],
-       "Color": [
-        0.9804,
-        0.9529,
-        0.902
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth"
-      }
-     },
-     "BakeryAwningAScallop5": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        3.75,
-        1.6,
-        1.6
-       ],
-       "CFrame": [
-        -46.375,
-        14.2,
-        -28.5,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.9804,
-        0.9529,
-        0.902
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      },
-      "Mesh": {
-       "$className": "SpecialMesh",
-       "$properties": {
-        "MeshType": "Sphere"
-       }
-      }
-     },
-     "BakeryAwningAStripe6": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        3.9,
-        0.5,
-        9
-       ],
-       "CFrame": [
-        -42.625,
-        15.5,
-        -24,
-        1.0,
-        -0.0,
-        0.0,
-        0.0,
-        1.0,
-        0,
-        -0.0,
-        0.0,
-        1.0
-       ],
-       "Color": [
-        0.8941,
-        0.6314,
-        0.7137
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth"
-      }
-     },
-     "BakeryAwningAScallop6": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        3.75,
-        1.6,
-        1.6
-       ],
-       "CFrame": [
-        -42.625,
-        14.2,
-        -28.5,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.8941,
-        0.6314,
-        0.7137
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      },
-      "Mesh": {
-       "$className": "SpecialMesh",
-       "$properties": {
-        "MeshType": "Sphere"
-       }
-      }
-     },
-     "BakeryAwningAStripe7": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        3.9,
-        0.5,
-        9
-       ],
-       "CFrame": [
-        -38.875,
-        15.5,
-        -24,
-        1.0,
-        -0.0,
-        0.0,
-        0.0,
-        1.0,
-        0,
-        -0.0,
-        0.0,
-        1.0
-       ],
-       "Color": [
-        0.9804,
-        0.9529,
-        0.902
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth"
-      }
-     },
-     "BakeryAwningAScallop7": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        3.75,
-        1.6,
-        1.6
-       ],
-       "CFrame": [
-        -38.875,
-        14.2,
-        -28.5,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.9804,
-        0.9529,
-        0.902
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      },
-      "Mesh": {
-       "$className": "SpecialMesh",
-       "$properties": {
-        "MeshType": "Sphere"
-       }
-      }
-     },
-     "BakeryAwningAPole0": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        1,
         15,
-        1
+        12,
+        13
        ],
        "CFrame": [
-        -66.5,
-        7.5,
-        -28,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.5882,
-        0.4863,
-        0.3922
-       ],
-       "Material": "Wood",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth"
-      }
-     },
-     "BakeryAwningAPole1": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        1,
-        15,
-        1
-       ],
-       "CFrame": [
-        -37.5,
-        7.5,
-        -28,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.5882,
-        0.4863,
-        0.3922
-       ],
-       "Material": "Wood",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth"
-      }
-     },
-     "BakeryAwningBStripe0": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        3.9,
-        0.5,
-        9
-       ],
-       "CFrame": [
-        38.875,
-        15.5,
-        -172,
-        1.0,
-        -0.0,
+        57,
+        6.0,
+        -40,
         0.0,
+        -0.0,
+        1.0,
         0.0,
         1.0,
         0,
-        -0.0,
+        -1.0,
         0.0,
-        1.0
+        0.0
        ],
        "Color": [
         0.8941,
-        0.6314,
-        0.7137
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth"
-      }
-     },
-     "BakeryAwningBScallop0": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        3.75,
-        1.6,
-        1.6
-       ],
-       "CFrame": [
-        38.875,
-        14.2,
-        -176.5,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.8941,
-        0.6314,
-        0.7137
+        0.7451,
+        0.7843
        ],
        "Material": "SmoothPlastic",
        "TopSurface": "Smooth",
        "BottomSurface": "Smooth",
-       "CanCollide": false
+       "Transparency": 1,
+       "CastShadow": false
       },
-      "Mesh": {
-       "$className": "SpecialMesh",
-       "$properties": {
-        "MeshType": "Sphere"
+      "$attributes": {
+       "Model": {
+        "String": "BakeryOven"
+       },
+       "ScaleX": {
+        "Float64": 1
+       },
+       "ScaleY": {
+        "Float64": 1
+       },
+       "ScaleZ": {
+        "Float64": 1
        }
       }
      },
-     "BakeryAwningBStripe1": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        3.9,
-        0.5,
-        9
-       ],
-       "CFrame": [
-        42.625,
-        15.5,
-        -172,
-        1.0,
-        -0.0,
-        0.0,
-        0.0,
-        1.0,
-        0,
-        -0.0,
-        0.0,
-        1.0
-       ],
-       "Color": [
-        0.9804,
-        0.9529,
-        0.902
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth"
-      }
-     },
-     "BakeryAwningBScallop1": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        3.75,
-        1.6,
-        1.6
-       ],
-       "CFrame": [
-        42.625,
-        14.2,
-        -176.5,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.9804,
-        0.9529,
-        0.902
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      },
-      "Mesh": {
-       "$className": "SpecialMesh",
-       "$properties": {
-        "MeshType": "Sphere"
-       }
-      }
-     },
-     "BakeryAwningBStripe2": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        3.9,
-        0.5,
-        9
-       ],
-       "CFrame": [
-        46.375,
-        15.5,
-        -172,
-        1.0,
-        -0.0,
-        0.0,
-        0.0,
-        1.0,
-        0,
-        -0.0,
-        0.0,
-        1.0
-       ],
-       "Color": [
-        0.8941,
-        0.6314,
-        0.7137
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth"
-      }
-     },
-     "BakeryAwningBScallop2": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        3.75,
-        1.6,
-        1.6
-       ],
-       "CFrame": [
-        46.375,
-        14.2,
-        -176.5,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.8941,
-        0.6314,
-        0.7137
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      },
-      "Mesh": {
-       "$className": "SpecialMesh",
-       "$properties": {
-        "MeshType": "Sphere"
-       }
-      }
-     },
-     "BakeryAwningBStripe3": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        3.9,
-        0.5,
-        9
-       ],
-       "CFrame": [
-        50.125,
-        15.5,
-        -172,
-        1.0,
-        -0.0,
-        0.0,
-        0.0,
-        1.0,
-        0,
-        -0.0,
-        0.0,
-        1.0
-       ],
-       "Color": [
-        0.9804,
-        0.9529,
-        0.902
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth"
-      }
-     },
-     "BakeryAwningBScallop3": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        3.75,
-        1.6,
-        1.6
-       ],
-       "CFrame": [
-        50.125,
-        14.2,
-        -176.5,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.9804,
-        0.9529,
-        0.902
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      },
-      "Mesh": {
-       "$className": "SpecialMesh",
-       "$properties": {
-        "MeshType": "Sphere"
-       }
-      }
-     },
-     "BakeryAwningBStripe4": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        3.9,
-        0.5,
-        9
-       ],
-       "CFrame": [
-        53.875,
-        15.5,
-        -172,
-        1.0,
-        -0.0,
-        0.0,
-        0.0,
-        1.0,
-        0,
-        -0.0,
-        0.0,
-        1.0
-       ],
-       "Color": [
-        0.8941,
-        0.6314,
-        0.7137
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth"
-      }
-     },
-     "BakeryAwningBScallop4": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        3.75,
-        1.6,
-        1.6
-       ],
-       "CFrame": [
-        53.875,
-        14.2,
-        -176.5,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.8941,
-        0.6314,
-        0.7137
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      },
-      "Mesh": {
-       "$className": "SpecialMesh",
-       "$properties": {
-        "MeshType": "Sphere"
-       }
-      }
-     },
-     "BakeryAwningBStripe5": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        3.9,
-        0.5,
-        9
-       ],
-       "CFrame": [
-        57.625,
-        15.5,
-        -172,
-        1.0,
-        -0.0,
-        0.0,
-        0.0,
-        1.0,
-        0,
-        -0.0,
-        0.0,
-        1.0
-       ],
-       "Color": [
-        0.9804,
-        0.9529,
-        0.902
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth"
-      }
-     },
-     "BakeryAwningBScallop5": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        3.75,
-        1.6,
-        1.6
-       ],
-       "CFrame": [
-        57.625,
-        14.2,
-        -176.5,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.9804,
-        0.9529,
-        0.902
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      },
-      "Mesh": {
-       "$className": "SpecialMesh",
-       "$properties": {
-        "MeshType": "Sphere"
-       }
-      }
-     },
-     "BakeryAwningBStripe6": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        3.9,
-        0.5,
-        9
-       ],
-       "CFrame": [
-        61.375,
-        15.5,
-        -172,
-        1.0,
-        -0.0,
-        0.0,
-        0.0,
-        1.0,
-        0,
-        -0.0,
-        0.0,
-        1.0
-       ],
-       "Color": [
-        0.8941,
-        0.6314,
-        0.7137
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth"
-      }
-     },
-     "BakeryAwningBScallop6": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        3.75,
-        1.6,
-        1.6
-       ],
-       "CFrame": [
-        61.375,
-        14.2,
-        -176.5,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.8941,
-        0.6314,
-        0.7137
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      },
-      "Mesh": {
-       "$className": "SpecialMesh",
-       "$properties": {
-        "MeshType": "Sphere"
-       }
-      }
-     },
-     "BakeryAwningBStripe7": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        3.9,
-        0.5,
-        9
-       ],
-       "CFrame": [
-        65.125,
-        15.5,
-        -172,
-        1.0,
-        -0.0,
-        0.0,
-        0.0,
-        1.0,
-        0,
-        -0.0,
-        0.0,
-        1.0
-       ],
-       "Color": [
-        0.9804,
-        0.9529,
-        0.902
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth"
-      }
-     },
-     "BakeryAwningBScallop7": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        3.75,
-        1.6,
-        1.6
-       ],
-       "CFrame": [
-        65.125,
-        14.2,
-        -176.5,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.9804,
-        0.9529,
-        0.902
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      },
-      "Mesh": {
-       "$className": "SpecialMesh",
-       "$properties": {
-        "MeshType": "Sphere"
-       }
-      }
-     },
-     "BakeryAwningBPole0": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        1,
-        15,
-        1
-       ],
-       "CFrame": [
-        37.5,
-        7.5,
-        -176,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.5882,
-        0.4863,
-        0.3922
-       ],
-       "Material": "Wood",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth"
-      }
-     },
-     "BakeryAwningBPole1": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        1,
-        15,
-        1
-       ],
-       "CFrame": [
-        66.5,
-        7.5,
-        -176,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.5882,
-        0.4863,
-        0.3922
-       ],
-       "Material": "Wood",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth"
-      }
-     },
-     "BakeryOvenABody": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        14,
-        13,
-        10
-       ],
-       "CFrame": [
-        56,
-        6.5,
-        -52,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.6902,
-        0.5882,
-        0.5412
-       ],
-       "Material": "Brick",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth"
-      }
-     },
-     "BakeryOvenAMouth": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        9,
-        6.5,
-        1
-       ],
-       "CFrame": [
-        56,
-        5.2,
-        -57.1,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.2902,
-        0.2353,
-        0.2196
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      }
-     },
-     "BakeryOvenAGlow": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        7.5,
-        3.5,
-        0.8
-       ],
-       "CFrame": [
-        56,
-        3.8,
-        -57.3,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.9333,
-        0.698,
-        0.4706
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      },
-      "Mesh": {
-       "$className": "SpecialMesh",
-       "$properties": {
-        "MeshType": "Sphere"
-       }
-      }
-     },
-     "BakeryOvenAArch": {
+     "BakeryFlourA": {
       "$className": "Part",
       "$properties": {
        "Anchored": true,
        "Size": [
         11,
-        4,
-        1.2
+        8,
+        6.5
        ],
        "CFrame": [
-        56,
-        9.6,
-        -57.1,
-        1,
+        -58,
+        4.0,
+        -205,
+        0.0,
+        -0.0,
+        -1.0,
+        0.0,
+        1.0,
         0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
+        1.0,
+        -0.0,
+        0.0
        ],
        "Color": [
-        0.7686,
-        0.6588,
-        0.5961
+        0.8941,
+        0.7451,
+        0.7843
        ],
-       "Material": "Brick",
+       "Material": "SmoothPlastic",
        "TopSurface": "Smooth",
        "BottomSurface": "Smooth",
-       "CanCollide": false
+       "Transparency": 1,
+       "CastShadow": false
       },
-      "Mesh": {
-       "$className": "SpecialMesh",
-       "$properties": {
-        "MeshType": "Sphere"
+      "$attributes": {
+       "Model": {
+        "String": "FlourSacks"
+       },
+       "ScaleX": {
+        "Float64": 1
+       },
+       "ScaleY": {
+        "Float64": 1
+       },
+       "ScaleZ": {
+        "Float64": 1
        }
       }
      },
-     "BakeryOvenAChimney": {
+     "BakeryFlourB": {
       "$className": "Part",
       "$properties": {
        "Anchored": true,
        "Size": [
-        3.5,
-        9,
-        3.5
+        11,
+        8,
+        6.5
        ],
        "CFrame": [
-        59.5,
-        17,
-        -51,
-        1,
+        60,
+        4.0,
+        -56,
+        0.0,
+        -0.0,
+        1.0,
+        0.0,
+        1.0,
         0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
+        -1.0,
+        0.0,
+        0.0
        ],
        "Color": [
-        0.6431,
-        0.5412,
-        0.4941
+        0.8941,
+        0.7451,
+        0.7843
        ],
-       "Material": "Brick",
+       "Material": "SmoothPlastic",
        "TopSurface": "Smooth",
-       "BottomSurface": "Smooth"
+       "BottomSurface": "Smooth",
+       "Transparency": 1,
+       "CastShadow": false
+      },
+      "$attributes": {
+       "Model": {
+        "String": "FlourSacks"
+       },
+       "ScaleX": {
+        "Float64": 1
+       },
+       "ScaleY": {
+        "Float64": 1
+       },
+       "ScaleZ": {
+        "Float64": 1
+       }
       }
      },
-     "BakeryOvenAShelf": {
+     "BakeryCakeA": {
       "$className": "Part",
       "$properties": {
        "Anchored": true,
        "Size": [
+        3,
         15,
-        0.8,
-        3.5
+        3
        ],
        "CFrame": [
-        56,
-        1.6,
-        -58.2,
-        1,
+        -56,
+        7.5,
+        -88,
+        1.0,
+        -0.0,
+        0.0,
+        0.0,
+        1.0,
         0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.5882,
-        0.4863,
-        0.3922
-       ],
-       "Material": "WoodPlanks",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth"
-      }
-     },
-     "BakeryOvenALoaf0": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        3.2,
-        2,
-        2.4
-       ],
-       "CFrame": [
-        51.5,
-        3,
-        -58.2,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.8706,
-        0.7451,
-        0.5882
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      },
-      "Mesh": {
-       "$className": "SpecialMesh",
-       "$properties": {
-        "MeshType": "Sphere"
-       }
-      }
-     },
-     "BakeryOvenALoaf1": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        3.2,
-        2,
-        2.4
-       ],
-       "CFrame": [
-        56.0,
-        3,
-        -58.2,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.8706,
-        0.7451,
-        0.5882
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      },
-      "Mesh": {
-       "$className": "SpecialMesh",
-       "$properties": {
-        "MeshType": "Sphere"
-       }
-      }
-     },
-     "BakeryOvenALoaf2": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        3.2,
-        2,
-        2.4
-       ],
-       "CFrame": [
-        60.5,
-        3,
-        -58.2,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.8706,
-        0.7451,
-        0.5882
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      },
-      "Mesh": {
-       "$className": "SpecialMesh",
-       "$properties": {
-        "MeshType": "Sphere"
-       }
-      }
-     },
-     "BakeryFlourASack0": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        6,
-        4.4,
-        5
-       ],
-       "CFrame": [
-        -58,
-        2.2,
-        -205,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.9569,
-        0.9333,
-        0.8863
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth"
-      },
-      "Mesh": {
-       "$className": "SpecialMesh",
-       "$properties": {
-        "MeshType": "Sphere"
-       }
-      }
-     },
-     "BakeryFlourATie0": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        2.2,
-        1.4,
-        2.2
-       ],
-       "CFrame": [
-        -58,
-        4.800000000000001,
-        -205,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.8706,
-        0.8039,
-        0.7137
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      },
-      "Mesh": {
-       "$className": "SpecialMesh",
-       "$properties": {
-        "MeshType": "Sphere"
-       }
-      }
-     },
-     "BakeryFlourALabel0": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        3.4,
-        2,
-        0.4
-       ],
-       "CFrame": [
-        -58,
-        2.2,
-        -207.6,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
+        -0.0,
+        0.0,
+        1.0
        ],
        "Color": [
         0.8941,
         0.7451,
-        0.6667
+        0.7843
        ],
        "Material": "SmoothPlastic",
        "TopSurface": "Smooth",
        "BottomSurface": "Smooth",
-       "CanCollide": false
-      }
-     },
-     "BakeryFlourASack1": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        6,
-        4.4,
-        5
-       ],
-       "CFrame": [
-        -53,
-        2.2,
-        -204,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.9569,
-        0.9333,
-        0.8863
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth"
+       "Transparency": 1,
+       "CastShadow": false
       },
-      "Mesh": {
-       "$className": "SpecialMesh",
-       "$properties": {
-        "MeshType": "Sphere"
-       }
-      }
-     },
-     "BakeryFlourATie1": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        2.2,
-        1.4,
-        2.2
-       ],
-       "CFrame": [
-        -53,
-        4.800000000000001,
-        -204,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.8706,
-        0.8039,
-        0.7137
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      },
-      "Mesh": {
-       "$className": "SpecialMesh",
-       "$properties": {
-        "MeshType": "Sphere"
-       }
-      }
-     },
-     "BakeryFlourALabel1": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        3.4,
-        2,
-        0.4
-       ],
-       "CFrame": [
-        -53,
-        2.2,
-        -206.6,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.8941,
-        0.7451,
-        0.6667
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      }
-     },
-     "BakeryFlourASack2": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        6,
-        4.4,
-        5
-       ],
-       "CFrame": [
-        -55.5,
-        6.2,
-        -204.5,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.9569,
-        0.9333,
-        0.8863
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth"
-      },
-      "Mesh": {
-       "$className": "SpecialMesh",
-       "$properties": {
-        "MeshType": "Sphere"
-       }
-      }
-     },
-     "BakeryFlourATie2": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        2.2,
-        1.4,
-        2.2
-       ],
-       "CFrame": [
-        -55.5,
-        8.8,
-        -204.5,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.8706,
-        0.8039,
-        0.7137
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      },
-      "Mesh": {
-       "$className": "SpecialMesh",
-       "$properties": {
-        "MeshType": "Sphere"
-       }
-      }
-     },
-     "BakeryFlourALabel2": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        3.4,
-        2,
-        0.4
-       ],
-       "CFrame": [
-        -55.5,
-        6.2,
-        -207.1,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.8941,
-        0.7451,
-        0.6667
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      }
-     },
-     "BakeryCakeAPole": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        1.6,
-        7.0,
-        1.6
-       ],
-       "CFrame": [
-        -54,
-        3.5,
-        -88,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.9412,
-        0.9176,
-        0.8706
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth"
-      }
-     },
-     "BakeryCakeAPlate": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        13.0,
-        1.1,
-        13.0
-       ],
-       "CFrame": [
-        -54,
-        7.4,
-        -88,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.9804,
-        0.9529,
-        0.902
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      },
-      "Mesh": {
-       "$className": "SpecialMesh",
-       "$properties": {
-        "MeshType": "Sphere"
-       }
-      }
-     },
-     "BakeryCakeACake": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        10.5,
-        5.5,
-        10.5
-       ],
-       "CFrame": [
-        -54,
-        10.6,
-        -88,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.9647,
-        0.8863,
-        0.9098
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      },
-      "Mesh": {
-       "$className": "SpecialMesh",
-       "$properties": {
-        "MeshType": "Sphere"
-       }
-      }
-     },
-     "BakeryCakeAIcing": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        11.0,
-        2.4,
-        11.0
-       ],
-       "CFrame": [
-        -54,
-        13.2,
-        -88,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.8941,
-        0.6314,
-        0.7137
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      },
-      "Mesh": {
-       "$className": "SpecialMesh",
-       "$properties": {
-        "MeshType": "Sphere"
-       }
-      }
-     },
-     "BakeryCakeABerry0": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        1.7,
-        1.7,
-        1.7
-       ],
-       "CFrame": [
-        -50.4,
-        14.8,
-        -88.0,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.8,
-        0.4784,
-        0.5059
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      },
-      "Mesh": {
-       "$className": "SpecialMesh",
-       "$properties": {
-        "MeshType": "Sphere"
-       }
-      }
-     },
-     "BakeryCakeABerry1": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        1.7,
-        1.7,
-        1.7
-       ],
-       "CFrame": [
-        -52.887411929941756,
-        14.8,
-        -84.57623777309755,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.8,
-        0.4784,
-        0.5059
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      },
-      "Mesh": {
-       "$className": "SpecialMesh",
-       "$properties": {
-        "MeshType": "Sphere"
-       }
-      }
-     },
-     "BakeryCakeABerry2": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        1.7,
-        1.7,
-        1.7
-       ],
-       "CFrame": [
-        -56.912304325757816,
-        14.8,
-        -85.88375721757349,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.8,
-        0.4784,
-        0.5059
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      },
-      "Mesh": {
-       "$className": "SpecialMesh",
-       "$properties": {
-        "MeshType": "Sphere"
-       }
-      }
-     },
-     "BakeryCakeABerry3": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        1.7,
-        1.7,
-        1.7
-       ],
-       "CFrame": [
-        -56.91269643073446,
-        14.8,
-        -90.11570307519433,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.8,
-        0.4784,
-        0.5059
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      },
-      "Mesh": {
-       "$className": "SpecialMesh",
-       "$properties": {
-        "MeshType": "Sphere"
-       }
-      }
-     },
-     "BakeryCakeABerry4": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        1.7,
-        1.7,
-        1.7
-       ],
-       "CFrame": [
-        -52.888046396762405,
-        14.8,
-        -91.42396833867473,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.8,
-        0.4784,
-        0.5059
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      },
-      "Mesh": {
-       "$className": "SpecialMesh",
-       "$properties": {
-        "MeshType": "Sphere"
+      "$attributes": {
+       "Model": {
+        "String": "CakeStand"
+       },
+       "ScaleX": {
+        "Float64": 1
+       },
+       "ScaleY": {
+        "Float64": 1
+       },
+       "ScaleZ": {
+        "Float64": 1
        }
       }
      },
