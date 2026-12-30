@@ -7,15 +7,18 @@ local Catalog = require(Shared:WaitForChild("Catalog")) :: any
 local Rules = require(Shared:WaitForChild("Rules")) :: any
 local config = Shared:WaitForChild("MallangiConfig")
 local Carry = require(script.Parent:WaitForChild("Carry")) :: any
-type Monster = { zone: number, home: Vector3, pos: Vector3, mode: string, timer: number, speed: number }
+type Monster = { zone: number, variant: number, home: Vector3, pos: Vector3, mode: string, timer: number, speed: number, pattern: string, reach: number, wake: number, age: number }
 local Monsters = { list = {} :: { Monster } }
 local SAFE_Z = -3 -- 이 선을 넘어 마을로는 들어오지 못합니다
 local function cfg(name: string): number return config:GetAttribute(name) :: number end
 local function flat(a: Vector3, b: Vector3): number return Vector3.new(a.X - b.X, 0, a.Z - b.Z).Magnitude end
 
-function Monsters.add(part: BasePart, zone: number)
+function Monsters.add(part: BasePart, zone: number, variant: number?)
 	local home = part.Position + Vector3.new(0, part.Size.Y / 2, 0)
-	table.insert(Monsters.list, { zone = zone, home = home, pos = home, mode = "sleep", timer = 0, speed = Catalog.monsters[zone].speed })
+	local kinds = Catalog.monstersByZone[zone]
+	local v = ((variant or 1) - 1) % #kinds + 1
+	local info = kinds[v]
+	table.insert(Monsters.list, { zone = zone, variant = v, home = home, pos = home, mode = "sleep", timer = 0, speed = info.speed, pattern = info.pattern, reach = info.reach, wake = info.wake, age = 0 })
 end
 local function quarry(m: Monster): (Vector3?, any)
 	local best: Vector3?, bestItem, bestDistance = nil, nil, math.huge
@@ -49,21 +52,30 @@ function Monsters.update(dt: number)
 			end
 			continue
 		end
-		if m.mode == "sleep" then m.mode, m.timer = "alert", cfg("MonsterWake") end
+		if m.mode == "sleep" then m.mode, m.timer = "alert", cfg("MonsterWake") * m.wake end
 		if m.mode == "alert" then
 			m.timer -= dt
 			if m.timer <= 0 then m.mode = "chase" end
 			continue
 		end
 		m.mode = "chase"
+		m.age += dt
 		-- 멀어지면 속도를 높여 늘 바로 뒤에서 쫓기는 느낌을 줍니다
 		local rush = if flat(target, m.pos) > cfg("MonsterCatchDistance") then cfg("MonsterCatchUp") else 1
-		local pos = Rules.step(m.pos, target, m.speed * rush * cfg("MonsterSpeed") * dt)
+		-- 행동 패턴: dash는 2.2초마다 0.55초 돌진, zigzag는 옆으로 흔들며 접근, guard는 느리게
+		local patternSpeed, aim = 1, target
+		if m.pattern == "dash" then patternSpeed = if m.age % 2.2 < 0.55 then 1.75 else 0.72
+		elseif m.pattern == "guard" then patternSpeed = 0.82
+		elseif m.pattern == "zigzag" then
+			local away = Vector3.new(target.X - m.pos.X, 0, target.Z - m.pos.Z)
+			if away.Magnitude > 1 then aim = target + Vector3.new(-away.Z, 0, away.X).Unit * math.sin(m.age * 5) * 9 end
+		end
+		local pos = Rules.step(m.pos, aim, m.speed * rush * patternSpeed * cfg("MonsterSpeed") * dt)
 		m.pos = Vector3.new(pos.X, pos.Y, math.min(pos.Z, SAFE_Z))
 		-- 깨어 있는 몬스터에 닿으면 누구든 죽습니다
 		for _, player in Players:GetPlayers() do
 			local root = Carry.root(player.UserId)
-			if root and flat(root.Position, m.pos) < cfg("MonsterReach") and math.abs(root.Position.Y - m.pos.Y) < 12 then
+			if root and flat(root.Position, m.pos) < cfg("MonsterReach") * (m.reach / 6) and math.abs(root.Position.Y - m.pos.Y) < 12 then
 				local humanoid = (root.Parent :: Instance):FindFirstChildOfClass("Humanoid")
 				if humanoid then humanoid.Health = 0 end
 			end

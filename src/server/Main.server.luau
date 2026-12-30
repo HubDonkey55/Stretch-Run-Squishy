@@ -30,10 +30,11 @@ Carry.onDelivered = function(humans: { number }, kind: any)
 end
 for zone = 1, 4 do
 	local area = world:WaitForChild("Zone" .. zone)
+	local denCount = 0
 	for _, part in area:GetChildren() do
 		if part:IsA("BasePart") then
 			if string.sub(part.Name, 1, 4) == "Nest" then Carry.addNest(part, zone) end
-			if part.Name == "Den" then Monsters.add(part, zone) end
+			if string.sub(part.Name, 1, 3) == "Den" then denCount += 1; Monsters.add(part, zone, denCount) end
 		end
 	end
 end
@@ -105,6 +106,6 @@ RunService.Heartbeat:Connect(function(dt: number)
 	sendTimer += dt
 	if sendTimer < 1 / 20 then return end
 	sendTimer = 0
-	for i, m in Monsters.list do actor("Monster" .. i, "monster", m.pos, m.zone):SetAttribute("Mode", m.mode) end
+	for i, m in Monsters.list do actor("Monster" .. i, "monster", m.pos, m.zone * 10 + m.variant):SetAttribute("Mode", m.mode) end
 	for id, pos in Carry.partners do actor("Partner" .. id, "partner", pos, id):SetAttribute("Avatar", avatarOf[id] or 0) end
 end)
