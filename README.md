@@ -43,7 +43,7 @@
 둥지의 박스는 `MallangiConfig`의 `NestRegen`초(기본 600 = 10분)마다 한꺼번에 새로 채워집니다. 가져간 둥지는 그때까지 비어 있습니다.
 
 ## 개발용 설정
-`MallangiConfig`의 `DevShowAll`이 켜져 있으면 도감에서 모으지 않은 말랑이도 보입니다. **출시 전에 끄세요.** (`build_world.py`의 `DEV_SHOW_ALL`)
+`MallangiConfig`의 `DevShowAll`이 켜져 있으면 도감에서 모으지 않은 말랑이도 보입니다. 설정이 없어도 켜진 것으로 봅니다. **출시 전에 `false`로 바꾸세요.** (`build_world.py`의 `DEV_SHOW_ALL`)
 
 ## 함께 작업할 때
 1. 시작하기 전에 `git pull`로 최신 버전을 받습니다. 옛 파일로 덮어쓰면 상대가 고친 내용이 사라집니다.

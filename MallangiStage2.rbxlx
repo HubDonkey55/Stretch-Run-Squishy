@@ -8296,7 +8296,9 @@ refreshMoney()
 local grid, template, badge = find("IndexPanel/List"), find("IndexPanel/Template"), find("Hud/IndexButton/Badge")
 template.Visible = false
 local fresh, known = 0, {} :: { [string]: boolean }
-local showAll = config:GetAttribute("DevShowAll") == true -- 개발용: 모으지 않은 말랑이도 보여줍니다
+-- 개발용: 모으지 않은 말랑이도 도감에 보여줍니다. 설정이 빠져 있어도 켜진 것으로 봅니다.
+-- 출시할 때는 MallangiConfig의 DevShowAll을 false로 두세요. (지우면 다시 켜집니다)
+local showAll = config:GetAttribute("DevShowAll") ~= false
 local zoneShown = 0 -- 0이면 전체
 local function refreshTitle()
 	local count, total = 0, 0
