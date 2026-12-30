@@ -141,7 +141,7 @@ def cake_stand(f, name, x, z, scale=1.0):
     f[name + "Icing"] = B([11 * s, 2.4 * s, 11 * s], [x, 13.2 * s, z], (228, 161, 182), CanCollide=False)
     for i in range(5):
         a = i / 5 * 6.283
-        f[f"{name}Berry{i}"] = B([1.7 * s] * 3, [x + 3.6 * s * __import__("math").cos(a), 14.8 * s, z + 3.6 * s * __import__("math").sin(a)], (204, 122, 129), CanCollide=False)
+        f[f"{name}Berry{i}"] = B([1.7 * s] * 3, [x + 3.6 * s * math.cos(a), 14.8 * s, z + 3.6 * s * math.sin(a)], (204, 122, 129), CanCollide=False)
 
 W = {"$className": "Folder"}
 # ── 로비 ────────────────────────────────────────────────────────────────
@@ -238,7 +238,7 @@ oven(deco, "BakeryOven", -58, 150)
 flour_sacks(deco, "BakeryFlour", 52, 148)
 cake_stand(deco, "BakeryCake", 58, 205, 1.15)
 cake_stand(deco, "BakeryCakeSmall", -58, 205, 0.85)
-deco["BakeryMenu"] = P([13, 9, 1], [38, 8, 92], (92, 84, 78), attrs={"Label": "오늘의 말랑이\n모찌 · 찐빵 · 만두", "LabelHeight": 6, "LabelSize": 2.2})
+deco["BakeryMenu"] = P([13, 9, 1], [38, 8, 92], (150, 124, 110), attrs={"Label": "오늘의 말랑이\n모찌 · 찐빵 · 만두", "LabelHeight": 6, "LabelSize": 2.2})
 deco["BakeryMenuFrame"] = P([14.5, 10.5, 0.7], [38, 8, 92.6], (150, 124, 100), "Wood")
 deco["BakeryMenuPost"] = P([1.4, 8, 1.4], [38, 4, 92.6], (150, 124, 100), "Wood")
 W["LobbyDeco"] = deco
@@ -309,8 +309,7 @@ for i, (name, floor, road, wall, stripe, cap, rib, glass) in enumerate(Z):
         f[f"CushionRim{j + 1}"] = B([14.5, 1.2, 14.5], [nx, 1.3, z0 + nz], stripe, CanCollide=False)
         f[f"Cushion{j + 1}"] = B([10.5, 1.6, 10.5], [nx, 1.8, z0 + nz], (250, 243, 230), CanCollide=False)
         for q in range(8):  # 쿠션 둘레 구슬 장식
-            import math as _m
-            f[f"CushionBead{j + 1}_{q}"] = B([1.5, 1.5, 1.5], [nx + _m.cos(q * 0.785) * 6.4, 1.9, z0 + nz + _m.sin(q * 0.785) * 6.4], stripe, CanCollide=False)
+            f[f"CushionBead{j + 1}_{q}"] = B([1.5, 1.5, 1.5], [nx + math.cos(q * 0.785) * 6.4, 1.9, z0 + nz + math.sin(q * 0.785) * 6.4], stripe, CanCollide=False)
     for j, (dx, dz) in enumerate(((-52, -45), (54, -72), (-56, -128), (50, -190), (16, -60), (-14, -132))):
         n = f"Deco{j + 1}"
         if i == 0:  # 거대 디저트: 받침+기둥+본체+아이싱+체리
@@ -347,7 +346,7 @@ for i, (name, floor, road, wall, stripe, cap, rib, glass) in enumerate(Z):
         oven(f, "BakeryOvenA", 56, z0 - 52)
         flour_sacks(f, "BakeryFlourA", -58, z0 - 205)
         cake_stand(f, "BakeryCakeA", -54, z0 - 88, 1.0)
-        f["BakeryMenuA"] = P([13, 9, 1], [40, 8, z0 - 18], (92, 84, 78),
+        f["BakeryMenuA"] = P([13, 9, 1], [40, 8, z0 - 18], (150, 124, 110),
                              attrs={"Label": "경비견 주의!\n말랑이를 훔쳐라", "LabelHeight": 6, "LabelSize": 2.2})
         f["BakeryMenuFrameA"] = P([14.5, 10.5, 0.7], [40, 8, z0 - 17.4], (150, 124, 100), "Wood")
     W[f"Zone{i + 1}"] = f

@@ -1,4 +1,4 @@
-# Stretch Run Squishy — 캔디·베이커리 테마 UI v7 (StarterGui > MallangiUI)
+# Stretch Run Squishy — 캔디·베이커리 테마 UI v7.6 (StarterGui > MallangiUI)
 # 밝은 카툰 로블록스 결: 큰 둥근 버튼, 젤리 광택, 테마 구역 탭, 도감/사전 카드. 이름(Name)은 유지.
 # - 외부 이미지 업로드(rbxassetid) 없이도 F5 즉시 100% 선명하게 보이는 순수 로블록스 벡터 캔디 UI
 # - 친구 스크립트(src/client/Hud.client.luau)가 이름으로 찾는 모든 경로/Name 100% 유지
@@ -508,7 +508,7 @@ def ui():
     slot2 = row(
         2,
         "일일 보상 (준비 중)",
-        "매일 접속하면 코인과 말랑이 상자를 줘요",
+        "매일 접속하면 코인과 말랑이를 줘요",
         False,
         E(
             "Frame",
@@ -624,7 +624,7 @@ def ui():
     cell = E(
         "Frame",
         U(0, 0, 0, 0),
-        U(0, 180, 0, 238),
+        U(0, 180, 0, 180),
         {
             "Corner": corner(18),
             "Outline": stroke(PLUM, 3),
@@ -649,7 +649,7 @@ def ui():
                     ),
                 },
                 AnchorPoint=[0.5, 0],
-                BackgroundColor3=rgb("#887B94"),
+                BackgroundColor3=rgb("#E8DCE8"),
                 ZIndex=7,
             ),
             "Title": T(
@@ -678,10 +678,10 @@ def ui():
             "Detail": T(
                 "TextLabel",
                 U(0, 6, 0, 128),
-                U(1, -12, 0, 104),
+                U(1, -12, 0, 48),
                 "설명",
-                16,
-                TextColor3=rgb("#3B7554"),
+                13,
+                TextColor3=rgb("#6B4A5E"),
                 TextWrapped=True,
                 ZIndex=7,
             ),
@@ -754,7 +754,7 @@ def ui():
                     "$className": "UIGridLayout",
                     "$properties": {
                         "SortOrder": "LayoutOrder",
-                        "CellSize": U(0.25, -10, 0, 238),
+                        "CellSize": U(0.25, -10, 0, 180),
                         "CellPadding": U(0, 10, 0, 10),
                     },
                 }
@@ -824,7 +824,7 @@ def ui():
                     "TextLabel",
                     U(0, 68, 0, 0),
                     U(1, -78, 1, 0),
-                    "말랑이 쭈욱!",
+                    "말랑이 베이커리",
                     22,
                     TextXAlignment="Left",
                     TextColor3=PLUM,
@@ -1144,7 +1144,7 @@ def ui():
             "TextLabel",
             U(1, -116, 1, -30),
             U(0, 102, 0, 22),
-            "v10 · Bakery",
+            "v7.6 · Bakery",
             12,
             {"Corner": corner(999), "Outline": stroke(PLUM, 2)},
             BackgroundTransparency=0.25,

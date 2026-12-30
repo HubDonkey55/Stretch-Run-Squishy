@@ -1,6 +1,6 @@
 # Stretch Run Squishy
 
-말랑이 협동 훔치기 게임 (UI·디자인 v9 베이커리)
+말랑이 협동 훔치기 게임 (UI·디자인 v7.6 베이커리)
 
 둘이 양끝을 잡고 늘려서 옮기는 로블록스 게임입니다. 혼자면 AI 동료가 반대쪽을 잡습니다.
 
@@ -19,13 +19,13 @@
 - `src/shared/Rules.luau`: 늘어남, 속도, 강화 비용 계산식
 - `src/shared/Looks.luau`: 말랑이 모양과 장식
 - `src/server/Carry.luau`: 잡기, 놓치기, 배달 판정
-- `src/server/Monsters.luau`: 몬스터 추격. 둥지마다 주인이 하나씩 있고(집의 `Guards` 속성), 나머지는 지나간 뒤 뒤에서 합류
+- `src/server/Monsters.luau`: 몬스터 추격
 - `src/server/Shop.luau`: 코인, 강화, 진열
 - `src/client/Avatars.luau`: 친구 아바타 불러오기 (AI 동료, 손님)
 - `src/client/Portrait.luau`: 도감과 획득 화면의 말랑이 그림
 - `src/client/Effects.client.luau`: 화면 효과와 소리
 - `src/client/`: 화면과 조작
-- `build_ui.py`: 캔디·베이커리 테마 UI v7 (gogang04 제작)
+- `build_ui.py`: 캔디·베이커리 테마 UI v7.6 (gogang04 제작)
 - `build_world.py`: 베이커리 마을·과일 정원·동물 협곡·별빛 동굴 테마 월드, 둥지, 몬스터 집 3곳씩, 가게 배치
 
 스튜디오의 `ReplicatedStorage > Shared > MallangiConfig` 속성에서 속도, 화폐 이름 등을 바꿀 수 있습니다.
@@ -38,16 +38,6 @@
 
 ## UI 꾸미기
 스튜디오의 `StarterGui > MallangiUI`에서 색, 크기, 위치, 글꼴을 바꿉니다. 코드가 이름으로 찾으므로 **이름(Name)은 바꾸지 마세요.**
-
-## 박스 리젠
-둥지의 박스는 `MallangiConfig`의 `NestRegen`초(기본 600 = 10분)마다 한꺼번에 새로 채워집니다. 가져간 둥지는 그때까지 비어 있습니다.
-
-## 개발용 설정
-`MallangiConfig`의 `DevShowAll`이 켜져 있으면 도감에서 모으지 않은 말랑이도 보입니다. 설정이 없어도 켜진 것으로 봅니다. **출시 전에 `false`로 바꾸세요.** (`build_world.py`의 `DEV_SHOW_ALL`)
-
-## 함께 작업할 때
-1. 시작하기 전에 `git pull`로 최신 버전을 받습니다. 옛 파일로 덮어쓰면 상대가 고친 내용이 사라집니다.
-2. `build_world.py`의 `FLOOR_GRID`, `DEV_SHOW_ALL`, `NestRegen`, 몬스터 집 위치는 지우지 마세요.
 
 ## 파일 다시 만들기
 아래 명령은 월드와 UI를 처음 상태로 다시 만듭니다. 스튜디오에서 꾸민 내용은 들어가지 않습니다.
