@@ -98,7 +98,7 @@ local function drawActors(dt: number)
 		local lookAt = if a.look.Magnitude > 0.05 then a.look else Vector3.new(0, 0, 1)
 		Avatars.move(a.body, a.pos, lookAt, walking, a.bob)
 		if a.label then
-			local extra = folder:GetAttribute("Extra") :: number
+			local extra = folder:GetAttribute("Extra")
 			local info = Catalog.monstersByZone[extra // 10][extra % 10] or Catalog.monsters[extra // 10]
 			local mode = folder:GetAttribute("Mode")
 			a.label.Text = if mode == "alert" then "!" elseif mode == "chase" then "!" elseif mode == "sleep" then info.name .. " Zzz" else info.name
@@ -141,7 +141,7 @@ end
 
 -- 말랑이
 type Node = { pos: Vector3, vel: Vector3, part: Part }
-type Squish = { folder: Instance, model: Model, nodes: { Node }, eyes: { Part }, cheeks: { Part }, radius: number, kind: any, label: TextLabel, shown: boolean, box: Model?, boxLabel: TextLabel?, boxed: boolean, burst: number }
+type Squish = { folder: Instance, model: Model, nodes: { Node }, eyes: { Part }, cheeks: { Part }, radius: number, kind: any, label: TextLabel, shown: boolean, box: Model?, boxLabel: TextLabel?, boxed: boolean, burst: number, topper: Model?, revealed: boolean }
 local squishes: { Squish } = {}
 local function paint(q: Squish)
 	q.kind = Catalog.byId[q.folder:GetAttribute("Kind")]
@@ -167,6 +167,9 @@ local function paint(q: Squish)
 		beam.Material, beam.Transparency, beam.CastShadow = Enum.Material.Neon, 0.72, false
 	end
 	q.box, q.boxLabel = box, tagLabel
+	-- 도감과 같은 장식 모형. 박스가 터지면 몸 위에 붙어 늘어남을 따라갑니다.
+	if q.topper then q.topper:Destroy() end
+	q.topper, q.revealed = Looks.topper(q.kind), false
 end
 local function addSquish(folder: Instance)
 	local model = Instance.new("Model")
@@ -181,7 +184,7 @@ local function addSquish(folder: Instance)
 	end
 	local q: Squish = {
 		folder = folder, model = model, nodes = nodes, eyes = pair("Eye", Looks.INK), cheeks = pair("Cheek", Looks.CHEEK),
-		radius = cfg("RestRadius"), kind = Catalog.list[1], label = tag(nodes[(NODES + 1) // 2].part, "", 4.5, 1.6), shown = false, box = nil, boxLabel = nil, boxed = true, burst = 0,
+		radius = cfg("RestRadius"), kind = Catalog.list[1], label = tag(nodes[(NODES + 1) // 2].part, "", 4.5, 1.6), shown = false, box = nil, boxLabel = nil, boxed = true, burst = 0, topper = nil, revealed = false,
 	}
 	paint(q)
 	folder:GetAttributeChangedSignal("Kind"):Connect(function() paint(q) end)
@@ -214,6 +217,15 @@ local function drawSquish(q: Squish, dt: number, eye: Vector3)
 	end
 	q.boxed = boxed
 	if boxed then visible = false end
+	if not boxed and not q.revealed then -- 공개: 실제 색과 이름, 장식이 붙습니다
+		q.revealed = true
+		for i, node in q.nodes do
+			local t = math.abs((i - 1) / (NODES - 1) * 2 - 1)
+			node.part.Color = q.kind.color:Lerp(q.kind.tip, 0.25 * t ^ 2)
+		end
+		q.label.Text = q.kind.name
+		q.label.TextColor3 = Color3.new(1, 1, 1)
+	end
 	if visible ~= q.shown then
 		q.shown = visible
 		q.model.Parent = if visible then visuals else nil
@@ -250,6 +262,15 @@ local function drawSquish(q: Squish, dt: number, eye: Vector3)
 		node.part.CFrame = CFrame.new(node.pos)
 	end
 	local center = q.nodes[(NODES + 1) // 2].pos
+	if q.topper then
+		q.topper.Parent = if visible and not boxed then visuals else nil
+		if q.topper.Parent then
+			q.topper:ScaleTo(math.max(0.4, q.radius * 0.72))
+			local flat = Vector3.new(eye.X, center.Y, eye.Z)
+			local look = if (flat - center).Magnitude > 0.1 then CFrame.lookAt(center, flat) else CFrame.new(center)
+			q.topper:PivotTo(look * CFrame.new(0, -q.radius * 0.55, 0))
+		end
+	end
 	if (eye - center).Magnitude < 0.1 then return end
 	local face, r = CFrame.lookAt(center, eye), q.radius
 	local function place(p: Part, x: number, y: number, size: Vector3)

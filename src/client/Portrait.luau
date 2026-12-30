@@ -15,7 +15,7 @@ function Portrait.fill(view: ViewportFrame, kind: any)
 	local size = 1.5 * kind.scale ^ 0.5
 	local camera = Instance.new("Camera")
 	camera.FieldOfView = 35
-	camera.CFrame = CFrame.lookAt(Vector3.new(size * 1.8, size * 2, -size * 6.2), Vector3.new(0, size * 1.1, 0))
+	camera.CFrame = CFrame.lookAt(Vector3.new(size * 1.9, size * 2.1, -size * 7), Vector3.new(0, size * 1.15, 0))
 	camera.Parent = view
 	view.CurrentCamera = camera
 	view.Ambient, view.LightColor = Color3.fromRGB(170, 170, 170), Color3.fromRGB(255, 250, 240)
