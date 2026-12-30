@@ -79,9 +79,6 @@ refreshMoney()
 local grid, template, badge = find("IndexPanel/List"), find("IndexPanel/Template"), find("Hud/IndexButton/Badge")
 template.Visible = false
 local fresh, known = 0, {} :: { [string]: boolean }
--- 개발용: 모으지 않은 말랑이도 도감에 보여줍니다. 설정이 빠져 있어도 켜진 것으로 봅니다.
--- 출시할 때는 MallangiConfig의 DevShowAll을 false로 두세요. (지우면 다시 켜집니다)
-local showAll = config:GetAttribute("DevShowAll") ~= false
 local zoneShown = 0 -- 0이면 전체
 local function refreshTitle()
 	local count, total = 0, 0
@@ -108,7 +105,7 @@ for i, kind in Catalog.list do
 		local bright = rarity.color.R * 0.3 + rarity.color.G * 0.59 + rarity.color.B * 0.11 > 0.55
 		rarityText.TextColor3 = if bright then Color3.fromRGB(42, 23, 38) else Color3.new(1, 1, 1)
 		picture.BackgroundColor3 = rarity.color:Lerp(Color3.new(0, 0, 0), 0.35)
-		picture:WaitForChild("Mark").Visible = type(stars) ~= "number" and not showAll
+		picture:WaitForChild("Mark").Visible = type(stars) ~= "number"
 		if type(stars) == "number" then
 			if not known[kind.id] then Portrait.fill(picture, kind) end
 			title.Text = kind.name
@@ -117,10 +114,6 @@ for i, kind in Catalog.list do
 				known[kind.id] = true
 				fresh += 1
 			end
-		elseif showAll then
-			Portrait.fill(picture, kind)
-			title.Text = kind.name
-			detail.Text = string.format("미수집 +%s/초\n%s\n%s", Rules.short(kind.income), kind.desc, kind.study)
 		else
 			title.Text = "???"
 			detail.Text = string.format("%s\n훔쳐오면 사전이 열려요", kind.home)
@@ -155,7 +148,7 @@ end
 local status, toast = find("Status"), find("Toast")
 local toastTime = 0
 local function say(message: string, seconds: number) toast.Text, toastTime = message, seconds end
--- 획득 화면: 말랑이 그림 뒤로 박스와 같은 색의 빛이 퍼집니다
+-- 획득 화면: 말랑이 그림 뒤로 등급 색의 빛이 퍼집니다
 local card = find("Reward")
 local glow, rewardPicture = card:WaitForChild("Glow"), card:WaitForChild("Picture")
 local rays: { any } = {}
