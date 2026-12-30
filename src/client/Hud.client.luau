@@ -109,14 +109,14 @@ for i, kind in Catalog.list do
 		if type(stars) == "number" then
 			if not known[kind.id] then Portrait.fill(picture, kind) end
 			title.Text = kind.name
-			detail.Text = string.format("%s\n+%s/초", string.rep("★", stars), Rules.short(Rules.income(kind.income, stars)))
+			detail.Text = string.format("%s +%s/초\n%s\n%s", string.rep("★", stars), Rules.short(Rules.income(kind.income, stars)), kind.desc, kind.study)
 			if not known[kind.id] then
 				known[kind.id] = true
 				fresh += 1
 			end
 		else
 			title.Text = "???"
-			detail.Text = string.format("%d구역", kind.zone)
+			detail.Text = string.format("%s\n훔쳐오면 사전이 열려요", kind.home)
 		end
 		refreshTitle()
 	end
@@ -284,7 +284,7 @@ RunService.RenderStepped:Connect(function(dt: number)
 		span(good, Rules.GOOD_FROM, Rules.dangerFrom(kind.slipAt))
 		span(danger, Rules.dangerFrom(kind.slipAt), kind.slipAt)
 		needle.Position = UDim2.fromScale(at(s), 0.5)
-		local words = { clump = "뭉쳐서 느려요. 늘려 보세요 (F)", good = "쭈욱! 빨라졌어요", danger = "위험해요, 곧 놓쳐요!", slip = "한계!" }
+		local words = { clump = "뭉쳐서 느려요. 늘려 보세요 (F)", good = "쭈욱! 빨라졌어요", danger = "위험해요, 곧 끊어져요! 가까워지세요", slip = "한계! 끊어지기 직전!" }
 		if not f:GetAttribute("Ai") then words.clump = "뭉쳐서 느려요. 서로 멀어져 보세요" end
 		status.Text = string.format("%.1f배  %s", s, words[Rules.zone(s, kind.slipAt)])
 	else
@@ -294,7 +294,7 @@ RunService.RenderStepped:Connect(function(dt: number)
 	if lastFolder and not held then
 		local slips = (lastFolder:GetAttribute("Slips") or 0) :: number
 		if slips > (lastSlips[lastFolder] or 0) then
-			say("퉁! 놓쳤어요. 몬스터보다 먼저 잡아요!", 2)
+			say("수집 실패! 퉁! 놓쳤어요. 몬스터보다 먼저 잡아요!", 2.4)
 			if root then
 				local away = root.Position - (lastFolder:GetAttribute("Rest") :: Vector3)
 				away = Vector3.new(away.X, 0, away.Z)

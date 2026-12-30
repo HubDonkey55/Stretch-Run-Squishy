@@ -50,12 +50,14 @@ local function addActor(folder: Instance)
 	local model: Model
 	local label: TextLabel? = nil
 	if folder:GetAttribute("Role") == "monster" then
-		local info = Catalog.monsters[extra]
-		local size = 1.7 + extra * 0.35
-		model = Looks.actor("monster", info.color, size)
+		local zone, variant = extra // 10, extra % 10
+		local info = Catalog.monstersByZone[zone][variant] or Catalog.monsters[zone]
+		local size = (1.7 + zone * 0.35) * (info.size or 1)
+		model = Looks.actor("monster", info.color, size, info)
 		label = tag(model.PrimaryPart :: BasePart, info.name, 4.4 * size, 3.6)
 	else
-		model = Looks.actor("partner", Color3.fromRGB(28, 143, 209), 0.9)
+		local skin = Catalog.characters[(extra - 1) % #Catalog.characters + 1]
+		model = Looks.actor("partner", skin.color, 0.9, skin)
 	end
 	model.Parent = visuals
 	actors[folder] = { folder = folder, model = model, body = Avatars.simple(model), pos = pos, look = Vector3.new(0, 0, 1), label = label, bob = 0, angry = false }
@@ -96,7 +98,8 @@ local function drawActors(dt: number)
 		local lookAt = if a.look.Magnitude > 0.05 then a.look else Vector3.new(0, 0, 1)
 		Avatars.move(a.body, a.pos, lookAt, walking, a.bob)
 		if a.label then
-			local info = Catalog.monsters[folder:GetAttribute("Extra")]
+			local extra = folder:GetAttribute("Extra")
+			local info = Catalog.monstersByZone[extra // 10][extra % 10] or Catalog.monsters[extra // 10]
 			local mode = folder:GetAttribute("Mode")
 			a.label.Text = if mode == "alert" then "!" elseif mode == "chase" then "!" elseif mode == "sleep" then info.name .. " Zzz" else info.name
 			local angry = mode == "alert" or mode == "chase"
@@ -338,9 +341,10 @@ end
 type Guest = { body: any, pos: Vector3, goal: Vector3, plot: Instance?, stage: string, timer: number, label: TextLabel, bob: number }
 local guests: { Guest } = {}
 local random = Random.new()
-local colors = { Color3.fromRGB(240, 120, 90), Color3.fromRGB(120, 190, 110), Color3.fromRGB(240, 190, 70), Color3.fromRGB(150, 120, 210), Color3.fromRGB(240, 140, 190) }
+local colors = Catalog.characters
 for i = 1, 8 do
-	local model = Looks.actor("guest", colors[(i - 1) % #colors + 1], 0.85)
+	local skin = colors[(i - 1) % #colors + 1]
+	local model = Looks.actor("guest", skin.color, 0.85, skin)
 	local pos = Vector3.new(random:NextNumber(-16, 16), 0, random:NextNumber(20, 200))
 	model.Parent = visuals
 	guests[i] = { body = Avatars.simple(model), pos = pos, goal = pos, plot = nil, stage = "idle", timer = i * 0.7, label = tag(model.PrimaryPart :: BasePart, "", 4.5, 1.4), bob = i }
