@@ -98,17 +98,17 @@ local function drawActors(dt: number)
 		local lookAt = if a.look.Magnitude > 0.05 then a.look else Vector3.new(0, 0, 1)
 		Avatars.move(a.body, a.pos, lookAt, walking, a.bob)
 		if a.label then
-			local extra = folder:GetAttribute("Extra") :: number
+			local extra = folder:GetAttribute("Extra")
 			local info = Catalog.monstersByZone[extra // 10][extra % 10] or Catalog.monsters[extra // 10]
 			local mode = folder:GetAttribute("Mode")
 			a.label.Text = if mode == "alert" then "!" elseif mode == "chase" then "!" elseif mode == "sleep" then info.name .. " Zzz" else info.name
 			local angry = mode == "alert" or mode == "chase"
-			a.label.TextColor3 = if angry then Color3.fromRGB(255, 60, 70) else Color3.new(1, 1, 1)
+			a.label.TextColor3 = if angry then Color3.fromRGB(216, 120, 125) else Color3.new(1, 1, 1)
 			if angry ~= a.angry then
 				a.angry = angry -- 화나면 눈이 빨갛게 빛납니다
 				for _, part in a.model:GetChildren() do
 					if part.Name == "Eye" and part:IsA("BasePart") then
-						part.Color = if angry then Color3.fromRGB(255, 40, 40) else Looks.INK
+						part.Color = if angry then Color3.fromRGB(211, 104, 104) else Looks.INK
 						part.Material = if angry then Enum.Material.Neon else Enum.Material.SmoothPlastic
 					end
 				end
@@ -299,7 +299,7 @@ local function watchLabel(part: Instance)
 			label = made
 			if part:IsA("Model") and part:GetAttribute("PerSecond") and part.PrimaryPart then
 				local money = tag(part.PrimaryPart, "", 1, 1.2)
-				money.TextColor3 = Color3.fromRGB(110, 255, 110)
+				money.TextColor3 = Color3.fromRGB(158, 227, 158)
 				pops[part] = { model = part, label = money, gui = money.Parent :: BillboardGui, phase = math.random() }
 			end
 		end
@@ -322,7 +322,7 @@ for _, plot in plots:GetChildren() do
 	portrait.Size, portrait.StudsOffsetWorldSpace = UDim2.fromScale(9, 9), Vector3.new(0, 14, 0)
 	portrait.LightInfluence, portrait.MaxDistance, portrait.Enabled = 0, 400, false
 	local image = Instance.new("ImageLabel")
-	image.Size, image.BackgroundColor3 = UDim2.fromScale(1, 1), Color3.fromRGB(255, 248, 227)
+	image.Size, image.BackgroundColor3 = UDim2.fromScale(1, 1), Color3.fromRGB(249, 245, 233)
 	image.Parent = portrait
 	local circle = Instance.new("UICorner")
 	circle.CornerRadius = UDim.new(0.5, 0)

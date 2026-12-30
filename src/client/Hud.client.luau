@@ -103,7 +103,7 @@ for i, kind in Catalog.list do
 		rarityText.Text, rarityText.TextStrokeTransparency = rarity.name, 1
 		rarityText.BackgroundTransparency, rarityText.BackgroundColor3 = 0, rarity.color
 		local bright = rarity.color.R * 0.3 + rarity.color.G * 0.59 + rarity.color.B * 0.11 > 0.55
-		rarityText.TextColor3 = if bright then Color3.fromRGB(45, 20, 40) else Color3.new(1, 1, 1)
+		rarityText.TextColor3 = if bright then Color3.fromRGB(42, 23, 38) else Color3.new(1, 1, 1)
 		picture.BackgroundColor3 = rarity.color:Lerp(Color3.new(0, 0, 0), 0.35)
 		picture:WaitForChild("Mark").Visible = type(stars) ~= "number"
 		if type(stars) == "number" then
