@@ -1,8 +1,8 @@
 --!strict
 -- 진열용 말랑이와 캐릭터 모양. 외부 모델 없이 공과 상자로 만듭니다.
 local Looks = {}
-Looks.INK = Color3.fromRGB(58, 18, 48)
-Looks.CHEEK = Color3.fromRGB(255, 134, 171)
+Looks.INK = Color3.fromRGB(53, 23, 45)
+Looks.CHEEK = Color3.fromRGB(228, 161, 182)
 function Looks.ball(parent: Instance, name: string, size: Vector3, color: Color3, cframe: CFrame): Part
 	local p = Instance.new("Part")
 	p.Name = name
@@ -23,7 +23,7 @@ local function face(model: Model, r: number, y: number, z: number, flat: boolean
 		Looks.ball(model, "Cheek", Vector3.new(r * 0.3, r * 0.18, r * 0.1), Looks.CHEEK, CFrame.new(side * r * 0.58, y - r * 0.24, -z * (if flat then 1 else 0.9)))
 	end
 end
-local WHITE, GREEN, BROWN = Color3.fromRGB(255, 255, 255), Color3.fromRGB(95, 175, 75), Color3.fromRGB(120, 80, 50)
+local WHITE, GREEN, BROWN = Color3.fromRGB(255, 255, 255), Color3.fromRGB(109, 152, 98), Color3.fromRGB(104, 82, 66)
 type Body = { m: Model, w: number, h: number, d: number, c: Color3, t: Color3 } -- 폭, 높이, 앞뒤 두께
 local function bit(b: Body, x: number, y: number, z: number, sx: number, sy: number, sz: number, color: Color3, turn: CFrame?): Part
 	-- 위치와 크기를 몸 크기에 대한 비율로 적습니다. 앞은 -z입니다.
@@ -44,7 +44,7 @@ local DECO: { [string]: (Body) -> () } = {
 	blush = function(b) bit(b, 0.24, 0.62, -0.16, 0.5, 0.6, 0.66, b.t) end,
 	cap = function(b) bit(b, 0, 0.86, 0, 0.72, 0.36, 0.72, b.t) end,
 	cream = function(b) bit(b, 0, 0.98, 0, 0.7, 0.32, 0.7, WHITE) end,
-	berry = function(b) bit(b, 0, 1.2, 0, 0.26, 0.34, 0.26, Color3.fromRGB(235, 70, 85)) end,
+	berry = function(b) bit(b, 0, 1.2, 0, 0.26, 0.34, 0.26, Color3.fromRGB(204, 122, 129)) end,
 	yolk = function(b) bit(b, 0, 0.92, 0, 0.5, 0.28, 0.5, b.t) end,
 	crust = function(b) bit(b, 0, 0.98, 0, 1.08, 0.26, 1.06, b.t) end,
 	fold = function(b) for i = -2, 2 do bit(b, i * 0.15, 0.98 - math.abs(i) * 0.05, 0, 0.12, 0.26, 0.4, b.t) end end,
@@ -63,14 +63,14 @@ local DECO: { [string]: (Body) -> () } = {
 	belly = function(b) bit(b, 0, 0.36, -0.12, 0.66, 0.66, 0.8, WHITE) end,
 	patches = function(b) pair(b, 0.17, 0.6, -0.4, 0.22, 0.28, 0.16, b.t, 0.3) end,
 	frogeyes = function(b) pair(b, 0.26, 1, -0.12, 0.28, 0.34, 0.26, b.c); pair(b, 0.26, 1.03, -0.24, 0.12, 0.18, 0.08, Looks.INK) end,
-	horn = function(b) for i = 0, 3 do bit(b, 0, 1.04 + i * 0.13, -0.16, 0.16 - i * 0.03, 0.2, 0.16 - i * 0.03, Color3.fromRGB(255, 215, 110)) end end,
-	mane = function(b) for i, color in { Color3.fromRGB(255, 160, 190), Color3.fromRGB(255, 220, 130), Color3.fromRGB(140, 215, 240), b.t } do bit(b, 0.1, 1.05 - i * 0.16, 0.18 + i * 0.09, 0.3, 0.34, 0.3, color) end end,
+	horn = function(b) for i = 0, 3 do bit(b, 0, 1.04 + i * 0.13, -0.16, 0.16 - i * 0.03, 0.2, 0.16 - i * 0.03, Color3.fromRGB(227, 208, 158)) end end,
+	mane = function(b) for i, color in { Color3.fromRGB(234, 181, 198), Color3.fromRGB(227, 208, 158), Color3.fromRGB(177, 212, 223), b.t } do bit(b, 0.1, 1.05 - i * 0.16, 0.18 + i * 0.09, 0.3, 0.34, 0.3, color) end end,
 	dots = function(b) for _, p in { { -0.34, 0.72 }, { 0.3, 0.82 }, { 0, 0.38 } } do bit(b, p[1], p[2], -0.46, 0.14, 0.14, 0.08, b.t) end end,
 	icing = function(b) bit(b, 0, 0.94, 0, 0.94, 0.3, 0.94, b.t); for i = -2, 2 do bit(b, i * 0.22, 0.78 - (i % 2) * 0.05, -0.42, 0.16, 0.3, 0.12, b.t) end end,
-	sprinkles = function(b) local cols = { Color3.fromRGB(255, 90, 120), Color3.fromRGB(90, 200, 255), Color3.fromRGB(255, 220, 80), Color3.fromRGB(130, 230, 140) }; for i, p in { { -0.34, 0.9 }, { -0.1, 1.02 }, { 0.2, 0.92 }, { 0.38, 1.04 }, { 0.02, 0.78 }, { -0.24, 0.7 } } do bit(b, p[1], p[2], -0.34, 0.16, 0.05, 0.05, cols[(i - 1) % 4 + 1], CFrame.Angles(0, 0, i * 0.7)) end end,
+	sprinkles = function(b) local cols = { Color3.fromRGB(222, 143, 157), Color3.fromRGB(143, 196, 222), Color3.fromRGB(220, 203, 135), Color3.fromRGB(152, 208, 158) }; for i, p in { { -0.34, 0.9 }, { -0.1, 1.02 }, { 0.2, 0.92 }, { 0.38, 1.04 }, { 0.02, 0.78 }, { -0.24, 0.7 } } do bit(b, p[1], p[2], -0.34, 0.16, 0.05, 0.05, cols[(i - 1) % 4 + 1], CFrame.Angles(0, 0, i * 0.7)) end end,
 	pawpads = function(b) bit(b, 0, 0.36, -0.48, 0.42, 0.32, 0.1, b.t); for i = -1, 1 do bit(b, i * 0.3, 0.72, -0.46, 0.18, 0.22, 0.1, b.t) end end,
 	scoop = function(b) bit(b, 0, 1.02, 0, 0.78, 0.62, 0.78, b.c); bit(b, 0, 0.62, -0.2, 0.5, 0.5, 0.5, b.t) end,
-	cherry = function(b) bit(b, 0.14, 1.14, -0.1, 0.24, 0.28, 0.24, Color3.fromRGB(225, 45, 70)); bit(b, 0.2, 1.3, -0.1, 0.05, 0.24, 0.05, BROWN, CFrame.Angles(0, 0, -0.35)) end,
+	cherry = function(b) bit(b, 0.14, 1.14, -0.1, 0.24, 0.28, 0.24, Color3.fromRGB(190, 100, 112)); bit(b, 0.2, 1.3, -0.1, 0.05, 0.24, 0.05, BROWN, CFrame.Angles(0, 0, -0.35)) end,
 	filling = function(b) bit(b, 0, 0.5, 0, 1.04, 0.2, 1.04, b.t) end,
 	spout = function(b) bit(b, 0, 1.12, 0, 0.08, 0.34, 0.08, b.t); pair(b, 0.12, 1.3, 0, 0.24, 0.12, 0.1, b.t, -0.4) end,
 }
@@ -144,7 +144,7 @@ function Looks.actor(role: string, color: Color3, size: number, style: any?): Mo
 			for _, name in string.split(style.deco, " ") do if DECO[name] then DECO[name](b) end end
 		end
 	else
-		Looks.ball(m, "Head", Vector3.new(2.4, 2.4, 2.4) * s, Color3.fromRGB(255, 217, 184), CFrame.new(0, 3.9 * s, 0))
+		Looks.ball(m, "Head", Vector3.new(2.4, 2.4, 2.4) * s, Color3.fromRGB(239, 218, 200), CFrame.new(0, 3.9 * s, 0))
 		face(m, 1.1 * s, 4 * s, 1.12 * s)
 		local hat = if style then style.hat else nil
 		if hat == "chef" then
