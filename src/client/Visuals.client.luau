@@ -98,7 +98,7 @@ local function drawActors(dt: number)
 		local lookAt = if a.look.Magnitude > 0.05 then a.look else Vector3.new(0, 0, 1)
 		Avatars.move(a.body, a.pos, lookAt, walking, a.bob)
 		if a.label then
-			local extra = folder:GetAttribute("Extra")
+			local extra = folder:GetAttribute("Extra") :: number
 			local info = Catalog.monstersByZone[extra // 10][extra % 10] or Catalog.monsters[extra // 10]
 			local mode = folder:GetAttribute("Mode")
 			a.label.Text = if mode == "alert" then "!" elseif mode == "chase" then "!" elseif mode == "sleep" then info.name .. " Zzz" else info.name
@@ -141,33 +141,37 @@ end
 
 -- 말랑이
 type Node = { pos: Vector3, vel: Vector3, part: Part }
-type Squish = { folder: Instance, model: Model, nodes: { Node }, eyes: { Part }, cheeks: { Part }, radius: number, kind: any, label: TextLabel, shown: boolean, pedestal: Model?, pedestalLabel: TextLabel?, topper: Model? }
+type Squish = { folder: Instance, model: Model, nodes: { Node }, eyes: { Part }, cheeks: { Part }, radius: number, kind: any, label: TextLabel, shown: boolean, box: Model?, boxLabel: TextLabel?, boxed: boolean, burst: number, topper: Model?, revealed: boolean, pedestal: Model? }
 local squishes: { Squish } = {}
 local function paint(q: Squish)
 	q.kind = Catalog.byId[q.folder:GetAttribute("Kind")]
 	local rarity = Catalog.rarity(q.kind)
-	-- 둥지에서도 본체 그대로: 실제 색·얼굴·장식이 처음부터 보입니다.
 	for i, node in q.nodes do
 		local t = math.abs((i - 1) / (NODES - 1) * 2 - 1)
-		node.part.Color = q.kind.color:Lerp(q.kind.tip, 0.25 * t ^ 2)
-		node.part.Material = if q.kind.glow then Enum.Material.Neon else Enum.Material.SmoothPlastic
+		-- 집에 도착할 때까지는 박스 색만 보여 어떤 말랑이인지 모릅니다
+		node.part.Color = rarity.color:Lerp(Color3.new(1, 1, 1), 0.35 * t ^ 2)
+		node.part.Material = Enum.Material.SmoothPlastic
 	end
-	q.label.Text = rarity.name .. " · " .. q.kind.name
-	q.label.TextColor3 = Color3.new(1, 1, 1)
-	-- 등급 받침 링(본체를 가리지 않음) + 이름표. 전설·신화는 빛기둥.
-	if q.pedestal then q.pedestal:Destroy() end
-	local pedestal = Looks.pedestal(rarity.color, q.kind.rarity)
-	-- 등급 이름은 본체 이름표에 이미 있어 받침에 또 적지 않습니다 (겹침 방지)
-	if q.kind.rarity >= 4 then
+	q.label.Text = "???"
+	q.label.TextColor3 = rarity.color
+	-- 박스
+	if q.box then q.box:Destroy() end
+	local box = Looks.box(rarity.color)
+	local tagLabel = tag(box.PrimaryPart :: BasePart, rarity.name, 6.5, 2)
+	tagLabel.TextColor3 = rarity.color
+	if q.kind.rarity >= 4 then -- 전설과 신화는 멀리서도 빛기둥이 보입니다
 		local light = Instance.new("PointLight")
 		light.Color, light.Range, light.Brightness = rarity.color, 26, 1.6
-		light.Parent = pedestal.PrimaryPart
-		local beam = Looks.ball(pedestal, "Pillar", Vector3.new(2.2, 60, 2.2), rarity.color, CFrame.new(0, 30, 0))
-		beam.Material, beam.Transparency, beam.CastShadow = Enum.Material.Neon, 0.78, false
+		light.Parent = box.PrimaryPart
+		local beam = Looks.ball(box, "Pillar", Vector3.new(2.4, 60, 2.4), rarity.color, CFrame.new(0, 32, 0))
+		beam.Material, beam.Transparency, beam.CastShadow = Enum.Material.Neon, 0.72, false
 	end
-	q.pedestal, q.pedestalLabel = pedestal, nil
+	q.box, q.boxLabel = box, tagLabel
+	if q.pedestal then q.pedestal:Destroy() end
+	q.pedestal = Looks.pedestal(rarity.color, q.kind.rarity) -- 박스 아래 등급 받침 링
+	-- 도감과 같은 장식 모형. 박스가 터지면 몸 위에 붙어 늘어남을 따라갑니다.
 	if q.topper then q.topper:Destroy() end
-	q.topper = Looks.topper(q.kind)
+	q.topper, q.revealed = Looks.topper(q.kind), false
 end
 local function addSquish(folder: Instance)
 	local model = Instance.new("Model")
@@ -182,7 +186,7 @@ local function addSquish(folder: Instance)
 	end
 	local q: Squish = {
 		folder = folder, model = model, nodes = nodes, eyes = pair("Eye", Looks.INK), cheeks = pair("Cheek", Looks.CHEEK),
-		radius = cfg("RestRadius"), kind = Catalog.list[1], label = tag(nodes[(NODES + 1) // 2].part, "", 5.2, 1.7), shown = false, pedestal = nil, pedestalLabel = nil, topper = nil,
+		radius = cfg("RestRadius"), kind = Catalog.list[1], label = tag(nodes[(NODES + 1) // 2].part, "", 4.5, 1.6), shown = false, box = nil, boxLabel = nil, boxed = true, burst = 0, topper = nil, revealed = false, pedestal = nil,
 	}
 	paint(q)
 	folder:GetAttributeChangedSignal("Kind"):Connect(function() paint(q) end)
@@ -191,21 +195,62 @@ end
 for _, f in items:GetChildren() do addSquish(f) end
 items.ChildAdded:Connect(addSquish)
 
+-- 빈 둥지 위에 다음 박스까지 남은 시간을 보여줍니다
+local waits: { [Instance]: { part: Part, label: TextLabel } } = {}
+local function drawWait(folder: Instance)
+	local empty = folder:GetAttribute("Phase") == "gone"
+	local w = waits[folder]
+	if not w then
+		if not empty then return end
+		local part = Looks.ball(visuals, "NestTimer", Vector3.one, Color3.new(1, 1, 1), CFrame.new(folder:GetAttribute("Rest") :: Vector3))
+		part.Transparency = 1
+		w = { part = part, label = tag(part, "", 1.5, 1.8) }
+		waits[folder] = w
+	end
+	w.part.Parent = if empty then visuals else nil
+	if empty then
+		local left = math.max(0, math.ceil(((items:GetAttribute("NextRegen") or 0) :: number) - workspace:GetServerTimeNow()))
+		w.label.Text = string.format("다음 박스 %d:%02d", left // 60, left % 60)
+	end
+end
 local function drawSquish(q: Squish, dt: number, eye: Vector3)
+	drawWait(q.folder)
 	local folder = q.folder
 	local phase = folder:GetAttribute("Phase")
 	local rest = folder:GetAttribute("Rest") :: Vector3
 	local a, b = nil :: Vector3?, nil :: Vector3?
 	if phase == "held" then a, b = hands(folder) end
 	local visible = phase ~= "gone" and ((if a then a else rest) - eye).Magnitude < VIEW
-	-- 받침 링은 둥지·대기 중에만, 본체는 항상 밖에 나와 있습니다.
-	local pedestal = q.pedestal
-	if pedestal then
-		local showPedestal = (phase == "nest" or phase == "waiting") and (rest - eye).Magnitude < 700
-		pedestal.Parent = if showPedestal then visuals else nil
-		if showPedestal then
-			pedestal:PivotTo(CFrame.new(rest) * CFrame.Angles(0, os.clock() * 0.35, 0))
+	-- 둥지에서는 박스, 잡는 순간 박스가 터지며 말랑이가 나옵니다
+	local boxed = folder:GetAttribute("Boxed") == true
+	local box = q.box
+	if box then
+		if q.boxed and not boxed and phase == "held" then q.burst = 0.35 end
+		q.burst = math.max(0, q.burst - dt)
+		local far = 700 -- 박스와 빛기둥은 멀리서도 보입니다
+		local showBox = (boxed and phase ~= "gone" and (rest - eye).Magnitude < far) or q.burst > 0
+		box.Parent = if showBox then visuals else nil
+		if showBox then
+			local wiggle = if phase == "waiting" then math.sin(os.clock() * 40) * 0.12 else math.sin(os.clock() * 2 + rest.X) * 0.04
+			local lift = if q.burst > 0 then (0.35 - q.burst) * 40 else math.abs(math.sin(os.clock() * 2 + rest.Z)) * 0.4
+			box:PivotTo(CFrame.new(rest + Vector3.new(0, lift - 0.4, 0)) * CFrame.Angles(wiggle, os.clock() * (if q.burst > 0 then 14 else 0.5), wiggle))
 		end
+	end
+	if q.pedestal then
+		local showPedestal = boxed and phase ~= "gone" and (rest - eye).Magnitude < 700
+		q.pedestal.Parent = if showPedestal then visuals else nil
+		if showPedestal then q.pedestal:PivotTo(CFrame.new(rest + Vector3.new(0, -2.5, 0))) end
+	end
+	q.boxed = boxed
+	if boxed then visible = false end
+	if not boxed and not q.revealed then -- 공개: 실제 색과 이름, 장식이 붙습니다
+		q.revealed = true
+		for i, node in q.nodes do
+			local t = math.abs((i - 1) / (NODES - 1) * 2 - 1)
+			node.part.Color = q.kind.color:Lerp(q.kind.tip, 0.25 * t ^ 2)
+		end
+		q.label.Text = q.kind.name
+		q.label.TextColor3 = Color3.new(1, 1, 1)
 	end
 	if visible ~= q.shown then
 		q.shown = visible
@@ -228,7 +273,7 @@ local function drawSquish(q: Squish, dt: number, eye: Vector3)
 			local t = (i - 1) / (NODES - 1)
 			local target = if a and b
 				then a:Lerp(b, t) - Vector3.new(0, math.max(0, 1.6 - s) * 1.6 * math.sin(math.pi * t), 0)
-				else rest + Vector3.new((t - 0.5) * 3.4 * q.kind.scale, math.sin(os.clock() * 2.4 + rest.X + rest.Z) * 0.35 + math.sin(math.pi * t) * 0.5, 0)
+				else rest + Vector3.new((t - 0.5) * 3.4 * q.kind.scale, 0, 0)
 			node.vel = (node.vel + (target - node.pos) * k * h) * damp
 			node.pos += node.vel * h
 			local r = q.radius * Rules.profile(t)
@@ -244,7 +289,7 @@ local function drawSquish(q: Squish, dt: number, eye: Vector3)
 	end
 	local center = q.nodes[(NODES + 1) // 2].pos
 	if q.topper then
-		q.topper.Parent = if visible then visuals else nil
+		q.topper.Parent = if visible and not boxed then visuals else nil
 		if q.topper.Parent then
 			q.topper:ScaleTo(math.max(0.4, q.radius * 0.72))
 			local flat = Vector3.new(eye.X, center.Y, eye.Z)

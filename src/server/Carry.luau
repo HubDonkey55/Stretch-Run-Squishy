@@ -8,7 +8,7 @@ local Rules = require(Shared:WaitForChild("Rules")) :: any
 local config = Shared:WaitForChild("MallangiConfig")
 export type Item = {
 	folder: Folder, grab: Part, kind: any, zone: number, nest: Vector3, phase: string, a: number, b: number, ai: boolean,
-	stretching: boolean, pos: Vector3, wait: number, slip: number, free: number, stolen: boolean, luck: number,
+	stretching: boolean, pos: Vector3, wait: number, slip: number, free: number, stolen: boolean, boxed: boolean, luck: number, place: number, due: boolean,
 }
 local Carry = { items = {} :: { Item }, partners = {} :: { [number]: Vector3 } }
 Carry.onDelivered = nil :: any
@@ -30,6 +30,7 @@ local function publish(item: Item)
 	local f = item.folder
 	f:SetAttribute("Kind", item.kind.id)
 	f:SetAttribute("Rest", item.pos)
+	f:SetAttribute("Boxed", item.boxed)
 	f:SetAttribute("A", item.a)
 	f:SetAttribute("B", item.b)
 	f:SetAttribute("Ai", item.ai)
@@ -37,13 +38,14 @@ local function publish(item: Item)
 	f:SetAttribute("Phase", item.phase) -- 마지막에 바꿔 화면이 새 위치를 먼저 압니다
 	item.grab.Position = item.pos
 	local prompt = item.grab:FindFirstChild("Prompt") :: ProximityPrompt
-	prompt.ObjectText = Catalog.rarity(item.kind).name .. " · " .. item.kind.name
-	prompt.ActionText = "양끝 잡기"
+	prompt.ObjectText = if item.boxed then Catalog.rarity(item.kind).name .. " 박스" else "???"
+	prompt.ActionText = if item.boxed then "박스 열기" else "양끝 잡기"
 	prompt.Enabled = item.phase ~= "gone" and not (item.phase == "held" and not item.ai)
 end
 local function clear(item: Item, phase: string, pos: Vector3)
 	item.phase, item.pos, item.a, item.b, item.ai, item.stretching = phase, pos, 0, 0, false, false
 	item.wait, item.slip, item.free = 0, 0, 0
+	item.boxed = phase == "nest" or phase == "gone" -- 둥지로 돌아가면 다시 박스에 숨습니다
 	publish(item)
 end
 function Carry.held(userId: number): Item?
@@ -95,6 +97,7 @@ local function grab(item: Item, player: Player)
 		item.a, item.phase, item.wait = id, "waiting", 0
 	elseif item.phase == "waiting" or (item.phase == "held" and item.ai) then
 		item.b, item.ai, item.phase, item.stolen, item.slip = id, false, "held", true, 0
+		item.boxed = false
 	else
 		return
 	end
@@ -117,7 +120,7 @@ function Carry.addNest(part: BasePart, zone: number)
 	local luck = (part:GetAttribute("Luck") or 1) :: number
 	local item: Item = {
 		folder = f, grab = g, kind = Catalog.pick(zone, math.random(), luck), zone = zone, nest = nest, phase = "nest", a = 0, b = 0,
-		ai = false, stretching = false, pos = nest, wait = 0, slip = 0, free = 0, stolen = false, luck = luck,
+		ai = false, stretching = false, pos = nest, wait = 0, slip = 0, free = 0, stolen = false, boxed = true, luck = luck, place = tonumber(string.match(part.Name, "%d+")) or 1, due = false,
 	}
 	table.insert(Carry.items, item)
 	publish(item)
@@ -144,7 +147,29 @@ local function friendNear(item: Item): boolean
 end
 local function flat(a: Vector3, b: Vector3): number return Vector3.new(a.X - b.X, 0, a.Z - b.Z).Magnitude end
 
+local function refill(item: Item)
+	item.kind = Catalog.pick(item.zone, math.random(), item.luck)
+	item.stolen, item.due = false, false
+	clear(item, "nest", item.nest)
+end
+-- 정해진 시간마다 모든 둥지의 박스를 새로 채웁니다. 가져가지 않은 박스도 새것으로 바뀝니다.
+local regenLeft = -1
+local function regen(dt: number)
+	local every = (config:GetAttribute("NestRegen") or 600) :: number
+	if regenLeft < 0 or regenLeft > every then
+		regenLeft = every
+		folder:SetAttribute("NextRegen", workspace:GetServerTimeNow() + every)
+	end
+	regenLeft -= dt
+	if regenLeft > 0 then return end
+	regenLeft = every
+	folder:SetAttribute("NextRegen", workspace:GetServerTimeNow() + every)
+	for _, item in Carry.items do
+		if item.phase == "nest" or item.phase == "gone" then refill(item) else item.due = true end
+	end
+end
 function Carry.update(dt: number)
+	regen(dt)
 	local rest, clump = cfg("RestLength"), cfg("ClumpSpeed")
 	-- 짐이 없는 AI 동료는 주인을 따라다닙니다
 	for _, player in Players:GetPlayers() do
@@ -162,12 +187,9 @@ function Carry.update(dt: number)
 	end
 	for _, item in Carry.items do
 		if item.phase == "gone" then
+			-- 빈 둥지는 다음 리젠까지 비어 있습니다. 들고 있는 동안 리젠이 지나갔으면 바로 채웁니다.
 			item.wait += dt
-			if item.wait > cfg("NestRespawn") then
-				item.kind = Catalog.pick(item.zone, math.random(), item.luck)
-				item.stolen = false
-				clear(item, "nest", item.nest)
-			end
+			if item.due and item.wait > 3 then refill(item) end
 		elseif item.phase == "free" then
 			item.free += dt
 			if item.free > 25 then Carry.returnToNest(item) end
@@ -182,6 +204,7 @@ function Carry.update(dt: number)
 				Carry.partners[item.a] = partner
 				if flat(partner, item.pos) < 5 then
 					item.b, item.ai, item.phase, item.stolen, item.slip = item.a, true, "held", true, 0
+					item.boxed = false
 					publish(item)
 				end
 			end

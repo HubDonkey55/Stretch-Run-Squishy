@@ -528,7 +528,7 @@
          ]
         },
         "BorderSizePixel": 0,
-        "Text": "말랑이 쭈욱!",
+        "Text": "말랑이 베이커리",
         "TextSize": 22,
         "TextColor3": [
          0.2078,
@@ -3862,7 +3862,7 @@
        ]
       },
       "BorderSizePixel": 0,
-      "Text": "v10 · Bakery",
+      "Text": "v11 · Bakery",
       "TextSize": 12,
       "TextColor3": [
        1.0,
@@ -6327,7 +6327,7 @@
           ]
          },
          "BorderSizePixel": 0,
-         "Text": "매일 접속하면 코인과 말랑이 상자를 줘요",
+         "Text": "매일 접속하면 코인과 말랑이를 줘요",
          "TextSize": 14,
          "TextColor3": [
           0.4784,
@@ -7865,9 +7865,9 @@
          0
         ],
         "BackgroundColor3": [
-         0.5333,
-         0.4824,
-         0.5804
+         0.9098,
+         0.8627,
+         0.9098
         ],
         "ZIndex": 7
        },
@@ -8105,9 +8105,9 @@
         "Text": "설명",
         "TextSize": 16,
         "TextColor3": [
-         0.2314,
-         0.4588,
-         0.3294
+         0.4196,
+         0.2902,
+         0.3686
         ],
         "FontFace": {
          "Font": {
@@ -18694,18 +18694,59 @@
        "CastShadow": false
       }
      },
+     "TrainSignPad": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        30,
+        0.5,
+        24
+       ],
+       "CFrame": [
+        -34,
+        0.28,
+        24,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.5922,
+        0.8549,
+        0.7569
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false,
+       "CastShadow": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
      "TrainSignPost": {
       "$className": "Part",
       "$properties": {
        "Anchored": true,
        "Size": [
-        1.5,
-        9,
-        1.5
+        1.8,
+        11,
+        1.8
        ],
        "CFrame": [
         -34,
-        4.5,
+        5.5,
         18,
         1,
         0,
@@ -18732,13 +18773,13 @@
       "$properties": {
        "Anchored": true,
        "Size": [
-        19.5,
-        8.5,
+        24.5,
+        10.5,
         0.7
        ],
        "CFrame": [
         -34,
-        11,
+        13,
         17.65,
         1,
         0,
@@ -18765,13 +18806,13 @@
       "$properties": {
        "Anchored": true,
        "Size": [
-        18,
-        7,
+        23,
+        9,
         1
        ],
        "CFrame": [
         -34,
-        11,
+        13,
         18,
         1,
         0,
@@ -18797,10 +18838,10 @@
         "String": "훈련 구역\n양끝을 잡고 쭈욱!"
        },
        "LabelHeight": {
-        "Float64": 5
+        "Float64": 6
        },
        "LabelSize": {
-        "Float64": 2.6
+        "Float64": 3.2
        }
       }
      },
@@ -18809,13 +18850,13 @@
       "$properties": {
        "Anchored": true,
        "Size": [
-        20,
-        1,
-        4
+        25,
+        1.2,
+        5
        ],
        "CFrame": [
         -34,
-        15.6,
+        18.6,
         18,
         1.0,
         -0.0,
@@ -18837,18 +18878,259 @@
        "BottomSurface": "Smooth"
       }
      },
+     "TrainSignBall0": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        2.2,
+        2.2,
+        2.2
+       ],
+       "CFrame": [
+        -44,
+        19.8,
+        18,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.5686,
+        0.8235,
+        0.7294
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "TrainSignBall1": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        2.2,
+        2.2,
+        2.2
+       ],
+       "CFrame": [
+        -39,
+        19.8,
+        18,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.5686,
+        0.8235,
+        0.7294
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "TrainSignBall2": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        2.2,
+        2.2,
+        2.2
+       ],
+       "CFrame": [
+        -34,
+        19.8,
+        18,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.5686,
+        0.8235,
+        0.7294
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "TrainSignBall3": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        2.2,
+        2.2,
+        2.2
+       ],
+       "CFrame": [
+        -29,
+        19.8,
+        18,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.5686,
+        0.8235,
+        0.7294
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "TrainSignBall4": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        2.2,
+        2.2,
+        2.2
+       ],
+       "CFrame": [
+        -24,
+        19.8,
+        18,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.5686,
+        0.8235,
+        0.7294
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "DailySignPad": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        30,
+        0.5,
+        24
+       ],
+       "CFrame": [
+        34,
+        0.28,
+        24,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.9647,
+        0.8588,
+        0.5922
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false,
+       "CastShadow": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
      "DailySignPost": {
       "$className": "Part",
       "$properties": {
        "Anchored": true,
        "Size": [
-        1.5,
-        9,
-        1.5
+        1.8,
+        11,
+        1.8
        ],
        "CFrame": [
         34,
-        4.5,
+        5.5,
         18,
         1,
         0,
@@ -18875,13 +19157,13 @@
       "$properties": {
        "Anchored": true,
        "Size": [
-        19.5,
-        8.5,
+        24.5,
+        10.5,
         0.7
        ],
        "CFrame": [
         34,
-        11,
+        13,
         17.65,
         1,
         0,
@@ -18908,13 +19190,13 @@
       "$properties": {
        "Anchored": true,
        "Size": [
-        18,
-        7,
+        23,
+        9,
         1
        ],
        "CFrame": [
         34,
-        11,
+        13,
         18,
         1,
         0,
@@ -18940,10 +19222,10 @@
         "String": "일일 보상\n준비 중"
        },
        "LabelHeight": {
-        "Float64": 5
+        "Float64": 6
        },
        "LabelSize": {
-        "Float64": 2.6
+        "Float64": 3.2
        }
       }
      },
@@ -18952,13 +19234,13 @@
       "$properties": {
        "Anchored": true,
        "Size": [
-        20,
-        1,
-        4
+        25,
+        1.2,
+        5
        ],
        "CFrame": [
         34,
-        15.6,
+        18.6,
         18,
         1.0,
         -0.0,
@@ -18980,18 +19262,259 @@
        "BottomSurface": "Smooth"
       }
      },
+     "DailySignBall0": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        2.2,
+        2.2,
+        2.2
+       ],
+       "CFrame": [
+        24,
+        19.8,
+        18,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.9294,
+        0.8275,
+        0.5686
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "DailySignBall1": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        2.2,
+        2.2,
+        2.2
+       ],
+       "CFrame": [
+        29,
+        19.8,
+        18,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.9294,
+        0.8275,
+        0.5686
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "DailySignBall2": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        2.2,
+        2.2,
+        2.2
+       ],
+       "CFrame": [
+        34,
+        19.8,
+        18,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.9294,
+        0.8275,
+        0.5686
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "DailySignBall3": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        2.2,
+        2.2,
+        2.2
+       ],
+       "CFrame": [
+        39,
+        19.8,
+        18,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.9294,
+        0.8275,
+        0.5686
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "DailySignBall4": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        2.2,
+        2.2,
+        2.2
+       ],
+       "CFrame": [
+        44,
+        19.8,
+        18,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.9294,
+        0.8275,
+        0.5686
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "RebirthSignPad": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        30,
+        0.5,
+        24
+       ],
+       "CFrame": [
+        -34,
+        0.28,
+        244,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.8588,
+        0.7608,
+        1.0
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false,
+       "CastShadow": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
      "RebirthSignPost": {
       "$className": "Part",
       "$properties": {
        "Anchored": true,
        "Size": [
-        1.5,
-        9,
-        1.5
+        1.8,
+        11,
+        1.8
        ],
        "CFrame": [
         -34,
-        4.5,
+        5.5,
         238,
         1,
         0,
@@ -19018,13 +19541,13 @@
       "$properties": {
        "Anchored": true,
        "Size": [
-        19.5,
-        8.5,
+        24.5,
+        10.5,
         0.7
        ],
        "CFrame": [
         -34,
-        11,
+        13,
         237.65,
         1,
         0,
@@ -19051,13 +19574,13 @@
       "$properties": {
        "Anchored": true,
        "Size": [
-        18,
-        7,
+        23,
+        9,
         1
        ],
        "CFrame": [
         -34,
-        11,
+        13,
         238,
         1,
         0,
@@ -19083,10 +19606,10 @@
         "String": "환생\n준비 중"
        },
        "LabelHeight": {
-        "Float64": 5
+        "Float64": 6
        },
        "LabelSize": {
-        "Float64": 2.6
+        "Float64": 3.2
        }
       }
      },
@@ -19095,13 +19618,13 @@
       "$properties": {
        "Anchored": true,
        "Size": [
-        20,
-        1,
-        4
+        25,
+        1.2,
+        5
        ],
        "CFrame": [
         -34,
-        15.6,
+        18.6,
         238,
         1.0,
         -0.0,
@@ -19123,18 +19646,259 @@
        "BottomSurface": "Smooth"
       }
      },
+     "RebirthSignBall0": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        2.2,
+        2.2,
+        2.2
+       ],
+       "CFrame": [
+        -44,
+        19.8,
+        238,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.8275,
+        0.7333,
+        0.9765
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "RebirthSignBall1": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        2.2,
+        2.2,
+        2.2
+       ],
+       "CFrame": [
+        -39,
+        19.8,
+        238,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.8275,
+        0.7333,
+        0.9765
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "RebirthSignBall2": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        2.2,
+        2.2,
+        2.2
+       ],
+       "CFrame": [
+        -34,
+        19.8,
+        238,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.8275,
+        0.7333,
+        0.9765
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "RebirthSignBall3": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        2.2,
+        2.2,
+        2.2
+       ],
+       "CFrame": [
+        -29,
+        19.8,
+        238,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.8275,
+        0.7333,
+        0.9765
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "RebirthSignBall4": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        2.2,
+        2.2,
+        2.2
+       ],
+       "CFrame": [
+        -24,
+        19.8,
+        238,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.8275,
+        0.7333,
+        0.9765
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "IndexSignPad": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        30,
+        0.5,
+        24
+       ],
+       "CFrame": [
+        34,
+        0.28,
+        244,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.6902,
+        0.8588,
+        0.9961
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false,
+       "CastShadow": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
      "IndexSignPost": {
       "$className": "Part",
       "$properties": {
        "Anchored": true,
        "Size": [
-        1.5,
-        9,
-        1.5
+        1.8,
+        11,
+        1.8
        ],
        "CFrame": [
         34,
-        4.5,
+        5.5,
         238,
         1,
         0,
@@ -19161,13 +19925,13 @@
       "$properties": {
        "Anchored": true,
        "Size": [
-        19.5,
-        8.5,
+        24.5,
+        10.5,
         0.7
        ],
        "CFrame": [
         34,
-        11,
+        13,
         237.65,
         1,
         0,
@@ -19194,13 +19958,13 @@
       "$properties": {
        "Anchored": true,
        "Size": [
-        18,
-        7,
+        23,
+        9,
         1
        ],
        "CFrame": [
         34,
-        11,
+        13,
         238,
         1,
         0,
@@ -19226,10 +19990,10 @@
         "String": "말랑이 도감\n60종 수집"
        },
        "LabelHeight": {
-        "Float64": 5
+        "Float64": 6
        },
        "LabelSize": {
-        "Float64": 2.6
+        "Float64": 3.2
        }
       }
      },
@@ -19238,13 +20002,13 @@
       "$properties": {
        "Anchored": true,
        "Size": [
-        20,
-        1,
-        4
+        25,
+        1.2,
+        5
        ],
        "CFrame": [
         34,
-        15.6,
+        18.6,
         238,
         1.0,
         -0.0,
@@ -19264,6 +20028,206 @@
        "Material": "SmoothPlastic",
        "TopSurface": "Smooth",
        "BottomSurface": "Smooth"
+      }
+     },
+     "IndexSignBall0": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        2.2,
+        2.2,
+        2.2
+       ],
+       "CFrame": [
+        24,
+        19.8,
+        238,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.6667,
+        0.8275,
+        0.9608
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "IndexSignBall1": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        2.2,
+        2.2,
+        2.2
+       ],
+       "CFrame": [
+        29,
+        19.8,
+        238,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.6667,
+        0.8275,
+        0.9608
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "IndexSignBall2": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        2.2,
+        2.2,
+        2.2
+       ],
+       "CFrame": [
+        34,
+        19.8,
+        238,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.6667,
+        0.8275,
+        0.9608
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "IndexSignBall3": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        2.2,
+        2.2,
+        2.2
+       ],
+       "CFrame": [
+        39,
+        19.8,
+        238,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.6667,
+        0.8275,
+        0.9608
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "IndexSignBall4": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        2.2,
+        2.2,
+        2.2
+       ],
+       "CFrame": [
+        44,
+        19.8,
+        238,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.6667,
+        0.8275,
+        0.9608
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
       }
      },
      "CandyBase0": {
@@ -28709,9 +29673,9 @@
         1
        ],
        "Color": [
-        0.3608,
-        0.3294,
-        0.3059
+        0.5882,
+        0.4863,
+        0.4314
        ],
        "Material": "SmoothPlastic",
        "TopSurface": "Smooth",
@@ -34897,9 +35861,9 @@
         1
        ],
        "Color": [
-        0.5882,
-        0.4863,
-        0.3922
+        0.7686,
+        0.6431,
+        0.5176
        ],
        "Material": "Wood",
        "TopSurface": "Smooth",
@@ -34909,6 +35873,12 @@
        "Luck": {
         "Float64": 1
        }
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
       }
      },
      "CushionRim1": {
@@ -34917,12 +35887,12 @@
        "Anchored": true,
        "Size": [
         14.5,
-        1.6,
+        1.2,
         14.5
        ],
        "CFrame": [
         -25,
-        1.5,
+        1.3,
         -105,
         1,
         0,
@@ -34935,11 +35905,11 @@
         1
        ],
        "Color": [
-        0.7686,
-        0.6431,
-        0.5176
+        0.9412,
+        0.8784,
+        0.8078
        ],
-       "Material": "Wood",
+       "Material": "SmoothPlastic",
        "TopSurface": "Smooth",
        "BottomSurface": "Smooth",
        "CanCollide": false
@@ -34957,13 +35927,333 @@
        "Anchored": true,
        "Size": [
         10.5,
-        1.8,
+        1.6,
         10.5
        ],
        "CFrame": [
         -25,
-        1.9,
+        1.8,
         -105,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.9804,
+        0.9529,
+        0.902
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "CushionBead1_0": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1.5,
+        1.5,
+        1.5
+       ],
+       "CFrame": [
+        -18.6,
+        1.9,
+        -105.0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.9412,
+        0.8784,
+        0.8078
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "CushionBead1_1": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1.5,
+        1.5,
+        1.5
+       ],
+       "CFrame": [
+        -20.472715077329923,
+        1.9,
+        -100.47631884092566,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.9412,
+        0.8784,
+        0.8078
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "CushionBead1_2": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1.5,
+        1.5,
+        1.5
+       ],
+       "CFrame": [
+        -24.99490350905131,
+        1.9,
+        -98.60000202923626,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.9412,
+        0.8784,
+        0.8078
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "CushionBead1_3": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1.5,
+        1.5,
+        1.5
+       ],
+       "CFrame": [
+        -29.520074526848035,
+        1.9,
+        -100.46911418465004,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.9412,
+        0.8784,
+        0.8078
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "CushionBead1_4": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1.5,
+        1.5,
+        1.5
+       ],
+       "CFrame": [
+        -31.399991883056252,
+        1.9,
+        -104.98980702133449,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.9412,
+        0.8784,
+        0.8078
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "CushionBead1_5": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1.5,
+        1.5,
+        1.5
+       ],
+       "CFrame": [
+        -29.534483834830546,
+        1.9,
+        -109.51646502827825,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.9412,
+        0.8784,
+        0.8078
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "CushionBead1_6": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1.5,
+        1.5,
+        1.5
+       ],
+       "CFrame": [
+        -25.015289459918602,
+        1.9,
+        -111.3999817368814,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.9412,
+        0.8784,
+        0.8078
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "CushionBead1_7": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1.5,
+        1.5,
+        1.5
+       ],
+       "CFrame": [
+        -20.487147334346094,
+        1.9,
+        -109.53807897883019,
         1,
         0,
         0,
@@ -35015,9 +36305,9 @@
         1
        ],
        "Color": [
-        0.5882,
-        0.4863,
-        0.3922
+        0.7686,
+        0.6431,
+        0.5176
        ],
        "Material": "Wood",
        "TopSurface": "Smooth",
@@ -35027,6 +36317,12 @@
        "Luck": {
         "Float64": 1.6
        }
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
       }
      },
      "CushionRim2": {
@@ -35035,12 +36331,12 @@
        "Anchored": true,
        "Size": [
         14.5,
-        1.6,
+        1.2,
         14.5
        ],
        "CFrame": [
         25,
-        1.5,
+        1.3,
         -155,
         1,
         0,
@@ -35053,11 +36349,11 @@
         1
        ],
        "Color": [
-        0.7686,
-        0.6431,
-        0.5176
+        0.9412,
+        0.8784,
+        0.8078
        ],
-       "Material": "Wood",
+       "Material": "SmoothPlastic",
        "TopSurface": "Smooth",
        "BottomSurface": "Smooth",
        "CanCollide": false
@@ -35075,13 +36371,333 @@
        "Anchored": true,
        "Size": [
         10.5,
-        1.8,
+        1.6,
         10.5
        ],
        "CFrame": [
         25,
-        1.9,
+        1.8,
         -155,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.9804,
+        0.9529,
+        0.902
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "CushionBead2_0": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1.5,
+        1.5,
+        1.5
+       ],
+       "CFrame": [
+        31.4,
+        1.9,
+        -155.0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.9412,
+        0.8784,
+        0.8078
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "CushionBead2_1": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1.5,
+        1.5,
+        1.5
+       ],
+       "CFrame": [
+        29.527284922670077,
+        1.9,
+        -150.47631884092567,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.9412,
+        0.8784,
+        0.8078
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "CushionBead2_2": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1.5,
+        1.5,
+        1.5
+       ],
+       "CFrame": [
+        25.00509649094869,
+        1.9,
+        -148.60000202923626,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.9412,
+        0.8784,
+        0.8078
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "CushionBead2_3": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1.5,
+        1.5,
+        1.5
+       ],
+       "CFrame": [
+        20.479925473151965,
+        1.9,
+        -150.46911418465004,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.9412,
+        0.8784,
+        0.8078
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "CushionBead2_4": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1.5,
+        1.5,
+        1.5
+       ],
+       "CFrame": [
+        18.600008116943748,
+        1.9,
+        -154.98980702133449,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.9412,
+        0.8784,
+        0.8078
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "CushionBead2_5": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1.5,
+        1.5,
+        1.5
+       ],
+       "CFrame": [
+        20.465516165169454,
+        1.9,
+        -159.51646502827825,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.9412,
+        0.8784,
+        0.8078
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "CushionBead2_6": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1.5,
+        1.5,
+        1.5
+       ],
+       "CFrame": [
+        24.984710540081398,
+        1.9,
+        -161.3999817368814,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.9412,
+        0.8784,
+        0.8078
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "CushionBead2_7": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1.5,
+        1.5,
+        1.5
+       ],
+       "CFrame": [
+        29.512852665653906,
+        1.9,
+        -159.53807897883019,
         1,
         0,
         0,
@@ -35133,9 +36749,9 @@
         1
        ],
        "Color": [
-        0.5882,
-        0.4863,
-        0.3922
+        0.7686,
+        0.6431,
+        0.5176
        ],
        "Material": "Wood",
        "TopSurface": "Smooth",
@@ -35145,6 +36761,12 @@
        "Luck": {
         "Float64": 2.6
        }
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
       }
      },
      "CushionRim3": {
@@ -35153,12 +36775,12 @@
        "Anchored": true,
        "Size": [
         14.5,
-        1.6,
+        1.2,
         14.5
        ],
        "CFrame": [
         0,
-        1.5,
+        1.3,
         -205,
         1,
         0,
@@ -35171,11 +36793,11 @@
         1
        ],
        "Color": [
-        0.7686,
-        0.6431,
-        0.5176
+        0.9412,
+        0.8784,
+        0.8078
        ],
-       "Material": "Wood",
+       "Material": "SmoothPlastic",
        "TopSurface": "Smooth",
        "BottomSurface": "Smooth",
        "CanCollide": false
@@ -35193,13 +36815,333 @@
        "Anchored": true,
        "Size": [
         10.5,
-        1.8,
+        1.6,
         10.5
        ],
        "CFrame": [
         0,
-        1.9,
+        1.8,
         -205,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.9804,
+        0.9529,
+        0.902
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "CushionBead3_0": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1.5,
+        1.5,
+        1.5
+       ],
+       "CFrame": [
+        6.4,
+        1.9,
+        -205.0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.9412,
+        0.8784,
+        0.8078
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "CushionBead3_1": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1.5,
+        1.5,
+        1.5
+       ],
+       "CFrame": [
+        4.527284922670079,
+        1.9,
+        -200.47631884092567,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.9412,
+        0.8784,
+        0.8078
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "CushionBead3_2": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1.5,
+        1.5,
+        1.5
+       ],
+       "CFrame": [
+        0.005096490948692886,
+        1.9,
+        -198.60000202923626,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.9412,
+        0.8784,
+        0.8078
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "CushionBead3_3": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1.5,
+        1.5,
+        1.5
+       ],
+       "CFrame": [
+        -4.520074526848034,
+        1.9,
+        -200.46911418465004,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.9412,
+        0.8784,
+        0.8078
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "CushionBead3_4": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1.5,
+        1.5,
+        1.5
+       ],
+       "CFrame": [
+        -6.399991883056253,
+        1.9,
+        -204.98980702133449,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.9412,
+        0.8784,
+        0.8078
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "CushionBead3_5": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1.5,
+        1.5,
+        1.5
+       ],
+       "CFrame": [
+        -4.534483834830546,
+        1.9,
+        -209.51646502827825,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.9412,
+        0.8784,
+        0.8078
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "CushionBead3_6": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1.5,
+        1.5,
+        1.5
+       ],
+       "CFrame": [
+        -0.015289459918601847,
+        1.9,
+        -211.3999817368814,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.9412,
+        0.8784,
+        0.8078
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "CushionBead3_7": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1.5,
+        1.5,
+        1.5
+       ],
+       "CFrame": [
+        4.512852665653906,
+        1.9,
+        -209.53807897883019,
         1,
         0,
         0,
@@ -41342,9 +43284,9 @@
         1
        ],
        "Color": [
-        0.3608,
-        0.3294,
-        0.3059
+        0.5882,
+        0.4863,
+        0.4314
        ],
        "Material": "SmoothPlastic",
        "TopSurface": "Smooth",
@@ -47497,9 +49439,9 @@
         1
        ],
        "Color": [
-        0.5882,
-        0.4863,
-        0.3922
+        0.7686,
+        0.6431,
+        0.5176
        ],
        "Material": "Wood",
        "TopSurface": "Smooth",
@@ -47509,6 +49451,12 @@
        "Luck": {
         "Float64": 1
        }
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
       }
      },
      "CushionRim1": {
@@ -47517,12 +49465,12 @@
        "Anchored": true,
        "Size": [
         14.5,
-        1.6,
+        1.2,
         14.5
        ],
        "CFrame": [
         -25,
-        1.5,
+        1.3,
         -360,
         1,
         0,
@@ -47535,11 +49483,11 @@
         1
        ],
        "Color": [
-        0.7686,
-        0.6431,
-        0.5176
+        0.6588,
+        0.7843,
+        0.5882
        ],
-       "Material": "Wood",
+       "Material": "SmoothPlastic",
        "TopSurface": "Smooth",
        "BottomSurface": "Smooth",
        "CanCollide": false
@@ -47557,13 +49505,333 @@
        "Anchored": true,
        "Size": [
         10.5,
-        1.8,
+        1.6,
         10.5
        ],
        "CFrame": [
         -25,
-        1.9,
+        1.8,
         -360,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.9804,
+        0.9529,
+        0.902
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "CushionBead1_0": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1.5,
+        1.5,
+        1.5
+       ],
+       "CFrame": [
+        -18.6,
+        1.9,
+        -360.0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.6588,
+        0.7843,
+        0.5882
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "CushionBead1_1": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1.5,
+        1.5,
+        1.5
+       ],
+       "CFrame": [
+        -20.472715077329923,
+        1.9,
+        -355.47631884092567,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.6588,
+        0.7843,
+        0.5882
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "CushionBead1_2": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1.5,
+        1.5,
+        1.5
+       ],
+       "CFrame": [
+        -24.99490350905131,
+        1.9,
+        -353.60000202923624,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.6588,
+        0.7843,
+        0.5882
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "CushionBead1_3": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1.5,
+        1.5,
+        1.5
+       ],
+       "CFrame": [
+        -29.520074526848035,
+        1.9,
+        -355.46911418465004,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.6588,
+        0.7843,
+        0.5882
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "CushionBead1_4": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1.5,
+        1.5,
+        1.5
+       ],
+       "CFrame": [
+        -31.399991883056252,
+        1.9,
+        -359.98980702133446,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.6588,
+        0.7843,
+        0.5882
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "CushionBead1_5": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1.5,
+        1.5,
+        1.5
+       ],
+       "CFrame": [
+        -29.534483834830546,
+        1.9,
+        -364.5164650282783,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.6588,
+        0.7843,
+        0.5882
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "CushionBead1_6": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1.5,
+        1.5,
+        1.5
+       ],
+       "CFrame": [
+        -25.015289459918602,
+        1.9,
+        -366.3999817368814,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.6588,
+        0.7843,
+        0.5882
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "CushionBead1_7": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1.5,
+        1.5,
+        1.5
+       ],
+       "CFrame": [
+        -20.487147334346094,
+        1.9,
+        -364.5380789788302,
         1,
         0,
         0,
@@ -47615,9 +49883,9 @@
         1
        ],
        "Color": [
-        0.5882,
-        0.4863,
-        0.3922
+        0.7686,
+        0.6431,
+        0.5176
        ],
        "Material": "Wood",
        "TopSurface": "Smooth",
@@ -47627,6 +49895,12 @@
        "Luck": {
         "Float64": 1.6
        }
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
       }
      },
      "CushionRim2": {
@@ -47635,12 +49909,12 @@
        "Anchored": true,
        "Size": [
         14.5,
-        1.6,
+        1.2,
         14.5
        ],
        "CFrame": [
         25,
-        1.5,
+        1.3,
         -410,
         1,
         0,
@@ -47653,11 +49927,11 @@
         1
        ],
        "Color": [
-        0.7686,
-        0.6431,
-        0.5176
+        0.6588,
+        0.7843,
+        0.5882
        ],
-       "Material": "Wood",
+       "Material": "SmoothPlastic",
        "TopSurface": "Smooth",
        "BottomSurface": "Smooth",
        "CanCollide": false
@@ -47675,13 +49949,333 @@
        "Anchored": true,
        "Size": [
         10.5,
-        1.8,
+        1.6,
         10.5
        ],
        "CFrame": [
         25,
-        1.9,
+        1.8,
         -410,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.9804,
+        0.9529,
+        0.902
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "CushionBead2_0": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1.5,
+        1.5,
+        1.5
+       ],
+       "CFrame": [
+        31.4,
+        1.9,
+        -410.0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.6588,
+        0.7843,
+        0.5882
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "CushionBead2_1": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1.5,
+        1.5,
+        1.5
+       ],
+       "CFrame": [
+        29.527284922670077,
+        1.9,
+        -405.47631884092567,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.6588,
+        0.7843,
+        0.5882
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "CushionBead2_2": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1.5,
+        1.5,
+        1.5
+       ],
+       "CFrame": [
+        25.00509649094869,
+        1.9,
+        -403.60000202923624,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.6588,
+        0.7843,
+        0.5882
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "CushionBead2_3": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1.5,
+        1.5,
+        1.5
+       ],
+       "CFrame": [
+        20.479925473151965,
+        1.9,
+        -405.46911418465004,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.6588,
+        0.7843,
+        0.5882
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "CushionBead2_4": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1.5,
+        1.5,
+        1.5
+       ],
+       "CFrame": [
+        18.600008116943748,
+        1.9,
+        -409.98980702133446,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.6588,
+        0.7843,
+        0.5882
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "CushionBead2_5": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1.5,
+        1.5,
+        1.5
+       ],
+       "CFrame": [
+        20.465516165169454,
+        1.9,
+        -414.5164650282783,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.6588,
+        0.7843,
+        0.5882
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "CushionBead2_6": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1.5,
+        1.5,
+        1.5
+       ],
+       "CFrame": [
+        24.984710540081398,
+        1.9,
+        -416.3999817368814,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.6588,
+        0.7843,
+        0.5882
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "CushionBead2_7": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1.5,
+        1.5,
+        1.5
+       ],
+       "CFrame": [
+        29.512852665653906,
+        1.9,
+        -414.5380789788302,
         1,
         0,
         0,
@@ -47733,9 +50327,9 @@
         1
        ],
        "Color": [
-        0.5882,
-        0.4863,
-        0.3922
+        0.7686,
+        0.6431,
+        0.5176
        ],
        "Material": "Wood",
        "TopSurface": "Smooth",
@@ -47745,6 +50339,12 @@
        "Luck": {
         "Float64": 2.6
        }
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
       }
      },
      "CushionRim3": {
@@ -47753,12 +50353,12 @@
        "Anchored": true,
        "Size": [
         14.5,
-        1.6,
+        1.2,
         14.5
        ],
        "CFrame": [
         0,
-        1.5,
+        1.3,
         -460,
         1,
         0,
@@ -47771,11 +50371,11 @@
         1
        ],
        "Color": [
-        0.7686,
-        0.6431,
-        0.5176
+        0.6588,
+        0.7843,
+        0.5882
        ],
-       "Material": "Wood",
+       "Material": "SmoothPlastic",
        "TopSurface": "Smooth",
        "BottomSurface": "Smooth",
        "CanCollide": false
@@ -47793,13 +50393,333 @@
        "Anchored": true,
        "Size": [
         10.5,
-        1.8,
+        1.6,
         10.5
        ],
        "CFrame": [
         0,
-        1.9,
+        1.8,
         -460,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.9804,
+        0.9529,
+        0.902
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "CushionBead3_0": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1.5,
+        1.5,
+        1.5
+       ],
+       "CFrame": [
+        6.4,
+        1.9,
+        -460.0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.6588,
+        0.7843,
+        0.5882
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "CushionBead3_1": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1.5,
+        1.5,
+        1.5
+       ],
+       "CFrame": [
+        4.527284922670079,
+        1.9,
+        -455.47631884092567,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.6588,
+        0.7843,
+        0.5882
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "CushionBead3_2": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1.5,
+        1.5,
+        1.5
+       ],
+       "CFrame": [
+        0.005096490948692886,
+        1.9,
+        -453.60000202923624,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.6588,
+        0.7843,
+        0.5882
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "CushionBead3_3": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1.5,
+        1.5,
+        1.5
+       ],
+       "CFrame": [
+        -4.520074526848034,
+        1.9,
+        -455.46911418465004,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.6588,
+        0.7843,
+        0.5882
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "CushionBead3_4": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1.5,
+        1.5,
+        1.5
+       ],
+       "CFrame": [
+        -6.399991883056253,
+        1.9,
+        -459.98980702133446,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.6588,
+        0.7843,
+        0.5882
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "CushionBead3_5": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1.5,
+        1.5,
+        1.5
+       ],
+       "CFrame": [
+        -4.534483834830546,
+        1.9,
+        -464.5164650282783,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.6588,
+        0.7843,
+        0.5882
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "CushionBead3_6": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1.5,
+        1.5,
+        1.5
+       ],
+       "CFrame": [
+        -0.015289459918601847,
+        1.9,
+        -466.3999817368814,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.6588,
+        0.7843,
+        0.5882
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "CushionBead3_7": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1.5,
+        1.5,
+        1.5
+       ],
+       "CFrame": [
+        4.512852665653906,
+        1.9,
+        -464.5380789788302,
         1,
         0,
         0,
@@ -58607,9 +61527,9 @@
         1
        ],
        "Color": [
-        0.5882,
-        0.4863,
-        0.3922
+        0.7686,
+        0.6431,
+        0.5176
        ],
        "Material": "Wood",
        "TopSurface": "Smooth",
@@ -58619,6 +61539,12 @@
        "Luck": {
         "Float64": 1
        }
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
       }
      },
      "CushionRim1": {
@@ -58627,12 +61553,12 @@
        "Anchored": true,
        "Size": [
         14.5,
-        1.6,
+        1.2,
         14.5
        ],
        "CFrame": [
         -25,
-        1.5,
+        1.3,
         -615,
         1,
         0,
@@ -58645,11 +61571,11 @@
         1
        ],
        "Color": [
-        0.7686,
-        0.6431,
-        0.5176
+        0.9098,
+        0.9412,
+        0.9647
        ],
-       "Material": "Wood",
+       "Material": "SmoothPlastic",
        "TopSurface": "Smooth",
        "BottomSurface": "Smooth",
        "CanCollide": false
@@ -58667,13 +61593,333 @@
        "Anchored": true,
        "Size": [
         10.5,
-        1.8,
+        1.6,
         10.5
        ],
        "CFrame": [
         -25,
-        1.9,
+        1.8,
         -615,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.9804,
+        0.9529,
+        0.902
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "CushionBead1_0": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1.5,
+        1.5,
+        1.5
+       ],
+       "CFrame": [
+        -18.6,
+        1.9,
+        -615.0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.9098,
+        0.9412,
+        0.9647
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "CushionBead1_1": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1.5,
+        1.5,
+        1.5
+       ],
+       "CFrame": [
+        -20.472715077329923,
+        1.9,
+        -610.4763188409256,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.9098,
+        0.9412,
+        0.9647
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "CushionBead1_2": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1.5,
+        1.5,
+        1.5
+       ],
+       "CFrame": [
+        -24.99490350905131,
+        1.9,
+        -608.6000020292363,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.9098,
+        0.9412,
+        0.9647
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "CushionBead1_3": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1.5,
+        1.5,
+        1.5
+       ],
+       "CFrame": [
+        -29.520074526848035,
+        1.9,
+        -610.46911418465,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.9098,
+        0.9412,
+        0.9647
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "CushionBead1_4": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1.5,
+        1.5,
+        1.5
+       ],
+       "CFrame": [
+        -31.399991883056252,
+        1.9,
+        -614.9898070213345,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.9098,
+        0.9412,
+        0.9647
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "CushionBead1_5": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1.5,
+        1.5,
+        1.5
+       ],
+       "CFrame": [
+        -29.534483834830546,
+        1.9,
+        -619.5164650282783,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.9098,
+        0.9412,
+        0.9647
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "CushionBead1_6": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1.5,
+        1.5,
+        1.5
+       ],
+       "CFrame": [
+        -25.015289459918602,
+        1.9,
+        -621.3999817368814,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.9098,
+        0.9412,
+        0.9647
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "CushionBead1_7": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1.5,
+        1.5,
+        1.5
+       ],
+       "CFrame": [
+        -20.487147334346094,
+        1.9,
+        -619.5380789788302,
         1,
         0,
         0,
@@ -58725,9 +61971,9 @@
         1
        ],
        "Color": [
-        0.5882,
-        0.4863,
-        0.3922
+        0.7686,
+        0.6431,
+        0.5176
        ],
        "Material": "Wood",
        "TopSurface": "Smooth",
@@ -58737,6 +61983,12 @@
        "Luck": {
         "Float64": 1.6
        }
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
       }
      },
      "CushionRim2": {
@@ -58745,12 +61997,12 @@
        "Anchored": true,
        "Size": [
         14.5,
-        1.6,
+        1.2,
         14.5
        ],
        "CFrame": [
         25,
-        1.5,
+        1.3,
         -665,
         1,
         0,
@@ -58763,11 +62015,11 @@
         1
        ],
        "Color": [
-        0.7686,
-        0.6431,
-        0.5176
+        0.9098,
+        0.9412,
+        0.9647
        ],
-       "Material": "Wood",
+       "Material": "SmoothPlastic",
        "TopSurface": "Smooth",
        "BottomSurface": "Smooth",
        "CanCollide": false
@@ -58785,13 +62037,333 @@
        "Anchored": true,
        "Size": [
         10.5,
-        1.8,
+        1.6,
         10.5
        ],
        "CFrame": [
         25,
-        1.9,
+        1.8,
         -665,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.9804,
+        0.9529,
+        0.902
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "CushionBead2_0": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1.5,
+        1.5,
+        1.5
+       ],
+       "CFrame": [
+        31.4,
+        1.9,
+        -665.0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.9098,
+        0.9412,
+        0.9647
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "CushionBead2_1": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1.5,
+        1.5,
+        1.5
+       ],
+       "CFrame": [
+        29.527284922670077,
+        1.9,
+        -660.4763188409256,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.9098,
+        0.9412,
+        0.9647
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "CushionBead2_2": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1.5,
+        1.5,
+        1.5
+       ],
+       "CFrame": [
+        25.00509649094869,
+        1.9,
+        -658.6000020292363,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.9098,
+        0.9412,
+        0.9647
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "CushionBead2_3": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1.5,
+        1.5,
+        1.5
+       ],
+       "CFrame": [
+        20.479925473151965,
+        1.9,
+        -660.46911418465,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.9098,
+        0.9412,
+        0.9647
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "CushionBead2_4": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1.5,
+        1.5,
+        1.5
+       ],
+       "CFrame": [
+        18.600008116943748,
+        1.9,
+        -664.9898070213345,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.9098,
+        0.9412,
+        0.9647
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "CushionBead2_5": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1.5,
+        1.5,
+        1.5
+       ],
+       "CFrame": [
+        20.465516165169454,
+        1.9,
+        -669.5164650282783,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.9098,
+        0.9412,
+        0.9647
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "CushionBead2_6": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1.5,
+        1.5,
+        1.5
+       ],
+       "CFrame": [
+        24.984710540081398,
+        1.9,
+        -671.3999817368814,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.9098,
+        0.9412,
+        0.9647
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "CushionBead2_7": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1.5,
+        1.5,
+        1.5
+       ],
+       "CFrame": [
+        29.512852665653906,
+        1.9,
+        -669.5380789788302,
         1,
         0,
         0,
@@ -58843,9 +62415,9 @@
         1
        ],
        "Color": [
-        0.5882,
-        0.4863,
-        0.3922
+        0.7686,
+        0.6431,
+        0.5176
        ],
        "Material": "Wood",
        "TopSurface": "Smooth",
@@ -58855,6 +62427,12 @@
        "Luck": {
         "Float64": 2.6
        }
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
       }
      },
      "CushionRim3": {
@@ -58863,12 +62441,12 @@
        "Anchored": true,
        "Size": [
         14.5,
-        1.6,
+        1.2,
         14.5
        ],
        "CFrame": [
         0,
-        1.5,
+        1.3,
         -715,
         1,
         0,
@@ -58881,11 +62459,11 @@
         1
        ],
        "Color": [
-        0.7686,
-        0.6431,
-        0.5176
+        0.9098,
+        0.9412,
+        0.9647
        ],
-       "Material": "Wood",
+       "Material": "SmoothPlastic",
        "TopSurface": "Smooth",
        "BottomSurface": "Smooth",
        "CanCollide": false
@@ -58903,13 +62481,333 @@
        "Anchored": true,
        "Size": [
         10.5,
-        1.8,
+        1.6,
         10.5
        ],
        "CFrame": [
         0,
-        1.9,
+        1.8,
         -715,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.9804,
+        0.9529,
+        0.902
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "CushionBead3_0": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1.5,
+        1.5,
+        1.5
+       ],
+       "CFrame": [
+        6.4,
+        1.9,
+        -715.0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.9098,
+        0.9412,
+        0.9647
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "CushionBead3_1": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1.5,
+        1.5,
+        1.5
+       ],
+       "CFrame": [
+        4.527284922670079,
+        1.9,
+        -710.4763188409256,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.9098,
+        0.9412,
+        0.9647
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "CushionBead3_2": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1.5,
+        1.5,
+        1.5
+       ],
+       "CFrame": [
+        0.005096490948692886,
+        1.9,
+        -708.6000020292363,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.9098,
+        0.9412,
+        0.9647
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "CushionBead3_3": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1.5,
+        1.5,
+        1.5
+       ],
+       "CFrame": [
+        -4.520074526848034,
+        1.9,
+        -710.46911418465,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.9098,
+        0.9412,
+        0.9647
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "CushionBead3_4": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1.5,
+        1.5,
+        1.5
+       ],
+       "CFrame": [
+        -6.399991883056253,
+        1.9,
+        -714.9898070213345,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.9098,
+        0.9412,
+        0.9647
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "CushionBead3_5": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1.5,
+        1.5,
+        1.5
+       ],
+       "CFrame": [
+        -4.534483834830546,
+        1.9,
+        -719.5164650282783,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.9098,
+        0.9412,
+        0.9647
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "CushionBead3_6": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1.5,
+        1.5,
+        1.5
+       ],
+       "CFrame": [
+        -0.015289459918601847,
+        1.9,
+        -721.3999817368814,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.9098,
+        0.9412,
+        0.9647
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "CushionBead3_7": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1.5,
+        1.5,
+        1.5
+       ],
+       "CFrame": [
+        4.512852665653906,
+        1.9,
+        -719.5380789788302,
         1,
         0,
         0,
@@ -71589,9 +75487,9 @@
         1
        ],
        "Color": [
-        0.5882,
-        0.4863,
-        0.3922
+        0.7686,
+        0.6431,
+        0.5176
        ],
        "Material": "Wood",
        "TopSurface": "Smooth",
@@ -71601,6 +75499,12 @@
        "Luck": {
         "Float64": 1
        }
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
       }
      },
      "CushionRim1": {
@@ -71609,12 +75513,12 @@
        "Anchored": true,
        "Size": [
         14.5,
-        1.6,
+        1.2,
         14.5
        ],
        "CFrame": [
         -25,
-        1.5,
+        1.3,
         -870,
         1,
         0,
@@ -71627,11 +75531,11 @@
         1
        ],
        "Color": [
-        0.7686,
-        0.6431,
-        0.5176
+        0.5882,
+        0.5255,
+        0.7294
        ],
-       "Material": "Wood",
+       "Material": "SmoothPlastic",
        "TopSurface": "Smooth",
        "BottomSurface": "Smooth",
        "CanCollide": false
@@ -71649,13 +75553,333 @@
        "Anchored": true,
        "Size": [
         10.5,
-        1.8,
+        1.6,
         10.5
        ],
        "CFrame": [
         -25,
-        1.9,
+        1.8,
         -870,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.9804,
+        0.9529,
+        0.902
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "CushionBead1_0": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1.5,
+        1.5,
+        1.5
+       ],
+       "CFrame": [
+        -18.6,
+        1.9,
+        -870.0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.5882,
+        0.5255,
+        0.7294
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "CushionBead1_1": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1.5,
+        1.5,
+        1.5
+       ],
+       "CFrame": [
+        -20.472715077329923,
+        1.9,
+        -865.4763188409256,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.5882,
+        0.5255,
+        0.7294
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "CushionBead1_2": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1.5,
+        1.5,
+        1.5
+       ],
+       "CFrame": [
+        -24.99490350905131,
+        1.9,
+        -863.6000020292363,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.5882,
+        0.5255,
+        0.7294
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "CushionBead1_3": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1.5,
+        1.5,
+        1.5
+       ],
+       "CFrame": [
+        -29.520074526848035,
+        1.9,
+        -865.46911418465,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.5882,
+        0.5255,
+        0.7294
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "CushionBead1_4": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1.5,
+        1.5,
+        1.5
+       ],
+       "CFrame": [
+        -31.399991883056252,
+        1.9,
+        -869.9898070213345,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.5882,
+        0.5255,
+        0.7294
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "CushionBead1_5": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1.5,
+        1.5,
+        1.5
+       ],
+       "CFrame": [
+        -29.534483834830546,
+        1.9,
+        -874.5164650282783,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.5882,
+        0.5255,
+        0.7294
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "CushionBead1_6": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1.5,
+        1.5,
+        1.5
+       ],
+       "CFrame": [
+        -25.015289459918602,
+        1.9,
+        -876.3999817368814,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.5882,
+        0.5255,
+        0.7294
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "CushionBead1_7": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1.5,
+        1.5,
+        1.5
+       ],
+       "CFrame": [
+        -20.487147334346094,
+        1.9,
+        -874.5380789788302,
         1,
         0,
         0,
@@ -71707,9 +75931,9 @@
         1
        ],
        "Color": [
-        0.5882,
-        0.4863,
-        0.3922
+        0.7686,
+        0.6431,
+        0.5176
        ],
        "Material": "Wood",
        "TopSurface": "Smooth",
@@ -71719,6 +75943,12 @@
        "Luck": {
         "Float64": 1.6
        }
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
       }
      },
      "CushionRim2": {
@@ -71727,12 +75957,12 @@
        "Anchored": true,
        "Size": [
         14.5,
-        1.6,
+        1.2,
         14.5
        ],
        "CFrame": [
         25,
-        1.5,
+        1.3,
         -920,
         1,
         0,
@@ -71745,11 +75975,11 @@
         1
        ],
        "Color": [
-        0.7686,
-        0.6431,
-        0.5176
+        0.5882,
+        0.5255,
+        0.7294
        ],
-       "Material": "Wood",
+       "Material": "SmoothPlastic",
        "TopSurface": "Smooth",
        "BottomSurface": "Smooth",
        "CanCollide": false
@@ -71767,13 +75997,333 @@
        "Anchored": true,
        "Size": [
         10.5,
-        1.8,
+        1.6,
         10.5
        ],
        "CFrame": [
         25,
-        1.9,
+        1.8,
         -920,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.9804,
+        0.9529,
+        0.902
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "CushionBead2_0": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1.5,
+        1.5,
+        1.5
+       ],
+       "CFrame": [
+        31.4,
+        1.9,
+        -920.0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.5882,
+        0.5255,
+        0.7294
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "CushionBead2_1": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1.5,
+        1.5,
+        1.5
+       ],
+       "CFrame": [
+        29.527284922670077,
+        1.9,
+        -915.4763188409256,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.5882,
+        0.5255,
+        0.7294
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "CushionBead2_2": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1.5,
+        1.5,
+        1.5
+       ],
+       "CFrame": [
+        25.00509649094869,
+        1.9,
+        -913.6000020292363,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.5882,
+        0.5255,
+        0.7294
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "CushionBead2_3": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1.5,
+        1.5,
+        1.5
+       ],
+       "CFrame": [
+        20.479925473151965,
+        1.9,
+        -915.46911418465,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.5882,
+        0.5255,
+        0.7294
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "CushionBead2_4": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1.5,
+        1.5,
+        1.5
+       ],
+       "CFrame": [
+        18.600008116943748,
+        1.9,
+        -919.9898070213345,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.5882,
+        0.5255,
+        0.7294
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "CushionBead2_5": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1.5,
+        1.5,
+        1.5
+       ],
+       "CFrame": [
+        20.465516165169454,
+        1.9,
+        -924.5164650282783,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.5882,
+        0.5255,
+        0.7294
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "CushionBead2_6": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1.5,
+        1.5,
+        1.5
+       ],
+       "CFrame": [
+        24.984710540081398,
+        1.9,
+        -926.3999817368814,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.5882,
+        0.5255,
+        0.7294
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "CushionBead2_7": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1.5,
+        1.5,
+        1.5
+       ],
+       "CFrame": [
+        29.512852665653906,
+        1.9,
+        -924.5380789788302,
         1,
         0,
         0,
@@ -71825,9 +76375,9 @@
         1
        ],
        "Color": [
-        0.5882,
-        0.4863,
-        0.3922
+        0.7686,
+        0.6431,
+        0.5176
        ],
        "Material": "Wood",
        "TopSurface": "Smooth",
@@ -71837,6 +76387,12 @@
        "Luck": {
         "Float64": 2.6
        }
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
       }
      },
      "CushionRim3": {
@@ -71845,12 +76401,12 @@
        "Anchored": true,
        "Size": [
         14.5,
-        1.6,
+        1.2,
         14.5
        ],
        "CFrame": [
         0,
-        1.5,
+        1.3,
         -970,
         1,
         0,
@@ -71863,11 +76419,11 @@
         1
        ],
        "Color": [
-        0.7686,
-        0.6431,
-        0.5176
+        0.5882,
+        0.5255,
+        0.7294
        ],
-       "Material": "Wood",
+       "Material": "SmoothPlastic",
        "TopSurface": "Smooth",
        "BottomSurface": "Smooth",
        "CanCollide": false
@@ -71885,13 +76441,333 @@
        "Anchored": true,
        "Size": [
         10.5,
-        1.8,
+        1.6,
         10.5
        ],
        "CFrame": [
         0,
-        1.9,
+        1.8,
         -970,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.9804,
+        0.9529,
+        0.902
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "CushionBead3_0": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1.5,
+        1.5,
+        1.5
+       ],
+       "CFrame": [
+        6.4,
+        1.9,
+        -970.0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.5882,
+        0.5255,
+        0.7294
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "CushionBead3_1": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1.5,
+        1.5,
+        1.5
+       ],
+       "CFrame": [
+        4.527284922670079,
+        1.9,
+        -965.4763188409256,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.5882,
+        0.5255,
+        0.7294
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "CushionBead3_2": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1.5,
+        1.5,
+        1.5
+       ],
+       "CFrame": [
+        0.005096490948692886,
+        1.9,
+        -963.6000020292363,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.5882,
+        0.5255,
+        0.7294
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "CushionBead3_3": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1.5,
+        1.5,
+        1.5
+       ],
+       "CFrame": [
+        -4.520074526848034,
+        1.9,
+        -965.46911418465,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.5882,
+        0.5255,
+        0.7294
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "CushionBead3_4": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1.5,
+        1.5,
+        1.5
+       ],
+       "CFrame": [
+        -6.399991883056253,
+        1.9,
+        -969.9898070213345,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.5882,
+        0.5255,
+        0.7294
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "CushionBead3_5": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1.5,
+        1.5,
+        1.5
+       ],
+       "CFrame": [
+        -4.534483834830546,
+        1.9,
+        -974.5164650282783,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.5882,
+        0.5255,
+        0.7294
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "CushionBead3_6": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1.5,
+        1.5,
+        1.5
+       ],
+       "CFrame": [
+        -0.015289459918601847,
+        1.9,
+        -976.3999817368814,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.5882,
+        0.5255,
+        0.7294
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "CushionBead3_7": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1.5,
+        1.5,
+        1.5
+       ],
+       "CFrame": [
+        4.512852665653906,
+        1.9,
+        -974.5380789788302,
         1,
         0,
         0,

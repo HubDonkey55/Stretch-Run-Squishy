@@ -44,7 +44,7 @@ local DECO: { [string]: (Body) -> () } = {
 	spiky = function(b) for i = -1, 1 do bit(b, i * 0.16, 1.14, 0, 0.13, 0.42, 0.13, GREEN, CFrame.Angles(0, 0, -i * 0.5)) end end,
 	crown = function(b) for i = -1, 1 do bit(b, i * 0.2, 1.06, 0, 0.14, 0.32, 0.14, b.t) end end,
 	seeds = function(b) for i, p in { { -0.3, 0.3 }, { 0.32, 0.28 }, { -0.36, 0.72 }, { 0.36, 0.74 }, { 0, 0.88 }, { -0.12, 0.16 } } do bit(b, p[1], p[2], -0.5 * math.sqrt(math.max(0.05, 1 - (p[1] * 2) ^ 2 - (p[2] * 2 - 1) ^ 2)), 0.06, 0.08, 0.06, b.t) end end,
-	sparkle = function(b) for _, p in { { -0.62, 0.95 }, { 0.66, 0.8 }, { 0.5, 1.2 } } do bit(b, p[1], p[2], 0, 0.1, 0.12, 0.1, b.t) -- Neon은 눈이 아파 파스텔 유지 end end,
+	sparkle = function(b) for _, p in { { -0.62, 0.95 }, { 0.66, 0.8 }, { 0.5, 1.2 } } do bit(b, p[1], p[2], 0, 0.1, 0.12, 0.1, b.t) end end, -- Neon은 눈이 아파 파스텔 유지
 	stripes = function(b) for _, x in { -0.3, -0.1, 0.1, 0.3 } do local s = math.sqrt(math.max(0.1, 1 - (x * 2) ^ 2)); bit(b, x, 0.52, 0.02, 0.09, 1.0 * s, 1.02 * s, b.t) end end,
 	blush = function(b) bit(b, 0.24, 0.62, -0.16, 0.5, 0.6, 0.66, b.t) end,
 	cap = function(b) bit(b, 0, 0.88, 0, 0.74, 0.34, 0.74, b.t); for i = -2, 2 do bit(b, i * 0.18, 0.72 - (math.abs(i) % 2) * 0.08, -0.4, 0.14, 0.32, 0.1, b.t) end; bit(b, 0, 0.1, 0, 0.8, 0.14, 0.8, b.t:Lerp(WHITE, 0.35)) end, -- 캐러멜 흘러내림 + 접시
@@ -192,6 +192,26 @@ function Looks.topper(kind: any): Model
 	if ART[kind.id] then ART[kind.id](b) end
 	return m
 end
+-- 말랑이가 숨어 있는 박스. 색으로 등급만 알 수 있습니다.
+function Looks.box(color: Color3): Model
+	local m = Instance.new("Model")
+	m.Name = "Box"
+	local dark, light = color:Lerp(Color3.new(0, 0, 0), 0.25), color:Lerp(Color3.new(1, 1, 1), 0.55)
+	local function block(name: string, size: Vector3, tint: Color3, at: CFrame): Part
+		local p = Instance.new("Part")
+		p.Name, p.Size, p.Color, p.CFrame, p.Material = name, size, tint, at, Enum.Material.SmoothPlastic
+		p.Anchored, p.CanCollide, p.CanQuery, p.CanTouch = true, false, false, false
+		p.Parent = m
+		return p
+	end
+	local body = block("Body", Vector3.new(5, 4, 5), color, CFrame.new(0, 2, 0))
+	block("Lid", Vector3.new(5.6, 1.1, 5.6), dark, CFrame.new(0, 4.4, 0))
+	block("RibbonX", Vector3.new(5.7, 5.05, 0.9), light, CFrame.new(0, 2.5, 0))
+	block("RibbonZ", Vector3.new(0.9, 5.05, 5.7), light, CFrame.new(0, 2.5, 0))
+	for _, side in { -1, 1 } do Looks.ball(m, "Bow", Vector3.new(1.9, 1.3, 1), light, CFrame.new(side * 0.95, 5.6, 0)) end
+	m.PrimaryPart = body
+	return m
+end
 -- 둥지 받침: 말랑이를 가리지 않는 둥근 쿠션 링. 등급은 링 색·반짝이·이름표로만 표시합니다.
 function Looks.pedestal(color: Color3, rarity: number): Model
 	local m = Instance.new("Model")
@@ -201,7 +221,7 @@ function Looks.pedestal(color: Color3, rarity: number): Model
 	Looks.ball(m, "RarityRing", Vector3.new(9.4, 0.85, 9.4), color, CFrame.new(0, -3.05, 0))
 	for i = 0, 11 do -- 링 둘레 구슬: 등급이 높을수록 촘촘하게 빛납니다
 		local a = i / 12 * math.pi * 2
-		local bead = Looks.ball(m, "RingBead", Vector3.one * (0.55 + rarity * 0.09), color, CFrame.new(math.cos(a) * 4.35, -2.45, math.sin(a) * 4.35))
+		Looks.ball(m, "RingBead", Vector3.one * (0.55 + rarity * 0.09), color, CFrame.new(math.cos(a) * 4.35, -2.45, math.sin(a) * 4.35))
 		-- 구슬은 Neon 없이 등급 색만으로 표시 (V7.1 색감)
 	end
 	if rarity >= 2 then -- 반짝이 별: 본체를 가리지 않게 옆으로만
