@@ -19,8 +19,13 @@ function Looks.ball(parent: Instance, name: string, size: Vector3, color: Color3
 end
 local function face(model: Model, r: number, y: number, z: number, flat: boolean?)
 	for _, side in { -1, 1 } do
-		Looks.ball(model, "Eye", Vector3.one * r * 0.24, Looks.INK, CFrame.new(side * r * 0.32, y, -z))
-		Looks.ball(model, "Cheek", Vector3.new(r * 0.3, r * 0.18, r * 0.1), Looks.CHEEK, CFrame.new(side * r * 0.58, y - r * 0.24, -z * (if flat then 1 else 0.9)))
+		Looks.ball(model, "Eye", Vector3.new(r * 0.2, r * 0.27, r * 0.16), Looks.INK, CFrame.new(side * r * 0.3, y, -z))
+		Looks.ball(model, "EyeShine", Vector3.one * r * 0.07, Color3.new(1, 1, 1), CFrame.new(side * r * 0.3 - r * 0.04, y + r * 0.07, -z - r * 0.07))
+		Looks.ball(model, "Cheek", Vector3.new(r * 0.32, r * 0.19, r * 0.1), Looks.CHEEK, CFrame.new(side * r * 0.56, y - r * 0.26, -z * (if flat then 1 else 0.9)))
+	end
+	-- 작은 ω 입: 점 두 개를 살짝 겹쳐 귀엽게
+	for _, side in { -1, 1 } do
+		Looks.ball(model, "Mouth", Vector3.new(r * 0.13, r * 0.09, r * 0.07), Looks.INK, CFrame.new(side * r * 0.07, y - r * 0.22, -z - r * 0.02))
 	end
 end
 local WHITE, GREEN, BROWN = Color3.fromRGB(255, 255, 255), Color3.fromRGB(109, 152, 98), Color3.fromRGB(104, 82, 66)
@@ -40,16 +45,16 @@ local DECO: { [string]: (Body) -> () } = {
 	crown = function(b) for i = -1, 1 do bit(b, i * 0.2, 1.06, 0, 0.14, 0.32, 0.14, b.t) end end,
 	seeds = function(b) for i, p in { { -0.3, 0.3 }, { 0.32, 0.28 }, { -0.36, 0.72 }, { 0.36, 0.74 }, { 0, 0.88 }, { -0.12, 0.16 } } do bit(b, p[1], p[2], -0.5 * math.sqrt(math.max(0.05, 1 - (p[1] * 2) ^ 2 - (p[2] * 2 - 1) ^ 2)), 0.06, 0.08, 0.06, b.t) end end,
 	sparkle = function(b) for _, p in { { -0.62, 0.95 }, { 0.66, 0.8 }, { 0.5, 1.2 } } do bit(b, p[1], p[2], 0, 0.1, 0.12, 0.1, b.t).Material = Enum.Material.Neon end end,
-	stripes = function(b) for _, x in { -0.28, 0, 0.28 } do local s = math.sqrt(1 - (x * 2) ^ 2); bit(b, x, 0.52, 0.03, 0.07, 1.02 * s, 1.04 * s, b.t) end end,
+	stripes = function(b) for _, x in { -0.3, -0.1, 0.1, 0.3 } do local s = math.sqrt(math.max(0.1, 1 - (x * 2) ^ 2)); bit(b, x, 0.52, 0.02, 0.09, 1.0 * s, 1.02 * s, b.t) end end,
 	blush = function(b) bit(b, 0.24, 0.62, -0.16, 0.5, 0.6, 0.66, b.t) end,
-	cap = function(b) bit(b, 0, 0.86, 0, 0.72, 0.36, 0.72, b.t) end,
-	cream = function(b) bit(b, 0, 0.98, 0, 0.7, 0.32, 0.7, WHITE) end,
-	berry = function(b) bit(b, 0, 1.2, 0, 0.26, 0.34, 0.26, Color3.fromRGB(204, 122, 129)) end,
-	yolk = function(b) bit(b, 0, 0.92, 0, 0.5, 0.28, 0.5, b.t) end,
-	crust = function(b) bit(b, 0, 0.98, 0, 1.08, 0.26, 1.06, b.t) end,
-	fold = function(b) for i = -2, 2 do bit(b, i * 0.15, 0.98 - math.abs(i) * 0.05, 0, 0.12, 0.26, 0.4, b.t) end end,
-	swirl = function(b) bit(b, 0, 0.98, 0, 0.3, 0.2, 0.3, b.t) end,
-	cluster = function(b) for i = 0, 6 do local a = i / 7 * math.pi * 2; bit(b, math.cos(a) * 0.4, 0.72 + math.sin(i * 2) * 0.08, math.sin(a) * 0.36 + 0.1, 0.36, 0.42, 0.36, b.t) end end,
+	cap = function(b) bit(b, 0, 0.88, 0, 0.74, 0.34, 0.74, b.t); for i = -2, 2 do bit(b, i * 0.18, 0.72 - (math.abs(i) % 2) * 0.08, -0.4, 0.14, 0.32, 0.1, b.t) end; bit(b, 0, 0.1, 0, 0.8, 0.14, 0.8, b.t:Lerp(WHITE, 0.35)) end, -- 캐러멜 흘러내림 + 접시
+	cream = function(b) for i = 0, 6 do local a = i / 7 * math.pi * 2; bit(b, math.cos(a) * 0.26, 0.98, math.sin(a) * 0.24, 0.3, 0.28, 0.3, WHITE) end; bit(b, 0, 1.08, 0, 0.36, 0.3, 0.36, WHITE) end, -- 생크림 짜낸 모양
+	berry = function(b) bit(b, 0, 1.22, 0, 0.27, 0.36, 0.27, Color3.fromRGB(204, 122, 129)); bit(b, 0, 1.42, 0, 0.2, 0.1, 0.2, GREEN); bit(b, -0.06, 1.26, -0.11, 0.07, 0.1, 0.05, WHITE) end, -- 딸기 + 꼭지 + 반짝이
+	yolk = function(b) bit(b, 0, 0.9, -0.08, 0.52, 0.34, 0.52, b.t); bit(b, -0.1, 1.02, -0.3, 0.14, 0.1, 0.08, WHITE) end, -- 반숙 노른자 + 윤기
+	crust = function(b) bit(b, 0, 0.94, 0, 1.06, 0.34, 1.04, b.t); for _, x in { -0.3, 0, 0.3 } do bit(b, x, 1.06, -0.3, 0.16, 0.1, 0.3, b.t:Lerp(WHITE, 0.25), CFrame.Angles(0, 0, 0.5)) end end, -- 식빵 윗면 크러스트 + 칼집 3개
+	fold = function(b) for i = -3, 3 do bit(b, i * 0.11, 0.92 - math.abs(i) * 0.045, -0.05, 0.09, 0.3, 0.42, b.t, CFrame.Angles(0.25, 0, -i * 0.16)) end; bit(b, 0, 1.02, 0.08, 0.5, 0.16, 0.3, b.t) end, -- 만두 주름 7개 + 오므린 윗선
+	swirl = function(b) bit(b, 0, 0.96, 0, 0.34, 0.22, 0.34, b.t); bit(b, 0.05, 1.08, 0, 0.2, 0.18, 0.2, b.t); bit(b, 0.1, 1.18, 0, 0.1, 0.14, 0.1, b.t) end, -- 찐빵 꼭지 소용돌이
+	cluster = function(b) for i, p in { { -0.3, 0.85 }, { 0.3, 0.85 }, { 0, 0.95 }, { -0.36, 0.55 }, { 0.36, 0.55 }, { -0.18, 0.3 }, { 0.18, 0.3 }, { 0, 0.62 } } do bit(b, p[1], p[2], -0.28, 0.34, 0.38, 0.3, b.t) end end, -- 포도송이 알맹이
 	longears = function(b) pair(b, 0.2, 1.3, 0.05, 0.18, 0.8, 0.14, b.c, -0.15); pair(b, 0.2, 1.3, -0.01, 0.09, 0.56, 0.08, b.t, -0.15) end,
 	pointears = function(b) pair(b, 0.3, 1, 0, 0.24, 0.44, 0.16, b.c, -0.45); pair(b, 0.3, 1, -0.05, 0.12, 0.26, 0.1, b.t, -0.45) end,
 	roundears = function(b) pair(b, 0.34, 0.95, 0, 0.28, 0.34, 0.16, b.t) end,
@@ -65,14 +70,85 @@ local DECO: { [string]: (Body) -> () } = {
 	frogeyes = function(b) pair(b, 0.26, 1, -0.12, 0.28, 0.34, 0.26, b.c); pair(b, 0.26, 1.03, -0.24, 0.12, 0.18, 0.08, Looks.INK) end,
 	horn = function(b) for i = 0, 3 do bit(b, 0, 1.04 + i * 0.13, -0.16, 0.16 - i * 0.03, 0.2, 0.16 - i * 0.03, Color3.fromRGB(227, 208, 158)) end end,
 	mane = function(b) for i, color in { Color3.fromRGB(234, 181, 198), Color3.fromRGB(227, 208, 158), Color3.fromRGB(177, 212, 223), b.t } do bit(b, 0.1, 1.05 - i * 0.16, 0.18 + i * 0.09, 0.3, 0.34, 0.3, color) end end,
-	dots = function(b) for _, p in { { -0.34, 0.72 }, { 0.3, 0.82 }, { 0, 0.38 } } do bit(b, p[1], p[2], -0.46, 0.14, 0.14, 0.08, b.t) end end,
-	icing = function(b) bit(b, 0, 0.94, 0, 0.94, 0.3, 0.94, b.t); for i = -2, 2 do bit(b, i * 0.22, 0.78 - (i % 2) * 0.05, -0.42, 0.16, 0.3, 0.12, b.t) end end,
+	dots = function(b) for _, p in { { -0.34, 0.74 }, { 0.3, 0.84 }, { -0.05, 0.4 }, { 0.38, 0.5 } } do bit(b, p[1], p[2], -0.45, 0.15, 0.15, 0.08, b.t) end; bit(b, 0, 0.98, 0, 0.4, 0.16, 0.4, WHITE) end, -- 모찌 가루 + 분홍 점
+	icing = function(b) for i = 0, 11 do local a = i / 12 * math.pi * 2; bit(b, math.cos(a) * 0.34, 0.5 + math.sin(a) * 0.34 + 0.14, -0.1, 0.38, 0.34, 0.42, b.t) end; for i = -2, 2 do bit(b, i * 0.2, 0.8 - (math.abs(i) % 2) * 0.09, -0.44, 0.15, 0.34, 0.1, b.t) end end, -- 도넛 링을 따라 아이싱 + 앞면 흘러내림
 	sprinkles = function(b) local cols = { Color3.fromRGB(222, 143, 157), Color3.fromRGB(143, 196, 222), Color3.fromRGB(220, 203, 135), Color3.fromRGB(152, 208, 158) }; for i, p in { { -0.34, 0.9 }, { -0.1, 1.02 }, { 0.2, 0.92 }, { 0.38, 1.04 }, { 0.02, 0.78 }, { -0.24, 0.7 } } do bit(b, p[1], p[2], -0.34, 0.16, 0.05, 0.05, cols[(i - 1) % 4 + 1], CFrame.Angles(0, 0, i * 0.7)) end end,
-	pawpads = function(b) bit(b, 0, 0.36, -0.48, 0.42, 0.32, 0.1, b.t); for i = -1, 1 do bit(b, i * 0.3, 0.72, -0.46, 0.18, 0.22, 0.1, b.t) end end,
-	scoop = function(b) bit(b, 0, 1.02, 0, 0.78, 0.62, 0.78, b.c); bit(b, 0, 0.62, -0.2, 0.5, 0.5, 0.5, b.t) end,
+	pawpads = function(b) bit(b, 0, 0.34, -0.47, 0.44, 0.34, 0.1, b.t); for i, p in { { -0.36, 0.68 }, { -0.13, 0.8 }, { 0.13, 0.8 }, { 0.36, 0.68 } } do bit(b, p[1], p[2], -0.45, 0.17, 0.23, 0.1, b.t) end end, -- 큰 패드 + 발가락 4개
+	scoop = function(b) bit(b, 0, 1.04, 0, 0.8, 0.66, 0.8, b.c); for i = -2, 2 do bit(b, i * 0.16, 0.78 - math.abs(i) * 0.03, -0.36, 0.15, 0.26, 0.1, b.c) end; for i = 0, 3 do bit(b, 0, 0.58 - i * 0.15, 0, 0.52 - i * 0.11, 0.2, 0.52 - i * 0.11, b.t) end; for _, a in { -0.6, 0.6 } do bit(b, 0, 0.38, -0.24, 0.05, 0.55, 0.05, b.t:Lerp(BROWN, 0.4), CFrame.Angles(0, 0, a)) end end, -- 스쿱 + 흘러내림 + 와플 콘
 	cherry = function(b) bit(b, 0.14, 1.14, -0.1, 0.24, 0.28, 0.24, Color3.fromRGB(190, 100, 112)); bit(b, 0.2, 1.3, -0.1, 0.05, 0.24, 0.05, BROWN, CFrame.Angles(0, 0, -0.35)) end,
-	filling = function(b) bit(b, 0, 0.5, 0, 1.04, 0.2, 1.04, b.t) end,
+	filling = function(b) bit(b, 0, 0.5, 0, 1.05, 0.22, 1.05, b.t); for i = 0, 11 do local a = i / 12 * math.pi * 2; bit(b, math.cos(a) * 0.5, 0.42, math.sin(a) * 0.5, 0.13, 0.13, 0.13, b.c:Lerp(WHITE, 0.2)) end end, -- 마카롱 크림 + 삐에(주름 발)
+	segments = function(b) for i = -2, 2 do bit(b, i * 0.19, 0.62 - math.abs(i) * 0.1, 0, 0.2, 0.72 - math.abs(i) * 0.14, 0.86, if i % 2 == 0 then b.c else b.t, CFrame.Angles(0, 0, -i * 0.22)) end end, -- 크로와상 겹겹 마디
+	layers = function(b) bit(b, 0, 0.34, -0.02, 1.02, 0.16, 1.02, b.t); bit(b, 0, 0.66, -0.02, 1.02, 0.16, 1.02, WHITE); bit(b, 0, 0.06, 0, 0.9, 0.14, 0.9, b.t:Lerp(BROWN, 0.3)) end, -- 케이크 층 + 시트
+	crescent = function(b) bit(b, 0.22, 0.62, -0.3, 0.72, 0.9, 0.5, b.t) end, -- 초승달 그늘
+	starpoints = function(b) for i = 0, 4 do local a = i / 5 * math.pi * 2 - math.pi / 2; bit(b, math.cos(a) * 0.42, 0.55 + math.sin(a) * 0.42, 0, 0.3, 0.55, 0.42, b.c, CFrame.Angles(0, 0, a + math.pi / 2)) end end, -- 별 꼭짓점 5개
+	cape = function(b) bit(b, 0, 0.42, 0.42, 0.95, 0.85, 0.22, Color3.fromRGB(196, 110, 118)) end,
+	tailfin = function(b) bit(b, 0, 0.72, 0.52, 0.5, 0.62, 0.18, b.t, CFrame.Angles(-0.4, 0, 0)) end,
+	shell = function(b) bit(b, 0, 0.72, 0.14, 0.92, 0.62, 0.8, b.t); for _, x in { -0.24, 0, 0.24 } do bit(b, x, 0.86, 0.1, 0.1, 0.4, 0.6, b.c) end end,
 	spout = function(b) bit(b, 0, 1.12, 0, 0.08, 0.34, 0.08, b.t); pair(b, 0.12, 1.3, 0, 0.24, 0.12, 0.1, b.t, -0.4) end,
+}
+
+-- 종류 전용 그림: 이름만 보고도 알 수 있는 특징. Catalog 60종 전부 있습니다.
+local ART: { [string]: (Body) -> () } = {
+	mochi = function(b) pair(b, 0.42, 0.3, -0.3, 0.22, 0.18, 0.14, b.c) end,
+	steambun = function(b) for i, x in { -0.25, 0.05, 0.3 } do bit(b, x, 1.35 + (i % 2) * 0.14, 0, 0.16, 0.3, 0.12, WHITE) end end, -- 김
+	dumpling = function(b) pair(b, 0.44, 0.28, -0.28, 0.2, 0.16, 0.14, b.c) end,
+	bread = function(b) bit(b, 0, 0.42, -0.5, 0.78, 0.62, 0.08, b.c:Lerp(WHITE, 0.45)) end, -- 잘린 단면
+	croissant = function(b) pair(b, 0.52, 0.42, 0, 0.22, 0.4, 0.6, b.t, 0.7) end, -- 양끝 뾰족
+	donut = function(b) end,
+	cake = function(b) bit(b, 0, 0.5, -0.52, 0.9, 0.7, 0.06, WHITE) end,
+	egg = function(b) bit(b, 0, 0.16, 0, 0.95, 0.2, 0.95, b.c) end, -- 흰자 퍼진 밑
+	paw = function(b) pair(b, 0.3, 0.14, -0.3, 0.26, 0.2, 0.2, b.c) end,
+	icecream = function(b) bit(b, 0.16, 1.38, -0.1, 0.22, 0.26, 0.22, Color3.fromRGB(190, 100, 112)) end, -- 체리
+	cheesecake = function(b) bit(b, 0, 0.5, -0.52, 0.85, 0.68, 0.06, b.c:Lerp(WHITE, 0.35)) end,
+	pudding = function(b) end,
+	jellybear = function(b) bit(b, 0, 0.34, -0.42, 0.44, 0.5, 0.16, b.t) end, -- 배
+	macaron = function(b) bit(b, 0, 0.82, 0, 0.86, 0.36, 0.86, b.c); bit(b, 0, 0.2, 0, 0.86, 0.36, 0.86, b.c) end, -- 꼬끄 두 장
+	golddumpling = function(b) pair(b, 0.44, 0.28, -0.28, 0.2, 0.16, 0.14, b.c) end,
+	strawberry = function(b) bit(b, 0, 0.18, -0.2, 0.4, 0.3, 0.4, b.c) end,
+	tangerine = function(b) bit(b, 0, 0.98, 0, 0.3, 0.18, 0.3, b.t) end,
+	apple = function(b) bit(b, -0.2, 0.72, -0.42, 0.16, 0.3, 0.08, WHITE) end, -- 윤기
+	banana = function(b) for i = -2, 2 do bit(b, i * 0.2, 0.55 + math.abs(i) * 0.13, 0, 0.24, 0.5, 0.6, b.c, CFrame.Angles(0, 0, -i * 0.3)) end end, -- 휘어진 바나나
+	lemon = function(b) pair(b, 0.52, 0.52, 0, 0.18, 0.3, 0.4, b.c) end, -- 양끝 꼭지
+	peach = function(b) bit(b, 0, 0.55, -0.48, 0.07, 0.8, 0.08, b.t) end, -- 골
+	pear = function(b) bit(b, 0, 0.3, 0, 0.95, 0.6, 0.95, b.c) end,
+	blueberry = function(b) bit(b, 0, 1.0, -0.15, 0.34, 0.2, 0.34, b.t) end,
+	kiwi = function(b) bit(b, 0, 0.55, -0.46, 0.55, 0.62, 0.1, Color3.fromRGB(220, 230, 180)) end, -- 단면 심
+	watermelon = function(b) bit(b, 0, 0.42, -0.44, 0.62, 0.55, 0.1, Color3.fromRGB(226, 150, 155)) end, -- 속살
+	melon = function(b) for i = -1, 1 do bit(b, i * 0.3, 0.55, -0.42, 0.06, 0.85, 0.08, b.t) end end, -- 그물 무늬
+	cherry = function(b) bit(b, 0.34, 0.3, -0.25, 0.55, 0.6, 0.55, b.c); bit(b, 0.2, 0.85, -0.2, 0.07, 0.6, 0.07, BROWN, CFrame.Angles(0, 0, 0.5)) end, -- 쌍둥이 체리
+	mango = function(b) bit(b, -0.18, 0.7, -0.42, 0.18, 0.34, 0.08, WHITE) end,
+	pineapple = function(b) for _, x in { -0.3, 0, 0.3 } do bit(b, x, 0.5, -0.44, 0.07, 0.9, 0.08, b.t, CFrame.Angles(0, 0, 0.45)) end end, -- 사선 격자
+	shinemuscat = function(b) end,
+	plum = function(b) bit(b, -0.18, 0.72, -0.42, 0.15, 0.3, 0.08, WHITE) end,
+	dragonfruit = function(b) bit(b, 0, 0.5, -0.44, 0.6, 0.68, 0.1, WHITE) end, -- 하얀 속살
+	fig = function(b) bit(b, 0, 0.5, -0.44, 0.58, 0.66, 0.1, Color3.fromRGB(226, 170, 175)) end,
+	creamstrawberry = function(b) end,
+	rainbowfruit = function(b) for i, c in { Color3.fromRGB(226, 150, 155), Color3.fromRGB(232, 200, 140), Color3.fromRGB(165, 205, 165), Color3.fromRGB(150, 190, 225) } do bit(b, -0.3 + i * 0.2, 0.95, -0.3, 0.18, 0.3, 0.14, c) end end, -- 무지개 띠
+	rabbit = function(b) pair(b, 0.42, 0.22, -0.32, 0.26, 0.18, 0.16, b.c); bit(b, 0, 0.44, -0.52, 0.14, 0.1, 0.07, Color3.fromRGB(228, 150, 165)) end,
+	cat = function(b) bit(b, 0, 0.44, -0.52, 0.13, 0.09, 0.07, Color3.fromRGB(228, 150, 165)) end,
+	dog = function(b) bit(b, 0.28, 0.78, -0.4, 0.34, 0.36, 0.12, b.t) end, -- 눈가 반점
+	chick = function(b) pair(b, 0.3, 0.16, -0.35, 0.24, 0.12, 0.24, b.t) end, -- 발
+	hamster = function(b) pair(b, 0.48, 0.42, -0.3, 0.3, 0.34, 0.18, b.c) end, -- 볼주머니
+	pig = function(b) bit(b, 0.5, 0.55, 0.4, 0.16, 0.3, 0.16, b.t, CFrame.Angles(0, 0, 0.8)) end, -- 말린 꼬리
+	duck = function(b) pair(b, 0.5, 0.5, 0.1, 0.18, 0.42, 0.55, b.c, 0.3) end, -- 날개
+	bear = function(b) pair(b, 0.42, 0.2, -0.32, 0.28, 0.2, 0.18, b.t) end,
+	penguin = function(b) pair(b, 0.52, 0.48, 0, 0.18, 0.55, 0.4, b.c, 0.25) end, -- 지느러미
+	frog = function(b) bit(b, 0, 0.34, -0.44, 0.5, 0.42, 0.12, b.t) end,
+	sheep = function(b) bit(b, 0, 0.52, -0.46, 0.5, 0.55, 0.14, Color3.fromRGB(120, 105, 100)) end, -- 얼굴
+	seal = function(b) pair(b, 0.52, 0.3, -0.1, 0.2, 0.3, 0.6, b.t, 0.5) end, -- 앞발
+	panda = function(b) pair(b, 0.44, 0.24, -0.34, 0.26, 0.2, 0.16, b.t) end,
+	fox = function(b) bit(b, 0, 0.4, -0.46, 0.42, 0.4, 0.14, WHITE); bit(b, 0.48, 0.5, 0.45, 0.42, 0.7, 0.42, b.c, CFrame.Angles(0, 0, -0.5)) end, -- 흰 주둥이+꼬리
+	otter = function(b) bit(b, 0.3, 0.36, -0.48, 0.3, 0.3, 0.14, Color3.fromRGB(205, 175, 150)) end, -- 조개
+	koala = function(b) pair(b, 0.44, 0.22, -0.34, 0.28, 0.2, 0.18, b.t) end,
+	redpanda = function(b) bit(b, 0.5, 0.55, 0.45, 0.4, 0.75, 0.4, b.t, CFrame.Angles(0, 0, -0.45)) end, -- 줄무늬 꼬리
+	whitetiger = function(b) bit(b, 0, 0.86, -0.42, 0.3, 0.12, 0.08, b.t) end, -- 이마 무늬
+	whale = function(b) pair(b, 0.52, 0.36, -0.05, 0.2, 0.28, 0.6, b.c, 0.5) end, -- 지느러미
+	unicorn = function(b) pair(b, 0.42, 0.2, -0.34, 0.26, 0.18, 0.16, b.t) end,
+	star = function(b) end,
+	moon = function(b) bit(b, 0.3, 0.85, -0.35, 0.16, 0.2, 0.1, b.t) end, -- 볼터치 달
+	comet = function(b) for i = 0, 3 do bit(b, 0.35 + i * 0.16, 0.75 + i * 0.13, 0.3, 0.3 - i * 0.05, 0.3 - i * 0.05, 0.3, b.t) end end, -- 꼬리
+	galaxy = function(b) for i = 0, 5 do local a = i / 6 * math.pi * 2; bit(b, math.cos(a) * 0.34, 0.55 + math.sin(a) * 0.3, -0.42, 0.12, 0.12, 0.08, WHITE) end end, -- 별 소용돌이
+	king = function(b) bit(b, 0, 0.3, -0.48, 0.34, 0.42, 0.1, b.t) end, -- 왕실 문장
 }
 local SHAPE = { bun = { 2.3, 1.7, 2 }, ball = { 2.1, 2.05, 2.1 }, cube = { 1.95, 1.75, 1.75 }, stick = { 2.6, 1.35, 1.5 }, egg = { 1.9, 2.25, 1.9 }, ring = { 2.4, 1.6, 2 }, loaf = { 2.2, 1.9, 1.8 }, paw = { 2.3, 1.8, 1.7 } }
 function Looks.display(kind: any): Model
@@ -87,7 +163,7 @@ function Looks.display(kind: any): Model
 		local mesh = body:FindFirstChildOfClass("SpecialMesh")
 		if mesh then mesh:Destroy() end
 	elseif kind.shape == "ring" then
-		body = Looks.ball(m, "Body", Vector3.new(b.w * 0.5, b.h * 0.5, b.d * 0.4), b.c, CFrame.new(0, b.h * 0.25, 0))
+		body = Looks.ball(m, "Body", Vector3.new(b.w * 0.34, b.h * 0.34, b.d * 0.4), b.c, CFrame.new(0, b.h * 0.5, 0)) -- 가운데 구멍이 보이게 작게
 		for i = 0, 11 do
 			local a = i / 12 * math.pi * 2
 			bit(b, math.cos(a) * 0.34, 0.5 + math.sin(a) * 0.34, 0, 0.36, 0.36, 0.5, b.c)
@@ -99,9 +175,23 @@ function Looks.display(kind: any): Model
 	for _, name in string.split(kind.deco, " ") do
 		if DECO[name] then DECO[name](b) end
 	end
+	if ART[kind.id] then ART[kind.id](b) end
 	if kind.glow then body.Material = Enum.Material.Neon end
 	if not string.find(kind.deco, "frogeyes") then face(m, r * 0.95, b.h * 0.58, b.d * 0.49, kind.shape == "cube" or kind.shape == "stick" or kind.shape == "loaf") end
 	m.PrimaryPart = body
+	return m
+end
+-- 인게임용 장식만 모은 모형: 도감과 같은 그림이 늘어나는 몸 위에 붙습니다.
+-- 장식은 몸 비율 좌표라 크기를 바꿔도 깨지지 않고, 돌출은 몸 반지름 안쪽으로 제한했습니다.
+function Looks.topper(kind: any): Model
+	local m = Instance.new("Model")
+	m.Name = "Topper"
+	local size = (SHAPE :: any)[kind.shape] or SHAPE.bun
+	local b: Body = { m = m, w = size[1], h = size[2], d = size[3], c = kind.color, t = kind.tip }
+	for _, name in string.split(kind.deco, " ") do
+		if DECO[name] then DECO[name](b) end
+	end
+	if ART[kind.id] then ART[kind.id](b) end
 	return m
 end
 -- 말랑이가 숨어 있는 박스. 색으로 등급만 알 수 있습니다.
