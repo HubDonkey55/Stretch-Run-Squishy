@@ -130,17 +130,143 @@ function Looks.actor(role: string, color: Color3, size: number, style: any?): Mo
 	m.Name = role
 	local s = size
 	local accent: Color3 = if style and style.accent then style.accent else if style and style.tip then style.tip else Color3.new(1, 1, 1)
-	local body = Looks.ball(m, "Body", Vector3.new(3, 3.2, 2.8) * s, color, CFrame.new(0, 1.6 * s, 0))
+	-- 몬스터 실루엣: body 종류마다 몸 비율이 다릅니다 (Catalog.monstersByZone)
+	local shape = if role == "monster" and style then style.body else nil
+	local bw, bh, bd = 3, 3.2, 2.8
+	if shape == "wide" then bw, bh, bd = 3.7, 2.7, 3.1
+	elseif shape == "tall" then bw, bh, bd = 2.6, 3.9, 2.6
+	elseif shape == "long" then bw, bh, bd = 2.9, 3, 3.7 end
+	local body = Looks.ball(m, "Body", Vector3.new(bw, bh, bd) * s, color, CFrame.new(0, bh * 0.5 * s, 0))
 	if role == "monster" then
-		face(m, 1.5 * s, 2.1 * s, 1.35 * s)
+		local front = bd * 0.5 -- 앞면 z. 눈·입·볼은 이 면에서 살짝만 띄워 묻히지 않게 합니다.
+		-- 배 패치와 발·팔: 몸과 같은 색 덩어리가 뭉개져 보이지 않게 명도 차이를 둡니다.
+		Looks.ball(m, "Belly", Vector3.new(bw * 0.62, bh * 0.58, bd * 0.5) * s,
+			color:Lerp(Color3.new(1, 1, 1), 0.45), CFrame.new(0, bh * 0.38 * s, -bd * 0.3 * s))
 		for _, side in { -1, 1 } do
-			Looks.ball(m, "Ear", Vector3.new(0.9, 1.1, 0.6) * s, color, CFrame.new(side * 1 * s, 3.2 * s, 0))
-			Looks.ball(m, "Paw", Vector3.new(1, 0.8, 1.3) * s, color:Lerp(Color3.new(1, 1, 1), 0.25), CFrame.new(side * 1.1 * s, 0.5 * s, -1.2 * s))
-			Looks.ball(m, "Tooth", Vector3.new(0.25, 0.45, 0.2) * s, Color3.new(1, 1, 1), CFrame.new(side * 0.25 * s, 1.45 * s, -1.42 * s))
+			Looks.ball(m, "Foot", Vector3.new(1.05, 0.7, 1.5) * s, color:Lerp(Color3.new(0, 0, 0), 0.14),
+				CFrame.new(side * bw * 0.32 * s, 0.35 * s, -bd * 0.32 * s))
+			Looks.ball(m, "Arm", Vector3.new(0.75, 1.5, 0.75) * s, color:Lerp(Color3.new(0, 0, 0), 0.07),
+				CFrame.new(side * bw * 0.52 * s, bh * 0.45 * s, -bd * 0.12 * s) * CFrame.Angles(0, 0, side * 0.35))
+			Looks.ball(m, "Tooth", Vector3.new(0.26, 0.5, 0.2) * s, Color3.new(1, 1, 1),
+				CFrame.new(side * 0.28 * s, bh * 0.34 * s, -front * 0.98 * s))
 		end
-		-- 몬스터 종류별 장식(귀·뿔·줄무늬 등)을 몸 비율로 붙입니다
+		-- 눈: 흰자+눈동자(Eye, 화나면 빨개짐)+반짝이. 크기·졸림으로 종류 구분.
+		local eyeKind = if style then style.eyes else nil
+		local ew = if eyeKind == "big" then 0.52 elseif eyeKind == "small" then 0.3 else 0.42
+		local eh = if eyeKind == "sleepy" then ew * 0.45 else ew * 1.15
+		for _, side in { -1, 1 } do
+			Looks.ball(m, "EyeWhite", Vector3.new(ew, eh, 0.22) * s, Color3.new(1, 1, 1),
+				CFrame.new(side * bw * 0.2 * s, bh * 0.68 * s, -front * 0.96 * s))
+			Looks.ball(m, "Eye", Vector3.new(ew * 0.55, eh * 0.62, 0.16) * s, Looks.INK,
+				CFrame.new(side * bw * 0.2 * s, bh * 0.68 * s, -front * 1.02 * s))
+			if eyeKind ~= "sleepy" then
+				Looks.ball(m, "EyeShine", Vector3.new(0.11, 0.11, 0.08) * s, Color3.new(1, 1, 1),
+					CFrame.new(side * bw * 0.2 * s - 0.08 * s, bh * 0.68 * s + eh * 0.22 * s, -front * 1.08 * s))
+			end
+			Looks.ball(m, "Cheek", Vector3.new(0.5, 0.3, 0.16) * s, Looks.CHEEK,
+				CFrame.new(side * bw * 0.36 * s, bh * 0.5 * s, -front * 0.92 * s))
+			-- 눈썹: 경비·돌진형은 사선, 나머지는 둥글게
+			local browTilt = if style and (style.pattern == "guard" or style.pattern == "dash") then -side * 0.5 else side * 0.15
+			Looks.ball(m, "Brow", Vector3.new(ew * 1.1, 0.13, 0.14) * s, color:Lerp(Color3.new(0, 0, 0), 0.35),
+				CFrame.new(side * bw * 0.2 * s, (bh * 0.68 + eh * 0.75) * s, -front * 0.98 * s) * CFrame.Angles(0, 0, browTilt))
+		end
+		Looks.ball(m, "Mouth", Vector3.new(0.55, 0.3, 0.18) * s, Looks.INK,
+			CFrame.new(0, bh * 0.42 * s, -front * 0.99 * s))
+		-- 꼬리: 뒤(+z)에 종류별로. 몸에 0.3 이상 파묻어 떠 보이지 않게 합니다.
+		local tail = if style then style.tail else nil
+		if tail == "curl" then
+			for i = 0, 3 do
+				Looks.ball(m, "Tail", Vector3.new(0.55, 0.55, 0.55) * s, accent,
+					CFrame.new(math.sin(i * 1.1) * 0.5 * s, (0.9 + i * 0.55) * s, (bd * 0.5 + 0.35 + i * 0.28) * s))
+			end
+		elseif tail == "point" then
+			for i = 0, 2 do
+				Looks.ball(m, "Tail", Vector3.new(0.6 - i * 0.16, 0.6 - i * 0.16, 0.9) * s, accent,
+					CFrame.new(0, (1 + i * 0.5) * s, (bd * 0.5 + 0.4 + i * 0.55) * s) * CFrame.Angles(-0.6, 0, 0))
+			end
+		elseif tail == "fluff" then
+			Looks.ball(m, "Tail", Vector3.new(1.5, 2, 1.6) * s, accent,
+				CFrame.new(0, 1.5 * s, (bd * 0.5 + 0.55) * s) * CFrame.Angles(-0.45, 0, 0))
+			Looks.ball(m, "TailTip", Vector3.new(1.1, 1.1, 1.1) * s, Color3.new(1, 1, 1),
+				CFrame.new(0, 2.5 * s, (bd * 0.5 + 1.15) * s))
+		else -- stub
+			Looks.ball(m, "Tail", Vector3.new(0.9, 0.9, 0.9) * s, accent, CFrame.new(0, 1.1 * s, (bd * 0.5 + 0.25) * s))
+		end
+		-- 종(species) 전용 외형: 실루엣만으로 무슨 몬스터인지 읽히게 그립니다.
+		local species = if style then style.species else nil
+		local function part(name: string, sx: number, sy: number, sz: number, c: Color3, x: number, y: number, z: number, turn: CFrame?)
+			return Looks.ball(m, name, Vector3.new(sx, sy, sz) * s, c, CFrame.new(x * s, y * s, z * s) * (turn or CFrame.new()))
+		end
+		local dark = color:Lerp(Color3.new(0, 0, 0), 0.3)
+		if species == "guarddog" then
+			-- 빵집 경비견: 긴 주둥이+검은 코, 처진 귀, 목줄+금빛 인식표, 경비 모자, 조끼, 위로 말린 꼬리
+			part("Muzzle", 1.5, 1.05, 1.5, accent:Lerp(Color3.new(1, 1, 1), 0.35), 0, bh * 0.5, -front - 0.55)
+			part("Nose", 0.62, 0.5, 0.45, Looks.INK, 0, bh * 0.58, -front - 1.25)
+			part("Tongue", 0.45, 0.16, 0.7, Color3.fromRGB(228, 150, 165), 0, bh * 0.38, -front - 1.05, CFrame.Angles(0.35, 0, 0))
+			for _, side in { -1, 1 } do
+				part("FloppyEar", 0.85, 2.1, 1.15, dark, side * bw * 0.52, bh * 0.72, -front * 0.35, CFrame.Angles(0, 0, side * 0.22))
+				part("EarInner", 0.45, 1.5, 0.6, Color3.fromRGB(232, 190, 185), side * bw * 0.56, bh * 0.68, -front * 0.55, CFrame.Angles(0, 0, side * 0.22))
+				part("Spot", 1.15, 1.15, 0.5, dark, side * bw * 0.34, bh * 0.42, -front * 0.82)
+			end
+			part("Collar", bw * 0.78, 0.55, bd * 0.78, Color3.fromRGB(196, 92, 92), 0, bh * 0.3, -front * 0.28)
+			part("Tag", 0.55, 0.65, 0.2, Color3.fromRGB(222, 196, 120), 0, bh * 0.18, -front * 0.72)
+			part("GuardCap", 2.1, 0.75, 2.1, Color3.fromRGB(84, 104, 150), 0, bh * 1.02, -front * 0.3)
+			part("CapBrim", 1.9, 0.22, 1.15, Color3.fromRGB(64, 82, 124), 0, bh * 0.94, -front - 0.45)
+			part("CapBadge", 0.5, 0.5, 0.2, Color3.fromRGB(222, 196, 120), 0, bh * 1.04, -front - 0.55)
+			part("Vest", bw * 0.92, bh * 0.42, bd * 0.62, Color3.fromRGB(104, 150, 120), 0, bh * 0.34, bd * 0.08)
+			part("VestStripe", bw * 0.94, 0.4, bd * 0.64, Color3.fromRGB(240, 226, 170), 0, bh * 0.42, bd * 0.08)
+		elseif species == "mole" then
+			part("Muzzle", 1.2, 0.8, 1, Color3.fromRGB(232, 190, 185), 0, bh * 0.48, -front - 0.3)
+			part("Nose", 0.5, 0.4, 0.4, Color3.fromRGB(214, 140, 155), 0, bh * 0.52, -front - 0.85)
+			for _, side in { -1, 1 } do
+				for i = 0, 2 do part("Claw", 0.22, 0.85, 0.22, Color3.new(1, 1, 1), side * bw * 0.52 + (i - 1) * 0.3, bh * 0.22, -front * 0.55, CFrame.Angles(0.7, 0, side * (i - 1) * 0.35)) end
+			end
+			part("FlourHat", 1.7, 0.7, 1.7, Color3.new(1, 1, 1), 0, bh * 1.0, 0)
+		elseif species == "cat" then
+			part("CreamOnHead", 1.15, 0.75, 1.15, Color3.new(1, 1, 1), 0, bh * 1.02, -front * 0.25)
+			part("Nose", 0.42, 0.32, 0.3, Color3.fromRGB(214, 140, 155), 0, bh * 0.52, -front - 0.15)
+		elseif species == "bee" then
+			for _, side in { -1, 1 } do part("Wing", 1.9, 0.18, 1.15, Color3.fromRGB(225, 240, 248), side * bw * 0.55, bh * 0.88, bd * 0.25, CFrame.Angles(0, side * -0.5, side * 0.45)) end
+			part("Stinger", 0.55, 0.55, 1.2, Looks.INK, 0, bh * 0.45, bd * 0.62, CFrame.Angles(1.2, 0, 0))
+		elseif species == "turtle" then
+			part("Shell", bw * 1.08, bh * 0.72, bd * 1.05, accent, 0, bh * 0.62, bd * 0.12)
+			part("ShellRim", bw * 1.16, 0.45, bd * 1.12, accent:Lerp(Color3.new(1, 1, 1), 0.3), 0, bh * 0.34, bd * 0.12)
+			part("MelonLeaf", 0.9, 0.25, 0.6, Color3.fromRGB(110, 165, 105), 0.3, bh * 1.02, 0, CFrame.Angles(0, 0, 0.4))
+		elseif species == "yeti" then
+			for _, side in { -1, 1 } do
+				part("Horn", 0.5, 1.35, 0.5, Color3.fromRGB(220, 205, 175), side * bw * 0.42, bh * 0.98, 0, CFrame.Angles(0, 0, side * -0.55))
+				part("FurSkirt", 1.25, 1.5, 1.25, Color3.new(1, 1, 1), side * bw * 0.4, bh * 0.2, bd * 0.2)
+			end
+		elseif species == "penguin" then
+			part("CaptainHat", 1.9, 0.65, 1.9, Color3.fromRGB(84, 104, 150), 0, bh * 1.02, -front * 0.2)
+			part("CapBrim", 1.7, 0.2, 1, Color3.fromRGB(64, 82, 124), 0, bh * 0.95, -front - 0.35)
+			for _, side in { -1, 1 } do part("Flipper", 0.55, 1.9, 1, dark, side * bw * 0.56, bh * 0.5, 0, CFrame.Angles(0, 0, side * 0.3)) end
+		elseif species == "dragon" then
+			for _, side in { -1, 1 } do
+				part("Wing", 2.6, 0.2, 1.7, accent, side * bw * 0.72, bh * 0.82, bd * 0.3, CFrame.Angles(0, side * -0.45, side * 0.55))
+				part("Horn", 0.45, 1.25, 0.45, Color3.fromRGB(240, 230, 200), side * bw * 0.34, bh * 1.0, bd * 0.1, CFrame.Angles(-0.35, 0, side * -0.4))
+			end
+			part("Snout", 1.35, 0.9, 1.25, accent:Lerp(Color3.new(1, 1, 1), 0.25), 0, bh * 0.5, -front - 0.4)
+		elseif species == "wolf" then
+			part("Muzzle", 1.25, 0.9, 1.45, accent:Lerp(Color3.new(1, 1, 1), 0.2), 0, bh * 0.5, -front - 0.5)
+			part("Nose", 0.55, 0.45, 0.4, Looks.INK, 0, bh * 0.57, -front - 1.15)
+			part("MoonMark", 0.65, 0.8, 0.2, Color3.fromRGB(240, 230, 180), 0, bh * 0.88, -front - 0.08)
+		elseif species == "jelly" then
+			for i = -2, 2 do
+				for j = 0, 2 do part("Tentacle", 0.42, 0.75, 0.42, accent, i * 0.62, 0.75 - j * 0.55, math.abs(i) * 0.18 - 0.2) end
+			end
+			part("DomeShine", 1.25, 0.85, 0.4, Color3.new(1, 1, 1), -bw * 0.22, bh * 0.86, -front * 0.78)
+		elseif species == "bear" then
+			part("HoneyPot", 1.25, 1.15, 1.25, Color3.fromRGB(196, 140, 96), bw * 0.55, bh * 0.3, -front * 0.55)
+			part("Honey", 1.05, 0.4, 1.05, Color3.fromRGB(232, 192, 110), bw * 0.55, bh * 0.52, -front * 0.55)
+		elseif species == "fox" then
+			part("Muzzle", 1.05, 0.75, 1.25, Color3.new(1, 1, 1), 0, bh * 0.48, -front - 0.42)
+			part("Nose", 0.45, 0.38, 0.35, Looks.INK, 0, bh * 0.54, -front - 1.0)
+		end
+		-- 몬스터 종류별 장식(귀·뿔·줄무늬 등)을 실제 몸 비율로 붙입니다.
+		-- 기본 귀는 빼서 장식 귀와 겹쳐 깨져 보이지 않게 했습니다.
 		if style and style.deco then
-			local b: Body = { m = m, w = 3 * s, h = 3.2 * s, d = 2.8 * s, c = color, t = accent }
+			local b: Body = { m = m, w = bw * s, h = bh * s, d = bd * s, c = color, t = accent }
 			for _, name in string.split(style.deco, " ") do if DECO[name] then DECO[name](b) end end
 		end
 	else

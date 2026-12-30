@@ -117,28 +117,30 @@ local byId: { [string]: Kind } = {}
 for _, kind in list do byId[kind.id] = kind end
 
 local Catalog = { list = list, byId = byId, rarities = rarities }
--- 몬스터: 구역마다 3종. pattern은 행동 방식입니다.
+-- 몬스터: 구역마다 3종. pattern은 행동 방식, body/eyes/tail은 실루엣, species는 Looks.actor 전용 외형 키입니다.
+-- species가 없으면 전용 그림이 안 그려지므로 새 몬스터를 넣을 때 반드시 지정하세요.
+-- body: round(둥글)/wide(넓적)/tall(길쭉)/long(앞뒤 김), eyes: big/small/sleepy, tail: stub/curl/point/fluff
 -- chase=곧장 추격, zigzag=지그재그, dash=주기적으로 돌진, guard=느리지만 닿는 범위 넓음, ambush=빨리 깨어남
 Catalog.monstersByZone = {
 	{
-		{ name = "졸린 두더지", speed = 16, color = rgb(134, 110, 96), tip = rgb(236, 208, 189), pattern = "chase", size = 1, reach = 6, wake = 0.8, deco = "roundears" },
-		{ name = "크림 도둑 고양이", speed = 19, color = rgb(222, 184, 143), tip = rgb(247, 239, 228), pattern = "zigzag", size = 0.9, reach = 5.5, wake = 0.6, deco = "pointears whiskers" },
-		{ name = "빵집 경비견", speed = 15, color = rgb(169, 141, 116), tip = rgb(104, 82, 66), pattern = "guard", size = 1.15, reach = 8, wake = 1, deco = "floppyears snout" },
+		{ name = "졸린 두더지", species = "mole", body = "wide", eyes = "sleepy", tail = "stub", speed = 16, color = rgb(134, 110, 96), tip = rgb(236, 208, 189), pattern = "chase", size = 1, reach = 6, wake = 0.8, deco = "roundears" },
+		{ name = "크림 도둑 고양이", species = "cat", body = "long", eyes = "big", tail = "curl", speed = 19, color = rgb(222, 184, 143), tip = rgb(247, 239, 228), pattern = "zigzag", size = 0.9, reach = 5.5, wake = 0.6, deco = "pointears whiskers" },
+		{ name = "빵집 경비견", species = "guarddog", body = "long", eyes = "big", tail = "curl", speed = 15, color = rgb(169, 141, 116), tip = rgb(104, 82, 66), pattern = "guard", size = 1.2, reach = 8, wake = 1, deco = "" -- 외형은 Looks.actor의 guarddog 전용 그림(주둥이·목줄·경비모자·조끼) },
 	},
 	{
-		{ name = "초코 곰", speed = 24, color = rgb(84, 65, 56), tip = rgb(194, 169, 141), pattern = "chase", size = 1.1, reach = 6.5, wake = 0.8, deco = "roundears snout" },
-		{ name = "벌침 꿀벌", speed = 27, color = rgb(216, 191, 120), tip = rgb(57, 50, 43), pattern = "dash", size = 0.8, reach = 5, wake = 0.5, deco = "stripes" },
-		{ name = "수박 거북", speed = 20, color = rgb(104, 151, 110), tip = rgb(50, 85, 58), pattern = "guard", size = 1.25, reach = 8.5, wake = 1.1, deco = "stripes" },
+		{ name = "초코 곰", species = "bear", body = "wide", eyes = "small", tail = "stub", speed = 24, color = rgb(84, 65, 56), tip = rgb(194, 169, 141), pattern = "chase", size = 1.1, reach = 6.5, wake = 0.8, deco = "roundears snout" },
+		{ name = "벌침 꿀벌", species = "bee", body = "round", eyes = "big", tail = "point", speed = 27, color = rgb(216, 191, 120), tip = rgb(57, 50, 43), pattern = "dash", size = 0.8, reach = 5, wake = 0.5, deco = "stripes" },
+		{ name = "수박 거북", species = "turtle", body = "wide", eyes = "sleepy", tail = "stub", speed = 20, color = rgb(104, 151, 110), tip = rgb(50, 85, 58), pattern = "guard", size = 1.25, reach = 8.5, wake = 1.1, deco = "stripes" },
 	},
 	{
-		{ name = "눈덩이 예티", speed = 30, color = rgb(223, 234, 242), tip = rgb(168, 193, 212), pattern = "chase", size = 1.2, reach = 7, wake = 0.8, deco = "bigears" },
-		{ name = "얼음 여우", speed = 33, color = rgb(188, 215, 232), tip = rgb(255, 255, 255), pattern = "zigzag", size = 0.95, reach = 6, wake = 0.55, deco = "pointears belly" },
-		{ name = "펭귄 대장", speed = 28, color = rgb(72, 81, 103), tip = rgb(205, 165, 105), pattern = "dash", size = 1.05, reach = 6.5, wake = 0.7, deco = "beak belly" },
+		{ name = "눈덩이 예티", species = "yeti", body = "tall", eyes = "small", tail = "fluff", speed = 30, color = rgb(223, 234, 242), tip = rgb(168, 193, 212), pattern = "chase", size = 1.2, reach = 7, wake = 0.8, deco = "bigears" },
+		{ name = "얼음 여우", species = "fox", body = "long", eyes = "big", tail = "fluff", speed = 33, color = rgb(188, 215, 232), tip = rgb(255, 255, 255), pattern = "zigzag", size = 0.95, reach = 6, wake = 0.55, deco = "pointears belly" },
+		{ name = "펭귄 대장", species = "penguin", body = "tall", eyes = "big", tail = "stub", speed = 28, color = rgb(72, 81, 103), tip = rgb(205, 165, 105), pattern = "dash", size = 1.05, reach = 6.5, wake = 0.7, deco = "beak belly" },
 	},
 	{
-		{ name = "별먹는 용", speed = 37, color = rgb(124, 97, 163), tip = rgb(218, 174, 231), pattern = "dash", size = 1.3, reach = 7.5, wake = 0.7, deco = "horn sparkle" },
-		{ name = "달빛 늑대", speed = 39, color = rgb(101, 104, 129), tip = rgb(228, 231, 247), pattern = "ambush", size = 1.05, reach = 6.5, wake = 0.3, deco = "pointears whiskers" },
-		{ name = "우주 해파리", speed = 34, color = rgb(229, 166, 204), tip = rgb(181, 220, 234), pattern = "zigzag", size = 1.15, reach = 8, wake = 0.9, deco = "sparkle cluster" },
+		{ name = "별먹는 용", species = "dragon", body = "long", eyes = "small", tail = "point", speed = 37, color = rgb(124, 97, 163), tip = rgb(218, 174, 231), pattern = "dash", size = 1.3, reach = 7.5, wake = 0.7, deco = "horn sparkle" },
+		{ name = "달빛 늑대", species = "wolf", body = "long", eyes = "big", tail = "fluff", speed = 39, color = rgb(101, 104, 129), tip = rgb(228, 231, 247), pattern = "ambush", size = 1.05, reach = 6.5, wake = 0.3, deco = "pointears whiskers" },
+		{ name = "우주 해파리", species = "jelly", body = "tall", eyes = "big", tail = "curl", speed = 34, color = rgb(229, 166, 204), tip = rgb(181, 220, 234), pattern = "zigzag", size = 1.15, reach = 8, wake = 0.9, deco = "sparkle cluster" },
 	},
 }
 -- 예전 코드 호환용: 구역 대표 몬스터
