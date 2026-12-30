@@ -1,6 +1,6 @@
 # Stretch Run Squishy
 
-말랑이 협동 훔치기 게임 (UI·디자인 v7 베이커리)
+말랑이 협동 훔치기 게임 (UI·디자인 v8 베이커리)
 
 둘이 양끝을 잡고 늘려서 옮기는 로블록스 게임입니다. 혼자면 AI 동료가 반대쪽을 잡습니다.
 
@@ -19,7 +19,7 @@
 - `src/shared/Rules.luau`: 늘어남, 속도, 강화 비용 계산식
 - `src/shared/Looks.luau`: 말랑이 모양과 장식
 - `src/server/Carry.luau`: 잡기, 놓치기, 배달 판정
-- `src/server/Monsters.luau`: 몬스터 추격
+- `src/server/Monsters.luau`: 몬스터 추격. 둥지마다 주인이 하나씩 있고(집의 `Guards` 속성), 나머지는 지나간 뒤 뒤에서 합류
 - `src/server/Shop.luau`: 코인, 강화, 진열
 - `src/client/Avatars.luau`: 친구 아바타 불러오기 (AI 동료, 손님)
 - `src/client/Portrait.luau`: 도감과 획득 화면의 말랑이 그림

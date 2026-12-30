@@ -8,7 +8,7 @@ local Rules = require(Shared:WaitForChild("Rules")) :: any
 local config = Shared:WaitForChild("MallangiConfig")
 export type Item = {
 	folder: Folder, grab: Part, kind: any, zone: number, nest: Vector3, phase: string, a: number, b: number, ai: boolean,
-	stretching: boolean, pos: Vector3, wait: number, slip: number, free: number, stolen: boolean, boxed: boolean, luck: number,
+	stretching: boolean, pos: Vector3, wait: number, slip: number, free: number, stolen: boolean, boxed: boolean, luck: number, place: number,
 }
 local Carry = { items = {} :: { Item }, partners = {} :: { [number]: Vector3 } }
 Carry.onDelivered = nil :: any
@@ -120,7 +120,7 @@ function Carry.addNest(part: BasePart, zone: number)
 	local luck = (part:GetAttribute("Luck") or 1) :: number
 	local item: Item = {
 		folder = f, grab = g, kind = Catalog.pick(zone, math.random(), luck), zone = zone, nest = nest, phase = "nest", a = 0, b = 0,
-		ai = false, stretching = false, pos = nest, wait = 0, slip = 0, free = 0, stolen = false, boxed = true, luck = luck,
+		ai = false, stretching = false, pos = nest, wait = 0, slip = 0, free = 0, stolen = false, boxed = true, luck = luck, place = tonumber(string.match(part.Name, "%d+")) or 1,
 	}
 	table.insert(Carry.items, item)
 	publish(item)

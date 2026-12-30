@@ -624,7 +624,7 @@ def ui():
     cell = E(
         "Frame",
         U(0, 0, 0, 0),
-        U(0, 180, 0, 180),
+        U(0, 180, 0, 238),
         {
             "Corner": corner(18),
             "Outline": stroke(PLUM, 3),
@@ -678,9 +678,9 @@ def ui():
             "Detail": T(
                 "TextLabel",
                 U(0, 6, 0, 128),
-                U(1, -12, 0, 48),
+                U(1, -12, 0, 104),
                 "설명",
-                13,
+                16,
                 TextColor3=rgb("#248C50"),
                 TextWrapped=True,
                 ZIndex=7,
@@ -754,7 +754,7 @@ def ui():
                     "$className": "UIGridLayout",
                     "$properties": {
                         "SortOrder": "LayoutOrder",
-                        "CellSize": U(0.25, -10, 0, 180),
+                        "CellSize": U(0.25, -10, 0, 238),
                         "CellPadding": U(0, 10, 0, 10),
                     },
                 }
@@ -1144,7 +1144,7 @@ def ui():
             "TextLabel",
             U(1, -116, 1, -30),
             U(0, 102, 0, 22),
-            "v7 · Bakery",
+            "v8 · Bakery",
             12,
             {"Corner": corner(999), "Outline": stroke(PLUM, 2)},
             BackgroundTransparency=0.25,
