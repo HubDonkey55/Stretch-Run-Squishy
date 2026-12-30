@@ -132,7 +132,10 @@
    "MallangiUI": {
     "$className": "ScreenGui",
     "$properties": {
+     "Enabled": true,
      "ResetOnSpawn": false,
+     "IgnoreGuiInset": false,
+     "DisplayOrder": 10,
      "ZIndexBehavior": "Sibling"
     },
     "Hud": {
@@ -162,21 +165,21 @@
         ]
        ]
       },
-      "BorderSizePixel": 1,
+      "BorderSizePixel": 0,
       "BackgroundTransparency": 1
      },
-     "ShopButton": {
-      "$className": "TextButton",
+     "GameBadge": {
+      "$className": "Frame",
       "$properties": {
        "Position": {
         "UDim2": [
          [
-          0,
-          16
+          1,
+          -20
          ],
          [
-          0.4,
-          0
+          0,
+          14
          ]
         ]
        },
@@ -184,21 +187,503 @@
         "UDim2": [
          [
           0,
-          150
+          232
          ],
          [
           0,
-          52
+          50
          ]
         ]
        },
-       "BorderSizePixel": 1,
-       "Text": "상점",
-       "TextSize": 20,
+       "BorderSizePixel": 0,
+       "AnchorPoint": [
+        1,
+        0
+       ],
+       "BackgroundColor3": [
+        1.0,
+        0.9725,
+        0.8902
+       ],
+       "ZIndex": 3
+      },
+      "Corner": {
+       "$className": "UICorner",
+       "$properties": {
+        "CornerRadius": {
+         "UDim": [
+          0,
+          999
+         ]
+        }
+       }
+      },
+      "Outline": {
+       "$className": "UIStroke",
+       "$properties": {
+        "Color": [
+         0.2275,
+         0.0706,
+         0.1882
+        ],
+        "Thickness": 4,
+        "ApplyStrokeMode": "Border",
+        "LineJoinMode": "Round"
+       }
+      },
+      "Shade": {
+       "$className": "UIGradient",
+       "$properties": {
+        "Color": {
+         "ColorSequence": {
+          "keypoints": [
+           {
+            "time": 0,
+            "color": [
+             1.0,
+             0.9922,
+             0.9686
+            ]
+           },
+           {
+            "time": 1,
+            "color": [
+             1.0,
+             0.8353,
+             0.6353
+            ]
+           }
+          ]
+         }
+        },
+        "Rotation": 90
+       }
+      },
+      "Gloss": {
+       "$className": "Frame",
+       "$properties": {
+        "Position": {
+         "UDim2": [
+          [
+           0.08,
+           0
+          ],
+          [
+           0,
+           4
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           0.84,
+           0
+          ],
+          [
+           0.28,
+           0
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "BackgroundColor3": [
+         1,
+         1,
+         1
+        ],
+        "BackgroundTransparency": 0.55,
+        "ZIndex": 4,
+        "Active": false
+       },
+       "Corner": {
+        "$className": "UICorner",
+        "$properties": {
+         "CornerRadius": {
+          "UDim": [
+           0,
+           999
+          ]
+         }
+        }
+       }
+      },
+      "LogoA": {
+       "$className": "Frame",
+       "$properties": {
+        "Position": {
+         "UDim2": [
+          [
+           0,
+           14
+          ],
+          [
+           0.5,
+           -11
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           0,
+           22
+          ],
+          [
+           0,
+           22
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "BackgroundColor3": [
+         1.0,
+         0.5255,
+         0.6706
+        ],
+        "ZIndex": 4,
+        "Active": false
+       },
+       "Corner": {
+        "$className": "UICorner",
+        "$properties": {
+         "CornerRadius": {
+          "UDim": [
+           0,
+           999
+          ]
+         }
+        }
+       },
+       "Outline": {
+        "$className": "UIStroke",
+        "$properties": {
+         "Color": [
+          0.2275,
+          0.0706,
+          0.1882
+         ],
+         "Thickness": 2,
+         "ApplyStrokeMode": "Border",
+         "LineJoinMode": "Round"
+        }
+       }
+      },
+      "LogoB": {
+       "$className": "Frame",
+       "$properties": {
+        "Position": {
+         "UDim2": [
+          [
+           0,
+           28
+          ],
+          [
+           0.5,
+           -13
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           0,
+           22
+          ],
+          [
+           0,
+           22
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "BackgroundColor3": [
+         0.5333,
+         0.9412,
+         0.7137
+        ],
+        "ZIndex": 5,
+        "Active": false
+       },
+       "Corner": {
+        "$className": "UICorner",
+        "$properties": {
+         "CornerRadius": {
+          "UDim": [
+           0,
+           999
+          ]
+         }
+        }
+       },
+       "Outline": {
+        "$className": "UIStroke",
+        "$properties": {
+         "Color": [
+          0.2275,
+          0.0706,
+          0.1882
+         ],
+         "Thickness": 2,
+         "ApplyStrokeMode": "Border",
+         "LineJoinMode": "Round"
+        }
+       }
+      },
+      "LogoC": {
+       "$className": "Frame",
+       "$properties": {
+        "Position": {
+         "UDim2": [
+          [
+           0,
+           42
+          ],
+          [
+           0.5,
+           -10
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           0,
+           20
+          ],
+          [
+           0,
+           20
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "BackgroundColor3": [
+         1.0,
+         0.9098,
+         0.5098
+        ],
+        "ZIndex": 4,
+        "Active": false
+       },
+       "Corner": {
+        "$className": "UICorner",
+        "$properties": {
+         "CornerRadius": {
+          "UDim": [
+           0,
+           999
+          ]
+         }
+        }
+       },
+       "Outline": {
+        "$className": "UIStroke",
+        "$properties": {
+         "Color": [
+          0.2275,
+          0.0706,
+          0.1882
+         ],
+         "Thickness": 2,
+         "ApplyStrokeMode": "Border",
+         "LineJoinMode": "Round"
+        }
+       }
+      },
+      "Name": {
+       "$className": "TextLabel",
+       "$properties": {
+        "Position": {
+         "UDim2": [
+          [
+           0,
+           68
+          ],
+          [
+           0,
+           0
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           1,
+           -78
+          ],
+          [
+           1,
+           0
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "Text": "말랑이 쭈욱!",
+        "TextSize": 22,
+        "TextColor3": [
+         0.2275,
+         0.0706,
+         0.1882
+        ],
+        "FontFace": {
+         "Font": {
+          "family": "rbxasset://fonts/families/GothamSSm.json",
+          "weight": "Bold",
+          "style": "Normal"
+         }
+        },
+        "BackgroundTransparency": 1,
+        "TextXAlignment": "Left",
+        "ZIndex": 6
+       }
+      }
+     },
+     "KeyHints": {
+      "$className": "Frame",
+      "$properties": {
+       "Position": {
+        "UDim2": [
+         [
+          1,
+          -20
+         ],
+         [
+          0,
+          70
+         ]
+        ]
+       },
+       "Size": {
+        "UDim2": [
+         [
+          0,
+          232
+         ],
+         [
+          0,
+          28
+         ]
+        ]
+       },
+       "BorderSizePixel": 0,
+       "AnchorPoint": [
+        1,
+        0
+       ],
+       "BackgroundColor3": [
+        0.2275,
+        0.0863,
+        0.1961
+       ],
+       "BackgroundTransparency": 0.14,
+       "ZIndex": 3
+      },
+      "Corner": {
+       "$className": "UICorner",
+       "$properties": {
+        "CornerRadius": {
+         "UDim": [
+          0,
+          999
+         ]
+        }
+       }
+      },
+      "Outline": {
+       "$className": "UIStroke",
+       "$properties": {
+        "Color": [
+         0.2275,
+         0.0706,
+         0.1882
+        ],
+        "Thickness": 2.5,
+        "ApplyStrokeMode": "Border",
+        "LineJoinMode": "Round"
+       }
+      },
+      "Text": {
+       "$className": "TextLabel",
+       "$properties": {
+        "Position": {
+         "UDim2": [
+          [
+           0,
+           8
+          ],
+          [
+           0,
+           0
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           1,
+           -16
+          ],
+          [
+           1,
+           0
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "Text": "E 잡기 · F 늘리기 · G 놓기",
+        "TextSize": 13,
+        "TextColor3": [
+         1.0,
+         0.9725,
+         0.8902
+        ],
+        "FontFace": {
+         "Font": {
+          "family": "rbxasset://fonts/families/GothamSSm.json",
+          "weight": "Bold",
+          "style": "Normal"
+         }
+        },
+        "BackgroundTransparency": 1,
+        "ZIndex": 4
+       }
+      }
+     },
+     "ShopButton": {
+      "$className": "TextButton",
+      "$properties": {
+       "Position": {
+        "UDim2": [
+         [
+          1,
+          -20
+         ],
+         [
+          0.5,
+          -74
+         ]
+        ]
+       },
+       "Size": {
+        "UDim2": [
+         [
+          0,
+          182
+         ],
+         [
+          0,
+          66
+         ]
+        ]
+       },
+       "BorderSizePixel": 0,
+       "Text": "",
+       "TextSize": 22,
        "TextColor3": [
-        0.1,
-        0.1,
-        0.1
+        1,
+        1,
+        1
        ],
        "FontFace": {
         "Font": {
@@ -208,10 +693,568 @@
         }
        },
        "BackgroundColor3": [
-        0.62,
-        0.62,
-        0.62
+        0.2745,
+        0.7294,
+        0.4941
+       ],
+       "AutoButtonColor": true,
+       "ZIndex": 3,
+       "AnchorPoint": [
+        1,
+        0
        ]
+      },
+      "Corner": {
+       "$className": "UICorner",
+       "$properties": {
+        "CornerRadius": {
+         "UDim": [
+          0,
+          22
+         ]
+        }
+       }
+      },
+      "Outline": {
+       "$className": "UIStroke",
+       "$properties": {
+        "Color": [
+         0.2275,
+         0.0706,
+         0.1882
+        ],
+        "Thickness": 3.5,
+        "ApplyStrokeMode": "Border",
+        "LineJoinMode": "Round"
+       }
+      },
+      "Shade": {
+       "$className": "UIGradient",
+       "$properties": {
+        "Color": {
+         "ColorSequence": {
+          "keypoints": [
+           {
+            "time": 0,
+            "color": [
+             0.5333,
+             0.9412,
+             0.7137
+            ]
+           },
+           {
+            "time": 1,
+            "color": [
+             0.2745,
+             0.7294,
+             0.4941
+            ]
+           }
+          ]
+         }
+        },
+        "Rotation": 90
+       }
+      },
+      "Gloss": {
+       "$className": "Frame",
+       "$properties": {
+        "Position": {
+         "UDim2": [
+          [
+           0.06,
+           0
+          ],
+          [
+           0,
+           4
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           0.88,
+           0
+          ],
+          [
+           0.28,
+           0
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "BackgroundColor3": [
+         1,
+         1,
+         1
+        ],
+        "BackgroundTransparency": 0.62,
+        "ZIndex": 4,
+        "Active": false
+       },
+       "Corner": {
+        "$className": "UICorner",
+        "$properties": {
+         "CornerRadius": {
+          "UDim": [
+           0,
+           999
+          ]
+         }
+        }
+       }
+      },
+      "Bevel": {
+       "$className": "Frame",
+       "$properties": {
+        "Position": {
+         "UDim2": [
+          [
+           0,
+           0
+          ],
+          [
+           1,
+           -6
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           1,
+           0
+          ],
+          [
+           0,
+           6
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "BackgroundColor3": [
+         0.1333,
+         0.4314,
+         0.2824
+        ],
+        "BackgroundTransparency": 0.35,
+        "ZIndex": 3,
+        "Active": false
+       },
+       "Corner": {
+        "$className": "UICorner",
+        "$properties": {
+         "CornerRadius": {
+          "UDim": [
+           0,
+           22
+          ]
+         }
+        }
+       }
+      },
+      "Icon": {
+       "$className": "Frame",
+       "$properties": {
+        "Position": {
+         "UDim2": [
+          [
+           0,
+           12
+          ],
+          [
+           0.5,
+           -23
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           0,
+           46
+          ],
+          [
+           0,
+           46
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "BackgroundColor3": [
+         1.0,
+         0.9725,
+         0.8902
+        ],
+        "ZIndex": 5,
+        "Active": false
+       },
+       "Corner": {
+        "$className": "UICorner",
+        "$properties": {
+         "CornerRadius": {
+          "UDim": [
+           0,
+           999
+          ]
+         }
+        }
+       },
+       "Outline": {
+        "$className": "UIStroke",
+        "$properties": {
+         "Color": [
+          0.2275,
+          0.0706,
+          0.1882
+         ],
+         "Thickness": 3,
+         "ApplyStrokeMode": "Border",
+         "LineJoinMode": "Round"
+        }
+       },
+       "Shade": {
+        "$className": "UIGradient",
+        "$properties": {
+         "Color": {
+          "ColorSequence": {
+           "keypoints": [
+            {
+             "time": 0,
+             "color": [
+              1.0,
+              0.9922,
+              0.9686
+             ]
+            },
+            {
+             "time": 1,
+             "color": [
+              0.949,
+              0.8706,
+              0.7529
+             ]
+            }
+           ]
+          }
+         },
+         "Rotation": 90
+        }
+       },
+       "Roof": {
+        "$className": "Frame",
+        "$properties": {
+         "Position": {
+          "UDim2": [
+           [
+            0.16,
+            0
+           ],
+           [
+            0.2,
+            0
+           ]
+          ]
+         },
+         "Size": {
+          "UDim2": [
+           [
+            0.68,
+            0
+           ],
+           [
+            0.26,
+            0
+           ]
+          ]
+         },
+         "BorderSizePixel": 0,
+         "BackgroundColor3": [
+          1.0,
+          0.5255,
+          0.6706
+         ],
+         "ZIndex": 7,
+         "Active": false
+        },
+        "Corner": {
+         "$className": "UICorner",
+         "$properties": {
+          "CornerRadius": {
+           "UDim": [
+            0,
+            6
+           ]
+          }
+         }
+        },
+        "Outline": {
+         "$className": "UIStroke",
+         "$properties": {
+          "Color": [
+           0.2275,
+           0.0706,
+           0.1882
+          ],
+          "Thickness": 2,
+          "ApplyStrokeMode": "Border",
+          "LineJoinMode": "Round"
+         }
+        },
+        "Stripe": {
+         "$className": "Frame",
+         "$properties": {
+          "Position": {
+           "UDim2": [
+            [
+             0.34,
+             0
+            ],
+            [
+             0,
+             0
+            ]
+           ]
+          },
+          "Size": {
+           "UDim2": [
+            [
+             0.32,
+             0
+            ],
+            [
+             1,
+             0
+            ]
+           ]
+          },
+          "BorderSizePixel": 0,
+          "BackgroundColor3": [
+           1.0,
+           0.9922,
+           0.9686
+          ],
+          "ZIndex": 8,
+          "Active": false
+         }
+        }
+       },
+       "Base": {
+        "$className": "Frame",
+        "$properties": {
+         "Position": {
+          "UDim2": [
+           [
+            0.22,
+            0
+           ],
+           [
+            0.44,
+            0
+           ]
+          ]
+         },
+         "Size": {
+          "UDim2": [
+           [
+            0.56,
+            0
+           ],
+           [
+            0.34,
+            0
+           ]
+          ]
+         },
+         "BorderSizePixel": 0,
+         "BackgroundColor3": [
+          1.0,
+          0.9922,
+          0.9686
+         ],
+         "ZIndex": 6,
+         "Active": false
+        },
+        "Corner": {
+         "$className": "UICorner",
+         "$properties": {
+          "CornerRadius": {
+           "UDim": [
+            0,
+            5
+           ]
+          }
+         }
+        },
+        "Outline": {
+         "$className": "UIStroke",
+         "$properties": {
+          "Color": [
+           0.2275,
+           0.0706,
+           0.1882
+          ],
+          "Thickness": 2,
+          "ApplyStrokeMode": "Border",
+          "LineJoinMode": "Round"
+         }
+        },
+        "Door": {
+         "$className": "Frame",
+         "$properties": {
+          "Position": {
+           "UDim2": [
+            [
+             0.34,
+             0
+            ],
+            [
+             0.32,
+             0
+            ]
+           ]
+          },
+          "Size": {
+           "UDim2": [
+            [
+             0.32,
+             0
+            ],
+            [
+             0.68,
+             0
+            ]
+           ]
+          },
+          "BorderSizePixel": 0,
+          "BackgroundColor3": [
+           1.0,
+           0.7451,
+           0.2353
+          ],
+          "ZIndex": 7,
+          "Active": false
+         },
+         "Corner": {
+          "$className": "UICorner",
+          "$properties": {
+           "CornerRadius": {
+            "UDim": [
+             0,
+             4
+            ]
+           }
+          }
+         }
+        }
+       }
+      },
+      "Label": {
+       "$className": "TextLabel",
+       "$properties": {
+        "Position": {
+         "UDim2": [
+          [
+           0,
+           66
+          ],
+          [
+           0,
+           8
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           1,
+           -78
+          ],
+          [
+           0,
+           30
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "Text": "상점",
+        "TextSize": 24,
+        "TextColor3": [
+         1,
+         1,
+         1
+        ],
+        "FontFace": {
+         "Font": {
+          "family": "rbxasset://fonts/families/GothamSSm.json",
+          "weight": "Bold",
+          "style": "Normal"
+         }
+        },
+        "BackgroundTransparency": 1,
+        "TextXAlignment": "Left",
+        "TextStrokeColor3": [
+         0.2275,
+         0.0706,
+         0.1882
+        ],
+        "TextStrokeTransparency": 0,
+        "ZIndex": 6
+       }
+      },
+      "Sub": {
+       "$className": "TextLabel",
+       "$properties": {
+        "Position": {
+         "UDim2": [
+          [
+           0,
+           67
+          ],
+          [
+           0,
+           36
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           1,
+           -78
+          ],
+          [
+           0,
+           18
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "Text": "속도 강화",
+        "TextSize": 13,
+        "TextColor3": [
+         1.0,
+         0.9725,
+         0.8902
+        ],
+        "FontFace": {
+         "Font": {
+          "family": "rbxasset://fonts/families/GothamSSm.json",
+          "weight": "Bold",
+          "style": "Normal"
+         }
+        },
+        "BackgroundTransparency": 1,
+        "TextXAlignment": "Left",
+        "TextStrokeColor3": [
+         0.1333,
+         0.4314,
+         0.2824
+        ],
+        "TextStrokeTransparency": 0.1,
+        "ZIndex": 6
+       }
       }
      },
      "IndexButton": {
@@ -220,12 +1263,12 @@
        "Position": {
         "UDim2": [
          [
-          0,
-          16
+          1,
+          -20
          ],
          [
-          0.4,
-          62
+          0.5,
+          4
          ]
         ]
        },
@@ -233,21 +1276,21 @@
         "UDim2": [
          [
           0,
-          150
+          182
          ],
          [
           0,
-          52
+          66
          ]
         ]
        },
-       "BorderSizePixel": 1,
-       "Text": "도감",
-       "TextSize": 20,
+       "BorderSizePixel": 0,
+       "Text": "",
+       "TextSize": 22,
        "TextColor3": [
-        0.1,
-        0.1,
-        0.1
+        1,
+        1,
+        1
        ],
        "FontFace": {
         "Font": {
@@ -257,23 +1300,179 @@
         }
        },
        "BackgroundColor3": [
-        0.62,
-        0.62,
-        0.62
+        0.3333,
+        0.7137,
+        0.9804
+       ],
+       "AutoButtonColor": true,
+       "ZIndex": 3,
+       "AnchorPoint": [
+        1,
+        0
        ]
       },
-      "Badge": {
-       "$className": "TextLabel",
+      "Corner": {
+       "$className": "UICorner",
+       "$properties": {
+        "CornerRadius": {
+         "UDim": [
+          0,
+          22
+         ]
+        }
+       }
+      },
+      "Outline": {
+       "$className": "UIStroke",
+       "$properties": {
+        "Color": [
+         0.2275,
+         0.0706,
+         0.1882
+        ],
+        "Thickness": 3.5,
+        "ApplyStrokeMode": "Border",
+        "LineJoinMode": "Round"
+       }
+      },
+      "Shade": {
+       "$className": "UIGradient",
+       "$properties": {
+        "Color": {
+         "ColorSequence": {
+          "keypoints": [
+           {
+            "time": 0,
+            "color": [
+             0.698,
+             0.9098,
+             1.0
+            ]
+           },
+           {
+            "time": 1,
+            "color": [
+             0.3333,
+             0.7137,
+             0.9804
+            ]
+           }
+          ]
+         }
+        },
+        "Rotation": 90
+       }
+      },
+      "Gloss": {
+       "$className": "Frame",
        "$properties": {
         "Position": {
          "UDim2": [
           [
-           1,
-           -14
+           0.06,
+           0
           ],
           [
            0,
-           -12
+           4
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           0.88,
+           0
+          ],
+          [
+           0.28,
+           0
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "BackgroundColor3": [
+         1,
+         1,
+         1
+        ],
+        "BackgroundTransparency": 0.62,
+        "ZIndex": 4,
+        "Active": false
+       },
+       "Corner": {
+        "$className": "UICorner",
+        "$properties": {
+         "CornerRadius": {
+          "UDim": [
+           0,
+           999
+          ]
+         }
+        }
+       }
+      },
+      "Bevel": {
+       "$className": "Frame",
+       "$properties": {
+        "Position": {
+         "UDim2": [
+          [
+           0,
+           0
+          ],
+          [
+           1,
+           -6
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           1,
+           0
+          ],
+          [
+           0,
+           6
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "BackgroundColor3": [
+         0.1412,
+         0.4078,
+         0.6196
+        ],
+        "BackgroundTransparency": 0.35,
+        "ZIndex": 3,
+        "Active": false
+       },
+       "Corner": {
+        "$className": "UICorner",
+        "$properties": {
+         "CornerRadius": {
+          "UDim": [
+           0,
+           22
+          ]
+         }
+        }
+       }
+      },
+      "Icon": {
+       "$className": "Frame",
+       "$properties": {
+        "Position": {
+         "UDim2": [
+          [
+           0,
+           12
+          ],
+          [
+           0.5,
+           -23
           ]
          ]
         },
@@ -281,11 +1480,487 @@
          "UDim2": [
           [
            0,
-           28
+           46
           ],
           [
            0,
-           28
+           46
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "BackgroundColor3": [
+         1.0,
+         0.9725,
+         0.8902
+        ],
+        "ZIndex": 5,
+        "Active": false
+       },
+       "Corner": {
+        "$className": "UICorner",
+        "$properties": {
+         "CornerRadius": {
+          "UDim": [
+           0,
+           999
+          ]
+         }
+        }
+       },
+       "Outline": {
+        "$className": "UIStroke",
+        "$properties": {
+         "Color": [
+          0.2275,
+          0.0706,
+          0.1882
+         ],
+         "Thickness": 3,
+         "ApplyStrokeMode": "Border",
+         "LineJoinMode": "Round"
+        }
+       },
+       "Shade": {
+        "$className": "UIGradient",
+        "$properties": {
+         "Color": {
+          "ColorSequence": {
+           "keypoints": [
+            {
+             "time": 0,
+             "color": [
+              1.0,
+              0.9922,
+              0.9686
+             ]
+            },
+            {
+             "time": 1,
+             "color": [
+              0.949,
+              0.8706,
+              0.7529
+             ]
+            }
+           ]
+          }
+         },
+         "Rotation": 90
+        }
+       },
+       "Blob": {
+        "$className": "Frame",
+        "$properties": {
+         "Position": {
+          "UDim2": [
+           [
+            0.18,
+            0
+           ],
+           [
+            0.28,
+            0
+           ]
+          ]
+         },
+         "Size": {
+          "UDim2": [
+           [
+            0.64,
+            0
+           ],
+           [
+            0.5,
+            0
+           ]
+          ]
+         },
+         "BorderSizePixel": 0,
+         "BackgroundColor3": [
+          1.0,
+          0.5255,
+          0.6706
+         ],
+         "ZIndex": 6,
+         "Active": false
+        },
+        "Corner": {
+         "$className": "UICorner",
+         "$properties": {
+          "CornerRadius": {
+           "UDim": [
+            0,
+            999
+           ]
+          }
+         }
+        },
+        "Outline": {
+         "$className": "UIStroke",
+         "$properties": {
+          "Color": [
+           0.2275,
+           0.0706,
+           0.1882
+          ],
+          "Thickness": 2,
+          "ApplyStrokeMode": "Border",
+          "LineJoinMode": "Round"
+         }
+        },
+        "Shade": {
+         "$className": "UIGradient",
+         "$properties": {
+          "Color": {
+           "ColorSequence": {
+            "keypoints": [
+             {
+              "time": 0,
+              "color": [
+               1.0,
+               0.7529,
+               0.8353
+              ]
+             },
+             {
+              "time": 1,
+              "color": [
+               1.0,
+               0.5255,
+               0.6706
+              ]
+             }
+            ]
+           }
+          },
+          "Rotation": 90
+         }
+        },
+        "EyeL": {
+         "$className": "Frame",
+         "$properties": {
+          "Position": {
+           "UDim2": [
+            [
+             0.26,
+             0
+            ],
+            [
+             0.34,
+             0
+            ]
+           ]
+          },
+          "Size": {
+           "UDim2": [
+            [
+             0,
+             5
+            ],
+            [
+             0,
+             5
+            ]
+           ]
+          },
+          "BorderSizePixel": 0,
+          "BackgroundColor3": [
+           0.2275,
+           0.0706,
+           0.1882
+          ],
+          "ZIndex": 7,
+          "Active": false
+         },
+         "Corner": {
+          "$className": "UICorner",
+          "$properties": {
+           "CornerRadius": {
+            "UDim": [
+             0,
+             999
+            ]
+           }
+          }
+         }
+        },
+        "EyeR": {
+         "$className": "Frame",
+         "$properties": {
+          "Position": {
+           "UDim2": [
+            [
+             0.6,
+             0
+            ],
+            [
+             0.34,
+             0
+            ]
+           ]
+          },
+          "Size": {
+           "UDim2": [
+            [
+             0,
+             5
+            ],
+            [
+             0,
+             5
+            ]
+           ]
+          },
+          "BorderSizePixel": 0,
+          "BackgroundColor3": [
+           0.2275,
+           0.0706,
+           0.1882
+          ],
+          "ZIndex": 7,
+          "Active": false
+         },
+         "Corner": {
+          "$className": "UICorner",
+          "$properties": {
+           "CornerRadius": {
+            "UDim": [
+             0,
+             999
+            ]
+           }
+          }
+         }
+        },
+        "CheekL": {
+         "$className": "Frame",
+         "$properties": {
+          "Position": {
+           "UDim2": [
+            [
+             0.16,
+             0
+            ],
+            [
+             0.56,
+             0
+            ]
+           ]
+          },
+          "Size": {
+           "UDim2": [
+            [
+             0,
+             5
+            ],
+            [
+             0,
+             3
+            ]
+           ]
+          },
+          "BorderSizePixel": 0,
+          "BackgroundColor3": [
+           1.0,
+           0.502,
+           0.4392
+          ],
+          "ZIndex": 7,
+          "Active": false
+         },
+         "Corner": {
+          "$className": "UICorner",
+          "$properties": {
+           "CornerRadius": {
+            "UDim": [
+             0,
+             999
+            ]
+           }
+          }
+         }
+        },
+        "CheekR": {
+         "$className": "Frame",
+         "$properties": {
+          "Position": {
+           "UDim2": [
+            [
+             0.68,
+             0
+            ],
+            [
+             0.56,
+             0
+            ]
+           ]
+          },
+          "Size": {
+           "UDim2": [
+            [
+             0,
+             5
+            ],
+            [
+             0,
+             3
+            ]
+           ]
+          },
+          "BorderSizePixel": 0,
+          "BackgroundColor3": [
+           1.0,
+           0.502,
+           0.4392
+          ],
+          "ZIndex": 7,
+          "Active": false
+         },
+         "Corner": {
+          "$className": "UICorner",
+          "$properties": {
+           "CornerRadius": {
+            "UDim": [
+             0,
+             999
+            ]
+           }
+          }
+         }
+        }
+       }
+      },
+      "Label": {
+       "$className": "TextLabel",
+       "$properties": {
+        "Position": {
+         "UDim2": [
+          [
+           0,
+           66
+          ],
+          [
+           0,
+           8
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           1,
+           -78
+          ],
+          [
+           0,
+           30
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "Text": "도감",
+        "TextSize": 24,
+        "TextColor3": [
+         1,
+         1,
+         1
+        ],
+        "FontFace": {
+         "Font": {
+          "family": "rbxasset://fonts/families/GothamSSm.json",
+          "weight": "Bold",
+          "style": "Normal"
+         }
+        },
+        "BackgroundTransparency": 1,
+        "TextXAlignment": "Left",
+        "TextStrokeColor3": [
+         0.2275,
+         0.0706,
+         0.1882
+        ],
+        "TextStrokeTransparency": 0,
+        "ZIndex": 6
+       }
+      },
+      "Sub": {
+       "$className": "TextLabel",
+       "$properties": {
+        "Position": {
+         "UDim2": [
+          [
+           0,
+           67
+          ],
+          [
+           0,
+           36
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           1,
+           -78
+          ],
+          [
+           0,
+           18
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "Text": "말랑이 20종",
+        "TextSize": 13,
+        "TextColor3": [
+         1.0,
+         0.9725,
+         0.8902
+        ],
+        "FontFace": {
+         "Font": {
+          "family": "rbxasset://fonts/families/GothamSSm.json",
+          "weight": "Bold",
+          "style": "Normal"
+         }
+        },
+        "BackgroundTransparency": 1,
+        "TextXAlignment": "Left",
+        "TextStrokeColor3": [
+         0.1412,
+         0.4078,
+         0.6196
+        ],
+        "TextStrokeTransparency": 0.1,
+        "ZIndex": 6
+       }
+      },
+      "Badge": {
+       "$className": "TextLabel",
+       "$properties": {
+        "Position": {
+         "UDim2": [
+          [
+           0,
+           -8
+          ],
+          [
+           0,
+           -10
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           0,
+           30
+          ],
+          [
+           0,
+           30
           ]
          ]
         },
@@ -306,11 +1981,70 @@
         },
         "BackgroundTransparency": 0,
         "BackgroundColor3": [
-         0.85,
-         0.2,
-         0.2
+         0.9412,
+         0.2588,
+         0.1843
         ],
-        "Visible": false
+        "TextStrokeColor3": [
+         0.2275,
+         0.0706,
+         0.1882
+        ],
+        "TextStrokeTransparency": 0,
+        "Visible": false,
+        "ZIndex": 8
+       },
+       "Corner": {
+        "$className": "UICorner",
+        "$properties": {
+         "CornerRadius": {
+          "UDim": [
+           0,
+           999
+          ]
+         }
+        }
+       },
+       "Outline": {
+        "$className": "UIStroke",
+        "$properties": {
+         "Color": [
+          0.2275,
+          0.0706,
+          0.1882
+         ],
+         "Thickness": 2.5,
+         "ApplyStrokeMode": "Border",
+         "LineJoinMode": "Round"
+        }
+       },
+       "Shade": {
+        "$className": "UIGradient",
+        "$properties": {
+         "Color": {
+          "ColorSequence": {
+           "keypoints": [
+            {
+             "time": 0,
+             "color": [
+              1.0,
+              0.502,
+              0.4392
+             ]
+            },
+            {
+             "time": 1,
+             "color": [
+              0.9412,
+              0.2588,
+              0.1843
+             ]
+            }
+           ]
+          }
+         },
+         "Rotation": 90
+        }
        }
       }
      },
@@ -320,12 +2054,12 @@
        "Position": {
         "UDim2": [
          [
-          0,
-          16
+          0.5,
+          -276
          ],
          [
           1,
-          -122
+          -18
          ]
         ]
        },
@@ -333,16 +2067,974 @@
         "UDim2": [
          [
           0,
-          300
+          552
          ],
          [
           0,
-          106
+          74
          ]
         ]
        },
-       "BorderSizePixel": 1,
-       "BackgroundTransparency": 1
+       "BorderSizePixel": 0,
+       "AnchorPoint": [
+        0,
+        1
+       ],
+       "BackgroundColor3": [
+        0.2275,
+        0.0863,
+        0.1961
+       ],
+       "ZIndex": 2
+      },
+      "Corner": {
+       "$className": "UICorner",
+       "$properties": {
+        "CornerRadius": {
+         "UDim": [
+          0,
+          24
+         ]
+        }
+       }
+      },
+      "Outline": {
+       "$className": "UIStroke",
+       "$properties": {
+        "Color": [
+         0.2275,
+         0.0706,
+         0.1882
+        ],
+        "Thickness": 4.5,
+        "ApplyStrokeMode": "Border",
+        "LineJoinMode": "Round"
+       }
+      },
+      "Shade": {
+       "$className": "UIGradient",
+       "$properties": {
+        "Color": {
+         "ColorSequence": {
+          "keypoints": [
+           {
+            "time": 0,
+            "color": [
+             0.3529,
+             0.1373,
+             0.2941
+            ]
+           },
+           {
+            "time": 1,
+            "color": [
+             0.1412,
+             0.0392,
+             0.1176
+            ]
+           }
+          ]
+         }
+        },
+        "Rotation": 90
+       }
+      },
+      "Gloss": {
+       "$className": "Frame",
+       "$properties": {
+        "Position": {
+         "UDim2": [
+          [
+           0.03,
+           0
+          ],
+          [
+           0,
+           4
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           0.94,
+           0
+          ],
+          [
+           0.24,
+           0
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "BackgroundColor3": [
+         1,
+         1,
+         1
+        ],
+        "BackgroundTransparency": 0.8,
+        "ZIndex": 3,
+        "Active": false
+       },
+       "Corner": {
+        "$className": "UICorner",
+        "$properties": {
+         "CornerRadius": {
+          "UDim": [
+           0,
+           999
+          ]
+         }
+        }
+       }
+      },
+      "SpeedBg": {
+       "$className": "Frame",
+       "$properties": {
+        "Position": {
+         "UDim2": [
+          [
+           0,
+           12
+          ],
+          [
+           0,
+           11
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           0,
+           154
+          ],
+          [
+           0,
+           52
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "BackgroundColor3": [
+         0.1216,
+         0.0353,
+         0.102
+        ],
+        "ZIndex": 3,
+        "Active": false
+       },
+       "Corner": {
+        "$className": "UICorner",
+        "$properties": {
+         "CornerRadius": {
+          "UDim": [
+           0,
+           16
+          ]
+         }
+        }
+       },
+       "Outline": {
+        "$className": "UIStroke",
+        "$properties": {
+         "Color": [
+          0.2745,
+          0.7294,
+          0.4941
+         ],
+         "Thickness": 2,
+         "ApplyStrokeMode": "Border",
+         "LineJoinMode": "Round"
+        }
+       },
+       "Icon": {
+        "$className": "Frame",
+        "$properties": {
+         "Position": {
+          "UDim2": [
+           [
+            0,
+            8
+           ],
+           [
+            0.5,
+            -17
+           ]
+          ]
+         },
+         "Size": {
+          "UDim2": [
+           [
+            0,
+            34
+           ],
+           [
+            0,
+            34
+           ]
+          ]
+         },
+         "BorderSizePixel": 0,
+         "BackgroundColor3": [
+          0.2745,
+          0.7294,
+          0.4941
+         ],
+         "ZIndex": 5,
+         "Active": false
+        },
+        "Corner": {
+         "$className": "UICorner",
+         "$properties": {
+          "CornerRadius": {
+           "UDim": [
+            0,
+            999
+           ]
+          }
+         }
+        },
+        "Outline": {
+         "$className": "UIStroke",
+         "$properties": {
+          "Color": [
+           0.2275,
+           0.0706,
+           0.1882
+          ],
+          "Thickness": 2.5,
+          "ApplyStrokeMode": "Border",
+          "LineJoinMode": "Round"
+         }
+        },
+        "Shade": {
+         "$className": "UIGradient",
+         "$properties": {
+          "Color": {
+           "ColorSequence": {
+            "keypoints": [
+             {
+              "time": 0,
+              "color": [
+               0.5333,
+               0.9412,
+               0.7137
+              ]
+             },
+             {
+              "time": 1,
+              "color": [
+               0.2745,
+               0.7294,
+               0.4941
+              ]
+             }
+            ]
+           }
+          },
+          "Rotation": 90
+         }
+        },
+        "Bar1": {
+         "$className": "Frame",
+         "$properties": {
+          "Position": {
+           "UDim2": [
+            [
+             0.24,
+             0
+            ],
+            [
+             0.26,
+             0
+            ]
+           ]
+          },
+          "Size": {
+           "UDim2": [
+            [
+             0.56,
+             0
+            ],
+            [
+             0.16,
+             0
+            ]
+           ]
+          },
+          "BorderSizePixel": 0,
+          "BackgroundColor3": [
+           1,
+           1,
+           1
+          ],
+          "ZIndex": 6,
+          "Active": false
+         },
+         "Corner": {
+          "$className": "UICorner",
+          "$properties": {
+           "CornerRadius": {
+            "UDim": [
+             0,
+             999
+            ]
+           }
+          }
+         }
+        },
+        "Bar2": {
+         "$className": "Frame",
+         "$properties": {
+          "Position": {
+           "UDim2": [
+            [
+             0.16,
+             0
+            ],
+            [
+             0.48,
+             0
+            ]
+           ]
+          },
+          "Size": {
+           "UDim2": [
+            [
+             0.68,
+             0
+            ],
+            [
+             0.16,
+             0
+            ]
+           ]
+          },
+          "BorderSizePixel": 0,
+          "BackgroundColor3": [
+           1.0,
+           0.9098,
+           0.5098
+          ],
+          "ZIndex": 6,
+          "Active": false
+         },
+         "Corner": {
+          "$className": "UICorner",
+          "$properties": {
+           "CornerRadius": {
+            "UDim": [
+             0,
+             999
+            ]
+           }
+          }
+         }
+        },
+        "Bar3": {
+         "$className": "Frame",
+         "$properties": {
+          "Position": {
+           "UDim2": [
+            [
+             0.28,
+             0
+            ],
+            [
+             0.7,
+             0
+            ]
+           ]
+          },
+          "Size": {
+           "UDim2": [
+            [
+             0.46,
+             0
+            ],
+            [
+             0.14,
+             0
+            ]
+           ]
+          },
+          "BorderSizePixel": 0,
+          "BackgroundColor3": [
+           1,
+           1,
+           1
+          ],
+          "ZIndex": 6,
+          "Active": false
+         },
+         "Corner": {
+          "$className": "UICorner",
+          "$properties": {
+           "CornerRadius": {
+            "UDim": [
+             0,
+             999
+            ]
+           }
+          }
+         }
+        }
+       }
+      },
+      "CoinsBg": {
+       "$className": "Frame",
+       "$properties": {
+        "Position": {
+         "UDim2": [
+          [
+           0,
+           176
+          ],
+          [
+           0,
+           9
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           0,
+           200
+          ],
+          [
+           0,
+           56
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "BackgroundColor3": [
+         0.1098,
+         0.0275,
+         0.0863
+        ],
+        "ZIndex": 3,
+        "Active": false
+       },
+       "Corner": {
+        "$className": "UICorner",
+        "$properties": {
+         "CornerRadius": {
+          "UDim": [
+           0,
+           18
+          ]
+         }
+        }
+       },
+       "Outline": {
+        "$className": "UIStroke",
+        "$properties": {
+         "Color": [
+          1.0,
+          0.7451,
+          0.2353
+         ],
+         "Thickness": 2.5,
+         "ApplyStrokeMode": "Border",
+         "LineJoinMode": "Round"
+        }
+       },
+       "Icon": {
+        "$className": "Frame",
+        "$properties": {
+         "Position": {
+          "UDim2": [
+           [
+            0,
+            9
+           ],
+           [
+            0.5,
+            -19
+           ]
+          ]
+         },
+         "Size": {
+          "UDim2": [
+           [
+            0,
+            38
+           ],
+           [
+            0,
+            38
+           ]
+          ]
+         },
+         "BorderSizePixel": 0,
+         "BackgroundColor3": [
+          1.0,
+          0.7451,
+          0.2353
+         ],
+         "ZIndex": 5,
+         "Active": false
+        },
+        "Corner": {
+         "$className": "UICorner",
+         "$properties": {
+          "CornerRadius": {
+           "UDim": [
+            0,
+            999
+           ]
+          }
+         }
+        },
+        "Outline": {
+         "$className": "UIStroke",
+         "$properties": {
+          "Color": [
+           0.2275,
+           0.0706,
+           0.1882
+          ],
+          "Thickness": 3,
+          "ApplyStrokeMode": "Border",
+          "LineJoinMode": "Round"
+         }
+        },
+        "Shade": {
+         "$className": "UIGradient",
+         "$properties": {
+          "Color": {
+           "ColorSequence": {
+            "keypoints": [
+             {
+              "time": 0,
+              "color": [
+               1.0,
+               0.9098,
+               0.5098
+              ]
+             },
+             {
+              "time": 1,
+              "color": [
+               1.0,
+               0.7451,
+               0.2353
+              ]
+             }
+            ]
+           }
+          },
+          "Rotation": 90
+         }
+        },
+        "Inner": {
+         "$className": "Frame",
+         "$properties": {
+          "Position": {
+           "UDim2": [
+            [
+             0.16,
+             0
+            ],
+            [
+             0.16,
+             0
+            ]
+           ]
+          },
+          "Size": {
+           "UDim2": [
+            [
+             0.68,
+             0
+            ],
+            [
+             0.68,
+             0
+            ]
+           ]
+          },
+          "BorderSizePixel": 0,
+          "BackgroundColor3": [
+           1.0,
+           0.9098,
+           0.5098
+          ],
+          "ZIndex": 6,
+          "Active": false
+         },
+         "Corner": {
+          "$className": "UICorner",
+          "$properties": {
+           "CornerRadius": {
+            "UDim": [
+             0,
+             999
+            ]
+           }
+          }
+         },
+         "Outline": {
+          "$className": "UIStroke",
+          "$properties": {
+           "Color": [
+            0.7098,
+            0.4549,
+            0.0627
+           ],
+           "Thickness": 1.5,
+           "ApplyStrokeMode": "Border",
+           "LineJoinMode": "Round"
+          }
+         }
+        },
+        "Shine": {
+         "$className": "Frame",
+         "$properties": {
+          "Position": {
+           "UDim2": [
+            [
+             0.32,
+             0
+            ],
+            [
+             0.24,
+             0
+            ]
+           ]
+          },
+          "Size": {
+           "UDim2": [
+            [
+             0.16,
+             0
+            ],
+            [
+             0.52,
+             0
+            ]
+           ]
+          },
+          "BorderSizePixel": 0,
+          "BackgroundColor3": [
+           1,
+           1,
+           1
+          ],
+          "BackgroundTransparency": 0.45,
+          "ZIndex": 7,
+          "Active": false
+         },
+         "Corner": {
+          "$className": "UICorner",
+          "$properties": {
+           "CornerRadius": {
+            "UDim": [
+             0,
+             999
+            ]
+           }
+          }
+         }
+        }
+       }
+      },
+      "PerSecBg": {
+       "$className": "Frame",
+       "$properties": {
+        "Position": {
+         "UDim2": [
+          [
+           0,
+           386
+          ],
+          [
+           0,
+           11
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           0,
+           154
+          ],
+          [
+           0,
+           52
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "BackgroundColor3": [
+         0.1216,
+         0.0353,
+         0.102
+        ],
+        "ZIndex": 3,
+        "Active": false
+       },
+       "Corner": {
+        "$className": "UICorner",
+        "$properties": {
+         "CornerRadius": {
+          "UDim": [
+           0,
+           16
+          ]
+         }
+        }
+       },
+       "Outline": {
+        "$className": "UIStroke",
+        "$properties": {
+         "Color": [
+          0.3333,
+          0.7137,
+          0.9804
+         ],
+         "Thickness": 2,
+         "ApplyStrokeMode": "Border",
+         "LineJoinMode": "Round"
+        }
+       },
+       "Icon": {
+        "$className": "Frame",
+        "$properties": {
+         "Position": {
+          "UDim2": [
+           [
+            0,
+            8
+           ],
+           [
+            0.5,
+            -17
+           ]
+          ]
+         },
+         "Size": {
+          "UDim2": [
+           [
+            0,
+            34
+           ],
+           [
+            0,
+            34
+           ]
+          ]
+         },
+         "BorderSizePixel": 0,
+         "BackgroundColor3": [
+          0.3333,
+          0.7137,
+          0.9804
+         ],
+         "ZIndex": 5,
+         "Active": false
+        },
+        "Corner": {
+         "$className": "UICorner",
+         "$properties": {
+          "CornerRadius": {
+           "UDim": [
+            0,
+            999
+           ]
+          }
+         }
+        },
+        "Outline": {
+         "$className": "UIStroke",
+         "$properties": {
+          "Color": [
+           0.2275,
+           0.0706,
+           0.1882
+          ],
+          "Thickness": 2.5,
+          "ApplyStrokeMode": "Border",
+          "LineJoinMode": "Round"
+         }
+        },
+        "Shade": {
+         "$className": "UIGradient",
+         "$properties": {
+          "Color": {
+           "ColorSequence": {
+            "keypoints": [
+             {
+              "time": 0,
+              "color": [
+               0.698,
+               0.9098,
+               1.0
+              ]
+             },
+             {
+              "time": 1,
+              "color": [
+               0.3333,
+               0.7137,
+               0.9804
+              ]
+             }
+            ]
+           }
+          },
+          "Rotation": 90
+         }
+        },
+        "P1": {
+         "$className": "Frame",
+         "$properties": {
+          "Position": {
+           "UDim2": [
+            [
+             0.2,
+             0
+            ],
+            [
+             0.56,
+             0
+            ]
+           ]
+          },
+          "Size": {
+           "UDim2": [
+            [
+             0.16,
+             0
+            ],
+            [
+             0.24,
+             0
+            ]
+           ]
+          },
+          "BorderSizePixel": 0,
+          "BackgroundColor3": [
+           1,
+           1,
+           1
+          ],
+          "ZIndex": 6,
+          "Active": false
+         },
+         "Corner": {
+          "$className": "UICorner",
+          "$properties": {
+           "CornerRadius": {
+            "UDim": [
+             0,
+             3
+            ]
+           }
+          }
+         }
+        },
+        "P2": {
+         "$className": "Frame",
+         "$properties": {
+          "Position": {
+           "UDim2": [
+            [
+             0.42,
+             0
+            ],
+            [
+             0.4,
+             0
+            ]
+           ]
+          },
+          "Size": {
+           "UDim2": [
+            [
+             0.16,
+             0
+            ],
+            [
+             0.4,
+             0
+            ]
+           ]
+          },
+          "BorderSizePixel": 0,
+          "BackgroundColor3": [
+           1.0,
+           0.9098,
+           0.5098
+          ],
+          "ZIndex": 6,
+          "Active": false
+         },
+         "Corner": {
+          "$className": "UICorner",
+          "$properties": {
+           "CornerRadius": {
+            "UDim": [
+             0,
+             3
+            ]
+           }
+          }
+         }
+        },
+        "P3": {
+         "$className": "Frame",
+         "$properties": {
+          "Position": {
+           "UDim2": [
+            [
+             0.64,
+             0
+            ],
+            [
+             0.22,
+             0
+            ]
+           ]
+          },
+          "Size": {
+           "UDim2": [
+            [
+             0.16,
+             0
+            ],
+            [
+             0.58,
+             0
+            ]
+           ]
+          },
+          "BorderSizePixel": 0,
+          "BackgroundColor3": [
+           0.5451,
+           1.0,
+           0.6078
+          ],
+          "ZIndex": 6,
+          "Active": false
+         },
+         "Corner": {
+          "$className": "UICorner",
+          "$properties": {
+           "CornerRadius": {
+            "UDim": [
+             0,
+             3
+            ]
+           }
+          }
+         }
+        }
+       }
       },
       "Speed": {
        "$className": "TextLabel",
@@ -351,33 +3043,33 @@
          "UDim2": [
           [
            0,
-           0
+           62
           ],
           [
            0,
-           0
+           11
           ]
          ]
         },
         "Size": {
          "UDim2": [
           [
-           1,
-           0
+           0,
+           96
           ],
           [
            0,
-           34
+           52
           ]
          ]
         },
         "BorderSizePixel": 0,
-        "Text": "속도",
-        "TextSize": 26,
+        "Text": "속도 22",
+        "TextSize": 20,
         "TextColor3": [
-         1,
-         1,
-         1
+         1.0,
+         0.9725,
+         0.8902
         ],
         "FontFace": {
          "Font": {
@@ -388,12 +3080,13 @@
         },
         "BackgroundTransparency": 1,
         "TextXAlignment": "Left",
-        "TextStrokeTransparency": 0,
         "TextStrokeColor3": [
-         0,
-         0,
-         0
-        ]
+         0.2275,
+         0.0706,
+         0.1882
+        ],
+        "TextStrokeTransparency": 0,
+        "ZIndex": 6
        }
       },
       "Coins": {
@@ -403,33 +3096,33 @@
          "UDim2": [
           [
            0,
-           0
+           232
           ],
           [
            0,
-           34
+           9
           ]
          ]
         },
         "Size": {
          "UDim2": [
           [
-           1,
-           0
+           0,
+           134
           ],
           [
            0,
-           42
+           56
           ]
          ]
         },
         "BorderSizePixel": 0,
-        "Text": "0",
-        "TextSize": 34,
+        "Text": "0 코인",
+        "TextSize": 25,
         "TextColor3": [
-         1,
-         1,
-         1
+         1.0,
+         0.9098,
+         0.4
         ],
         "FontFace": {
          "Font": {
@@ -440,12 +3133,13 @@
         },
         "BackgroundTransparency": 1,
         "TextXAlignment": "Left",
-        "TextStrokeTransparency": 0,
         "TextStrokeColor3": [
-         0,
-         0,
-         0
-        ]
+         0.2275,
+         0.0706,
+         0.1882
+        ],
+        "TextStrokeTransparency": 0,
+        "ZIndex": 6
        }
       },
       "PerSecond": {
@@ -455,33 +3149,33 @@
          "UDim2": [
           [
            0,
-           0
+           436
           ],
           [
            0,
-           78
+           11
           ]
          ]
         },
         "Size": {
          "UDim2": [
           [
-           1,
-           0
+           0,
+           96
           ],
           [
            0,
-           24
+           52
           ]
          ]
         },
         "BorderSizePixel": 0,
-        "Text": "초당",
+        "Text": "초당 +0",
         "TextSize": 18,
         "TextColor3": [
-         1,
-         1,
-         1
+         0.5451,
+         1.0,
+         0.6078
         ],
         "FontFace": {
          "Font": {
@@ -492,12 +3186,13 @@
         },
         "BackgroundTransparency": 1,
         "TextXAlignment": "Left",
-        "TextStrokeTransparency": 0,
         "TextStrokeColor3": [
-         0,
-         0,
-         0
-        ]
+         0.2275,
+         0.0706,
+         0.1882
+        ],
+        "TextStrokeTransparency": 0,
+        "ZIndex": 6
        }
       }
      }
@@ -513,41 +3208,66 @@
         ],
         [
          0,
-         14
+         18
         ]
        ]
       },
       "Size": {
        "UDim2": [
         [
-         0.5,
+         0.42,
          0
         ],
         [
          0,
-         22
+         34
         ]
        ]
       },
-      "BorderSizePixel": 1,
+      "BorderSizePixel": 0,
       "AnchorPoint": [
        0.5,
        0
       ],
       "BackgroundColor3": [
-       0.9,
-       0.9,
-       0.9
+       1.0,
+       0.8353,
+       0.6353
       ],
-      "Visible": false
+      "Visible": false,
+      "ZIndex": 5
      },
      "SizeLimit": {
       "$className": "UISizeConstraint",
       "$properties": {
        "MaxSize": [
-        420,
-        22
+        500,
+        34
        ]
+      }
+     },
+     "Corner": {
+      "$className": "UICorner",
+      "$properties": {
+       "CornerRadius": {
+        "UDim": [
+         0,
+         999
+        ]
+       }
+      }
+     },
+     "Outline": {
+      "$className": "UIStroke",
+      "$properties": {
+       "Color": [
+        0.2275,
+        0.0706,
+        0.1882
+       ],
+       "Thickness": 4,
+       "ApplyStrokeMode": "Border",
+       "LineJoinMode": "Round"
       }
      },
      "Good": {
@@ -577,13 +3297,24 @@
          ]
         ]
        },
-       "BorderSizePixel": 1,
+       "BorderSizePixel": 0,
        "BackgroundColor3": [
-        0.4,
-        0.75,
-        0.5
+        0.2745,
+        0.7294,
+        0.4941
        ],
-       "ZIndex": 1
+       "ZIndex": 2
+      },
+      "Corner": {
+       "$className": "UICorner",
+       "$properties": {
+        "CornerRadius": {
+         "UDim": [
+          0,
+          999
+         ]
+        }
+       }
       }
      },
      "Danger": {
@@ -613,13 +3344,24 @@
          ]
         ]
        },
-       "BorderSizePixel": 1,
+       "BorderSizePixel": 0,
        "BackgroundColor3": [
-        0.9,
-        0.3,
-        0.25
+        0.9412,
+        0.2588,
+        0.1843
        ],
-       "ZIndex": 1
+       "ZIndex": 3
+      },
+      "Corner": {
+       "$className": "UICorner",
+       "$properties": {
+        "CornerRadius": {
+         "UDim": [
+          0,
+          999
+         ]
+        }
+       }
       }
      },
      "Needle": {
@@ -641,7 +3383,7 @@
         "UDim2": [
          [
           0,
-          8
+          26
          ],
          [
           1.5,
@@ -649,17 +3391,229 @@
          ]
         ]
        },
-       "BorderSizePixel": 1,
+       "BorderSizePixel": 0,
        "AnchorPoint": [
         0.5,
         0.5
        ],
        "BackgroundColor3": [
-        0.1,
-        0.1,
-        0.1
+        1.0,
+        0.9922,
+        0.9686
        ],
-       "ZIndex": 3
+       "ZIndex": 6
+      },
+      "Corner": {
+       "$className": "UICorner",
+       "$properties": {
+        "CornerRadius": {
+         "UDim": [
+          0,
+          999
+         ]
+        }
+       }
+      },
+      "Outline": {
+       "$className": "UIStroke",
+       "$properties": {
+        "Color": [
+         0.2275,
+         0.0706,
+         0.1882
+        ],
+        "Thickness": 3,
+        "ApplyStrokeMode": "Border",
+        "LineJoinMode": "Round"
+       }
+      },
+      "EyeL": {
+       "$className": "Frame",
+       "$properties": {
+        "Position": {
+         "UDim2": [
+          [
+           0.22,
+           0
+          ],
+          [
+           0.34,
+           0
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           0,
+           5
+          ],
+          [
+           0,
+           5
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "BackgroundColor3": [
+         0.2275,
+         0.0706,
+         0.1882
+        ],
+        "ZIndex": 7
+       },
+       "Corner": {
+        "$className": "UICorner",
+        "$properties": {
+         "CornerRadius": {
+          "UDim": [
+           0,
+           999
+          ]
+         }
+        }
+       }
+      },
+      "EyeR": {
+       "$className": "Frame",
+       "$properties": {
+        "Position": {
+         "UDim2": [
+          [
+           0.6,
+           0
+          ],
+          [
+           0.34,
+           0
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           0,
+           5
+          ],
+          [
+           0,
+           5
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "BackgroundColor3": [
+         0.2275,
+         0.0706,
+         0.1882
+        ],
+        "ZIndex": 7
+       },
+       "Corner": {
+        "$className": "UICorner",
+        "$properties": {
+         "CornerRadius": {
+          "UDim": [
+           0,
+           999
+          ]
+         }
+        }
+       }
+      },
+      "CheekL": {
+       "$className": "Frame",
+       "$properties": {
+        "Position": {
+         "UDim2": [
+          [
+           0.14,
+           0
+          ],
+          [
+           0.56,
+           0
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           0,
+           5
+          ],
+          [
+           0,
+           3
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "BackgroundColor3": [
+         1.0,
+         0.5255,
+         0.6706
+        ],
+        "ZIndex": 7
+       },
+       "Corner": {
+        "$className": "UICorner",
+        "$properties": {
+         "CornerRadius": {
+          "UDim": [
+           0,
+           999
+          ]
+         }
+        }
+       }
+      },
+      "CheekR": {
+       "$className": "Frame",
+       "$properties": {
+        "Position": {
+         "UDim2": [
+          [
+           0.66,
+           0
+          ],
+          [
+           0.56,
+           0
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           0,
+           5
+          ],
+          [
+           0,
+           3
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "BackgroundColor3": [
+         1.0,
+         0.5255,
+         0.6706
+        ],
+        "ZIndex": 7
+       },
+       "Corner": {
+        "$className": "UICorner",
+        "$properties": {
+         "CornerRadius": {
+          "UDim": [
+           0,
+           999
+          ]
+         }
+        }
+       }
       }
      }
     },
@@ -669,30 +3623,30 @@
       "Position": {
        "UDim2": [
         [
-         0.05,
+         0.2,
          0
         ],
         [
          0,
-         44
+         62
         ]
        ]
       },
       "Size": {
        "UDim2": [
         [
-         0.9,
+         0.6,
          0
         ],
         [
          0,
-         28
+         32
         ]
        ]
       },
       "BorderSizePixel": 0,
       "Text": "",
-      "TextSize": 20,
+      "TextSize": 21,
       "TextColor3": [
        1,
        1,
@@ -706,12 +3660,13 @@
        }
       },
       "BackgroundTransparency": 1,
-      "TextStrokeTransparency": 0,
       "TextStrokeColor3": [
-       0,
-       0,
-       0
-      ]
+       0.2275,
+       0.0706,
+       0.1882
+      ],
+      "TextStrokeTransparency": 0,
+      "ZIndex": 6
      }
     },
     "Toast": {
@@ -720,11 +3675,11 @@
       "Position": {
        "UDim2": [
         [
-         0.05,
+         0.15,
          0
         ],
         [
-         0.22,
+         0.16,
          0
         ]
        ]
@@ -732,22 +3687,22 @@
       "Size": {
        "UDim2": [
         [
-         0.9,
+         0.7,
          0
         ],
         [
          0,
-         70
+         74
         ]
        ]
       },
       "BorderSizePixel": 0,
       "Text": "",
-      "TextSize": 28,
+      "TextSize": 30,
       "TextColor3": [
-       1,
-       1,
-       1
+       1.0,
+       0.9098,
+       0.5098
       ],
       "FontFace": {
        "Font": {
@@ -757,12 +3712,13 @@
        }
       },
       "BackgroundTransparency": 1,
-      "TextStrokeTransparency": 0,
       "TextStrokeColor3": [
-       0,
-       0,
-       0
-      ]
+       0.2275,
+       0.0706,
+       0.1882
+      ],
+      "TextStrokeTransparency": 0,
+      "ZIndex": 8
      }
     },
     "Version": {
@@ -772,11 +3728,11 @@
        "UDim2": [
         [
          1,
-         -60
+         -116
         ],
         [
          1,
-         -22
+         -30
         ]
        ]
       },
@@ -784,21 +3740,21 @@
        "UDim2": [
         [
          0,
-         52
+         102
         ],
         [
          0,
-         18
+         22
         ]
        ]
       },
       "BorderSizePixel": 0,
-      "Text": "v5",
+      "Text": "v5 · Candy",
       "TextSize": 12,
       "TextColor3": [
-       1,
-       1,
-       1
+       1.0,
+       0.9725,
+       0.8902
       ],
       "FontFace": {
        "Font": {
@@ -807,14 +3763,38 @@
         "style": "Normal"
        }
       },
-      "BackgroundTransparency": 1,
-      "TextXAlignment": "Right",
-      "TextStrokeTransparency": 0,
-      "TextStrokeColor3": [
-       0,
-       0,
-       0
-      ]
+      "BackgroundTransparency": 0.25,
+      "BackgroundColor3": [
+       0.2275,
+       0.0863,
+       0.1961
+      ],
+      "TextXAlignment": "Center",
+      "ZIndex": 4
+     },
+     "Corner": {
+      "$className": "UICorner",
+      "$properties": {
+       "CornerRadius": {
+        "UDim": [
+         0,
+         999
+        ]
+       }
+      }
+     },
+     "Outline": {
+      "$className": "UIStroke",
+      "$properties": {
+       "Color": [
+        0.2275,
+        0.0706,
+        0.1882
+       ],
+       "Thickness": 2,
+       "ApplyStrokeMode": "Border",
+       "LineJoinMode": "Round"
+      }
      }
     },
     "Reward": {
@@ -844,14 +3824,14 @@
         ]
        ]
       },
-      "BorderSizePixel": 1,
+      "BorderSizePixel": 0,
       "AnchorPoint": [
        0.5,
        0.5
       ],
       "BackgroundTransparency": 1,
       "Visible": false,
-      "ZIndex": 8
+      "ZIndex": 12
      },
      "Ray": {
       "$className": "Frame",
@@ -880,7 +3860,7 @@
          ]
         ]
        },
-       "BorderSizePixel": 1,
+       "BorderSizePixel": 0,
        "AnchorPoint": [
         0.5,
         0.5
@@ -948,7 +3928,7 @@
          ]
         ]
        },
-       "BorderSizePixel": 1,
+       "BorderSizePixel": 0,
        "AnchorPoint": [
         0.5,
         0.5
@@ -1000,7 +3980,7 @@
          ]
         ]
        },
-       "BorderSizePixel": 1,
+       "BorderSizePixel": 0,
        "AnchorPoint": [
         0.5,
         0.5
@@ -1052,13 +4032,13 @@
         }
        },
        "BackgroundTransparency": 1,
-       "ZIndex": 4,
-       "TextStrokeTransparency": 0,
        "TextStrokeColor3": [
-        0,
-        0,
-        0
-       ]
+        0.2275,
+        0.0706,
+        0.1882
+       ],
+       "TextStrokeTransparency": 0,
+       "ZIndex": 4
       }
      },
      "Title": {
@@ -1104,13 +4084,13 @@
         }
        },
        "BackgroundTransparency": 1,
-       "ZIndex": 4,
-       "TextStrokeTransparency": 0,
        "TextStrokeColor3": [
-        0,
-        0,
-        0
-       ]
+        0.2275,
+        0.0706,
+        0.1882
+       ],
+       "TextStrokeTransparency": 0,
+       "ZIndex": 4
       }
      },
      "Detail": {
@@ -1144,9 +4124,9 @@
        "Text": "설명",
        "TextSize": 20,
        "TextColor3": [
-        1,
-        1,
-        1
+        1.0,
+        0.9725,
+        0.8902
        ],
        "FontFace": {
         "Font": {
@@ -1156,13 +4136,13 @@
         }
        },
        "BackgroundTransparency": 1,
-       "ZIndex": 4,
-       "TextStrokeTransparency": 0,
        "TextStrokeColor3": [
-        0,
-        0,
-        0
-       ]
+        0.2275,
+        0.0706,
+        0.1882
+       ],
+       "TextStrokeTransparency": 0,
+       "ZIndex": 4
       }
      }
     },
@@ -1184,35 +4164,579 @@
       "Size": {
        "UDim2": [
         [
-         0.9,
+         0.86,
          0
         ],
         [
-         0.8,
+         0.78,
          0
         ]
        ]
       },
-      "BorderSizePixel": 1,
+      "BorderSizePixel": 0,
       "AnchorPoint": [
        0.5,
        0.5
       ],
       "BackgroundColor3": [
-       0.72,
-       0.72,
-       0.72
+       1.0,
+       0.9725,
+       0.8902
       ],
       "Visible": false,
-      "ZIndex": 5
+      "Active": true,
+      "ZIndex": 9
      },
      "SizeLimit": {
       "$className": "UISizeConstraint",
       "$properties": {
        "MaxSize": [
-        560,
-        420
+        620,
+        460
        ]
+      }
+     },
+     "Corner": {
+      "$className": "UICorner",
+      "$properties": {
+       "CornerRadius": {
+        "UDim": [
+         0,
+         28
+        ]
+       }
+      }
+     },
+     "Outline": {
+      "$className": "UIStroke",
+      "$properties": {
+       "Color": [
+        0.2275,
+        0.0706,
+        0.1882
+       ],
+       "Thickness": 5,
+       "ApplyStrokeMode": "Border",
+       "LineJoinMode": "Round"
+      }
+     },
+     "Awning": {
+      "$className": "Frame",
+      "$properties": {
+       "Position": {
+        "UDim2": [
+         [
+          0,
+          14
+         ],
+         [
+          0,
+          8
+         ]
+        ]
+       },
+       "Size": {
+        "UDim2": [
+         [
+          1,
+          -28
+         ],
+         [
+          0,
+          24
+         ]
+        ]
+       },
+       "BorderSizePixel": 0,
+       "BackgroundColor3": [
+        1.0,
+        0.5255,
+        0.6706
+       ],
+       "ZIndex": 5
+      },
+      "Corner": {
+       "$className": "UICorner",
+       "$properties": {
+        "CornerRadius": {
+         "UDim": [
+          0,
+          10
+         ]
+        }
+       }
+      },
+      "St1": {
+       "$className": "Frame",
+       "$properties": {
+        "Position": {
+         "UDim2": [
+          [
+           0.0,
+           0
+          ],
+          [
+           0,
+           0
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           0.125,
+           1
+          ],
+          [
+           1,
+           0
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "BackgroundColor3": [
+         1.0,
+         0.5255,
+         0.6706
+        ],
+        "ZIndex": 6,
+        "Active": false
+       },
+       "Corner": {
+        "$className": "UICorner",
+        "$properties": {
+         "CornerRadius": {
+          "UDim": [
+           0,
+           8
+          ]
+         }
+        }
+       }
+      },
+      "St2": {
+       "$className": "Frame",
+       "$properties": {
+        "Position": {
+         "UDim2": [
+          [
+           0.125,
+           0
+          ],
+          [
+           0,
+           0
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           0.125,
+           1
+          ],
+          [
+           1,
+           0
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "BackgroundColor3": [
+         1.0,
+         0.9922,
+         0.9686
+        ],
+        "ZIndex": 6,
+        "Active": false
+       },
+       "Corner": {
+        "$className": "UICorner",
+        "$properties": {
+         "CornerRadius": {
+          "UDim": [
+           0,
+           8
+          ]
+         }
+        }
+       }
+      },
+      "St3": {
+       "$className": "Frame",
+       "$properties": {
+        "Position": {
+         "UDim2": [
+          [
+           0.25,
+           0
+          ],
+          [
+           0,
+           0
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           0.125,
+           1
+          ],
+          [
+           1,
+           0
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "BackgroundColor3": [
+         1.0,
+         0.5255,
+         0.6706
+        ],
+        "ZIndex": 6,
+        "Active": false
+       },
+       "Corner": {
+        "$className": "UICorner",
+        "$properties": {
+         "CornerRadius": {
+          "UDim": [
+           0,
+           8
+          ]
+         }
+        }
+       }
+      },
+      "St4": {
+       "$className": "Frame",
+       "$properties": {
+        "Position": {
+         "UDim2": [
+          [
+           0.375,
+           0
+          ],
+          [
+           0,
+           0
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           0.125,
+           1
+          ],
+          [
+           1,
+           0
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "BackgroundColor3": [
+         1.0,
+         0.9922,
+         0.9686
+        ],
+        "ZIndex": 6,
+        "Active": false
+       },
+       "Corner": {
+        "$className": "UICorner",
+        "$properties": {
+         "CornerRadius": {
+          "UDim": [
+           0,
+           8
+          ]
+         }
+        }
+       }
+      },
+      "St5": {
+       "$className": "Frame",
+       "$properties": {
+        "Position": {
+         "UDim2": [
+          [
+           0.5,
+           0
+          ],
+          [
+           0,
+           0
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           0.125,
+           1
+          ],
+          [
+           1,
+           0
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "BackgroundColor3": [
+         1.0,
+         0.5255,
+         0.6706
+        ],
+        "ZIndex": 6,
+        "Active": false
+       },
+       "Corner": {
+        "$className": "UICorner",
+        "$properties": {
+         "CornerRadius": {
+          "UDim": [
+           0,
+           8
+          ]
+         }
+        }
+       }
+      },
+      "St6": {
+       "$className": "Frame",
+       "$properties": {
+        "Position": {
+         "UDim2": [
+          [
+           0.625,
+           0
+          ],
+          [
+           0,
+           0
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           0.125,
+           1
+          ],
+          [
+           1,
+           0
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "BackgroundColor3": [
+         1.0,
+         0.9922,
+         0.9686
+        ],
+        "ZIndex": 6,
+        "Active": false
+       },
+       "Corner": {
+        "$className": "UICorner",
+        "$properties": {
+         "CornerRadius": {
+          "UDim": [
+           0,
+           8
+          ]
+         }
+        }
+       }
+      },
+      "St7": {
+       "$className": "Frame",
+       "$properties": {
+        "Position": {
+         "UDim2": [
+          [
+           0.75,
+           0
+          ],
+          [
+           0,
+           0
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           0.125,
+           1
+          ],
+          [
+           1,
+           0
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "BackgroundColor3": [
+         1.0,
+         0.5255,
+         0.6706
+        ],
+        "ZIndex": 6,
+        "Active": false
+       },
+       "Corner": {
+        "$className": "UICorner",
+        "$properties": {
+         "CornerRadius": {
+          "UDim": [
+           0,
+           8
+          ]
+         }
+        }
+       }
+      },
+      "St8": {
+       "$className": "Frame",
+       "$properties": {
+        "Position": {
+         "UDim2": [
+          [
+           0.875,
+           0
+          ],
+          [
+           0,
+           0
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           0.125,
+           1
+          ],
+          [
+           1,
+           0
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "BackgroundColor3": [
+         1.0,
+         0.9922,
+         0.9686
+        ],
+        "ZIndex": 6,
+        "Active": false
+       },
+       "Corner": {
+        "$className": "UICorner",
+        "$properties": {
+         "CornerRadius": {
+          "UDim": [
+           0,
+           8
+          ]
+         }
+        }
+       }
+      }
+     },
+     "HeaderBand": {
+      "$className": "Frame",
+      "$properties": {
+       "Position": {
+        "UDim2": [
+         [
+          0,
+          10
+         ],
+         [
+          0,
+          28
+         ]
+        ]
+       },
+       "Size": {
+        "UDim2": [
+         [
+          1,
+          -20
+         ],
+         [
+          0,
+          52
+         ]
+        ]
+       },
+       "BorderSizePixel": 0,
+       "BackgroundColor3": [
+        1.0,
+        0.7451,
+        0.2353
+       ],
+       "ZIndex": 6
+      },
+      "Corner": {
+       "$className": "UICorner",
+       "$properties": {
+        "CornerRadius": {
+         "UDim": [
+          0,
+          16
+         ]
+        }
+       }
+      },
+      "Outline": {
+       "$className": "UIStroke",
+       "$properties": {
+        "Color": [
+         0.2275,
+         0.0706,
+         0.1882
+        ],
+        "Thickness": 3,
+        "ApplyStrokeMode": "Border",
+        "LineJoinMode": "Round"
+       }
+      },
+      "Shade": {
+       "$className": "UIGradient",
+       "$properties": {
+        "Color": {
+         "ColorSequence": {
+          "keypoints": [
+           {
+            "time": 0,
+            "color": [
+             1.0,
+             0.9098,
+             0.5098
+            ]
+           },
+           {
+            "time": 1,
+            "color": [
+             1.0,
+             0.7451,
+             0.2353
+            ]
+           }
+          ]
+         }
+        },
+        "Rotation": 90
+       }
       }
      },
      "Title": {
@@ -1222,33 +4746,33 @@
         "UDim2": [
          [
           0,
-          16
+          26
          ],
          [
           0,
-          8
+          30
          ]
         ]
        },
        "Size": {
         "UDim2": [
          [
-          0.4,
+          0.38,
           0
          ],
          [
           0,
-          40
+          48
          ]
         ]
        },
        "BorderSizePixel": 0,
        "Text": "상점",
-       "TextSize": 24,
+       "TextSize": 26,
        "TextColor3": [
-        0.1,
-        0.1,
-        0.1
+        0.2275,
+        0.0706,
+        0.1882
        ],
        "FontFace": {
         "Font": {
@@ -1258,7 +4782,8 @@
         }
        },
        "BackgroundTransparency": 1,
-       "TextXAlignment": "Left"
+       "TextXAlignment": "Left",
+       "ZIndex": 8
       }
      },
      "Coins": {
@@ -1267,34 +4792,34 @@
        "Position": {
         "UDim2": [
          [
-          0.4,
+          0.36,
           0
          ],
          [
           0,
-          8
+          30
          ]
         ]
        },
        "Size": {
         "UDim2": [
          [
-          0.6,
-          -72
+          0.64,
+          -90
          ],
          [
           0,
-          40
+          48
          ]
         ]
        },
        "BorderSizePixel": 0,
-       "Text": "0",
-       "TextSize": 20,
+       "Text": "0 코인",
+       "TextSize": 22,
        "TextColor3": [
-        0.1,
-        0.1,
-        0.1
+        1,
+        1,
+        1
        ],
        "FontFace": {
         "Font": {
@@ -1304,7 +4829,14 @@
         }
        },
        "BackgroundTransparency": 1,
-       "TextXAlignment": "Right"
+       "TextXAlignment": "Right",
+       "TextStrokeColor3": [
+        0.2275,
+        0.0706,
+        0.1882
+       ],
+       "TextStrokeTransparency": 0,
+       "ZIndex": 8
       }
      },
      "Close": {
@@ -1314,11 +4846,11 @@
         "UDim2": [
          [
           1,
-          -52
+          -60
          ],
          [
           0,
-          8
+          31
          ]
         ]
        },
@@ -1334,13 +4866,13 @@
          ]
         ]
        },
-       "BorderSizePixel": 1,
+       "BorderSizePixel": 0,
        "Text": "X",
-       "TextSize": 20,
+       "TextSize": 22,
        "TextColor3": [
-        0.1,
-        0.1,
-        0.1
+        1,
+        1,
+        1
        ],
        "FontFace": {
         "Font": {
@@ -1350,14 +4882,172 @@
         }
        },
        "BackgroundColor3": [
-        0.62,
-        0.62,
-        0.62
-       ]
+        0.9412,
+        0.2588,
+        0.1843
+       ],
+       "AutoButtonColor": true,
+       "ZIndex": 8,
+       "TextStrokeColor3": [
+        0.2275,
+        0.0706,
+        0.1882
+       ],
+       "TextStrokeTransparency": 0
+      },
+      "Corner": {
+       "$className": "UICorner",
+       "$properties": {
+        "CornerRadius": {
+         "UDim": [
+          0,
+          14
+         ]
+        }
+       }
+      },
+      "Outline": {
+       "$className": "UIStroke",
+       "$properties": {
+        "Color": [
+         0.2275,
+         0.0706,
+         0.1882
+        ],
+        "Thickness": 3.5,
+        "ApplyStrokeMode": "Border",
+        "LineJoinMode": "Round"
+       }
+      },
+      "Shade": {
+       "$className": "UIGradient",
+       "$properties": {
+        "Color": {
+         "ColorSequence": {
+          "keypoints": [
+           {
+            "time": 0,
+            "color": [
+             1.0,
+             0.502,
+             0.4392
+            ]
+           },
+           {
+            "time": 1,
+            "color": [
+             0.9412,
+             0.2588,
+             0.1843
+            ]
+           }
+          ]
+         }
+        },
+        "Rotation": 90
+       }
+      },
+      "Gloss": {
+       "$className": "Frame",
+       "$properties": {
+        "Position": {
+         "UDim2": [
+          [
+           0.06,
+           0
+          ],
+          [
+           0,
+           4
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           0.88,
+           0
+          ],
+          [
+           0.28,
+           0
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "BackgroundColor3": [
+         1,
+         1,
+         1
+        ],
+        "BackgroundTransparency": 0.62,
+        "ZIndex": 9,
+        "Active": false
+       },
+       "Corner": {
+        "$className": "UICorner",
+        "$properties": {
+         "CornerRadius": {
+          "UDim": [
+           0,
+           999
+          ]
+         }
+        }
+       }
+      },
+      "Bevel": {
+       "$className": "Frame",
+       "$properties": {
+        "Position": {
+         "UDim2": [
+          [
+           0,
+           0
+          ],
+          [
+           1,
+           -6
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           1,
+           0
+          ],
+          [
+           0,
+           6
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "BackgroundColor3": [
+         0.6,
+         0.1294,
+         0.0941
+        ],
+        "BackgroundTransparency": 0.35,
+        "ZIndex": 8,
+        "Active": false
+       },
+       "Corner": {
+        "$className": "UICorner",
+        "$properties": {
+         "CornerRadius": {
+          "UDim": [
+           0,
+           14
+          ]
+         }
+        }
+       }
       }
      },
-     "List": {
-      "$className": "ScrollingFrame",
+     "Tray": {
+      "$className": "Frame",
       "$properties": {
        "Position": {
         "UDim2": [
@@ -1367,7 +5057,7 @@
          ],
          [
           0,
-          60
+          90
          ]
         ]
        },
@@ -1379,13 +5069,78 @@
          ],
          [
           1,
-          -72
+          -102
          ]
         ]
        },
-       "BorderSizePixel": 1,
+       "BorderSizePixel": 0,
+       "BackgroundColor3": [
+        1.0,
+        0.9922,
+        0.9686
+       ],
+       "ZIndex": 5
+      },
+      "Corner": {
+       "$className": "UICorner",
+       "$properties": {
+        "CornerRadius": {
+         "UDim": [
+          0,
+          20
+         ]
+        }
+       }
+      },
+      "Outline": {
+       "$className": "UIStroke",
+       "$properties": {
+        "Color": [
+         0.949,
+         0.8706,
+         0.7529
+        ],
+        "Thickness": 2,
+        "ApplyStrokeMode": "Border",
+        "LineJoinMode": "Round"
+       }
+      }
+     },
+     "List": {
+      "$className": "ScrollingFrame",
+      "$properties": {
+       "Position": {
+        "UDim2": [
+         [
+          0,
+          20
+         ],
+         [
+          0,
+          98
+         ]
+        ]
+       },
+       "Size": {
+        "UDim2": [
+         [
+          1,
+          -40
+         ],
+         [
+          1,
+          -118
+         ]
+        ]
+       },
+       "BorderSizePixel": 0,
        "BackgroundTransparency": 1,
        "ScrollBarThickness": 6,
+       "ScrollBarImageColor3": [
+        0.2275,
+        0.0706,
+        0.1882
+       ],
        "CanvasSize": {
         "UDim2": [
          [
@@ -1398,7 +5153,8 @@
          ]
         ]
        },
-       "AutomaticCanvasSize": "Y"
+       "AutomaticCanvasSize": "Y",
+       "ZIndex": 6
       },
       "Layout": {
        "$className": "UIListLayout",
@@ -1407,7 +5163,7 @@
         "Padding": {
          "UDim": [
           0,
-          8
+          10
          ]
         }
        }
@@ -1435,17 +5191,70 @@
           ],
           [
            0,
-           76
+           90
           ]
          ]
         },
-        "BorderSizePixel": 1,
+        "BorderSizePixel": 0,
         "BackgroundColor3": [
-         0.8,
-         0.8,
-         0.8
+         0.898,
+         0.9804,
+         0.9333
         ],
-        "LayoutOrder": 1
+        "LayoutOrder": 1,
+        "ZIndex": 6
+       },
+       "Corner": {
+        "$className": "UICorner",
+        "$properties": {
+         "CornerRadius": {
+          "UDim": [
+           0,
+           18
+          ]
+         }
+        }
+       },
+       "Outline": {
+        "$className": "UIStroke",
+        "$properties": {
+         "Color": [
+          0.2275,
+          0.0706,
+          0.1882
+         ],
+         "Thickness": 3,
+         "ApplyStrokeMode": "Border",
+         "LineJoinMode": "Round"
+        }
+       },
+       "Shade": {
+        "$className": "UIGradient",
+        "$properties": {
+         "Color": {
+          "ColorSequence": {
+           "keypoints": [
+            {
+             "time": 0,
+             "color": [
+              0.9412,
+              1.0,
+              0.9647
+             ]
+            },
+            {
+             "time": 1,
+             "color": [
+              0.8667,
+              0.9686,
+              0.9098
+             ]
+            }
+           ]
+          }
+         },
+         "Rotation": 90
+        }
        },
        "Title": {
         "$className": "TextLabel",
@@ -1454,79 +5263,33 @@
           "UDim2": [
            [
             0,
-            12
+            72
            ],
            [
             0,
-            8
+            12
            ]
           ]
          },
          "Size": {
           "UDim2": [
            [
-            0.55,
+            0.46,
             0
            ],
            [
             0,
-            24
+            28
            ]
           ]
          },
          "BorderSizePixel": 0,
          "Text": "속도 올리기",
-         "TextSize": 18,
+         "TextSize": 20,
          "TextColor3": [
-          0.1,
-          0.1,
-          0.1
-         ],
-         "FontFace": {
-          "Font": {
-           "family": "rbxasset://fonts/families/GothamSSm.json",
-           "weight": "Bold",
-           "style": "Normal"
-          }
-         },
-         "BackgroundTransparency": 1,
-         "TextXAlignment": "Left"
-        }
-       },
-       "Detail": {
-        "$className": "TextLabel",
-        "$properties": {
-         "Position": {
-          "UDim2": [
-           [
-            0,
-            12
-           ],
-           [
-            0,
-            36
-           ]
-          ]
-         },
-         "Size": {
-          "UDim2": [
-           [
-            0.55,
-            0
-           ],
-           [
-            0,
-            30
-           ]
-          ]
-         },
-         "BorderSizePixel": 0,
-         "Text": "",
-         "TextSize": 14,
-         "TextColor3": [
-          0.1,
-          0.1,
-          0.1
+          0.2275,
+          0.0706,
+          0.1882
          ],
          "FontFace": {
           "Font": {
@@ -1537,7 +5300,288 @@
          },
          "BackgroundTransparency": 1,
          "TextXAlignment": "Left",
-         "TextWrapped": true
+         "ZIndex": 7
+        }
+       },
+       "Detail": {
+        "$className": "TextLabel",
+        "$properties": {
+         "Position": {
+          "UDim2": [
+           [
+            0,
+            72
+           ],
+           [
+            0,
+            44
+           ]
+          ]
+         },
+         "Size": {
+          "UDim2": [
+           [
+            0.46,
+            0
+           ],
+           [
+            0,
+            34
+           ]
+          ]
+         },
+         "BorderSizePixel": 0,
+         "Text": "달리기 속도가 빨라져요",
+         "TextSize": 14,
+         "TextColor3": [
+          0.2902,
+          0.1647,
+          0.251
+         ],
+         "FontFace": {
+          "Font": {
+           "family": "rbxasset://fonts/families/GothamSSm.json",
+           "weight": "Bold",
+           "style": "Normal"
+          }
+         },
+         "BackgroundTransparency": 1,
+         "TextXAlignment": "Left",
+         "TextWrapped": true,
+         "ZIndex": 7
+        }
+       },
+       "Icon": {
+        "$className": "Frame",
+        "$properties": {
+         "Position": {
+          "UDim2": [
+           [
+            0,
+            14
+           ],
+           [
+            0.5,
+            -22
+           ]
+          ]
+         },
+         "Size": {
+          "UDim2": [
+           [
+            0,
+            44
+           ],
+           [
+            0,
+            44
+           ]
+          ]
+         },
+         "BorderSizePixel": 0,
+         "BackgroundColor3": [
+          0.2745,
+          0.7294,
+          0.4941
+         ],
+         "ZIndex": 7,
+         "Active": false
+        },
+        "Corner": {
+         "$className": "UICorner",
+         "$properties": {
+          "CornerRadius": {
+           "UDim": [
+            0,
+            999
+           ]
+          }
+         }
+        },
+        "Outline": {
+         "$className": "UIStroke",
+         "$properties": {
+          "Color": [
+           0.2275,
+           0.0706,
+           0.1882
+          ],
+          "Thickness": 2.5,
+          "ApplyStrokeMode": "Border",
+          "LineJoinMode": "Round"
+         }
+        },
+        "Shade": {
+         "$className": "UIGradient",
+         "$properties": {
+          "Color": {
+           "ColorSequence": {
+            "keypoints": [
+             {
+              "time": 0,
+              "color": [
+               0.5333,
+               0.9412,
+               0.7137
+              ]
+             },
+             {
+              "time": 1,
+              "color": [
+               0.2745,
+               0.7294,
+               0.4941
+              ]
+             }
+            ]
+           }
+          },
+          "Rotation": 90
+         }
+        },
+        "Bar1": {
+         "$className": "Frame",
+         "$properties": {
+          "Position": {
+           "UDim2": [
+            [
+             0.24,
+             0
+            ],
+            [
+             0.26,
+             0
+            ]
+           ]
+          },
+          "Size": {
+           "UDim2": [
+            [
+             0.56,
+             0
+            ],
+            [
+             0.16,
+             0
+            ]
+           ]
+          },
+          "BorderSizePixel": 0,
+          "BackgroundColor3": [
+           1,
+           1,
+           1
+          ],
+          "ZIndex": 8,
+          "Active": false
+         },
+         "Corner": {
+          "$className": "UICorner",
+          "$properties": {
+           "CornerRadius": {
+            "UDim": [
+             0,
+             999
+            ]
+           }
+          }
+         }
+        },
+        "Bar2": {
+         "$className": "Frame",
+         "$properties": {
+          "Position": {
+           "UDim2": [
+            [
+             0.16,
+             0
+            ],
+            [
+             0.48,
+             0
+            ]
+           ]
+          },
+          "Size": {
+           "UDim2": [
+            [
+             0.68,
+             0
+            ],
+            [
+             0.16,
+             0
+            ]
+           ]
+          },
+          "BorderSizePixel": 0,
+          "BackgroundColor3": [
+           1.0,
+           0.9098,
+           0.5098
+          ],
+          "ZIndex": 8,
+          "Active": false
+         },
+         "Corner": {
+          "$className": "UICorner",
+          "$properties": {
+           "CornerRadius": {
+            "UDim": [
+             0,
+             999
+            ]
+           }
+          }
+         }
+        },
+        "Bar3": {
+         "$className": "Frame",
+         "$properties": {
+          "Position": {
+           "UDim2": [
+            [
+             0.28,
+             0
+            ],
+            [
+             0.7,
+             0
+            ]
+           ]
+          },
+          "Size": {
+           "UDim2": [
+            [
+             0.46,
+             0
+            ],
+            [
+             0.14,
+             0
+            ]
+           ]
+          },
+          "BorderSizePixel": 0,
+          "BackgroundColor3": [
+           1,
+           1,
+           1
+          ],
+          "ZIndex": 8,
+          "Active": false
+         },
+         "Corner": {
+          "$className": "UICorner",
+          "$properties": {
+           "CornerRadius": {
+            "UDim": [
+             0,
+             999
+            ]
+           }
+          }
+         }
         }
        },
        "BuyOne": {
@@ -1547,11 +5591,11 @@
           "UDim2": [
            [
             1,
-            -176
+            -186
            ],
            [
-            0,
-            10
+            0.5,
+            -28
            ]
           ]
          },
@@ -1559,7 +5603,7 @@
           "UDim2": [
            [
             0,
-            80
+            84
            ],
            [
             0,
@@ -1567,13 +5611,13 @@
            ]
           ]
          },
-         "BorderSizePixel": 1,
+         "BorderSizePixel": 0,
          "Text": "+1",
          "TextSize": 16,
          "TextColor3": [
-          0.1,
-          0.1,
-          0.1
+          1,
+          1,
+          1
          ],
          "FontFace": {
           "Font": {
@@ -1583,10 +5627,168 @@
           }
          },
          "BackgroundColor3": [
-          0.62,
-          0.62,
-          0.62
-         ]
+          0.2745,
+          0.7294,
+          0.4941
+         ],
+         "AutoButtonColor": true,
+         "ZIndex": 7,
+         "TextStrokeColor3": [
+          0.2275,
+          0.0706,
+          0.1882
+         ],
+         "TextStrokeTransparency": 0
+        },
+        "Corner": {
+         "$className": "UICorner",
+         "$properties": {
+          "CornerRadius": {
+           "UDim": [
+            0,
+            14
+           ]
+          }
+         }
+        },
+        "Outline": {
+         "$className": "UIStroke",
+         "$properties": {
+          "Color": [
+           0.2275,
+           0.0706,
+           0.1882
+          ],
+          "Thickness": 3.5,
+          "ApplyStrokeMode": "Border",
+          "LineJoinMode": "Round"
+         }
+        },
+        "Shade": {
+         "$className": "UIGradient",
+         "$properties": {
+          "Color": {
+           "ColorSequence": {
+            "keypoints": [
+             {
+              "time": 0,
+              "color": [
+               0.5333,
+               0.9412,
+               0.7137
+              ]
+             },
+             {
+              "time": 1,
+              "color": [
+               0.2745,
+               0.7294,
+               0.4941
+              ]
+             }
+            ]
+           }
+          },
+          "Rotation": 90
+         }
+        },
+        "Gloss": {
+         "$className": "Frame",
+         "$properties": {
+          "Position": {
+           "UDim2": [
+            [
+             0.06,
+             0
+            ],
+            [
+             0,
+             4
+            ]
+           ]
+          },
+          "Size": {
+           "UDim2": [
+            [
+             0.88,
+             0
+            ],
+            [
+             0.28,
+             0
+            ]
+           ]
+          },
+          "BorderSizePixel": 0,
+          "BackgroundColor3": [
+           1,
+           1,
+           1
+          ],
+          "BackgroundTransparency": 0.62,
+          "ZIndex": 8,
+          "Active": false
+         },
+         "Corner": {
+          "$className": "UICorner",
+          "$properties": {
+           "CornerRadius": {
+            "UDim": [
+             0,
+             999
+            ]
+           }
+          }
+         }
+        },
+        "Bevel": {
+         "$className": "Frame",
+         "$properties": {
+          "Position": {
+           "UDim2": [
+            [
+             0,
+             0
+            ],
+            [
+             1,
+             -6
+            ]
+           ]
+          },
+          "Size": {
+           "UDim2": [
+            [
+             1,
+             0
+            ],
+            [
+             0,
+             6
+            ]
+           ]
+          },
+          "BorderSizePixel": 0,
+          "BackgroundColor3": [
+           0.1333,
+           0.4314,
+           0.2824
+          ],
+          "BackgroundTransparency": 0.35,
+          "ZIndex": 7,
+          "Active": false
+         },
+         "Corner": {
+          "$className": "UICorner",
+          "$properties": {
+           "CornerRadius": {
+            "UDim": [
+             0,
+             14
+            ]
+           }
+          }
+         }
         }
        },
        "BuyMax": {
@@ -1596,11 +5798,11 @@
           "UDim2": [
            [
             1,
-            -88
+            -94
            ],
            [
-            0,
-            10
+            0.5,
+            -28
            ]
           ]
          },
@@ -1608,7 +5810,7 @@
           "UDim2": [
            [
             0,
-            80
+            84
            ],
            [
             0,
@@ -1616,13 +5818,13 @@
            ]
           ]
          },
-         "BorderSizePixel": 1,
+         "BorderSizePixel": 0,
          "Text": "최대",
          "TextSize": 16,
          "TextColor3": [
-          0.1,
-          0.1,
-          0.1
+          1,
+          1,
+          1
          ],
          "FontFace": {
           "Font": {
@@ -1632,10 +5834,168 @@
           }
          },
          "BackgroundColor3": [
-          0.62,
-          0.62,
-          0.62
-         ]
+          1.0,
+          0.7451,
+          0.2353
+         ],
+         "AutoButtonColor": true,
+         "ZIndex": 7,
+         "TextStrokeColor3": [
+          0.2275,
+          0.0706,
+          0.1882
+         ],
+         "TextStrokeTransparency": 0
+        },
+        "Corner": {
+         "$className": "UICorner",
+         "$properties": {
+          "CornerRadius": {
+           "UDim": [
+            0,
+            14
+           ]
+          }
+         }
+        },
+        "Outline": {
+         "$className": "UIStroke",
+         "$properties": {
+          "Color": [
+           0.2275,
+           0.0706,
+           0.1882
+          ],
+          "Thickness": 3.5,
+          "ApplyStrokeMode": "Border",
+          "LineJoinMode": "Round"
+         }
+        },
+        "Shade": {
+         "$className": "UIGradient",
+         "$properties": {
+          "Color": {
+           "ColorSequence": {
+            "keypoints": [
+             {
+              "time": 0,
+              "color": [
+               1.0,
+               0.9098,
+               0.5098
+              ]
+             },
+             {
+              "time": 1,
+              "color": [
+               1.0,
+               0.7451,
+               0.2353
+              ]
+             }
+            ]
+           }
+          },
+          "Rotation": 90
+         }
+        },
+        "Gloss": {
+         "$className": "Frame",
+         "$properties": {
+          "Position": {
+           "UDim2": [
+            [
+             0.06,
+             0
+            ],
+            [
+             0,
+             4
+            ]
+           ]
+          },
+          "Size": {
+           "UDim2": [
+            [
+             0.88,
+             0
+            ],
+            [
+             0.28,
+             0
+            ]
+           ]
+          },
+          "BorderSizePixel": 0,
+          "BackgroundColor3": [
+           1,
+           1,
+           1
+          ],
+          "BackgroundTransparency": 0.62,
+          "ZIndex": 8,
+          "Active": false
+         },
+         "Corner": {
+          "$className": "UICorner",
+          "$properties": {
+           "CornerRadius": {
+            "UDim": [
+             0,
+             999
+            ]
+           }
+          }
+         }
+        },
+        "Bevel": {
+         "$className": "Frame",
+         "$properties": {
+          "Position": {
+           "UDim2": [
+            [
+             0,
+             0
+            ],
+            [
+             1,
+             -6
+            ]
+           ]
+          },
+          "Size": {
+           "UDim2": [
+            [
+             1,
+             0
+            ],
+            [
+             0,
+             6
+            ]
+           ]
+          },
+          "BorderSizePixel": 0,
+          "BackgroundColor3": [
+           0.7098,
+           0.4549,
+           0.0627
+          ],
+          "BackgroundTransparency": 0.35,
+          "ZIndex": 7,
+          "Active": false
+         },
+         "Corner": {
+          "$className": "UICorner",
+          "$properties": {
+           "CornerRadius": {
+            "UDim": [
+             0,
+             14
+            ]
+           }
+          }
+         }
         }
        }
       },
@@ -1662,17 +6022,70 @@
           ],
           [
            0,
-           76
+           90
           ]
          ]
         },
-        "BorderSizePixel": 1,
+        "BorderSizePixel": 0,
         "BackgroundColor3": [
-         0.8,
-         0.8,
-         0.8
+         0.949,
+         0.9216,
+         0.9608
         ],
-        "LayoutOrder": 2
+        "LayoutOrder": 2,
+        "ZIndex": 6
+       },
+       "Corner": {
+        "$className": "UICorner",
+        "$properties": {
+         "CornerRadius": {
+          "UDim": [
+           0,
+           18
+          ]
+         }
+        }
+       },
+       "Outline": {
+        "$className": "UIStroke",
+        "$properties": {
+         "Color": [
+          0.2275,
+          0.0706,
+          0.1882
+         ],
+         "Thickness": 3,
+         "ApplyStrokeMode": "Border",
+         "LineJoinMode": "Round"
+        }
+       },
+       "Shade": {
+        "$className": "UIGradient",
+        "$properties": {
+         "Color": {
+          "ColorSequence": {
+           "keypoints": [
+            {
+             "time": 0,
+             "color": [
+              0.949,
+              0.9216,
+              0.9608
+             ]
+            },
+            {
+             "time": 1,
+             "color": [
+              0.902,
+              0.8627,
+              0.9216
+             ]
+            }
+           ]
+          }
+         },
+         "Rotation": 90
+        }
        },
        "Title": {
         "$className": "TextLabel",
@@ -1681,79 +6094,33 @@
           "UDim2": [
            [
             0,
-            12
+            72
            ],
            [
             0,
-            8
+            12
            ]
           ]
          },
          "Size": {
           "UDim2": [
            [
-            0.55,
+            0.46,
             0
            ],
            [
             0,
-            24
+            28
            ]
           ]
          },
          "BorderSizePixel": 0,
          "Text": "빈 칸 (준비 중)",
-         "TextSize": 18,
+         "TextSize": 20,
          "TextColor3": [
-          0.1,
-          0.1,
-          0.1
-         ],
-         "FontFace": {
-          "Font": {
-           "family": "rbxasset://fonts/families/GothamSSm.json",
-           "weight": "Bold",
-           "style": "Normal"
-          }
-         },
-         "BackgroundTransparency": 1,
-         "TextXAlignment": "Left"
-        }
-       },
-       "Detail": {
-        "$className": "TextLabel",
-        "$properties": {
-         "Position": {
-          "UDim2": [
-           [
-            0,
-            12
-           ],
-           [
-            0,
-            36
-           ]
-          ]
-         },
-         "Size": {
-          "UDim2": [
-           [
-            0.55,
-            0
-           ],
-           [
-            0,
-            30
-           ]
-          ]
-         },
-         "BorderSizePixel": 0,
-         "Text": "새 상품 자리",
-         "TextSize": 14,
-         "TextColor3": [
-          0.1,
-          0.1,
-          0.1
+          0.4784,
+          0.3804,
+          0.4784
          ],
          "FontFace": {
           "Font": {
@@ -1764,7 +6131,115 @@
          },
          "BackgroundTransparency": 1,
          "TextXAlignment": "Left",
-         "TextWrapped": true
+         "ZIndex": 7
+        }
+       },
+       "Detail": {
+        "$className": "TextLabel",
+        "$properties": {
+         "Position": {
+          "UDim2": [
+           [
+            0,
+            72
+           ],
+           [
+            0,
+            44
+           ]
+          ]
+         },
+         "Size": {
+          "UDim2": [
+           [
+            0.46,
+            0
+           ],
+           [
+            0,
+            34
+           ]
+          ]
+         },
+         "BorderSizePixel": 0,
+         "Text": "새 상품이 들어올 자리예요",
+         "TextSize": 14,
+         "TextColor3": [
+          0.4784,
+          0.3804,
+          0.4784
+         ],
+         "FontFace": {
+          "Font": {
+           "family": "rbxasset://fonts/families/GothamSSm.json",
+           "weight": "Bold",
+           "style": "Normal"
+          }
+         },
+         "BackgroundTransparency": 1,
+         "TextXAlignment": "Left",
+         "TextWrapped": true,
+         "ZIndex": 7
+        }
+       },
+       "Icon": {
+        "$className": "Frame",
+        "$properties": {
+         "Position": {
+          "UDim2": [
+           [
+            0,
+            14
+           ],
+           [
+            0.5,
+            -22
+           ]
+          ]
+         },
+         "Size": {
+          "UDim2": [
+           [
+            0,
+            44
+           ],
+           [
+            0,
+            44
+           ]
+          ]
+         },
+         "BorderSizePixel": 0,
+         "BackgroundColor3": [
+          0.949,
+          0.8706,
+          0.7529
+         ],
+         "ZIndex": 7
+        },
+        "Corner": {
+         "$className": "UICorner",
+         "$properties": {
+          "CornerRadius": {
+           "UDim": [
+            0,
+            14
+           ]
+          }
+         }
+        },
+        "Outline": {
+         "$className": "UIStroke",
+         "$properties": {
+          "Color": [
+           0.2275,
+           0.0706,
+           0.1882
+          ],
+          "Thickness": 2,
+          "ApplyStrokeMode": "Border",
+          "LineJoinMode": "Round"
+         }
         }
        }
       },
@@ -1791,17 +6266,70 @@
           ],
           [
            0,
-           76
+           90
           ]
          ]
         },
-        "BorderSizePixel": 1,
+        "BorderSizePixel": 0,
         "BackgroundColor3": [
-         0.8,
-         0.8,
-         0.8
+         0.949,
+         0.9216,
+         0.9608
         ],
-        "LayoutOrder": 3
+        "LayoutOrder": 3,
+        "ZIndex": 6
+       },
+       "Corner": {
+        "$className": "UICorner",
+        "$properties": {
+         "CornerRadius": {
+          "UDim": [
+           0,
+           18
+          ]
+         }
+        }
+       },
+       "Outline": {
+        "$className": "UIStroke",
+        "$properties": {
+         "Color": [
+          0.2275,
+          0.0706,
+          0.1882
+         ],
+         "Thickness": 3,
+         "ApplyStrokeMode": "Border",
+         "LineJoinMode": "Round"
+        }
+       },
+       "Shade": {
+        "$className": "UIGradient",
+        "$properties": {
+         "Color": {
+          "ColorSequence": {
+           "keypoints": [
+            {
+             "time": 0,
+             "color": [
+              0.949,
+              0.9216,
+              0.9608
+             ]
+            },
+            {
+             "time": 1,
+             "color": [
+              0.902,
+              0.8627,
+              0.9216
+             ]
+            }
+           ]
+          }
+         },
+         "Rotation": 90
+        }
        },
        "Title": {
         "$className": "TextLabel",
@@ -1810,79 +6338,33 @@
           "UDim2": [
            [
             0,
-            12
+            72
            ],
            [
             0,
-            8
+            12
            ]
           ]
          },
          "Size": {
           "UDim2": [
            [
-            0.55,
+            0.46,
             0
            ],
            [
             0,
-            24
+            28
            ]
           ]
          },
          "BorderSizePixel": 0,
          "Text": "빈 칸 (준비 중)",
-         "TextSize": 18,
+         "TextSize": 20,
          "TextColor3": [
-          0.1,
-          0.1,
-          0.1
-         ],
-         "FontFace": {
-          "Font": {
-           "family": "rbxasset://fonts/families/GothamSSm.json",
-           "weight": "Bold",
-           "style": "Normal"
-          }
-         },
-         "BackgroundTransparency": 1,
-         "TextXAlignment": "Left"
-        }
-       },
-       "Detail": {
-        "$className": "TextLabel",
-        "$properties": {
-         "Position": {
-          "UDim2": [
-           [
-            0,
-            12
-           ],
-           [
-            0,
-            36
-           ]
-          ]
-         },
-         "Size": {
-          "UDim2": [
-           [
-            0.55,
-            0
-           ],
-           [
-            0,
-            30
-           ]
-          ]
-         },
-         "BorderSizePixel": 0,
-         "Text": "새 상품 자리",
-         "TextSize": 14,
-         "TextColor3": [
-          0.1,
-          0.1,
-          0.1
+          0.4784,
+          0.3804,
+          0.4784
          ],
          "FontFace": {
           "Font": {
@@ -1893,7 +6375,115 @@
          },
          "BackgroundTransparency": 1,
          "TextXAlignment": "Left",
-         "TextWrapped": true
+         "ZIndex": 7
+        }
+       },
+       "Detail": {
+        "$className": "TextLabel",
+        "$properties": {
+         "Position": {
+          "UDim2": [
+           [
+            0,
+            72
+           ],
+           [
+            0,
+            44
+           ]
+          ]
+         },
+         "Size": {
+          "UDim2": [
+           [
+            0.46,
+            0
+           ],
+           [
+            0,
+            34
+           ]
+          ]
+         },
+         "BorderSizePixel": 0,
+         "Text": "새 상품이 들어올 자리예요",
+         "TextSize": 14,
+         "TextColor3": [
+          0.4784,
+          0.3804,
+          0.4784
+         ],
+         "FontFace": {
+          "Font": {
+           "family": "rbxasset://fonts/families/GothamSSm.json",
+           "weight": "Bold",
+           "style": "Normal"
+          }
+         },
+         "BackgroundTransparency": 1,
+         "TextXAlignment": "Left",
+         "TextWrapped": true,
+         "ZIndex": 7
+        }
+       },
+       "Icon": {
+        "$className": "Frame",
+        "$properties": {
+         "Position": {
+          "UDim2": [
+           [
+            0,
+            14
+           ],
+           [
+            0.5,
+            -22
+           ]
+          ]
+         },
+         "Size": {
+          "UDim2": [
+           [
+            0,
+            44
+           ],
+           [
+            0,
+            44
+           ]
+          ]
+         },
+         "BorderSizePixel": 0,
+         "BackgroundColor3": [
+          1.0,
+          0.8353,
+          0.6353
+         ],
+         "ZIndex": 7
+        },
+        "Corner": {
+         "$className": "UICorner",
+         "$properties": {
+          "CornerRadius": {
+           "UDim": [
+            0,
+            14
+           ]
+          }
+         }
+        },
+        "Outline": {
+         "$className": "UIStroke",
+         "$properties": {
+          "Color": [
+           0.2275,
+           0.0706,
+           0.1882
+          ],
+          "Thickness": 2,
+          "ApplyStrokeMode": "Border",
+          "LineJoinMode": "Round"
+         }
         }
        }
       }
@@ -1917,35 +6507,675 @@
       "Size": {
        "UDim2": [
         [
-         0.9,
+         0.88,
          0
         ],
         [
-         0.8,
+         0.82,
          0
         ]
        ]
       },
-      "BorderSizePixel": 1,
+      "BorderSizePixel": 0,
       "AnchorPoint": [
        0.5,
        0.5
       ],
       "BackgroundColor3": [
-       0.72,
-       0.72,
-       0.72
+       1.0,
+       0.9725,
+       0.8902
       ],
       "Visible": false,
-      "ZIndex": 5
+      "Active": true,
+      "ZIndex": 9
      },
      "SizeLimit": {
       "$className": "UISizeConstraint",
       "$properties": {
        "MaxSize": [
-        620,
-        480
+        700,
+        540
        ]
+      }
+     },
+     "Corner": {
+      "$className": "UICorner",
+      "$properties": {
+       "CornerRadius": {
+        "UDim": [
+         0,
+         28
+        ]
+       }
+      }
+     },
+     "Outline": {
+      "$className": "UIStroke",
+      "$properties": {
+       "Color": [
+        0.2275,
+        0.0706,
+        0.1882
+       ],
+       "Thickness": 5,
+       "ApplyStrokeMode": "Border",
+       "LineJoinMode": "Round"
+      }
+     },
+     "Awning": {
+      "$className": "Frame",
+      "$properties": {
+       "Position": {
+        "UDim2": [
+         [
+          0,
+          14
+         ],
+         [
+          0,
+          8
+         ]
+        ]
+       },
+       "Size": {
+        "UDim2": [
+         [
+          1,
+          -28
+         ],
+         [
+          0,
+          24
+         ]
+        ]
+       },
+       "BorderSizePixel": 0,
+       "BackgroundColor3": [
+        0.3333,
+        0.7137,
+        0.9804
+       ],
+       "ZIndex": 5
+      },
+      "Corner": {
+       "$className": "UICorner",
+       "$properties": {
+        "CornerRadius": {
+         "UDim": [
+          0,
+          10
+         ]
+        }
+       }
+      },
+      "St1": {
+       "$className": "Frame",
+       "$properties": {
+        "Position": {
+         "UDim2": [
+          [
+           0.0,
+           0
+          ],
+          [
+           0,
+           0
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           0.1,
+           1
+          ],
+          [
+           1,
+           0
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "BackgroundColor3": [
+         1.0,
+         0.5255,
+         0.6706
+        ],
+        "ZIndex": 6,
+        "Active": false
+       },
+       "Corner": {
+        "$className": "UICorner",
+        "$properties": {
+         "CornerRadius": {
+          "UDim": [
+           0,
+           8
+          ]
+         }
+        }
+       }
+      },
+      "St2": {
+       "$className": "Frame",
+       "$properties": {
+        "Position": {
+         "UDim2": [
+          [
+           0.1,
+           0
+          ],
+          [
+           0,
+           0
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           0.1,
+           1
+          ],
+          [
+           1,
+           0
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "BackgroundColor3": [
+         1.0,
+         0.9922,
+         0.9686
+        ],
+        "ZIndex": 6,
+        "Active": false
+       },
+       "Corner": {
+        "$className": "UICorner",
+        "$properties": {
+         "CornerRadius": {
+          "UDim": [
+           0,
+           8
+          ]
+         }
+        }
+       }
+      },
+      "St3": {
+       "$className": "Frame",
+       "$properties": {
+        "Position": {
+         "UDim2": [
+          [
+           0.2,
+           0
+          ],
+          [
+           0,
+           0
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           0.1,
+           1
+          ],
+          [
+           1,
+           0
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "BackgroundColor3": [
+         1.0,
+         0.5255,
+         0.6706
+        ],
+        "ZIndex": 6,
+        "Active": false
+       },
+       "Corner": {
+        "$className": "UICorner",
+        "$properties": {
+         "CornerRadius": {
+          "UDim": [
+           0,
+           8
+          ]
+         }
+        }
+       }
+      },
+      "St4": {
+       "$className": "Frame",
+       "$properties": {
+        "Position": {
+         "UDim2": [
+          [
+           0.3,
+           0
+          ],
+          [
+           0,
+           0
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           0.1,
+           1
+          ],
+          [
+           1,
+           0
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "BackgroundColor3": [
+         1.0,
+         0.9922,
+         0.9686
+        ],
+        "ZIndex": 6,
+        "Active": false
+       },
+       "Corner": {
+        "$className": "UICorner",
+        "$properties": {
+         "CornerRadius": {
+          "UDim": [
+           0,
+           8
+          ]
+         }
+        }
+       }
+      },
+      "St5": {
+       "$className": "Frame",
+       "$properties": {
+        "Position": {
+         "UDim2": [
+          [
+           0.4,
+           0
+          ],
+          [
+           0,
+           0
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           0.1,
+           1
+          ],
+          [
+           1,
+           0
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "BackgroundColor3": [
+         1.0,
+         0.5255,
+         0.6706
+        ],
+        "ZIndex": 6,
+        "Active": false
+       },
+       "Corner": {
+        "$className": "UICorner",
+        "$properties": {
+         "CornerRadius": {
+          "UDim": [
+           0,
+           8
+          ]
+         }
+        }
+       }
+      },
+      "St6": {
+       "$className": "Frame",
+       "$properties": {
+        "Position": {
+         "UDim2": [
+          [
+           0.5,
+           0
+          ],
+          [
+           0,
+           0
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           0.1,
+           1
+          ],
+          [
+           1,
+           0
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "BackgroundColor3": [
+         1.0,
+         0.9922,
+         0.9686
+        ],
+        "ZIndex": 6,
+        "Active": false
+       },
+       "Corner": {
+        "$className": "UICorner",
+        "$properties": {
+         "CornerRadius": {
+          "UDim": [
+           0,
+           8
+          ]
+         }
+        }
+       }
+      },
+      "St7": {
+       "$className": "Frame",
+       "$properties": {
+        "Position": {
+         "UDim2": [
+          [
+           0.6,
+           0
+          ],
+          [
+           0,
+           0
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           0.1,
+           1
+          ],
+          [
+           1,
+           0
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "BackgroundColor3": [
+         1.0,
+         0.5255,
+         0.6706
+        ],
+        "ZIndex": 6,
+        "Active": false
+       },
+       "Corner": {
+        "$className": "UICorner",
+        "$properties": {
+         "CornerRadius": {
+          "UDim": [
+           0,
+           8
+          ]
+         }
+        }
+       }
+      },
+      "St8": {
+       "$className": "Frame",
+       "$properties": {
+        "Position": {
+         "UDim2": [
+          [
+           0.7,
+           0
+          ],
+          [
+           0,
+           0
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           0.1,
+           1
+          ],
+          [
+           1,
+           0
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "BackgroundColor3": [
+         1.0,
+         0.9922,
+         0.9686
+        ],
+        "ZIndex": 6,
+        "Active": false
+       },
+       "Corner": {
+        "$className": "UICorner",
+        "$properties": {
+         "CornerRadius": {
+          "UDim": [
+           0,
+           8
+          ]
+         }
+        }
+       }
+      },
+      "St9": {
+       "$className": "Frame",
+       "$properties": {
+        "Position": {
+         "UDim2": [
+          [
+           0.8,
+           0
+          ],
+          [
+           0,
+           0
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           0.1,
+           1
+          ],
+          [
+           1,
+           0
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "BackgroundColor3": [
+         1.0,
+         0.5255,
+         0.6706
+        ],
+        "ZIndex": 6,
+        "Active": false
+       },
+       "Corner": {
+        "$className": "UICorner",
+        "$properties": {
+         "CornerRadius": {
+          "UDim": [
+           0,
+           8
+          ]
+         }
+        }
+       }
+      },
+      "St10": {
+       "$className": "Frame",
+       "$properties": {
+        "Position": {
+         "UDim2": [
+          [
+           0.9,
+           0
+          ],
+          [
+           0,
+           0
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           0.1,
+           1
+          ],
+          [
+           1,
+           0
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "BackgroundColor3": [
+         1.0,
+         0.9922,
+         0.9686
+        ],
+        "ZIndex": 6,
+        "Active": false
+       },
+       "Corner": {
+        "$className": "UICorner",
+        "$properties": {
+         "CornerRadius": {
+          "UDim": [
+           0,
+           8
+          ]
+         }
+        }
+       }
+      }
+     },
+     "HeaderBand": {
+      "$className": "Frame",
+      "$properties": {
+       "Position": {
+        "UDim2": [
+         [
+          0,
+          10
+         ],
+         [
+          0,
+          28
+         ]
+        ]
+       },
+       "Size": {
+        "UDim2": [
+         [
+          1,
+          -20
+         ],
+         [
+          0,
+          52
+         ]
+        ]
+       },
+       "BorderSizePixel": 0,
+       "BackgroundColor3": [
+        0.3333,
+        0.7137,
+        0.9804
+       ],
+       "ZIndex": 6
+      },
+      "Corner": {
+       "$className": "UICorner",
+       "$properties": {
+        "CornerRadius": {
+         "UDim": [
+          0,
+          16
+         ]
+        }
+       }
+      },
+      "Outline": {
+       "$className": "UIStroke",
+       "$properties": {
+        "Color": [
+         0.2275,
+         0.0706,
+         0.1882
+        ],
+        "Thickness": 3,
+        "ApplyStrokeMode": "Border",
+        "LineJoinMode": "Round"
+       }
+      },
+      "Shade": {
+       "$className": "UIGradient",
+       "$properties": {
+        "Color": {
+         "ColorSequence": {
+          "keypoints": [
+           {
+            "time": 0,
+            "color": [
+             0.698,
+             0.9098,
+             1.0
+            ]
+           },
+           {
+            "time": 1,
+            "color": [
+             0.3333,
+             0.7137,
+             0.9804
+            ]
+           }
+          ]
+         }
+        },
+        "Rotation": 90
+       }
       }
      },
      "Title": {
@@ -1955,11 +7185,11 @@
         "UDim2": [
          [
           0,
-          16
+          26
          ],
          [
           0,
-          8
+          30
          ]
         ]
        },
@@ -1967,21 +7197,21 @@
         "UDim2": [
          [
           1,
-          -80
+          -100
          ],
          [
           0,
-          40
+          48
          ]
         ]
        },
        "BorderSizePixel": 0,
        "Text": "말랑이 도감",
-       "TextSize": 24,
+       "TextSize": 26,
        "TextColor3": [
-        0.1,
-        0.1,
-        0.1
+        1,
+        1,
+        1
        ],
        "FontFace": {
         "Font": {
@@ -1991,7 +7221,14 @@
         }
        },
        "BackgroundTransparency": 1,
-       "TextXAlignment": "Left"
+       "TextXAlignment": "Left",
+       "TextStrokeColor3": [
+        0.2275,
+        0.0706,
+        0.1882
+       ],
+       "TextStrokeTransparency": 0,
+       "ZIndex": 8
       }
      },
      "Close": {
@@ -2001,11 +7238,11 @@
         "UDim2": [
          [
           1,
-          -52
+          -60
          ],
          [
           0,
-          8
+          31
          ]
         ]
        },
@@ -2021,13 +7258,13 @@
          ]
         ]
        },
-       "BorderSizePixel": 1,
+       "BorderSizePixel": 0,
        "Text": "X",
-       "TextSize": 20,
+       "TextSize": 22,
        "TextColor3": [
-        0.1,
-        0.1,
-        0.1
+        1,
+        1,
+        1
        ],
        "FontFace": {
         "Font": {
@@ -2037,14 +7274,172 @@
         }
        },
        "BackgroundColor3": [
-        0.62,
-        0.62,
-        0.62
-       ]
+        0.9412,
+        0.2588,
+        0.1843
+       ],
+       "AutoButtonColor": true,
+       "ZIndex": 8,
+       "TextStrokeColor3": [
+        0.2275,
+        0.0706,
+        0.1882
+       ],
+       "TextStrokeTransparency": 0
+      },
+      "Corner": {
+       "$className": "UICorner",
+       "$properties": {
+        "CornerRadius": {
+         "UDim": [
+          0,
+          14
+         ]
+        }
+       }
+      },
+      "Outline": {
+       "$className": "UIStroke",
+       "$properties": {
+        "Color": [
+         0.2275,
+         0.0706,
+         0.1882
+        ],
+        "Thickness": 3.5,
+        "ApplyStrokeMode": "Border",
+        "LineJoinMode": "Round"
+       }
+      },
+      "Shade": {
+       "$className": "UIGradient",
+       "$properties": {
+        "Color": {
+         "ColorSequence": {
+          "keypoints": [
+           {
+            "time": 0,
+            "color": [
+             1.0,
+             0.502,
+             0.4392
+            ]
+           },
+           {
+            "time": 1,
+            "color": [
+             0.9412,
+             0.2588,
+             0.1843
+            ]
+           }
+          ]
+         }
+        },
+        "Rotation": 90
+       }
+      },
+      "Gloss": {
+       "$className": "Frame",
+       "$properties": {
+        "Position": {
+         "UDim2": [
+          [
+           0.06,
+           0
+          ],
+          [
+           0,
+           4
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           0.88,
+           0
+          ],
+          [
+           0.28,
+           0
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "BackgroundColor3": [
+         1,
+         1,
+         1
+        ],
+        "BackgroundTransparency": 0.62,
+        "ZIndex": 9,
+        "Active": false
+       },
+       "Corner": {
+        "$className": "UICorner",
+        "$properties": {
+         "CornerRadius": {
+          "UDim": [
+           0,
+           999
+          ]
+         }
+        }
+       }
+      },
+      "Bevel": {
+       "$className": "Frame",
+       "$properties": {
+        "Position": {
+         "UDim2": [
+          [
+           0,
+           0
+          ],
+          [
+           1,
+           -6
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           1,
+           0
+          ],
+          [
+           0,
+           6
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "BackgroundColor3": [
+         0.6,
+         0.1294,
+         0.0941
+        ],
+        "BackgroundTransparency": 0.35,
+        "ZIndex": 8,
+        "Active": false
+       },
+       "Corner": {
+        "$className": "UICorner",
+        "$properties": {
+         "CornerRadius": {
+          "UDim": [
+           0,
+           14
+          ]
+         }
+        }
+       }
       }
      },
-     "List": {
-      "$className": "ScrollingFrame",
+     "Tray": {
+      "$className": "Frame",
       "$properties": {
        "Position": {
         "UDim2": [
@@ -2054,7 +7449,7 @@
          ],
          [
           0,
-          60
+          90
          ]
         ]
        },
@@ -2066,13 +7461,78 @@
          ],
          [
           1,
-          -72
+          -102
          ]
         ]
        },
-       "BorderSizePixel": 1,
+       "BorderSizePixel": 0,
+       "BackgroundColor3": [
+        1.0,
+        0.9922,
+        0.9686
+       ],
+       "ZIndex": 5
+      },
+      "Corner": {
+       "$className": "UICorner",
+       "$properties": {
+        "CornerRadius": {
+         "UDim": [
+          0,
+          20
+         ]
+        }
+       }
+      },
+      "Outline": {
+       "$className": "UIStroke",
+       "$properties": {
+        "Color": [
+         0.949,
+         0.8706,
+         0.7529
+        ],
+        "Thickness": 2,
+        "ApplyStrokeMode": "Border",
+        "LineJoinMode": "Round"
+       }
+      }
+     },
+     "List": {
+      "$className": "ScrollingFrame",
+      "$properties": {
+       "Position": {
+        "UDim2": [
+         [
+          0,
+          20
+         ],
+         [
+          0,
+          98
+         ]
+        ]
+       },
+       "Size": {
+        "UDim2": [
+         [
+          1,
+          -40
+         ],
+         [
+          1,
+          -118
+         ]
+        ]
+       },
+       "BorderSizePixel": 0,
        "BackgroundTransparency": 1,
        "ScrollBarThickness": 6,
+       "ScrollBarImageColor3": [
+        0.2275,
+        0.0706,
+        0.1882
+       ],
        "CanvasSize": {
         "UDim2": [
          [
@@ -2085,7 +7545,8 @@
          ]
         ]
        },
-       "AutomaticCanvasSize": "Y"
+       "AutomaticCanvasSize": "Y",
+       "ZIndex": 6
       },
       "Layout": {
        "$className": "UIGridLayout",
@@ -2095,11 +7556,11 @@
          "UDim2": [
           [
            0.25,
-           -8
+           -10
           ],
           [
            0,
-           150
+           162
           ]
          ]
         },
@@ -2107,11 +7568,11 @@
          "UDim2": [
           [
            0,
-           8
+           10
           ],
           [
            0,
-           8
+           10
           ]
          ]
         }
@@ -2137,21 +7598,74 @@
         "UDim2": [
          [
           0,
-          120
+          140
          ],
          [
           0,
-          150
+          162
          ]
         ]
        },
-       "BorderSizePixel": 1,
+       "BorderSizePixel": 0,
        "BackgroundColor3": [
-        0.8,
-        0.8,
-        0.8
+        1.0,
+        0.9922,
+        0.9686
        ],
-       "Visible": false
+       "Visible": false,
+       "ZIndex": 6
+      },
+      "Corner": {
+       "$className": "UICorner",
+       "$properties": {
+        "CornerRadius": {
+         "UDim": [
+          0,
+          18
+         ]
+        }
+       }
+      },
+      "Outline": {
+       "$className": "UIStroke",
+       "$properties": {
+        "Color": [
+         0.2275,
+         0.0706,
+         0.1882
+        ],
+        "Thickness": 3,
+        "ApplyStrokeMode": "Border",
+        "LineJoinMode": "Round"
+       }
+      },
+      "Shade": {
+       "$className": "UIGradient",
+       "$properties": {
+        "Color": {
+         "ColorSequence": {
+          "keypoints": [
+           {
+            "time": 0,
+            "color": [
+             1,
+             1,
+             1
+            ]
+           },
+           {
+            "time": 1,
+            "color": [
+             1.0,
+             0.9725,
+             0.8902
+            ]
+           }
+          ]
+         }
+        },
+        "Rotation": 90
+       }
       },
       "Picture": {
        "$className": "ViewportFrame",
@@ -2164,7 +7678,7 @@
           ],
           [
            0,
-           8
+           10
           ]
          ]
         },
@@ -2176,20 +7690,45 @@
           ],
           [
            0,
-           54
+           56
           ]
          ]
         },
-        "BorderSizePixel": 1,
+        "BorderSizePixel": 0,
         "AnchorPoint": [
          0.5,
          0
         ],
         "BackgroundColor3": [
-         0.5,
-         0.5,
-         0.5
-        ]
+         0.5333,
+         0.4824,
+         0.5804
+        ],
+        "ZIndex": 7
+       },
+       "Corner": {
+        "$className": "UICorner",
+        "$properties": {
+         "CornerRadius": {
+          "UDim": [
+           0,
+           14
+          ]
+         }
+        }
+       },
+       "Outline": {
+        "$className": "UIStroke",
+        "$properties": {
+         "Color": [
+          0.2275,
+          0.0706,
+          0.1882
+         ],
+         "Thickness": 2.5,
+         "ApplyStrokeMode": "Border",
+         "LineJoinMode": "Round"
+        }
        },
        "Mark": {
         "$className": "TextLabel",
@@ -2233,7 +7772,14 @@
            "style": "Normal"
           }
          },
-         "BackgroundTransparency": 1
+         "BackgroundTransparency": 1,
+         "TextStrokeColor3": [
+          0.2275,
+          0.0706,
+          0.1882
+         ],
+         "TextStrokeTransparency": 0,
+         "ZIndex": 8
         }
        }
       },
@@ -2244,11 +7790,11 @@
          "UDim2": [
           [
            0,
-           2
+           4
           ],
           [
            0,
-           64
+           72
           ]
          ]
         },
@@ -2256,7 +7802,7 @@
          "UDim2": [
           [
            1,
-           -4
+           -8
           ],
           [
            0,
@@ -2268,9 +7814,9 @@
         "Text": "이름",
         "TextSize": 14,
         "TextColor3": [
-         0.1,
-         0.1,
-         0.1
+         0.2275,
+         0.0706,
+         0.1882
         ],
         "FontFace": {
          "Font": {
@@ -2280,7 +7826,8 @@
          }
         },
         "BackgroundTransparency": 1,
-        "TextScaled": false
+        "TextScaled": false,
+        "ZIndex": 7
        }
       },
       "Rarity": {
@@ -2289,34 +7836,34 @@
         "Position": {
          "UDim2": [
           [
-           0,
-           2
+           0.5,
+           0
           ],
           [
            0,
-           86
+           96
           ]
          ]
         },
         "Size": {
          "UDim2": [
           [
-           1,
-           -4
+           0,
+           66
           ],
           [
            0,
-           18
+           20
           ]
          ]
         },
         "BorderSizePixel": 0,
         "Text": "등급",
-        "TextSize": 13,
+        "TextSize": 12,
         "TextColor3": [
-         0.1,
-         0.1,
-         0.1
+         0.2275,
+         0.0706,
+         0.1882
         ],
         "FontFace": {
          "Font": {
@@ -2325,13 +7872,41 @@
           "style": "Normal"
          }
         },
-        "BackgroundTransparency": 1,
-        "TextStrokeTransparency": 0.4,
-        "TextStrokeColor3": [
-         0,
-         0,
+        "BackgroundTransparency": 0,
+        "AnchorPoint": [
+         0.5,
          0
-        ]
+        ],
+        "BackgroundColor3": [
+         0.949,
+         0.8706,
+         0.7529
+        ],
+        "ZIndex": 7
+       },
+       "Corner": {
+        "$className": "UICorner",
+        "$properties": {
+         "CornerRadius": {
+          "UDim": [
+           0,
+           999
+          ]
+         }
+        }
+       },
+       "Outline": {
+        "$className": "UIStroke",
+        "$properties": {
+         "Color": [
+          0.2275,
+          0.0706,
+          0.1882
+         ],
+         "Thickness": 1.5,
+         "ApplyStrokeMode": "Border",
+         "LineJoinMode": "Round"
+        }
        }
       },
       "Detail": {
@@ -2341,11 +7916,11 @@
          "UDim2": [
           [
            0,
-           2
+           4
           ],
           [
            0,
-           104
+           118
           ]
          ]
         },
@@ -2353,11 +7928,11 @@
          "UDim2": [
           [
            1,
-           -4
+           -8
           ],
           [
            0,
-           40
+           38
           ]
          ]
         },
@@ -2365,9 +7940,9 @@
         "Text": "설명",
         "TextSize": 13,
         "TextColor3": [
-         0.1,
-         0.1,
-         0.1
+         0.1412,
+         0.549,
+         0.3137
         ],
         "FontFace": {
          "Font": {
@@ -2377,7 +7952,8 @@
          }
         },
         "BackgroundTransparency": 1,
-        "TextWrapped": true
+        "TextWrapped": true,
+        "ZIndex": 7
        }
       }
      }
