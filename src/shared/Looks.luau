@@ -158,10 +158,8 @@ function Looks.display(kind: any): Model
 	local size = (SHAPE :: any)[kind.shape] or SHAPE.bun
 	local b: Body = { m = m, w = size[1] * r, h = size[2] * r, d = size[3] * r, c = kind.color, t = kind.tip }
 	local body: Part
-	if kind.shape == "cube" or kind.shape == "stick" or kind.shape == "loaf" then -- 네모난 말랑이: 상자에 둥근 옆면을 덧댑니다
+	if kind.shape == "cube" or kind.shape == "stick" or kind.shape == "loaf" then -- 케이크·식빵도 네모 상자가 아니라 둥글게 부푼 말랑이 몸통
 		body = Looks.ball(m, "Body", Vector3.new(b.w, b.h, b.d), b.c, CFrame.new(0, b.h / 2, 0))
-		local mesh = body:FindFirstChildOfClass("SpecialMesh")
-		if mesh then mesh:Destroy() end
 	elseif kind.shape == "ring" then
 		body = Looks.ball(m, "Body", Vector3.new(b.w * 0.34, b.h * 0.34, b.d * 0.4), b.c, CFrame.new(0, b.h * 0.5, 0)) -- 가운데 구멍이 보이게 작게
 		for i = 0, 11 do
@@ -194,24 +192,27 @@ function Looks.topper(kind: any): Model
 	if ART[kind.id] then ART[kind.id](b) end
 	return m
 end
--- 말랑이가 숨어 있는 박스. 색으로 등급만 알 수 있습니다.
-function Looks.box(color: Color3): Model
+-- 둥지 받침: 말랑이를 가리지 않는 둥근 쿠션 링. 등급은 링 색·반짝이·이름표로만 표시합니다.
+function Looks.pedestal(color: Color3, rarity: number): Model
 	local m = Instance.new("Model")
-	m.Name = "Box"
-	local dark, light = color:Lerp(Color3.new(0, 0, 0), 0.25), color:Lerp(Color3.new(1, 1, 1), 0.55)
-	local function block(name: string, size: Vector3, tint: Color3, at: CFrame): Part
-		local p = Instance.new("Part")
-		p.Name, p.Size, p.Color, p.CFrame, p.Material = name, size, tint, at, Enum.Material.SmoothPlastic
-		p.Anchored, p.CanCollide, p.CanQuery, p.CanTouch = true, false, false, false
-		p.Parent = m
-		return p
+	m.Name = "Pedestal"
+	local cream = Color3.fromRGB(250, 243, 230)
+	local base = Looks.ball(m, "Cushion", Vector3.new(8.6, 1.5, 8.6), cream, CFrame.new(0, -2.5, 0))
+	Looks.ball(m, "RarityRing", Vector3.new(9.4, 0.85, 9.4), color, CFrame.new(0, -3.05, 0))
+	for i = 0, 11 do -- 링 둘레 구슬: 등급이 높을수록 촘촘하게 빛납니다
+		local a = i / 12 * math.pi * 2
+		local bead = Looks.ball(m, "RingBead", Vector3.one * (0.55 + rarity * 0.09), color, CFrame.new(math.cos(a) * 4.35, -2.45, math.sin(a) * 4.35))
+		if rarity >= 3 then bead.Material = Enum.Material.Neon end
 	end
-	local body = block("Body", Vector3.new(5, 4, 5), color, CFrame.new(0, 2, 0))
-	block("Lid", Vector3.new(5.6, 1.1, 5.6), dark, CFrame.new(0, 4.4, 0))
-	block("RibbonX", Vector3.new(5.7, 5.05, 0.9), light, CFrame.new(0, 2.5, 0))
-	block("RibbonZ", Vector3.new(0.9, 5.05, 5.7), light, CFrame.new(0, 2.5, 0))
-	for _, side in { -1, 1 } do Looks.ball(m, "Bow", Vector3.new(1.9, 1.3, 1), light, CFrame.new(side * 0.95, 5.6, 0)) end
-	m.PrimaryPart = body
+	if rarity >= 2 then -- 반짝이 별: 본체를 가리지 않게 옆으로만
+		for i, at in { { -4.6, 1.6 }, { 4.6, 2.6 }, { -3.9, 4.2 }, { 4.0, 5.0 } } do
+			if i <= rarity then
+				local star = Looks.ball(m, "Sparkle", Vector3.new(0.85, 0.85, 0.3), color, CFrame.new(at[1], at[2], 0))
+				star.Material, star.Transparency, star.CastShadow = Enum.Material.Neon, 0.25, false
+			end
+		end
+	end
+	m.PrimaryPart = base
 	return m
 end
 -- style: Catalog.characters 항목 또는 몬스터 정보(deco 포함). 없으면 기본 모습입니다.

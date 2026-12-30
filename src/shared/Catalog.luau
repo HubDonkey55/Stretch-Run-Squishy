@@ -8,7 +8,7 @@ export type Kind = {
 }
 export type Rarity = { name: string, english: string, color: Color3, hex: string, weight: number }
 local function rgb(r: number, g: number, b: number): Color3 return Color3.fromRGB(r, g, b) end
--- 등급: 이름과 박스 색. weight는 나올 확률(%)입니다.
+-- 등급: 이름과 받침 링 색. weight는 나올 확률(%)입니다.
 local rarities: { Rarity } = {
 	{ name = "일반", english = "Common", color = rgb(232, 232, 228), hex = "#E8E8E4", weight = 50 },
 	{ name = "희귀", english = "Uncommon", color = rgb(149, 185, 110), hex = "#95B96E", weight = 27 },
@@ -125,7 +125,7 @@ Catalog.monstersByZone = {
 	{
 		{ name = "졸린 두더지", species = "mole", body = "wide", eyes = "sleepy", tail = "stub", speed = 16, color = rgb(134, 110, 96), tip = rgb(236, 208, 189), pattern = "chase", size = 1, reach = 6, wake = 0.8, deco = "roundears" },
 		{ name = "크림 도둑 고양이", species = "cat", body = "long", eyes = "big", tail = "curl", speed = 19, color = rgb(222, 184, 143), tip = rgb(247, 239, 228), pattern = "zigzag", size = 0.9, reach = 5.5, wake = 0.6, deco = "pointears whiskers" },
-		{ name = "빵집 경비견", species = "guarddog", body = "long", eyes = "big", tail = "curl", speed = 15, color = rgb(169, 141, 116), tip = rgb(104, 82, 66), pattern = "guard", size = 1.2, reach = 8, wake = 1, deco = "" }, -- 외형은 Looks.actor의 guarddog 전용 그림(주둥이·목줄·경비모자·조끼)
+		{ name = "빵집 경비견", species = "guarddog", body = "long", eyes = "big", tail = "curl", speed = 15, color = rgb(169, 141, 116), tip = rgb(104, 82, 66), pattern = "guard", size = 1.2, reach = 8, wake = 1, deco = "" -- 외형은 Looks.actor의 guarddog 전용 그림(주둥이·목줄·경비모자·조끼) },
 	},
 	{
 		{ name = "초코 곰", species = "bear", body = "wide", eyes = "small", tail = "stub", speed = 24, color = rgb(84, 65, 56), tip = rgb(194, 169, 141), pattern = "chase", size = 1.1, reach = 6.5, wake = 0.8, deco = "roundears snout" },
