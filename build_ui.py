@@ -1,4 +1,5 @@
-# Stretch Run Squishy — PC 로블록스용 캔디·베이커리 테마 UI v3.1 (StarterGui > MallangiUI)
+# Stretch Run Squishy — 캔디·베이커리 테마 UI v7 (StarterGui > MallangiUI)
+# 밝은 카툰 로블록스 결: 큰 둥근 버튼, 젤리 광택, 테마 구역 탭, 도감/사전 카드. 이름(Name)은 유지.
 # - 외부 이미지 업로드(rbxassetid) 없이도 F5 즉시 100% 선명하게 보이는 순수 로블록스 벡터 캔디 UI
 # - 친구 스크립트(src/client/Hud.client.luau)가 이름으로 찾는 모든 경로/Name 100% 유지
 # - 수정 후: python3 build_world.py && rojo build default.project.json -o MallangiStage2.rbxlx
@@ -506,8 +507,8 @@ def ui():
     speed = row(1, "속도 올리기", "달리기 속도가 빨라져요", True, icon_speed(U(0, 14, 0.5, -22), 44, 7))
     slot2 = row(
         2,
-        "빈 칸 (준비 중)",
-        "새 상품이 들어올 자리예요",
+        "일일 보상 (준비 중)",
+        "매일 접속하면 코인과 말랑이 상자를 줘요",
         False,
         E(
             "Frame",
@@ -520,8 +521,8 @@ def ui():
     )
     slot3 = row(
         3,
-        "빈 칸 (준비 중)",
-        "새 상품이 들어올 자리예요",
+        "환생 (준비 중)",
+        "처음부터 다시 시작하고 영구 보너스를 받아요",
         False,
         E(
             "Frame",
@@ -631,7 +632,7 @@ def ui():
             "Picture": E(
                 "ViewportFrame",
                 U(0.5, 0, 0, 10),
-                U(0, 76, 0, 56),
+                U(0, 92, 0, 62),
                 {
                     "Corner": corner(14),
                     "Outline": stroke(PLUM, 2.5),
@@ -676,10 +677,10 @@ def ui():
             ),
             "Detail": T(
                 "TextLabel",
-                U(0, 4, 0, 130),
-                U(1, -8, 0, 44),
+                U(0, 6, 0, 128),
+                U(1, -12, 0, 48),
                 "설명",
-                17,
+                13,
                 TextColor3=rgb("#248C50"),
                 TextWrapped=True,
                 ZIndex=7,
@@ -773,7 +774,7 @@ def ui():
             U(1, -28, 0, 44),
             {
                 n: candy_button(U(k * 0.2, 2, 0, 0), U(0.2, -8, 1, 0), cap, SKY_LT, SKY, SKY_DK, 18, rad=12, z=8)
-                for k, (n, cap) in enumerate((("All", "전체"), ("Zone1", "1구역"), ("Zone2", "2구역"), ("Zone3", "3구역"), ("Zone4", "4구역")))
+                for k, (n, cap) in enumerate((("All", "전체"), ("Zone1", "베이커리"), ("Zone2", "과일 정원"), ("Zone3", "동물 협곡"), ("Zone4", "별빛 동굴")))
             },
             BackgroundTransparency=1,
             ZIndex=7,
@@ -929,7 +930,7 @@ def ui():
                 "TextLabel",
                 U(0, 67, 0, 36),
                 U(1, -78, 0, 18),
-                "말랑이 20종",
+                "말랑이 60종 · 사전",
                 13,
                 TextXAlignment="Left",
                 TextColor3=CREAM,
@@ -1093,6 +1094,8 @@ def ui():
                 "Outline": stroke(PLUM, 4),
                 "Good": seg(GREEN, 2),
                 "Danger": seg(RED, 3),
+                "SafeLabel": T("TextLabel", U(0.08, 0, 0, 2), U(0.3, 0, 1, -4), "안전", 13, TextColor3=WHITE, TextStrokeColor3=PLUM, TextStrokeTransparency=0, ZIndex=4),
+                "DangerLabel": T("TextLabel", U(0.68, 0, 0, 2), U(0.3, 0, 1, -4), "위험!", 13, TextColor3=WHITE, TextStrokeColor3=PLUM, TextStrokeTransparency=0, ZIndex=4),
                 "Needle": E(
                     "Frame",
                     U(0, 0, 0.5, 0),
@@ -1141,7 +1144,7 @@ def ui():
             "TextLabel",
             U(1, -116, 1, -30),
             U(0, 102, 0, 22),
-            "v6 · Candy",
+            "v7 · Bakery",
             12,
             {"Corner": corner(999), "Outline": stroke(PLUM, 2)},
             BackgroundTransparency=0.25,
@@ -1198,6 +1201,17 @@ def ui():
                     AnchorPoint=[0.5, 0.5],
                     BackgroundTransparency=1,
                     ZIndex=3,
+                ),
+                "Banner": T(
+                    "TextLabel",
+                    U(0, 0, 0.02, 0),
+                    U(1, 0, 0, 44),
+                    "수집 성공!",
+                    36,
+                    TextColor3=GOLD_LT,
+                    TextStrokeColor3=PLUM,
+                    TextStrokeTransparency=0,
+                    ZIndex=4,
                 ),
                 "Rarity": T(
                     "TextLabel",

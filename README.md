@@ -1,6 +1,6 @@
 # Stretch Run Squishy
 
-말랑이 협동 게임, 2단계 시제품
+말랑이 협동 훔치기 게임 (UI·디자인 v7 베이커리)
 
 둘이 양끝을 잡고 늘려서 옮기는 로블록스 게임입니다. 혼자면 AI 동료가 반대쪽을 잡습니다.
 
@@ -15,7 +15,7 @@
 | 놓기 | G | 놓기 |
 
 ## 코드 위치
-- `src/shared/Catalog.luau`: 말랑이 60종, 등급별 확률과 박스 색, 초당 수입, 몬스터 이름과 속도
+- `src/shared/Catalog.luau`: 말랑이 60종(월드1 베이커리 마을은 흔한 스퀴시 15종), 사전 설명, 몬스터 12종(구역별 3종·행동 패턴), 캐릭터 스킨 12종
 - `src/shared/Rules.luau`: 늘어남, 속도, 강화 비용 계산식
 - `src/shared/Looks.luau`: 말랑이 모양과 장식
 - `src/server/Carry.luau`: 잡기, 놓치기, 배달 판정
@@ -25,8 +25,8 @@
 - `src/client/Portrait.luau`: 도감과 획득 화면의 말랑이 그림
 - `src/client/Effects.client.luau`: 화면 효과와 소리
 - `src/client/`: 화면과 조작
-- `build_ui.py`: 캔디·베이커리 테마 UI (gogang04 제작)
-- `build_world.py`: 월드의 바닥, 벽, 둥지, 가게 배치
+- `build_ui.py`: 캔디·베이커리 테마 UI v7 (gogang04 제작)
+- `build_world.py`: 베이커리 마을·과일 정원·동물 협곡·별빛 동굴 테마 월드, 둥지, 몬스터 집 3곳씩, 가게 배치
 
 스튜디오의 `ReplicatedStorage > Shared > MallangiConfig` 속성에서 속도, 화폐 이름 등을 바꿀 수 있습니다.
 

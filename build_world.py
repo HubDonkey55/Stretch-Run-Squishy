@@ -11,9 +11,9 @@ HALF,LOBBY_HALF,LOBBY_LEN,ZONE_LEN=75,150,255,255 # 월드 폭의 절반(양옆 
 WALL_H=34
 def border(size,pos): return P(size,pos,(255,255,255),Transparency=1,CastShadow=False) # 담 위의 보이지 않는 경계
 W={"$className":"Folder"}
-W["Lobby"]=P([LOBBY_HALF*2,4,LOBBY_LEN],[0,-2,LOBBY_LEN/2],(158,150,130),"Limestone")
-W["Road"]=P([44,0.2,LOBBY_LEN],[0,0.1,LOBBY_LEN/2],(178,168,146),"Sand")
-W["Spawn"]=P([16,1,16],[0,0.3,60],(170,105,120),cls="SpawnLocation",Neutral=True,Duration=0)
+W["Lobby"]=P([LOBBY_HALF*2,4,LOBBY_LEN],[0,-2,LOBBY_LEN/2],(255,226,196),"SmoothPlastic") # 베이커리 마을 광장: 크림 바닥
+W["Road"]=P([44,0.2,LOBBY_LEN],[0,0.1,LOBBY_LEN/2],(255,183,197),"SmoothPlastic") # 분홍 젤리 길
+W["Spawn"]=P([16,1,16],[0,0.3,60],(255,134,171),cls="SpawnLocation",Neutral=True,Duration=0)
 deco={"$className":"Folder"}
 for s,n in((-1,"L"),(1,"R")):
     deco["Fence"+n]=P([3,12,LOBBY_LEN],[s*(LOBBY_HALF+1.5),6,LOBBY_LEN/2],(112,84,60),"WoodPlanks")
@@ -22,12 +22,19 @@ for s,n in((-1,"L"),(1,"R")):
     for j,z in enumerate((12,85,155,225)):
         x=s*(LOBBY_HALF-9);deco[f"Tree{n}{j}"]=P([3,13,3],[x,6.5,z],(98,72,52),"Wood");deco[f"Leaf{n}{j}"]=P([14,11,14],[x,16,z],(88,116,72),"LeafyGrass")
 deco["FenceBack"]=P([LOBBY_HALF*2,12,3],[0,6,LOBBY_LEN+1.5],(112,84,60),"WoodPlanks");deco["FenceBackTop"]=border([LOBBY_HALF*2,50,3],[0,37,LOBBY_LEN+1.5])
+# 로비 안내 시설(연출): 훈련 구역·일일 보상·환생·도감 간판. 실제 기능은 UI/상점에서 열립니다.
+for name,x,z,color,label in (("TrainSign",-34,18,(110,220,180),"훈련 구역\n양끝을 잡고 쭈욱!"),("DailySign",34,18,(255,205,80),"일일 보상\n준비 중"),("RebirthSign",-34,238,(190,150,255),"환생\n준비 중"),("IndexSign",34,238,(110,190,255),"말랑이 도감\n60종 수집")):
+    deco[name+"Post"]=P([1.5,9,1.5],[x,4.5,z],(150,100,70),"Wood")
+    deco[name]=P([18,7,1],[x,11,z],color,"SmoothPlastic",attrs={"Label":label,"LabelHeight":5,"LabelSize":2.6})
+for j,(x,z) in enumerate(((-26,95),(26,125),(-26,160),(26,195))): # 캔디 가로등
+    deco[f"CandyPole{j}"]=P([1.2,13,1.2],[x,6.5,z],(255,255,255),"SmoothPlastic")
+    deco[f"CandyTop{j}"]=P([5,5,5],[x,15,z],[(255,134,171),(110,220,180),(255,205,80),(110,190,255)][j],"Neon",CanCollide=False)
 W["LobbyDeco"]=deco
 # 이름, 바닥(색, 재질), 벽(색, 재질), 벽 윗단(색, 재질), 벽 기둥(색, 재질)
-Z=[("장난감 언덕",((96,124,76),"Grass"),((116,86,62),"Ground"),((84,112,64),"Grass"),((98,72,52),"Mud")),
-   ("과일 유적",((172,150,112),"Sand"),((168,138,96),"Brick"),((186,160,116),"Sandstone"),((150,120,82),"Sandstone")),
-   ("동물 협곡",((150,166,178),"Snow"),((116,148,170),"Glacier"),((176,190,200),"Snow"),((98,134,160),"Ice")),
-   ("별빛 동굴",((74,66,98),"Slate"),((56,48,74),"Basalt"),((92,72,120),"Slate"),((104,78,138),"Basalt"))]
+Z=[("베이커리 마을",((255,214,178),"SmoothPlastic"),((255,170,190),"SmoothPlastic"),((255,240,220),"SmoothPlastic"),((205,140,95),"Wood")),
+   ("과일 정원",((190,235,160),"Grass"),((255,190,120),"SmoothPlastic"),((255,240,190),"SmoothPlastic"),((140,105,70),"Wood")),
+   ("동물 협곡",((205,230,250),"Snow"),((150,195,235),"Glacier"),((240,250,255),"Snow"),((110,165,215),"Ice")),
+   ("별빛 동굴",((95,80,150),"Slate"),((70,58,115),"Basalt"),((150,120,220),"Slate"),((120,95,180),"Basalt"))]
 end=-ZONE_LEN*len(Z)
 for i,(name,floor,wall,cap,rib) in enumerate(Z):
     z0=-ZONE_LEN*i;mid=z0-ZONE_LEN/2;f={"$className":"Folder"}
@@ -45,20 +52,26 @@ for i,(name,floor,wall,cap,rib) in enumerate(Z):
     f["Line"]=P([HALF*2,0.14,3],[0,0.12,z0-1.5],rib[0],rib[1],CanCollide=False)
     f["SignPost"]=P([1.5,8,1.5],[-34,4,z0-6],(98,72,52),"Wood");f["Sign"]=P([14,6,1],[-34,10,z0-6],(176,160,130),"Wood",attrs={"Label":f"{i+1}구역 · {name}","LabelHeight":5,"LabelSize":3})
     f["Den"]=P([22,1,18],[0,0.5,z0-238],*rib)
+    f["Den2"]=P([18,1,16],[-48,0.5,z0-150],*rib) # 구역 몬스터 2번째 집
+    f["Den3"]=P([18,1,16],[48,0.5,z0-95],*rib) # 구역 몬스터 3번째 집
     for j,(nx,nz,luck) in enumerate(((-25,-105,1),(25,-155,1.6),(0,-205,2.6))): f[f"Nest{j+1}"]=P([13,1.4,13],[nx,0.7,z0+nz],(132,96,64),"Wood",attrs={"Luck":luck})
     for j,(dx,dz) in enumerate(((-52,-45),(54,-72),(-56,-128),(50,-190),(16,-60),(-14,-132))): # 도망칠 때 피해야 하는 장애물
         n=f"Deco{j+1}"
-        if i==0: f[n]=P([2.4,9,2.4],[dx,4.5,z0+dz],(98,72,52),"Wood");f[n+"Top"]=P([9,7,9],[dx,12,z0+dz],(80,108,64),"LeafyGrass",CanCollide=False)
-        elif i==1: f[n]=P([6,5+j%3*3,6],[dx,2.5+j%3*1.5,z0+dz],*cap)
-        elif i==2: f[n]=R([4,12+j%3*3,4],[dx,5,z0+dz],rib[0],35*j,10,"Ice")
-        else: f[n]=R([7,6,7],[dx,2.5,z0+dz],rib[0],25*j,12,"Basalt")
+        if i==0: # 거대 도넛·케이크·캔디 기둥
+            cols=[(255,150,185),(255,220,150),(170,225,255),(190,255,205),(255,190,140),(230,200,255)]
+            f[n]=P([3,11,3],[dx,5.5,z0+dz],(255,255,255),"SmoothPlastic");f[n+"Top"]=P([10,4,10],[dx,12.5,z0+dz],cols[j],"SmoothPlastic",CanCollide=False);f[n+"Icing"]=P([10.6,1.6,10.6],[dx,14.6,z0+dz],(255,240,245),"SmoothPlastic",CanCollide=False)
+        elif i==1: # 과일 나무
+            cols=[(255,110,120),(255,170,70),(190,230,110),(255,220,90),(200,140,255),(255,150,190)]
+            f[n]=P([2.6,10,2.6],[dx,5,z0+dz],(140,100,65),"Wood");f[n+"Top"]=P([11,9,11],[dx,14,z0+dz],cols[j],"LeafyGrass",CanCollide=False)
+        elif i==2: f[n]=R([4,12+j%3*3,4],[dx,5,z0+dz],rib[0],35*j,10,"Ice");f[n+"Top"]=P([6,3,6],[dx,11+j%3*2,z0+dz],(255,255,255),"Snow",CanCollide=False)
+        else: f[n]=R([7,6,7],[dx,2.5,z0+dz],rib[0],25*j,12,"Basalt");f[n+"Top"]=R([2.2,5,2.2],[dx,7,z0+dz],(255,225,130),30*j,20,"Neon",CanCollide=False)
     W[f"Zone{i+1}"]=f
 f=W["Zone4"]
 f["EndWall"]=P([HALF*2+12,WALL_H+16,6],[0,(WALL_H+16)/2,end-3],(56,48,74),"Basalt")
 for k in range(9): # 출발점에서 보이는 최종 목표
     a=math.pi*k/8;f[f"Arch{k+1}"]=R([13,5,3],[math.cos(a)*36,5+math.sin(a)*36,end+1],[(170,96,110),(178,132,84),(176,166,102),(104,156,116),(98,140,172)][k%5],0,math.degrees(a)+90,"Neon",CanCollide=False)
 plots={"$className":"Folder"}
-pc=[(158,104,118),(98,128,148),(112,136,92),(166,128,84),(122,106,148),(92,136,126)]
+pc=[(255,170,195),(150,205,255),(170,235,180),(255,215,140),(210,180,255),(160,240,225)]
 for i in range(6):
     side=-1 if i%2==0 else 1;z=44+78*(i//2);cx=side*91
     p={"$className":"Folder","$attributes":{"Owner":{"Float64":0},"OwnerName":{"String":""},"Income":{"Float64":0}}}
@@ -87,9 +100,9 @@ proj={"name":"MallangiStage2","tree":{"$className":"DataModel",
 "ServerScriptService":{"$className":"ServerScriptService","Mallangi":{"$className":"Folder","Main":L("server/Main.server.luau"),"Carry":L("server/Carry.luau"),"Monsters":L("server/Monsters.luau"),"Shop":L("server/Shop.luau")}},
 "StarterPlayer":{"$className":"StarterPlayer","$properties":{"CharacterWalkSpeed":22},"StarterPlayerScripts":{"$className":"StarterPlayerScripts","Visuals":L("client/Visuals.client.luau"),"Hud":L("client/Hud.client.luau"),"Avatars":L("client/Avatars.luau"),"Portrait":L("client/Portrait.luau"),"Effects":L("client/Effects.client.luau")}},
 "StarterGui":{"$className":"StarterGui","MallangiUI":ui()},
-"Lighting":{"$className":"Lighting","$properties":{"Ambient":[0.4,0.38,0.4],"OutdoorAmbient":[0.46,0.45,0.47],"Brightness":1.5,"ClockTime":15.6,"ExposureCompensation":-0.15,"EnvironmentDiffuseScale":0.6,"EnvironmentSpecularScale":0.2},
- "Calm":{"$className":"ColorCorrectionEffect","$properties":{"Saturation":-0.12,"Contrast":0.04,"Brightness":-0.03}},
- "Haze":{"$className":"Atmosphere","$properties":{"Density":0.28,"Haze":1.2,"Glare":0,"Color":[0.7,0.72,0.74],"Decay":[0.5,0.5,0.54]}}},
+"Lighting":{"$className":"Lighting","$properties":{"Ambient":[0.62,0.58,0.6],"OutdoorAmbient":[0.68,0.66,0.68],"Brightness":2.2,"ClockTime":14.2,"ExposureCompensation":0.08,"EnvironmentDiffuseScale":0.6,"EnvironmentSpecularScale":0.2},
+ "Calm":{"$className":"ColorCorrectionEffect","$properties":{"Saturation":0.22,"Contrast":0.06,"Brightness":0.02}},
+ "Haze":{"$className":"Atmosphere","$properties":{"Density":0.12,"Haze":0.5,"Glare":0,"Color":[0.7,0.72,0.74],"Decay":[0.5,0.5,0.54]}}},
 "SoundService":{"$className":"SoundService","MallangiSounds":{"$className":"Folder",**{n:{"$className":"Sound","$properties":{"SoundId":f"rbxassetid://{i}" if i else "","Volume":v,"Looped":l}} for n,(i,v,l) in SOUNDS.items()}}},
 "Workspace":{"$className":"Workspace","$properties":{"StreamingEnabled":False},"World":W}}}
 json.dump(proj,open("default.project.json","w"),ensure_ascii=False,indent=1)
