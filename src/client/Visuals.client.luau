@@ -54,7 +54,7 @@ local function addActor(folder: Instance)
 		local info = Catalog.monstersByZone[zone][variant] or Catalog.monsters[zone]
 		local size = (1.7 + zone * 0.35) * (info.size or 1)
 		model = Looks.actor("monster", info.color, size, info)
-		label = tag(model.PrimaryPart :: BasePart, info.name, 4.4 * size, 3.6)
+		label = tag(model.PrimaryPart :: BasePart, info.name, 4.4 * size, 3.1)
 	else
 		local skin = Catalog.characters[(extra - 1) % #Catalog.characters + 1]
 		model = Looks.actor("partner", skin.color, 0.9, skin)
@@ -157,8 +157,7 @@ local function paint(q: Squish)
 	-- 등급 받침 링(본체를 가리지 않음) + 이름표. 전설·신화는 빛기둥.
 	if q.pedestal then q.pedestal:Destroy() end
 	local pedestal = Looks.pedestal(rarity.color, q.kind.rarity)
-	local tagLabel = tag(pedestal.PrimaryPart :: BasePart, rarity.name, 8.6, 1.7)
-	tagLabel.TextColor3 = rarity.color
+	-- 등급 이름은 본체 이름표에 이미 있어 받침에 또 적지 않습니다 (겹침 방지)
 	if q.kind.rarity >= 4 then
 		local light = Instance.new("PointLight")
 		light.Color, light.Range, light.Brightness = rarity.color, 26, 1.6
@@ -166,7 +165,7 @@ local function paint(q: Squish)
 		local beam = Looks.ball(pedestal, "Pillar", Vector3.new(2.2, 60, 2.2), rarity.color, CFrame.new(0, 30, 0))
 		beam.Material, beam.Transparency, beam.CastShadow = Enum.Material.Neon, 0.78, false
 	end
-	q.pedestal, q.pedestalLabel = pedestal, tagLabel
+	q.pedestal, q.pedestalLabel = pedestal, nil
 	if q.topper then q.topper:Destroy() end
 	q.topper = Looks.topper(q.kind)
 end
@@ -396,7 +395,7 @@ local function drawGuests(dt: number)
 			else
 				g.pos += move.Unit * math.min(move.Magnitude, 8 * dt)
 				g.bob += dt * 14
-Avatars.move(g.body, g.pos, move, true, g.bob)
+				Avatars.move(g.body, g.pos, move, true, g.bob)
 			end
 		else
 			g.timer -= dt

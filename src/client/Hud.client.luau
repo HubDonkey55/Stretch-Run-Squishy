@@ -104,7 +104,7 @@ for i, kind in Catalog.list do
 		rarityText.BackgroundTransparency, rarityText.BackgroundColor3 = 0, rarity.color
 		local bright = rarity.color.R * 0.3 + rarity.color.G * 0.59 + rarity.color.B * 0.11 > 0.55
 		rarityText.TextColor3 = if bright then Color3.fromRGB(42, 23, 38) else Color3.new(1, 1, 1)
-		picture.BackgroundColor3 = rarity.color:Lerp(Color3.new(0, 0, 0), 0.35)
+		picture.BackgroundColor3 = rarity.color:Lerp(Color3.new(1, 1, 1), 0.55) -- 파스텔 배경, 본체가 묻히지 않게
 		picture:WaitForChild("Mark").Visible = type(stars) ~= "number"
 		if type(stars) == "number" then
 			if not known[kind.id] then Portrait.fill(picture, kind) end
@@ -165,7 +165,7 @@ local function showReward(kind: any, stars: number, reward: number, together: bo
 	glow.BackgroundColor3 = rarity.color
 	for _, ray in rays do ray.BackgroundColor3 = rarity.color end
 	local rarityText = card:WaitForChild("Rarity")
-	rarityText.Text, rarityText.TextColor3 = rarity.name, rarity.color
+	rarityText.Text, rarityText.TextColor3 = rarity.name, Color3.new(1, 1, 1) -- 등급 색 글씨는 밝은 등급에서 안 읽힘
 	card:WaitForChild("Title").Text = kind.name
 	card:WaitForChild("Detail").Text = string.format("%s  +%s/초\n+%s %s%s", if stars == 1 then "NEW!" else string.rep("★", stars), Rules.short(Rules.income(kind.income, stars)), Rules.short(reward), currency, if together then " (협동 2배!)" else "")
 	cardTime, cardAge = 2.6 + kind.rarity * 0.4, 0 -- 희귀할수록 오래 보여줍니다
@@ -294,7 +294,7 @@ RunService.RenderStepped:Connect(function(dt: number)
 	if lastFolder and not held then
 		local slips = (lastFolder:GetAttribute("Slips") or 0) :: number
 		if slips > (lastSlips[lastFolder] or 0) then
-			say("수집 실패! 퉁! 놓쳤어요. 몬스터보다 먼저 잡아요!", 2.4)
+			say("수집 실패! 놓쳤어요. 다시 잡아 보세요!", 2.4)
 			if root then
 				local away = root.Position - (lastFolder:GetAttribute("Rest") :: Vector3)
 				away = Vector3.new(away.X, 0, away.Z)

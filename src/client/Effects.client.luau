@@ -56,7 +56,7 @@ local function frame(name: string, position: UDim2, size: UDim2, color: Color3):
 	f.Parent = gui
 	return f
 end
-local RED = Color3.fromRGB(150, 25, 30)
+local RED = Color3.fromRGB(196, 110, 104) -- 파스텔 톤 위험 표시 (눈 아프지 않게)
 -- 가장자리만 붉어지는 테두리
 local edges = {
 	{ frame("Left", UDim2.fromScale(0, 0), UDim2.fromScale(0.24, 1), RED), 0 },
@@ -75,7 +75,7 @@ local veil = frame("Veil", UDim2.fromScale(0, 0), UDim2.fromScale(1, 1), Color3.
 type Line = { part: Frame, angle: number, phase: number }
 local lines: { Line } = {}
 for i = 1, 22 do
-	local f = frame("Line", UDim2.fromScale(0.5, 0.5), UDim2.fromOffset(100, 2), Color3.fromRGB(235, 235, 235))
+	local f = frame("Line", UDim2.fromScale(0.5, 0.5), UDim2.fromOffset(100, 2), Color3.fromRGB(250, 243, 230))
 	f.AnchorPoint = Vector2.new(0.5, 0.5)
 	lines[i] = { part = f, angle = i / 22 * math.pi * 2 + math.random() * 0.2, phase = math.random() }
 end
