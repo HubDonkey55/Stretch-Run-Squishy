@@ -42,11 +42,7 @@ def border(size, pos): return P(size, pos, (255, 255, 255), Transparency=1, Cast
 # 외부 텍스처 없이 타일 파트 그리드로 패턴을 만든다. 타일 사이 0.4 틈으로
 # 아래 줄눈(grout) 판이 비쳐 타일 경계가 읽히고, 체커가 전 구간에서
 # 같은 위상으로 이어져 이음새가 생기지 않는다. 타일 수는 구역당 60~120개.
-FLOOR_GRID = False  # 바닥 격자(체커) 무늬. V4 요청으로 끔. True로 바꾸면 타일 바닥이 다시 나옵니다.
 def floor_tiles(f, prefix, cx, cz, w, l, tile, col_a, col_b, grout, top=0.0, mat="SmoothPlastic"):
-    if not FLOOR_GRID:
-        f[prefix + "Floor"] = P([w, 0.5, l], [cx, top - 0.25, cz], mix(col_a, col_b, 0.5), mat, CastShadow=False)
-        return
     nx, nz = round(w / tile), round(l / tile)
     tw, tl = w / nx, l / nz
     f[prefix + "Grout"] = P([w, 0.5, l], [cx, top - 0.55, cz], grout, mat, CanCollide=False, CastShadow=False)
@@ -195,10 +191,13 @@ for name, x, z, color, label in (("TrainSign", -34, 18, (135, 195, 173), "훈련
                                  ("DailySign", 34, 18, (220, 196, 135), "일일 보상\n준비 중"),
                                  ("RebirthSign", -34, 238, (196, 174, 231), "환생\n준비 중"),
                                  ("IndexSign", 34, 238, (158, 196, 227), "말랑이 도감\n60종 수집")):
-    deco[name + "Post"] = P([1.5, 9, 1.5], [x, 4.5, z], (132, 104, 88), "Wood")
-    deco[name + "Frame"] = P([19.5, 8.5, 0.7], [x, 11, z - 0.35], shade(color, 0.78))
-    deco[name] = P([18, 7, 1], [x, 11, z], color, attrs={"Label": label, "LabelHeight": 5, "LabelSize": 2.6})
-    deco[name + "Roof"] = R([20, 1, 4], [x, 15.6, z], shade(color, 0.85), 0, 0)
+    deco[name + "Pad"] = B([30, 0.5, 24], [x, 0.28, z + 6], shade(color, 1.12), CanCollide=False, CastShadow=False)
+    deco[name + "Post"] = P([1.8, 11, 1.8], [x, 5.5, z], (132, 104, 88), "Wood")
+    deco[name + "Frame"] = P([24.5, 10.5, 0.7], [x, 13, z - 0.35], shade(color, 0.78))
+    deco[name] = P([23, 9, 1], [x, 13, z], color, attrs={"Label": label, "LabelHeight": 6, "LabelSize": 3.2})
+    deco[name + "Roof"] = R([25, 1.2, 5], [x, 18.6, z], shade(color, 0.85), 0, 0)
+    for q in range(5):
+        deco[f"{name}Ball{q}"] = B([2.2, 2.2, 2.2], [x - 10 + q * 5, 19.8, z], shade(color, 1.08), CanCollide=False)
 for j, (x, z) in enumerate(((-26, 95), (26, 125), (-26, 160), (26, 195))):  # 캔디 가로등: 받침+기둥+등+갓
     col = [(228, 161, 182), (135, 195, 173), (220, 196, 135), (158, 196, 227)][j]
     deco[f"CandyBase{j}"] = P([3, 1.5, 3], [x, 0.75, z], (150, 128, 108), "Ground")
@@ -297,9 +296,8 @@ for i, (name, floor, road, wall, stripe, cap, rib, glass) in enumerate(Z):
     f["SignFrame"] = P([15.5, 7.5, 0.7], [-34, 10, z0 - 6.35], shade(rib, 0.8), "Wood")
     f["Sign"] = P([14, 6, 1], [-34, 10, z0 - 6], mix(cap, (255, 255, 255), 0.3), "Wood",
                   attrs={"Label": f"{i + 1}구역 · {name}", "LabelHeight": 5, "LabelSize": 3})
-    # 몬스터 집은 지키는 둥지보다 안쪽(출구 반대편)에 둡니다. 출구 쪽에 두면 도망갈 길을 막습니다.
     # 몬스터 집: 바닥판 + 지붕 아치 + 입구 어둠판 (Den 이름 유지)
-    for den, dx, dz, w, l in (("Den", 0, -238, 22, 18), ("Den2", 50, -186, 18, 16), ("Den3", -50, -136, 18, 16)):
+    for den, dx, dz, w, l in (("Den", 0, -238, 22, 18), ("Den2", -48, -150, 18, 16), ("Den3", 48, -95, 18, 16)):
         f[den] = P([w, 1, l], [dx, 0.5, z0 + dz], rib, "Wood" if i < 2 else "Basalt")
         f["House" + den + "Mat"] = P([w - 4, 0.3, l - 4], [dx, 1.15, z0 + dz], stripe, CanCollide=False, CastShadow=False)
         for q, sx in enumerate((-1, 1)):
@@ -307,9 +305,12 @@ for i, (name, floor, road, wall, stripe, cap, rib, glass) in enumerate(Z):
         f["House" + den + "Roof"] = R([w + 3, 1.2, 7], [dx, 10.8, z0 + dz + l / 2 - 2.5], shade(stripe, 0.92), 0, 0)
         f["House" + den + "Sign"] = B([3, 3, 1], [dx, 8.6, z0 + dz + l / 2 + 0.6], stripe, CanCollide=False)
     for j, (nx, nz, luck) in enumerate(((-25, -105, 1), (25, -155, 1.6), (0, -205, 2.6))):
-        f[f"Nest{j + 1}"] = P([13, 1.4, 13], [nx, 0.7, z0 + nz], (150, 124, 100), "Wood", attrs={"Luck": luck})
-        f[f"CushionRim{j + 1}"] = B([14.5, 1.6, 14.5], [nx, 1.5, z0 + nz], (196, 164, 132), "Wood", CanCollide=False)
-        f[f"Cushion{j + 1}"] = B([10.5, 1.8, 10.5], [nx, 1.9, z0 + nz], stripe, CanCollide=False)
+        f[f"Nest{j + 1}"] = B([13, 1.4, 13], [nx, 0.7, z0 + nz], (196, 164, 132), "Wood", attrs={"Luck": luck})
+        f[f"CushionRim{j + 1}"] = B([14.5, 1.2, 14.5], [nx, 1.3, z0 + nz], stripe, CanCollide=False)
+        f[f"Cushion{j + 1}"] = B([10.5, 1.6, 10.5], [nx, 1.8, z0 + nz], (250, 243, 230), CanCollide=False)
+        for q in range(8):  # 쿠션 둘레 구슬 장식
+            import math as _m
+            f[f"CushionBead{j + 1}_{q}"] = B([1.5, 1.5, 1.5], [nx + _m.cos(q * 0.785) * 6.4, 1.9, z0 + nz + _m.sin(q * 0.785) * 6.4], stripe, CanCollide=False)
     for j, (dx, dz) in enumerate(((-52, -45), (54, -72), (-56, -128), (50, -190), (16, -60), (-14, -132))):
         n = f"Deco{j + 1}"
         if i == 0:  # 거대 디저트: 받침+기둥+본체+아이싱+체리
@@ -393,9 +394,7 @@ F = lambda v: {"Float64": v}
 cfg = {"RestLength": 8, "RestRadius": 2.6, "SlipGrace": 0.15, "BaseSpeed": 22, "SpeedPerLevel": 1.2, "MaxLevel": 25,
        "ClumpSpeed": 0.62, "TugForce": 55, "SnapKick": 32, "MonsterSpeed": 1, "MonsterWake": 0.8, "MonsterReach": 6,
        "MonsterCatchUp": 1.3, "MonsterCatchDistance": 45, "ScreenShake": 1, "SpeedLines": 1, "SpeedView": 1,
-       "NestRegen": 600,  # 둥지의 박스가 새로 채워지는 간격(초). 시험할 때는 스튜디오에서 30처럼 줄여보세요.
-       "MonsterJoinGap": 28, "MonsterJoinSpeed": 0.85, "AiWait": 4, "ZoneHalfWidth": HALF}
-DEV_SHOW_ALL = True  # 개발 중에는 도감에서 모든 말랑이를 볼 수 있습니다. 출시 전에 False로 바꾸세요.
+       "NestRespawn": 6, "AiWait": 4, "ZoneHalfWidth": HALF}
 L = lambda f: {"$path": "src/" + f}
 SOUNDS = {"Click": (15675059323, 0.4, False), "Open": (15675028888, 0.35, False), "Grab": (15675055424, 0.6, False),
           "Stretch": (12222106, 0.5, False), "Slip": (12222103, 0.7, False), "MonsterWake": (9120031442, 0.7, False),
@@ -405,7 +404,7 @@ SOUNDS = {"Click": (15675059323, 0.4, False), "Open": (15675028888, 0.35, False)
 proj = {"name": "MallangiStage2", "tree": {"$className": "DataModel",
     "ReplicatedStorage": {"$className": "ReplicatedStorage", "Shared": {"$className": "Folder", "Catalog": L("shared/Catalog.luau"),
         "Rules": L("shared/Rules.luau"), "Looks": L("shared/Looks.luau"),
-        "MallangiConfig": {"$className": "Configuration", "$attributes": {**{k: F(v) for k, v in cfg.items()}, "CurrencyName": {"String": "코인"}, "DevShowAll": {"Bool": DEV_SHOW_ALL}}}}},
+        "MallangiConfig": {"$className": "Configuration", "$attributes": {**{k: F(v) for k, v in cfg.items()}, "CurrencyName": {"String": "코인"}}}}},
     "ServerScriptService": {"$className": "ServerScriptService", "Mallangi": {"$className": "Folder", "Main": L("server/Main.server.luau"),
         "Carry": L("server/Carry.luau"), "Monsters": L("server/Monsters.luau"), "Shop": L("server/Shop.luau")}},
     "StarterPlayer": {"$className": "StarterPlayer", "$properties": {"CharacterWalkSpeed": 22},
