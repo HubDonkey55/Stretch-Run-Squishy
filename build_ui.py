@@ -18,33 +18,33 @@ def rgb(hex_str):
     return [round(int(h[i : i + 2], 16) / 255.0, 4) for i in (0, 2, 4)]
 
 
-# 확정 캔디·베이커리 팔레트 (Catalog.luau / Looks.luau / 나노바나나 시안 일치)
-CREAM = rgb("#FFF8E3")
-CREAM_SOFT = rgb("#FFFDF7")
-CREAM_DARK = rgb("#F2DEC0")
-PLUM = rgb("#3A1230")
-PLUM_MID = rgb("#5A234B")
-PLUM_CARD = rgb("#3A1632")
-PLUM_DEEP = rgb("#240A1E")
-GREEN = rgb("#46BA7E")
-GREEN_LT = rgb("#88F0B6")
-GREEN_DK = rgb("#226E48")
-RED = rgb("#F0422F")
-RED_LT = rgb("#FF8070")
-RED_DK = rgb("#992118")
-SKY = rgb("#55B6FA")
-SKY_LT = rgb("#B2E8FF")
-SKY_DK = rgb("#24689E")
-GOLD = rgb("#FFBE3C")
-GOLD_LT = rgb("#FFE882")
-GOLD_DK = rgb("#B57410")
-PINK = rgb("#FF86AB")
-PINK_LT = rgb("#FFC0D5")
-LIME = rgb("#8BFF9B")
-COIN_YEL = rgb("#FFE866")
+# 파스텔·크림 팔레트 (색감 완화: 채도 약 45% 감소, 위험 빨강만 구분 유지)
+CREAM = rgb("#FFF6E0")
+CREAM_SOFT = rgb("#FFFDF5")
+CREAM_DARK = rgb("#F0DFC4")
+PLUM = rgb("#35172D")
+PLUM_MID = rgb("#532A48")
+PLUM_CARD = rgb("#351B30")
+PLUM_DEEP = rgb("#210D1C")
+GREEN = rgb("#60A07F")
+GREEN_LT = rgb("#AEDEC3")
+GREEN_DK = rgb("#335D48")
+RED = rgb("#D96A5E")
+RED_LT = rgb("#E8A198")
+RED_DK = rgb("#7C3A35")
+SKY = rgb("#8AB9DA")
+SKY_LT = rgb("#C3E1EE")
+SKY_DK = rgb("#3F6583")
+GOLD = rgb("#D8B878")
+GOLD_LT = rgb("#E3D69E")
+GOLD_DK = rgb("#9F773B")
+PINK = rgb("#E4A1B6")
+PINK_LT = rgb("#F1CEDA")
+LIME = rgb("#A5E5AE")
+COIN_YEL = rgb("#E1D698")
 WHITE = [1, 1, 1]
-PEACH = rgb("#FFD5A2")
-MUTED_BG = rgb("#F2EBF5")
+PEACH = rgb("#EAD3B7")
+MUTED_BG = rgb("#F1EDF3")
 MUTED_TXT = rgb("#7A617A")
 
 FONT_BOLD = {
@@ -440,8 +440,8 @@ def row(order, name, detail, buttons, icon_widget=None):
         "Corner": corner(18),
         "Outline": stroke(PLUM, 3),
         "Shade": grad(
-            rgb("#F0FFF6") if buttons else MUTED_BG,
-            rgb("#DDF7E8") if buttons else rgb("#E6DCEB"),
+            rgb("#EFFAF4") if buttons else MUTED_BG,
+            rgb("#E3F1E9") if buttons else rgb("#E5DFE8"),
             90,
         ),
         "Title": T(
@@ -461,7 +461,7 @@ def row(order, name, detail, buttons, icon_widget=None):
             detail,
             14,
             TextXAlignment="Left",
-            TextColor3=rgb("#4A2A40") if buttons else MUTED_TXT,
+            TextColor3=rgb("#462E3E") if buttons else MUTED_TXT,
             TextWrapped=True,
             ZIndex=7,
         ),
@@ -496,7 +496,7 @@ def row(order, name, detail, buttons, icon_widget=None):
         U(0, 0, 0, 0),
         U(1, -8, 0, 90),
         kids,
-        BackgroundColor3=rgb("#E5FAEE") if buttons else MUTED_BG,
+        BackgroundColor3=rgb("#EAF5EF") if buttons else MUTED_BG,
         LayoutOrder=order,
         ZIndex=6,
     )
@@ -624,7 +624,7 @@ def ui():
     cell = E(
         "Frame",
         U(0, 0, 0, 0),
-        U(0, 180, 0, 238),
+        U(0, 180, 0, 180),
         {
             "Corner": corner(18),
             "Outline": stroke(PLUM, 3),
@@ -678,10 +678,10 @@ def ui():
             "Detail": T(
                 "TextLabel",
                 U(0, 6, 0, 128),
-                U(1, -12, 0, 104),
+                U(1, -12, 0, 48),
                 "설명",
-                16,
-                TextColor3=rgb("#248C50"),
+                13,
+                TextColor3=rgb("#3B7554"),
                 TextWrapped=True,
                 ZIndex=7,
             ),
@@ -754,7 +754,7 @@ def ui():
                     "$className": "UIGridLayout",
                     "$properties": {
                         "SortOrder": "LayoutOrder",
-                        "CellSize": U(0.25, -10, 0, 238),
+                        "CellSize": U(0.25, -10, 0, 180),
                         "CellPadding": U(0, 10, 0, 10),
                     },
                 }
@@ -984,7 +984,7 @@ def ui():
                     "Outline": stroke(GREEN, 2),
                     "Icon": icon_speed(U(0, 8, 0.5, -17), 34, 5),
                 },
-                BackgroundColor3=rgb("#1F091A"),
+                BackgroundColor3=rgb("#1C0C18"),
                 ZIndex=3,
                 Active=False,
             ),
@@ -997,7 +997,7 @@ def ui():
                     "Outline": stroke(GOLD, 2.5),
                     "Icon": icon_coin(U(0, 9, 0.5, -19), 38, 5),
                 },
-                BackgroundColor3=rgb("#1C0716"),
+                BackgroundColor3=rgb("#190A15"),
                 ZIndex=3,
                 Active=False,
             ),
@@ -1010,7 +1010,7 @@ def ui():
                     "Outline": stroke(SKY, 2),
                     "Icon": icon_income(U(0, 8, 0.5, -17), 34, 5),
                 },
-                BackgroundColor3=rgb("#1F091A"),
+                BackgroundColor3=rgb("#1C0C18"),
                 ZIndex=3,
                 Active=False,
             ),
@@ -1144,7 +1144,7 @@ def ui():
             "TextLabel",
             U(1, -116, 1, -30),
             U(0, 102, 0, 22),
-            "v8 · Bakery",
+            "v7 · Bakery",
             12,
             {"Corner": corner(999), "Outline": stroke(PLUM, 2)},
             BackgroundTransparency=0.25,
