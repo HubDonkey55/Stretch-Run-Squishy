@@ -138,16 +138,32 @@ end
 
 -- 말랑이
 type Node = { pos: Vector3, vel: Vector3, part: Part }
-type Squish = { folder: Instance, model: Model, nodes: { Node }, eyes: { Part }, cheeks: { Part }, radius: number, kind: any, label: TextLabel, shown: boolean }
+type Squish = { folder: Instance, model: Model, nodes: { Node }, eyes: { Part }, cheeks: { Part }, radius: number, kind: any, label: TextLabel, shown: boolean, box: Model?, boxLabel: TextLabel?, boxed: boolean, burst: number }
 local squishes: { Squish } = {}
 local function paint(q: Squish)
 	q.kind = Catalog.byId[q.folder:GetAttribute("Kind")]
+	local rarity = Catalog.rarity(q.kind)
 	for i, node in q.nodes do
 		local t = math.abs((i - 1) / (NODES - 1) * 2 - 1)
-		node.part.Color = q.kind.color:Lerp(q.kind.tip, t ^ 2)
-		node.part.Material = if q.kind.glow then Enum.Material.Neon else Enum.Material.SmoothPlastic
+		-- 집에 도착할 때까지는 박스 색만 보여 어떤 말랑이인지 모릅니다
+		node.part.Color = rarity.color:Lerp(Color3.new(1, 1, 1), 0.35 * t ^ 2)
+		node.part.Material = Enum.Material.SmoothPlastic
 	end
-	q.label.Text = q.kind.name
+	q.label.Text = "???"
+	q.label.TextColor3 = rarity.color
+	-- 박스
+	if q.box then q.box:Destroy() end
+	local box = Looks.box(rarity.color)
+	local tagLabel = tag(box.PrimaryPart :: BasePart, rarity.name, 6.5, 2)
+	tagLabel.TextColor3 = rarity.color
+	if q.kind.rarity >= 4 then -- 전설과 신화는 멀리서도 빛기둥이 보입니다
+		local light = Instance.new("PointLight")
+		light.Color, light.Range, light.Brightness = rarity.color, 26, 1.6
+		light.Parent = box.PrimaryPart
+		local beam = Looks.ball(box, "Pillar", Vector3.new(2.4, 60, 2.4), rarity.color, CFrame.new(0, 32, 0))
+		beam.Material, beam.Transparency, beam.CastShadow = Enum.Material.Neon, 0.72, false
+	end
+	q.box, q.boxLabel = box, tagLabel
 end
 local function addSquish(folder: Instance)
 	local model = Instance.new("Model")
@@ -162,7 +178,7 @@ local function addSquish(folder: Instance)
 	end
 	local q: Squish = {
 		folder = folder, model = model, nodes = nodes, eyes = pair("Eye", Looks.INK), cheeks = pair("Cheek", Looks.CHEEK),
-		radius = cfg("RestRadius"), kind = Catalog.list[1], label = tag(nodes[(NODES + 1) // 2].part, "", 4.5, 1.6), shown = false,
+		radius = cfg("RestRadius"), kind = Catalog.list[1], label = tag(nodes[(NODES + 1) // 2].part, "", 4.5, 1.6), shown = false, box = nil, boxLabel = nil, boxed = true, burst = 0,
 	}
 	paint(q)
 	folder:GetAttributeChangedSignal("Kind"):Connect(function() paint(q) end)
@@ -178,6 +194,23 @@ local function drawSquish(q: Squish, dt: number, eye: Vector3)
 	local a, b = nil :: Vector3?, nil :: Vector3?
 	if phase == "held" then a, b = hands(folder) end
 	local visible = phase ~= "gone" and ((if a then a else rest) - eye).Magnitude < VIEW
+	-- 둥지에서는 박스, 잡는 순간 박스가 터지며 말랑이가 나옵니다
+	local boxed = folder:GetAttribute("Boxed") == true
+	local box = q.box
+	if box then
+		if q.boxed and not boxed and phase == "held" then q.burst = 0.35 end
+		q.burst = math.max(0, q.burst - dt)
+		local far = 700 -- 박스와 빛기둥은 멀리서도 보입니다
+		local showBox = (boxed and phase ~= "gone" and (rest - eye).Magnitude < far) or q.burst > 0
+		box.Parent = if showBox then visuals else nil
+		if showBox then
+			local wiggle = if phase == "waiting" then math.sin(os.clock() * 40) * 0.12 else math.sin(os.clock() * 2 + rest.X) * 0.04
+			local lift = if q.burst > 0 then (0.35 - q.burst) * 40 else math.abs(math.sin(os.clock() * 2 + rest.Z)) * 0.4
+			box:PivotTo(CFrame.new(rest + Vector3.new(0, lift - 0.4, 0)) * CFrame.Angles(wiggle, os.clock() * (if q.burst > 0 then 14 else 0.5), wiggle))
+		end
+	end
+	q.boxed = boxed
+	if boxed then visible = false end
 	if visible ~= q.shown then
 		q.shown = visible
 		q.model.Parent = if visible then visuals else nil

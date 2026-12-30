@@ -89,12 +89,12 @@ function Shop.collect(player: Player, kind: any, together: boolean): (number, nu
 		end
 	end
 	if p.shelf[kind.id] then
-		local rarity, _, hex = Catalog.rarity(kind)
+		local rarity = Catalog.rarity(kind)
 		local per = Rules.income(kind.income, stars)
 		p.shelf[kind.id]:SetAttribute("PerSecond", per)
 		p.shelf[kind.id]:SetAttribute("LabelHeight", 4)
 		p.shelf[kind.id]:SetAttribute("LabelSize", 2.2)
-		p.shelf[kind.id]:SetAttribute("Label", string.format('<font color="%s">%s</font>\n%s %s\n<font color="#7CFF7C">+%s/초</font>', hex, rarity, kind.name, string.rep("★", stars), Rules.short(per)))
+		p.shelf[kind.id]:SetAttribute("Label", string.format('<font color="%s">%s</font>\n%s %s\n<font color="#7CFF7C">+%s/초</font>', rarity.hex, rarity.name, kind.name, string.rep("★", stars), Rules.short(per)))
 	end
 	player:SetAttribute("Star_" .. kind.id, stars)
 	publish(player, p)

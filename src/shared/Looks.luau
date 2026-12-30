@@ -34,6 +34,26 @@ function Looks.display(kind: any): Model
 	m.PrimaryPart = body
 	return m
 end
+-- 말랑이가 숨어 있는 박스. 색으로 등급만 알 수 있습니다.
+function Looks.box(color: Color3): Model
+	local m = Instance.new("Model")
+	m.Name = "Box"
+	local dark, light = color:Lerp(Color3.new(0, 0, 0), 0.25), color:Lerp(Color3.new(1, 1, 1), 0.55)
+	local function block(name: string, size: Vector3, tint: Color3, at: CFrame): Part
+		local p = Instance.new("Part")
+		p.Name, p.Size, p.Color, p.CFrame, p.Material = name, size, tint, at, Enum.Material.SmoothPlastic
+		p.Anchored, p.CanCollide, p.CanQuery, p.CanTouch = true, false, false, false
+		p.Parent = m
+		return p
+	end
+	local body = block("Body", Vector3.new(5, 4, 5), color, CFrame.new(0, 2, 0))
+	block("Lid", Vector3.new(5.6, 1.1, 5.6), dark, CFrame.new(0, 4.4, 0))
+	block("RibbonX", Vector3.new(5.7, 5.05, 0.9), light, CFrame.new(0, 2.5, 0))
+	block("RibbonZ", Vector3.new(0.9, 5.05, 5.7), light, CFrame.new(0, 2.5, 0))
+	for _, side in { -1, 1 } do Looks.ball(m, "Bow", Vector3.new(1.9, 1.3, 1), light, CFrame.new(side * 0.95, 5.6, 0)) end
+	m.PrimaryPart = body
+	return m
+end
 function Looks.actor(role: string, color: Color3, size: number): Model
 	local m = Instance.new("Model")
 	m.Name = role

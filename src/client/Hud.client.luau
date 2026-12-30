@@ -9,6 +9,7 @@ local UserInputService = game:GetService("UserInputService")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Catalog = require(Shared:WaitForChild("Catalog")) :: any
 local Rules = require(Shared:WaitForChild("Rules")) :: any
+local Portrait = require(script.Parent:WaitForChild("Portrait")) :: any
 local config = Shared:WaitForChild("MallangiConfig")
 local remote = ReplicatedStorage:WaitForChild("MallangiInput") :: RemoteEvent
 local notice = ReplicatedStorage:WaitForChild("MallangiNotice") :: RemoteEvent
@@ -91,9 +92,12 @@ for i, kind in Catalog.list do
 	local picture, title, rarityText, detail = cell:WaitForChild("Picture"), cell:WaitForChild("Title"), cell:WaitForChild("Rarity"), cell:WaitForChild("Detail")
 	local function refresh()
 		local stars = player:GetAttribute("Star_" .. kind.id)
-		rarityText.Text = Catalog.rarity(kind)
+		local rarity = Catalog.rarity(kind)
+		rarityText.Text, rarityText.TextColor3 = rarity.name, rarity.color
+		picture.BackgroundColor3 = rarity.color:Lerp(Color3.new(0, 0, 0), 0.35)
+		picture:WaitForChild("Mark").Visible = type(stars) ~= "number"
 		if type(stars) == "number" then
-			picture.BackgroundColor3 = kind.color
+			if not known[kind.id] then Portrait.fill(picture, kind) end
 			title.Text = kind.name
 			detail.Text = string.format("%s\n+%s/초", string.rep("★", stars), Rules.short(Rules.income(kind.income, stars)))
 			if not known[kind.id] then
@@ -101,7 +105,6 @@ for i, kind in Catalog.list do
 				fresh += 1
 			end
 		else
-			picture.BackgroundColor3 = Color3.fromRGB(120, 120, 120)
 			title.Text = "???"
 			detail.Text = string.format("%d구역", kind.zone)
 		end
@@ -124,10 +127,52 @@ end
 local status, toast = find("Status"), find("Toast")
 local toastTime = 0
 local function say(message: string, seconds: number) toast.Text, toastTime = message, seconds end
+-- 획득 화면: 말랑이 그림 뒤로 박스와 같은 색의 빛이 퍼집니다
+local card = find("Reward")
+local glow, rewardPicture = card:WaitForChild("Glow"), card:WaitForChild("Picture")
+local rays: { any } = {}
+for i = 1, 14 do
+	local ray = card:WaitForChild("Ray"):Clone()
+	ray.Name, ray.Rotation, ray.Visible = "Ray" .. i, i / 14 * 360, true
+	ray.Parent = card
+	rays[i] = ray
+end
+local cardTime, cardAge = 0, 0
+local function showReward(kind: any, stars: number, reward: number, together: boolean)
+	local rarity = Catalog.rarity(kind)
+	Portrait.fill(rewardPicture, kind)
+	glow.BackgroundColor3 = rarity.color
+	for _, ray in rays do ray.BackgroundColor3 = rarity.color end
+	local rarityText = card:WaitForChild("Rarity")
+	rarityText.Text, rarityText.TextColor3 = rarity.name, rarity.color
+	card:WaitForChild("Title").Text = kind.name
+	card:WaitForChild("Detail").Text = string.format("%s  +%s/초\n+%s %s%s", if stars == 1 then "NEW!" else string.rep("★", stars), Rules.short(Rules.income(kind.income, stars)), Rules.short(reward), currency, if together then " (협동 2배!)" else "")
+	cardTime, cardAge = 2.6 + kind.rarity * 0.4, 0 -- 희귀할수록 오래 보여줍니다
+	card.Visible = true
+end
+local function drawReward(dt: number)
+	if cardTime <= 0 then return end
+	cardTime -= dt
+	cardAge += dt
+	if cardTime <= 0 then
+		card.Visible = false
+		return
+	end
+	local grow = math.min(1, cardAge * 5)
+	local pop = grow + math.sin(grow * math.pi) * 0.18 -- 살짝 커졌다가 제자리로
+	rewardPicture.Size = UDim2.fromOffset(200 * pop, 200 * pop)
+	local fade = math.min(1, cardTime * 2.5)
+	glow.Size = UDim2.fromOffset(260 * pop + math.sin(cardAge * 4) * 10, 260 * pop + math.sin(cardAge * 4) * 10)
+	glow.BackgroundTransparency = 1 - 0.55 * fade
+	for i, ray in rays do
+		ray.Rotation = i / #rays * 360 + cardAge * 28
+		ray.Size = UDim2.fromOffset(34, 520 * pop)
+		ray.BackgroundTransparency = 1 - 0.7 * fade
+	end
+end
 notice.OnClientEvent:Connect(function(id: string, stars: number, reward: number, together: boolean)
 	local kind = Catalog.byId[id]
-	local head = if stars == 1 then "새 말랑이! " .. kind.name else kind.name .. " " .. string.rep("★", stars)
-	say(string.format("%s\n+%s %s%s", head, Rules.short(reward), currency, if together then " (협동 2배!)" else ""), 3.5)
+	showReward(kind, stars, reward, together)
 end)
 
 local function rootOf(userId: number): BasePart?
@@ -238,6 +283,7 @@ RunService.RenderStepped:Connect(function(dt: number)
 	end
 	if f and held and f ~= lastFolder then lastSlips[f] = (f:GetAttribute("Slips") or 0) :: number end
 	lastFolder = if held then f else nil
+	drawReward(dt)
 	toastTime = math.max(0, toastTime - dt)
 	if toastTime == 0 then toast.Text = "" end
 end)

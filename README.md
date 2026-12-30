@@ -15,12 +15,13 @@
 | 놓기 | G | 놓기 |
 
 ## 코드 위치
-- `src/shared/Catalog.luau`: 말랑이 종류, 초당 수입, 몬스터 이름과 속도
+- `src/shared/Catalog.luau`: 말랑이 20종, 등급별 확률과 박스 색, 초당 수입, 몬스터 이름과 속도
 - `src/shared/Rules.luau`: 늘어남, 속도, 강화 비용 계산식
 - `src/server/Carry.luau`: 잡기, 놓치기, 배달 판정
 - `src/server/Monsters.luau`: 몬스터 추격
 - `src/server/Shop.luau`: 코인, 강화, 진열
 - `src/client/Avatars.luau`: 친구 아바타 불러오기 (AI 동료, 손님)
+- `src/client/Portrait.luau`: 도감과 획득 화면의 말랑이 그림
 - `src/client/Effects.client.luau`: 화면 효과와 소리
 - `src/client/`: 화면과 조작
 - `build_ui.py`: UI 기본 틀 (색 없음)

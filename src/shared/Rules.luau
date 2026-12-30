@@ -31,7 +31,7 @@ end
 
 -- 성장
 function Rules.walkSpeed(level: number, base: number, perLevel: number): number return base + perLevel * level end
-function Rules.upgradeCost(level: number): number return math.floor(60 * 1.6 ^ level) end
+function Rules.upgradeCost(level: number): number return math.floor(150 * 1.65 ^ level) end
 -- 가진 돈으로 살 수 있는 단계 수와 값
 function Rules.affordable(level: number, coins: number, maxLevel: number): (number, number)
 	local count, total = 0, 0

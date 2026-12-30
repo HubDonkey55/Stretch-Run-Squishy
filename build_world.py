@@ -65,9 +65,9 @@ for i in range(6):
     p["Base"]=P([56,1,46],[cx,0.5,z],pc[i])
     p["Sign"]=P([1,3,20],[side*119,8,z],(176,166,146),"WoodPlanks")
     p["Front"]=P([1,0.2,20],[side*58,0.2,z],pc[i],Transparency=1,CanCollide=False)
-    for k in range(12):
-        row_,colm=divmod(k,4);h=1.6+row_*1.6
-        p[f"Slot{k+1}"]=P([6,h,6],[side*(78+row_*15),1+h/2,z-16.5+colm*11],(176,166,146),"WoodPlanks")
+    for k in range(20): # 한 줄에 4칸씩 5줄
+        row_,colm=divmod(k,4);h=1.2+row_*1.3
+        p[f"Slot{k+1}"]=P([6,h,6],[side*(72+row_*11),1+h/2,z-16.5+colm*11],(176,166,146),"WoodPlanks")
     # 진열대 바로 앞 모서리의 상점 가판대
     c=P([4,4,12],[side*61,2,z+30],(200,200,200));c["OpenShop"]={"$className":"ProximityPrompt","$properties":{"ActionText":"열기","ObjectText":"상점","RequiresLineOfSight":False,"MaxActivationDistance":14}}
     c["$attributes"]={"Label":{"String":"상점"},"LabelHeight":{"Float64":7},"LabelSize":{"Float64":2.4}}
@@ -85,7 +85,7 @@ SOUNDS={"Click":(15675059323,0.4,False),"Open":(15675028888,0.35,False),"Grab":(
 proj={"name":"MallangiStage2","tree":{"$className":"DataModel",
 "ReplicatedStorage":{"$className":"ReplicatedStorage","Shared":{"$className":"Folder","Catalog":L("shared/Catalog.luau"),"Rules":L("shared/Rules.luau"),"Looks":L("shared/Looks.luau"),"MallangiConfig":{"$className":"Configuration","$attributes":{**{k:F(v) for k,v in cfg.items()},"CurrencyName":{"String":"코인"}}}}},
 "ServerScriptService":{"$className":"ServerScriptService","Mallangi":{"$className":"Folder","Main":L("server/Main.server.luau"),"Carry":L("server/Carry.luau"),"Monsters":L("server/Monsters.luau"),"Shop":L("server/Shop.luau")}},
-"StarterPlayer":{"$className":"StarterPlayer","$properties":{"CharacterWalkSpeed":22},"StarterPlayerScripts":{"$className":"StarterPlayerScripts","Visuals":L("client/Visuals.client.luau"),"Hud":L("client/Hud.client.luau"),"Avatars":L("client/Avatars.luau"),"Effects":L("client/Effects.client.luau")}},
+"StarterPlayer":{"$className":"StarterPlayer","$properties":{"CharacterWalkSpeed":22},"StarterPlayerScripts":{"$className":"StarterPlayerScripts","Visuals":L("client/Visuals.client.luau"),"Hud":L("client/Hud.client.luau"),"Avatars":L("client/Avatars.luau"),"Portrait":L("client/Portrait.luau"),"Effects":L("client/Effects.client.luau")}},
 "StarterGui":{"$className":"StarterGui","MallangiUI":ui()},
 "Lighting":{"$className":"Lighting","$properties":{"Ambient":[0.4,0.38,0.4],"OutdoorAmbient":[0.46,0.45,0.47],"Brightness":1.5,"ClockTime":15.6,"ExposureCompensation":-0.15,"EnvironmentDiffuseScale":0.6,"EnvironmentSpecularScale":0.2},
  "Calm":{"$className":"ColorCorrectionEffect","$properties":{"Saturation":-0.12,"Contrast":0.04,"Brightness":-0.03}},

@@ -119,6 +119,9 @@
     "Avatars": {
      "$path": "src/client/Avatars.luau"
     },
+    "Portrait": {
+     "$path": "src/client/Portrait.luau"
+    },
     "Effects": {
      "$path": "src/client/Effects.client.luau"
     }
@@ -790,7 +793,7 @@
        ]
       },
       "BorderSizePixel": 0,
-      "Text": "v4",
+      "Text": "v5",
       "TextSize": 12,
       "TextColor3": [
        1,
@@ -812,6 +815,355 @@
        0,
        0
       ]
+     }
+    },
+    "Reward": {
+     "$className": "Frame",
+     "$properties": {
+      "Position": {
+       "UDim2": [
+        [
+         0.5,
+         0
+        ],
+        [
+         0.42,
+         0
+        ]
+       ]
+      },
+      "Size": {
+       "UDim2": [
+        [
+         0,
+         420
+        ],
+        [
+         0,
+         420
+        ]
+       ]
+      },
+      "BorderSizePixel": 1,
+      "AnchorPoint": [
+       0.5,
+       0.5
+      ],
+      "BackgroundTransparency": 1,
+      "Visible": false,
+      "ZIndex": 8
+     },
+     "Ray": {
+      "$className": "Frame",
+      "$properties": {
+       "Position": {
+        "UDim2": [
+         [
+          0.5,
+          0
+         ],
+         [
+          0.4,
+          0
+         ]
+        ]
+       },
+       "Size": {
+        "UDim2": [
+         [
+          0,
+          34
+         ],
+         [
+          0,
+          520
+         ]
+        ]
+       },
+       "BorderSizePixel": 1,
+       "AnchorPoint": [
+        0.5,
+        0.5
+       ],
+       "BackgroundColor3": [
+        1,
+        1,
+        1
+       ],
+       "Visible": false,
+       "ZIndex": 1
+      },
+      "Fade": {
+       "$className": "UIGradient",
+       "$properties": {
+        "Rotation": 90,
+        "Transparency": {
+         "NumberSequence": {
+          "keypoints": [
+           {
+            "time": 0,
+            "value": 1,
+            "envelope": 0
+           },
+           {
+            "time": 0.5,
+            "value": 0.1,
+            "envelope": 0
+           },
+           {
+            "time": 1,
+            "value": 1,
+            "envelope": 0
+           }
+          ]
+         }
+        }
+       }
+      }
+     },
+     "Glow": {
+      "$className": "Frame",
+      "$properties": {
+       "Position": {
+        "UDim2": [
+         [
+          0.5,
+          0
+         ],
+         [
+          0.4,
+          0
+         ]
+        ]
+       },
+       "Size": {
+        "UDim2": [
+         [
+          0,
+          260
+         ],
+         [
+          0,
+          260
+         ]
+        ]
+       },
+       "BorderSizePixel": 1,
+       "AnchorPoint": [
+        0.5,
+        0.5
+       ],
+       "BackgroundColor3": [
+        1,
+        1,
+        1
+       ],
+       "BackgroundTransparency": 0.5,
+       "ZIndex": 2
+      },
+      "Round": {
+       "$className": "UICorner",
+       "$properties": {
+        "CornerRadius": {
+         "UDim": [
+          1,
+          0
+         ]
+        }
+       }
+      }
+     },
+     "Picture": {
+      "$className": "ViewportFrame",
+      "$properties": {
+       "Position": {
+        "UDim2": [
+         [
+          0.5,
+          0
+         ],
+         [
+          0.4,
+          0
+         ]
+        ]
+       },
+       "Size": {
+        "UDim2": [
+         [
+          0,
+          200
+         ],
+         [
+          0,
+          200
+         ]
+        ]
+       },
+       "BorderSizePixel": 1,
+       "AnchorPoint": [
+        0.5,
+        0.5
+       ],
+       "BackgroundTransparency": 1,
+       "ZIndex": 3
+      }
+     },
+     "Rarity": {
+      "$className": "TextLabel",
+      "$properties": {
+       "Position": {
+        "UDim2": [
+         [
+          0,
+          0
+         ],
+         [
+          0.66,
+          0
+         ]
+        ]
+       },
+       "Size": {
+        "UDim2": [
+         [
+          1,
+          0
+         ],
+         [
+          0,
+          30
+         ]
+        ]
+       },
+       "BorderSizePixel": 0,
+       "Text": "등급",
+       "TextSize": 24,
+       "TextColor3": [
+        1,
+        1,
+        1
+       ],
+       "FontFace": {
+        "Font": {
+         "family": "rbxasset://fonts/families/GothamSSm.json",
+         "weight": "Bold",
+         "style": "Normal"
+        }
+       },
+       "BackgroundTransparency": 1,
+       "ZIndex": 4,
+       "TextStrokeTransparency": 0,
+       "TextStrokeColor3": [
+        0,
+        0,
+        0
+       ]
+      }
+     },
+     "Title": {
+      "$className": "TextLabel",
+      "$properties": {
+       "Position": {
+        "UDim2": [
+         [
+          0,
+          0
+         ],
+         [
+          0.66,
+          30
+         ]
+        ]
+       },
+       "Size": {
+        "UDim2": [
+         [
+          1,
+          0
+         ],
+         [
+          0,
+          40
+         ]
+        ]
+       },
+       "BorderSizePixel": 0,
+       "Text": "이름",
+       "TextSize": 32,
+       "TextColor3": [
+        1,
+        1,
+        1
+       ],
+       "FontFace": {
+        "Font": {
+         "family": "rbxasset://fonts/families/GothamSSm.json",
+         "weight": "Bold",
+         "style": "Normal"
+        }
+       },
+       "BackgroundTransparency": 1,
+       "ZIndex": 4,
+       "TextStrokeTransparency": 0,
+       "TextStrokeColor3": [
+        0,
+        0,
+        0
+       ]
+      }
+     },
+     "Detail": {
+      "$className": "TextLabel",
+      "$properties": {
+       "Position": {
+        "UDim2": [
+         [
+          0,
+          0
+         ],
+         [
+          0.66,
+          72
+         ]
+        ]
+       },
+       "Size": {
+        "UDim2": [
+         [
+          1,
+          0
+         ],
+         [
+          0,
+          52
+         ]
+        ]
+       },
+       "BorderSizePixel": 0,
+       "Text": "설명",
+       "TextSize": 20,
+       "TextColor3": [
+        1,
+        1,
+        1
+       ],
+       "FontFace": {
+        "Font": {
+         "family": "rbxasset://fonts/families/GothamSSm.json",
+         "weight": "Bold",
+         "style": "Normal"
+        }
+       },
+       "BackgroundTransparency": 1,
+       "ZIndex": 4,
+       "TextStrokeTransparency": 0,
+       "TextStrokeColor3": [
+        0,
+        0,
+        0
+       ]
+      }
      }
     },
     "ShopPanel": {
@@ -1802,7 +2154,7 @@
        "Visible": false
       },
       "Picture": {
-       "$className": "Frame",
+       "$className": "ViewportFrame",
        "$properties": {
         "Position": {
          "UDim2": [
@@ -1820,11 +2172,11 @@
          "UDim2": [
           [
            0,
-           64
+           76
           ],
           [
            0,
-           52
+           54
           ]
          ]
         },
@@ -1838,6 +2190,51 @@
          0.5,
          0.5
         ]
+       },
+       "Mark": {
+        "$className": "TextLabel",
+        "$properties": {
+         "Position": {
+          "UDim2": [
+           [
+            0,
+            0
+           ],
+           [
+            0,
+            0
+           ]
+          ]
+         },
+         "Size": {
+          "UDim2": [
+           [
+            1,
+            0
+           ],
+           [
+            1,
+            0
+           ]
+          ]
+         },
+         "BorderSizePixel": 0,
+         "Text": "?",
+         "TextSize": 30,
+         "TextColor3": [
+          1,
+          1,
+          1
+         ],
+         "FontFace": {
+          "Font": {
+           "family": "rbxasset://fonts/families/GothamSSm.json",
+           "weight": "Bold",
+           "style": "Normal"
+          }
+         },
+         "BackgroundTransparency": 1
+        }
        }
       },
       "Title": {
@@ -1915,7 +2312,7 @@
         },
         "BorderSizePixel": 0,
         "Text": "등급",
-        "TextSize": 12,
+        "TextSize": 13,
         "TextColor3": [
          0.1,
          0.1,
@@ -1928,7 +2325,13 @@
           "style": "Normal"
          }
         },
-        "BackgroundTransparency": 1
+        "BackgroundTransparency": 1,
+        "TextStrokeTransparency": 0.4,
+        "TextStrokeColor3": [
+         0,
+         0,
+         0
+        ]
        }
       },
       "Detail": {
@@ -9205,12 +9608,12 @@
         "Anchored": true,
         "Size": [
          6,
-         1.6,
+         1.2,
          6
         ],
         "CFrame": [
-         -78,
-         1.8,
+         -72,
+         1.6,
          33.5,
          1,
          0,
@@ -9238,12 +9641,12 @@
         "Anchored": true,
         "Size": [
          6,
-         1.6,
+         1.2,
          6
         ],
         "CFrame": [
-         -78,
-         1.8,
+         -72,
+         1.6,
          44.5,
          1,
          0,
@@ -9271,12 +9674,12 @@
         "Anchored": true,
         "Size": [
          6,
-         1.6,
+         1.2,
          6
         ],
         "CFrame": [
-         -78,
-         1.8,
+         -72,
+         1.6,
          55.5,
          1,
          0,
@@ -9304,12 +9707,12 @@
         "Anchored": true,
         "Size": [
          6,
-         1.6,
+         1.2,
          6
         ],
         "CFrame": [
-         -78,
-         1.8,
+         -72,
+         1.6,
          66.5,
          1,
          0,
@@ -9337,12 +9740,12 @@
         "Anchored": true,
         "Size": [
          6,
-         3.2,
+         2.5,
          6
         ],
         "CFrame": [
-         -93,
-         2.6,
+         -83,
+         2.25,
          33.5,
          1,
          0,
@@ -9370,12 +9773,12 @@
         "Anchored": true,
         "Size": [
          6,
-         3.2,
+         2.5,
          6
         ],
         "CFrame": [
-         -93,
-         2.6,
+         -83,
+         2.25,
          44.5,
          1,
          0,
@@ -9403,12 +9806,12 @@
         "Anchored": true,
         "Size": [
          6,
-         3.2,
+         2.5,
          6
         ],
         "CFrame": [
-         -93,
-         2.6,
+         -83,
+         2.25,
          55.5,
          1,
          0,
@@ -9436,12 +9839,12 @@
         "Anchored": true,
         "Size": [
          6,
-         3.2,
+         2.5,
          6
         ],
         "CFrame": [
-         -93,
-         2.6,
+         -83,
+         2.25,
          66.5,
          1,
          0,
@@ -9469,12 +9872,12 @@
         "Anchored": true,
         "Size": [
          6,
-         4.800000000000001,
+         3.8,
          6
         ],
         "CFrame": [
-         -108,
-         3.4000000000000004,
+         -94,
+         2.9,
          33.5,
          1,
          0,
@@ -9502,12 +9905,12 @@
         "Anchored": true,
         "Size": [
          6,
-         4.800000000000001,
+         3.8,
          6
         ],
         "CFrame": [
-         -108,
-         3.4000000000000004,
+         -94,
+         2.9,
          44.5,
          1,
          0,
@@ -9535,12 +9938,12 @@
         "Anchored": true,
         "Size": [
          6,
-         4.800000000000001,
+         3.8,
          6
         ],
         "CFrame": [
-         -108,
-         3.4000000000000004,
+         -94,
+         2.9,
          55.5,
          1,
          0,
@@ -9568,12 +9971,276 @@
         "Anchored": true,
         "Size": [
          6,
-         4.800000000000001,
+         3.8,
          6
         ],
         "CFrame": [
-         -108,
-         3.4000000000000004,
+         -94,
+         2.9,
+         66.5,
+         1,
+         0,
+         0,
+         0,
+         1,
+         0,
+         0,
+         0,
+         1
+        ],
+        "Color": [
+         0.6902,
+         0.651,
+         0.5725
+        ],
+        "Material": "WoodPlanks",
+        "TopSurface": "Smooth",
+        "BottomSurface": "Smooth"
+       }
+      },
+      "Slot13": {
+       "$className": "Part",
+       "$properties": {
+        "Anchored": true,
+        "Size": [
+         6,
+         5.1000000000000005,
+         6
+        ],
+        "CFrame": [
+         -105,
+         3.5500000000000003,
+         33.5,
+         1,
+         0,
+         0,
+         0,
+         1,
+         0,
+         0,
+         0,
+         1
+        ],
+        "Color": [
+         0.6902,
+         0.651,
+         0.5725
+        ],
+        "Material": "WoodPlanks",
+        "TopSurface": "Smooth",
+        "BottomSurface": "Smooth"
+       }
+      },
+      "Slot14": {
+       "$className": "Part",
+       "$properties": {
+        "Anchored": true,
+        "Size": [
+         6,
+         5.1000000000000005,
+         6
+        ],
+        "CFrame": [
+         -105,
+         3.5500000000000003,
+         44.5,
+         1,
+         0,
+         0,
+         0,
+         1,
+         0,
+         0,
+         0,
+         1
+        ],
+        "Color": [
+         0.6902,
+         0.651,
+         0.5725
+        ],
+        "Material": "WoodPlanks",
+        "TopSurface": "Smooth",
+        "BottomSurface": "Smooth"
+       }
+      },
+      "Slot15": {
+       "$className": "Part",
+       "$properties": {
+        "Anchored": true,
+        "Size": [
+         6,
+         5.1000000000000005,
+         6
+        ],
+        "CFrame": [
+         -105,
+         3.5500000000000003,
+         55.5,
+         1,
+         0,
+         0,
+         0,
+         1,
+         0,
+         0,
+         0,
+         1
+        ],
+        "Color": [
+         0.6902,
+         0.651,
+         0.5725
+        ],
+        "Material": "WoodPlanks",
+        "TopSurface": "Smooth",
+        "BottomSurface": "Smooth"
+       }
+      },
+      "Slot16": {
+       "$className": "Part",
+       "$properties": {
+        "Anchored": true,
+        "Size": [
+         6,
+         5.1000000000000005,
+         6
+        ],
+        "CFrame": [
+         -105,
+         3.5500000000000003,
+         66.5,
+         1,
+         0,
+         0,
+         0,
+         1,
+         0,
+         0,
+         0,
+         1
+        ],
+        "Color": [
+         0.6902,
+         0.651,
+         0.5725
+        ],
+        "Material": "WoodPlanks",
+        "TopSurface": "Smooth",
+        "BottomSurface": "Smooth"
+       }
+      },
+      "Slot17": {
+       "$className": "Part",
+       "$properties": {
+        "Anchored": true,
+        "Size": [
+         6,
+         6.4,
+         6
+        ],
+        "CFrame": [
+         -116,
+         4.2,
+         33.5,
+         1,
+         0,
+         0,
+         0,
+         1,
+         0,
+         0,
+         0,
+         1
+        ],
+        "Color": [
+         0.6902,
+         0.651,
+         0.5725
+        ],
+        "Material": "WoodPlanks",
+        "TopSurface": "Smooth",
+        "BottomSurface": "Smooth"
+       }
+      },
+      "Slot18": {
+       "$className": "Part",
+       "$properties": {
+        "Anchored": true,
+        "Size": [
+         6,
+         6.4,
+         6
+        ],
+        "CFrame": [
+         -116,
+         4.2,
+         44.5,
+         1,
+         0,
+         0,
+         0,
+         1,
+         0,
+         0,
+         0,
+         1
+        ],
+        "Color": [
+         0.6902,
+         0.651,
+         0.5725
+        ],
+        "Material": "WoodPlanks",
+        "TopSurface": "Smooth",
+        "BottomSurface": "Smooth"
+       }
+      },
+      "Slot19": {
+       "$className": "Part",
+       "$properties": {
+        "Anchored": true,
+        "Size": [
+         6,
+         6.4,
+         6
+        ],
+        "CFrame": [
+         -116,
+         4.2,
+         55.5,
+         1,
+         0,
+         0,
+         0,
+         1,
+         0,
+         0,
+         0,
+         1
+        ],
+        "Color": [
+         0.6902,
+         0.651,
+         0.5725
+        ],
+        "Material": "WoodPlanks",
+        "TopSurface": "Smooth",
+        "BottomSurface": "Smooth"
+       }
+      },
+      "Slot20": {
+       "$className": "Part",
+       "$properties": {
+        "Anchored": true,
+        "Size": [
+         6,
+         6.4,
+         6
+        ],
+        "CFrame": [
+         -116,
+         4.2,
          66.5,
          1,
          0,
@@ -9868,12 +10535,12 @@
         "Anchored": true,
         "Size": [
          6,
-         1.6,
+         1.2,
          6
         ],
         "CFrame": [
-         78,
-         1.8,
+         72,
+         1.6,
          33.5,
          1,
          0,
@@ -9901,12 +10568,12 @@
         "Anchored": true,
         "Size": [
          6,
-         1.6,
+         1.2,
          6
         ],
         "CFrame": [
-         78,
-         1.8,
+         72,
+         1.6,
          44.5,
          1,
          0,
@@ -9934,12 +10601,12 @@
         "Anchored": true,
         "Size": [
          6,
-         1.6,
+         1.2,
          6
         ],
         "CFrame": [
-         78,
-         1.8,
+         72,
+         1.6,
          55.5,
          1,
          0,
@@ -9967,12 +10634,12 @@
         "Anchored": true,
         "Size": [
          6,
-         1.6,
+         1.2,
          6
         ],
         "CFrame": [
-         78,
-         1.8,
+         72,
+         1.6,
          66.5,
          1,
          0,
@@ -10000,12 +10667,12 @@
         "Anchored": true,
         "Size": [
          6,
-         3.2,
+         2.5,
          6
         ],
         "CFrame": [
-         93,
-         2.6,
+         83,
+         2.25,
          33.5,
          1,
          0,
@@ -10033,12 +10700,12 @@
         "Anchored": true,
         "Size": [
          6,
-         3.2,
+         2.5,
          6
         ],
         "CFrame": [
-         93,
-         2.6,
+         83,
+         2.25,
          44.5,
          1,
          0,
@@ -10066,12 +10733,12 @@
         "Anchored": true,
         "Size": [
          6,
-         3.2,
+         2.5,
          6
         ],
         "CFrame": [
-         93,
-         2.6,
+         83,
+         2.25,
          55.5,
          1,
          0,
@@ -10099,12 +10766,12 @@
         "Anchored": true,
         "Size": [
          6,
-         3.2,
+         2.5,
          6
         ],
         "CFrame": [
-         93,
-         2.6,
+         83,
+         2.25,
          66.5,
          1,
          0,
@@ -10132,12 +10799,12 @@
         "Anchored": true,
         "Size": [
          6,
-         4.800000000000001,
+         3.8,
          6
         ],
         "CFrame": [
-         108,
-         3.4000000000000004,
+         94,
+         2.9,
          33.5,
          1,
          0,
@@ -10165,12 +10832,12 @@
         "Anchored": true,
         "Size": [
          6,
-         4.800000000000001,
+         3.8,
          6
         ],
         "CFrame": [
-         108,
-         3.4000000000000004,
+         94,
+         2.9,
          44.5,
          1,
          0,
@@ -10198,12 +10865,12 @@
         "Anchored": true,
         "Size": [
          6,
-         4.800000000000001,
+         3.8,
          6
         ],
         "CFrame": [
-         108,
-         3.4000000000000004,
+         94,
+         2.9,
          55.5,
          1,
          0,
@@ -10231,12 +10898,276 @@
         "Anchored": true,
         "Size": [
          6,
-         4.800000000000001,
+         3.8,
          6
         ],
         "CFrame": [
-         108,
-         3.4000000000000004,
+         94,
+         2.9,
+         66.5,
+         1,
+         0,
+         0,
+         0,
+         1,
+         0,
+         0,
+         0,
+         1
+        ],
+        "Color": [
+         0.6902,
+         0.651,
+         0.5725
+        ],
+        "Material": "WoodPlanks",
+        "TopSurface": "Smooth",
+        "BottomSurface": "Smooth"
+       }
+      },
+      "Slot13": {
+       "$className": "Part",
+       "$properties": {
+        "Anchored": true,
+        "Size": [
+         6,
+         5.1000000000000005,
+         6
+        ],
+        "CFrame": [
+         105,
+         3.5500000000000003,
+         33.5,
+         1,
+         0,
+         0,
+         0,
+         1,
+         0,
+         0,
+         0,
+         1
+        ],
+        "Color": [
+         0.6902,
+         0.651,
+         0.5725
+        ],
+        "Material": "WoodPlanks",
+        "TopSurface": "Smooth",
+        "BottomSurface": "Smooth"
+       }
+      },
+      "Slot14": {
+       "$className": "Part",
+       "$properties": {
+        "Anchored": true,
+        "Size": [
+         6,
+         5.1000000000000005,
+         6
+        ],
+        "CFrame": [
+         105,
+         3.5500000000000003,
+         44.5,
+         1,
+         0,
+         0,
+         0,
+         1,
+         0,
+         0,
+         0,
+         1
+        ],
+        "Color": [
+         0.6902,
+         0.651,
+         0.5725
+        ],
+        "Material": "WoodPlanks",
+        "TopSurface": "Smooth",
+        "BottomSurface": "Smooth"
+       }
+      },
+      "Slot15": {
+       "$className": "Part",
+       "$properties": {
+        "Anchored": true,
+        "Size": [
+         6,
+         5.1000000000000005,
+         6
+        ],
+        "CFrame": [
+         105,
+         3.5500000000000003,
+         55.5,
+         1,
+         0,
+         0,
+         0,
+         1,
+         0,
+         0,
+         0,
+         1
+        ],
+        "Color": [
+         0.6902,
+         0.651,
+         0.5725
+        ],
+        "Material": "WoodPlanks",
+        "TopSurface": "Smooth",
+        "BottomSurface": "Smooth"
+       }
+      },
+      "Slot16": {
+       "$className": "Part",
+       "$properties": {
+        "Anchored": true,
+        "Size": [
+         6,
+         5.1000000000000005,
+         6
+        ],
+        "CFrame": [
+         105,
+         3.5500000000000003,
+         66.5,
+         1,
+         0,
+         0,
+         0,
+         1,
+         0,
+         0,
+         0,
+         1
+        ],
+        "Color": [
+         0.6902,
+         0.651,
+         0.5725
+        ],
+        "Material": "WoodPlanks",
+        "TopSurface": "Smooth",
+        "BottomSurface": "Smooth"
+       }
+      },
+      "Slot17": {
+       "$className": "Part",
+       "$properties": {
+        "Anchored": true,
+        "Size": [
+         6,
+         6.4,
+         6
+        ],
+        "CFrame": [
+         116,
+         4.2,
+         33.5,
+         1,
+         0,
+         0,
+         0,
+         1,
+         0,
+         0,
+         0,
+         1
+        ],
+        "Color": [
+         0.6902,
+         0.651,
+         0.5725
+        ],
+        "Material": "WoodPlanks",
+        "TopSurface": "Smooth",
+        "BottomSurface": "Smooth"
+       }
+      },
+      "Slot18": {
+       "$className": "Part",
+       "$properties": {
+        "Anchored": true,
+        "Size": [
+         6,
+         6.4,
+         6
+        ],
+        "CFrame": [
+         116,
+         4.2,
+         44.5,
+         1,
+         0,
+         0,
+         0,
+         1,
+         0,
+         0,
+         0,
+         1
+        ],
+        "Color": [
+         0.6902,
+         0.651,
+         0.5725
+        ],
+        "Material": "WoodPlanks",
+        "TopSurface": "Smooth",
+        "BottomSurface": "Smooth"
+       }
+      },
+      "Slot19": {
+       "$className": "Part",
+       "$properties": {
+        "Anchored": true,
+        "Size": [
+         6,
+         6.4,
+         6
+        ],
+        "CFrame": [
+         116,
+         4.2,
+         55.5,
+         1,
+         0,
+         0,
+         0,
+         1,
+         0,
+         0,
+         0,
+         1
+        ],
+        "Color": [
+         0.6902,
+         0.651,
+         0.5725
+        ],
+        "Material": "WoodPlanks",
+        "TopSurface": "Smooth",
+        "BottomSurface": "Smooth"
+       }
+      },
+      "Slot20": {
+       "$className": "Part",
+       "$properties": {
+        "Anchored": true,
+        "Size": [
+         6,
+         6.4,
+         6
+        ],
+        "CFrame": [
+         116,
+         4.2,
          66.5,
          1,
          0,
@@ -10531,12 +11462,12 @@
         "Anchored": true,
         "Size": [
          6,
-         1.6,
+         1.2,
          6
         ],
         "CFrame": [
-         -78,
-         1.8,
+         -72,
+         1.6,
          103.5,
          1,
          0,
@@ -10564,12 +11495,12 @@
         "Anchored": true,
         "Size": [
          6,
-         1.6,
+         1.2,
          6
         ],
         "CFrame": [
-         -78,
-         1.8,
+         -72,
+         1.6,
          114.5,
          1,
          0,
@@ -10597,12 +11528,12 @@
         "Anchored": true,
         "Size": [
          6,
-         1.6,
+         1.2,
          6
         ],
         "CFrame": [
-         -78,
-         1.8,
+         -72,
+         1.6,
          125.5,
          1,
          0,
@@ -10630,12 +11561,12 @@
         "Anchored": true,
         "Size": [
          6,
-         1.6,
+         1.2,
          6
         ],
         "CFrame": [
-         -78,
-         1.8,
+         -72,
+         1.6,
          136.5,
          1,
          0,
@@ -10663,12 +11594,12 @@
         "Anchored": true,
         "Size": [
          6,
-         3.2,
+         2.5,
          6
         ],
         "CFrame": [
-         -93,
-         2.6,
+         -83,
+         2.25,
          103.5,
          1,
          0,
@@ -10696,12 +11627,12 @@
         "Anchored": true,
         "Size": [
          6,
-         3.2,
+         2.5,
          6
         ],
         "CFrame": [
-         -93,
-         2.6,
+         -83,
+         2.25,
          114.5,
          1,
          0,
@@ -10729,12 +11660,12 @@
         "Anchored": true,
         "Size": [
          6,
-         3.2,
+         2.5,
          6
         ],
         "CFrame": [
-         -93,
-         2.6,
+         -83,
+         2.25,
          125.5,
          1,
          0,
@@ -10762,12 +11693,12 @@
         "Anchored": true,
         "Size": [
          6,
-         3.2,
+         2.5,
          6
         ],
         "CFrame": [
-         -93,
-         2.6,
+         -83,
+         2.25,
          136.5,
          1,
          0,
@@ -10795,12 +11726,12 @@
         "Anchored": true,
         "Size": [
          6,
-         4.800000000000001,
+         3.8,
          6
         ],
         "CFrame": [
-         -108,
-         3.4000000000000004,
+         -94,
+         2.9,
          103.5,
          1,
          0,
@@ -10828,12 +11759,12 @@
         "Anchored": true,
         "Size": [
          6,
-         4.800000000000001,
+         3.8,
          6
         ],
         "CFrame": [
-         -108,
-         3.4000000000000004,
+         -94,
+         2.9,
          114.5,
          1,
          0,
@@ -10861,12 +11792,12 @@
         "Anchored": true,
         "Size": [
          6,
-         4.800000000000001,
+         3.8,
          6
         ],
         "CFrame": [
-         -108,
-         3.4000000000000004,
+         -94,
+         2.9,
          125.5,
          1,
          0,
@@ -10894,12 +11825,276 @@
         "Anchored": true,
         "Size": [
          6,
-         4.800000000000001,
+         3.8,
          6
         ],
         "CFrame": [
-         -108,
-         3.4000000000000004,
+         -94,
+         2.9,
+         136.5,
+         1,
+         0,
+         0,
+         0,
+         1,
+         0,
+         0,
+         0,
+         1
+        ],
+        "Color": [
+         0.6902,
+         0.651,
+         0.5725
+        ],
+        "Material": "WoodPlanks",
+        "TopSurface": "Smooth",
+        "BottomSurface": "Smooth"
+       }
+      },
+      "Slot13": {
+       "$className": "Part",
+       "$properties": {
+        "Anchored": true,
+        "Size": [
+         6,
+         5.1000000000000005,
+         6
+        ],
+        "CFrame": [
+         -105,
+         3.5500000000000003,
+         103.5,
+         1,
+         0,
+         0,
+         0,
+         1,
+         0,
+         0,
+         0,
+         1
+        ],
+        "Color": [
+         0.6902,
+         0.651,
+         0.5725
+        ],
+        "Material": "WoodPlanks",
+        "TopSurface": "Smooth",
+        "BottomSurface": "Smooth"
+       }
+      },
+      "Slot14": {
+       "$className": "Part",
+       "$properties": {
+        "Anchored": true,
+        "Size": [
+         6,
+         5.1000000000000005,
+         6
+        ],
+        "CFrame": [
+         -105,
+         3.5500000000000003,
+         114.5,
+         1,
+         0,
+         0,
+         0,
+         1,
+         0,
+         0,
+         0,
+         1
+        ],
+        "Color": [
+         0.6902,
+         0.651,
+         0.5725
+        ],
+        "Material": "WoodPlanks",
+        "TopSurface": "Smooth",
+        "BottomSurface": "Smooth"
+       }
+      },
+      "Slot15": {
+       "$className": "Part",
+       "$properties": {
+        "Anchored": true,
+        "Size": [
+         6,
+         5.1000000000000005,
+         6
+        ],
+        "CFrame": [
+         -105,
+         3.5500000000000003,
+         125.5,
+         1,
+         0,
+         0,
+         0,
+         1,
+         0,
+         0,
+         0,
+         1
+        ],
+        "Color": [
+         0.6902,
+         0.651,
+         0.5725
+        ],
+        "Material": "WoodPlanks",
+        "TopSurface": "Smooth",
+        "BottomSurface": "Smooth"
+       }
+      },
+      "Slot16": {
+       "$className": "Part",
+       "$properties": {
+        "Anchored": true,
+        "Size": [
+         6,
+         5.1000000000000005,
+         6
+        ],
+        "CFrame": [
+         -105,
+         3.5500000000000003,
+         136.5,
+         1,
+         0,
+         0,
+         0,
+         1,
+         0,
+         0,
+         0,
+         1
+        ],
+        "Color": [
+         0.6902,
+         0.651,
+         0.5725
+        ],
+        "Material": "WoodPlanks",
+        "TopSurface": "Smooth",
+        "BottomSurface": "Smooth"
+       }
+      },
+      "Slot17": {
+       "$className": "Part",
+       "$properties": {
+        "Anchored": true,
+        "Size": [
+         6,
+         6.4,
+         6
+        ],
+        "CFrame": [
+         -116,
+         4.2,
+         103.5,
+         1,
+         0,
+         0,
+         0,
+         1,
+         0,
+         0,
+         0,
+         1
+        ],
+        "Color": [
+         0.6902,
+         0.651,
+         0.5725
+        ],
+        "Material": "WoodPlanks",
+        "TopSurface": "Smooth",
+        "BottomSurface": "Smooth"
+       }
+      },
+      "Slot18": {
+       "$className": "Part",
+       "$properties": {
+        "Anchored": true,
+        "Size": [
+         6,
+         6.4,
+         6
+        ],
+        "CFrame": [
+         -116,
+         4.2,
+         114.5,
+         1,
+         0,
+         0,
+         0,
+         1,
+         0,
+         0,
+         0,
+         1
+        ],
+        "Color": [
+         0.6902,
+         0.651,
+         0.5725
+        ],
+        "Material": "WoodPlanks",
+        "TopSurface": "Smooth",
+        "BottomSurface": "Smooth"
+       }
+      },
+      "Slot19": {
+       "$className": "Part",
+       "$properties": {
+        "Anchored": true,
+        "Size": [
+         6,
+         6.4,
+         6
+        ],
+        "CFrame": [
+         -116,
+         4.2,
+         125.5,
+         1,
+         0,
+         0,
+         0,
+         1,
+         0,
+         0,
+         0,
+         1
+        ],
+        "Color": [
+         0.6902,
+         0.651,
+         0.5725
+        ],
+        "Material": "WoodPlanks",
+        "TopSurface": "Smooth",
+        "BottomSurface": "Smooth"
+       }
+      },
+      "Slot20": {
+       "$className": "Part",
+       "$properties": {
+        "Anchored": true,
+        "Size": [
+         6,
+         6.4,
+         6
+        ],
+        "CFrame": [
+         -116,
+         4.2,
          136.5,
          1,
          0,
@@ -11194,12 +12389,12 @@
         "Anchored": true,
         "Size": [
          6,
-         1.6,
+         1.2,
          6
         ],
         "CFrame": [
-         78,
-         1.8,
+         72,
+         1.6,
          103.5,
          1,
          0,
@@ -11227,12 +12422,12 @@
         "Anchored": true,
         "Size": [
          6,
-         1.6,
+         1.2,
          6
         ],
         "CFrame": [
-         78,
-         1.8,
+         72,
+         1.6,
          114.5,
          1,
          0,
@@ -11260,12 +12455,12 @@
         "Anchored": true,
         "Size": [
          6,
-         1.6,
+         1.2,
          6
         ],
         "CFrame": [
-         78,
-         1.8,
+         72,
+         1.6,
          125.5,
          1,
          0,
@@ -11293,12 +12488,12 @@
         "Anchored": true,
         "Size": [
          6,
-         1.6,
+         1.2,
          6
         ],
         "CFrame": [
-         78,
-         1.8,
+         72,
+         1.6,
          136.5,
          1,
          0,
@@ -11326,12 +12521,12 @@
         "Anchored": true,
         "Size": [
          6,
-         3.2,
+         2.5,
          6
         ],
         "CFrame": [
-         93,
-         2.6,
+         83,
+         2.25,
          103.5,
          1,
          0,
@@ -11359,12 +12554,12 @@
         "Anchored": true,
         "Size": [
          6,
-         3.2,
+         2.5,
          6
         ],
         "CFrame": [
-         93,
-         2.6,
+         83,
+         2.25,
          114.5,
          1,
          0,
@@ -11392,12 +12587,12 @@
         "Anchored": true,
         "Size": [
          6,
-         3.2,
+         2.5,
          6
         ],
         "CFrame": [
-         93,
-         2.6,
+         83,
+         2.25,
          125.5,
          1,
          0,
@@ -11425,12 +12620,12 @@
         "Anchored": true,
         "Size": [
          6,
-         3.2,
+         2.5,
          6
         ],
         "CFrame": [
-         93,
-         2.6,
+         83,
+         2.25,
          136.5,
          1,
          0,
@@ -11458,12 +12653,12 @@
         "Anchored": true,
         "Size": [
          6,
-         4.800000000000001,
+         3.8,
          6
         ],
         "CFrame": [
-         108,
-         3.4000000000000004,
+         94,
+         2.9,
          103.5,
          1,
          0,
@@ -11491,12 +12686,12 @@
         "Anchored": true,
         "Size": [
          6,
-         4.800000000000001,
+         3.8,
          6
         ],
         "CFrame": [
-         108,
-         3.4000000000000004,
+         94,
+         2.9,
          114.5,
          1,
          0,
@@ -11524,12 +12719,12 @@
         "Anchored": true,
         "Size": [
          6,
-         4.800000000000001,
+         3.8,
          6
         ],
         "CFrame": [
-         108,
-         3.4000000000000004,
+         94,
+         2.9,
          125.5,
          1,
          0,
@@ -11557,12 +12752,276 @@
         "Anchored": true,
         "Size": [
          6,
-         4.800000000000001,
+         3.8,
          6
         ],
         "CFrame": [
-         108,
-         3.4000000000000004,
+         94,
+         2.9,
+         136.5,
+         1,
+         0,
+         0,
+         0,
+         1,
+         0,
+         0,
+         0,
+         1
+        ],
+        "Color": [
+         0.6902,
+         0.651,
+         0.5725
+        ],
+        "Material": "WoodPlanks",
+        "TopSurface": "Smooth",
+        "BottomSurface": "Smooth"
+       }
+      },
+      "Slot13": {
+       "$className": "Part",
+       "$properties": {
+        "Anchored": true,
+        "Size": [
+         6,
+         5.1000000000000005,
+         6
+        ],
+        "CFrame": [
+         105,
+         3.5500000000000003,
+         103.5,
+         1,
+         0,
+         0,
+         0,
+         1,
+         0,
+         0,
+         0,
+         1
+        ],
+        "Color": [
+         0.6902,
+         0.651,
+         0.5725
+        ],
+        "Material": "WoodPlanks",
+        "TopSurface": "Smooth",
+        "BottomSurface": "Smooth"
+       }
+      },
+      "Slot14": {
+       "$className": "Part",
+       "$properties": {
+        "Anchored": true,
+        "Size": [
+         6,
+         5.1000000000000005,
+         6
+        ],
+        "CFrame": [
+         105,
+         3.5500000000000003,
+         114.5,
+         1,
+         0,
+         0,
+         0,
+         1,
+         0,
+         0,
+         0,
+         1
+        ],
+        "Color": [
+         0.6902,
+         0.651,
+         0.5725
+        ],
+        "Material": "WoodPlanks",
+        "TopSurface": "Smooth",
+        "BottomSurface": "Smooth"
+       }
+      },
+      "Slot15": {
+       "$className": "Part",
+       "$properties": {
+        "Anchored": true,
+        "Size": [
+         6,
+         5.1000000000000005,
+         6
+        ],
+        "CFrame": [
+         105,
+         3.5500000000000003,
+         125.5,
+         1,
+         0,
+         0,
+         0,
+         1,
+         0,
+         0,
+         0,
+         1
+        ],
+        "Color": [
+         0.6902,
+         0.651,
+         0.5725
+        ],
+        "Material": "WoodPlanks",
+        "TopSurface": "Smooth",
+        "BottomSurface": "Smooth"
+       }
+      },
+      "Slot16": {
+       "$className": "Part",
+       "$properties": {
+        "Anchored": true,
+        "Size": [
+         6,
+         5.1000000000000005,
+         6
+        ],
+        "CFrame": [
+         105,
+         3.5500000000000003,
+         136.5,
+         1,
+         0,
+         0,
+         0,
+         1,
+         0,
+         0,
+         0,
+         1
+        ],
+        "Color": [
+         0.6902,
+         0.651,
+         0.5725
+        ],
+        "Material": "WoodPlanks",
+        "TopSurface": "Smooth",
+        "BottomSurface": "Smooth"
+       }
+      },
+      "Slot17": {
+       "$className": "Part",
+       "$properties": {
+        "Anchored": true,
+        "Size": [
+         6,
+         6.4,
+         6
+        ],
+        "CFrame": [
+         116,
+         4.2,
+         103.5,
+         1,
+         0,
+         0,
+         0,
+         1,
+         0,
+         0,
+         0,
+         1
+        ],
+        "Color": [
+         0.6902,
+         0.651,
+         0.5725
+        ],
+        "Material": "WoodPlanks",
+        "TopSurface": "Smooth",
+        "BottomSurface": "Smooth"
+       }
+      },
+      "Slot18": {
+       "$className": "Part",
+       "$properties": {
+        "Anchored": true,
+        "Size": [
+         6,
+         6.4,
+         6
+        ],
+        "CFrame": [
+         116,
+         4.2,
+         114.5,
+         1,
+         0,
+         0,
+         0,
+         1,
+         0,
+         0,
+         0,
+         1
+        ],
+        "Color": [
+         0.6902,
+         0.651,
+         0.5725
+        ],
+        "Material": "WoodPlanks",
+        "TopSurface": "Smooth",
+        "BottomSurface": "Smooth"
+       }
+      },
+      "Slot19": {
+       "$className": "Part",
+       "$properties": {
+        "Anchored": true,
+        "Size": [
+         6,
+         6.4,
+         6
+        ],
+        "CFrame": [
+         116,
+         4.2,
+         125.5,
+         1,
+         0,
+         0,
+         0,
+         1,
+         0,
+         0,
+         0,
+         1
+        ],
+        "Color": [
+         0.6902,
+         0.651,
+         0.5725
+        ],
+        "Material": "WoodPlanks",
+        "TopSurface": "Smooth",
+        "BottomSurface": "Smooth"
+       }
+      },
+      "Slot20": {
+       "$className": "Part",
+       "$properties": {
+        "Anchored": true,
+        "Size": [
+         6,
+         6.4,
+         6
+        ],
+        "CFrame": [
+         116,
+         4.2,
          136.5,
          1,
          0,
@@ -11857,12 +13316,12 @@
         "Anchored": true,
         "Size": [
          6,
-         1.6,
+         1.2,
          6
         ],
         "CFrame": [
-         -78,
-         1.8,
+         -72,
+         1.6,
          173.5,
          1,
          0,
@@ -11890,12 +13349,12 @@
         "Anchored": true,
         "Size": [
          6,
-         1.6,
+         1.2,
          6
         ],
         "CFrame": [
-         -78,
-         1.8,
+         -72,
+         1.6,
          184.5,
          1,
          0,
@@ -11923,12 +13382,12 @@
         "Anchored": true,
         "Size": [
          6,
-         1.6,
+         1.2,
          6
         ],
         "CFrame": [
-         -78,
-         1.8,
+         -72,
+         1.6,
          195.5,
          1,
          0,
@@ -11956,12 +13415,12 @@
         "Anchored": true,
         "Size": [
          6,
-         1.6,
+         1.2,
          6
         ],
         "CFrame": [
-         -78,
-         1.8,
+         -72,
+         1.6,
          206.5,
          1,
          0,
@@ -11989,12 +13448,12 @@
         "Anchored": true,
         "Size": [
          6,
-         3.2,
+         2.5,
          6
         ],
         "CFrame": [
-         -93,
-         2.6,
+         -83,
+         2.25,
          173.5,
          1,
          0,
@@ -12022,12 +13481,12 @@
         "Anchored": true,
         "Size": [
          6,
-         3.2,
+         2.5,
          6
         ],
         "CFrame": [
-         -93,
-         2.6,
+         -83,
+         2.25,
          184.5,
          1,
          0,
@@ -12055,12 +13514,12 @@
         "Anchored": true,
         "Size": [
          6,
-         3.2,
+         2.5,
          6
         ],
         "CFrame": [
-         -93,
-         2.6,
+         -83,
+         2.25,
          195.5,
          1,
          0,
@@ -12088,12 +13547,12 @@
         "Anchored": true,
         "Size": [
          6,
-         3.2,
+         2.5,
          6
         ],
         "CFrame": [
-         -93,
-         2.6,
+         -83,
+         2.25,
          206.5,
          1,
          0,
@@ -12121,12 +13580,12 @@
         "Anchored": true,
         "Size": [
          6,
-         4.800000000000001,
+         3.8,
          6
         ],
         "CFrame": [
-         -108,
-         3.4000000000000004,
+         -94,
+         2.9,
          173.5,
          1,
          0,
@@ -12154,12 +13613,12 @@
         "Anchored": true,
         "Size": [
          6,
-         4.800000000000001,
+         3.8,
          6
         ],
         "CFrame": [
-         -108,
-         3.4000000000000004,
+         -94,
+         2.9,
          184.5,
          1,
          0,
@@ -12187,12 +13646,12 @@
         "Anchored": true,
         "Size": [
          6,
-         4.800000000000001,
+         3.8,
          6
         ],
         "CFrame": [
-         -108,
-         3.4000000000000004,
+         -94,
+         2.9,
          195.5,
          1,
          0,
@@ -12220,12 +13679,276 @@
         "Anchored": true,
         "Size": [
          6,
-         4.800000000000001,
+         3.8,
          6
         ],
         "CFrame": [
-         -108,
-         3.4000000000000004,
+         -94,
+         2.9,
+         206.5,
+         1,
+         0,
+         0,
+         0,
+         1,
+         0,
+         0,
+         0,
+         1
+        ],
+        "Color": [
+         0.6902,
+         0.651,
+         0.5725
+        ],
+        "Material": "WoodPlanks",
+        "TopSurface": "Smooth",
+        "BottomSurface": "Smooth"
+       }
+      },
+      "Slot13": {
+       "$className": "Part",
+       "$properties": {
+        "Anchored": true,
+        "Size": [
+         6,
+         5.1000000000000005,
+         6
+        ],
+        "CFrame": [
+         -105,
+         3.5500000000000003,
+         173.5,
+         1,
+         0,
+         0,
+         0,
+         1,
+         0,
+         0,
+         0,
+         1
+        ],
+        "Color": [
+         0.6902,
+         0.651,
+         0.5725
+        ],
+        "Material": "WoodPlanks",
+        "TopSurface": "Smooth",
+        "BottomSurface": "Smooth"
+       }
+      },
+      "Slot14": {
+       "$className": "Part",
+       "$properties": {
+        "Anchored": true,
+        "Size": [
+         6,
+         5.1000000000000005,
+         6
+        ],
+        "CFrame": [
+         -105,
+         3.5500000000000003,
+         184.5,
+         1,
+         0,
+         0,
+         0,
+         1,
+         0,
+         0,
+         0,
+         1
+        ],
+        "Color": [
+         0.6902,
+         0.651,
+         0.5725
+        ],
+        "Material": "WoodPlanks",
+        "TopSurface": "Smooth",
+        "BottomSurface": "Smooth"
+       }
+      },
+      "Slot15": {
+       "$className": "Part",
+       "$properties": {
+        "Anchored": true,
+        "Size": [
+         6,
+         5.1000000000000005,
+         6
+        ],
+        "CFrame": [
+         -105,
+         3.5500000000000003,
+         195.5,
+         1,
+         0,
+         0,
+         0,
+         1,
+         0,
+         0,
+         0,
+         1
+        ],
+        "Color": [
+         0.6902,
+         0.651,
+         0.5725
+        ],
+        "Material": "WoodPlanks",
+        "TopSurface": "Smooth",
+        "BottomSurface": "Smooth"
+       }
+      },
+      "Slot16": {
+       "$className": "Part",
+       "$properties": {
+        "Anchored": true,
+        "Size": [
+         6,
+         5.1000000000000005,
+         6
+        ],
+        "CFrame": [
+         -105,
+         3.5500000000000003,
+         206.5,
+         1,
+         0,
+         0,
+         0,
+         1,
+         0,
+         0,
+         0,
+         1
+        ],
+        "Color": [
+         0.6902,
+         0.651,
+         0.5725
+        ],
+        "Material": "WoodPlanks",
+        "TopSurface": "Smooth",
+        "BottomSurface": "Smooth"
+       }
+      },
+      "Slot17": {
+       "$className": "Part",
+       "$properties": {
+        "Anchored": true,
+        "Size": [
+         6,
+         6.4,
+         6
+        ],
+        "CFrame": [
+         -116,
+         4.2,
+         173.5,
+         1,
+         0,
+         0,
+         0,
+         1,
+         0,
+         0,
+         0,
+         1
+        ],
+        "Color": [
+         0.6902,
+         0.651,
+         0.5725
+        ],
+        "Material": "WoodPlanks",
+        "TopSurface": "Smooth",
+        "BottomSurface": "Smooth"
+       }
+      },
+      "Slot18": {
+       "$className": "Part",
+       "$properties": {
+        "Anchored": true,
+        "Size": [
+         6,
+         6.4,
+         6
+        ],
+        "CFrame": [
+         -116,
+         4.2,
+         184.5,
+         1,
+         0,
+         0,
+         0,
+         1,
+         0,
+         0,
+         0,
+         1
+        ],
+        "Color": [
+         0.6902,
+         0.651,
+         0.5725
+        ],
+        "Material": "WoodPlanks",
+        "TopSurface": "Smooth",
+        "BottomSurface": "Smooth"
+       }
+      },
+      "Slot19": {
+       "$className": "Part",
+       "$properties": {
+        "Anchored": true,
+        "Size": [
+         6,
+         6.4,
+         6
+        ],
+        "CFrame": [
+         -116,
+         4.2,
+         195.5,
+         1,
+         0,
+         0,
+         0,
+         1,
+         0,
+         0,
+         0,
+         1
+        ],
+        "Color": [
+         0.6902,
+         0.651,
+         0.5725
+        ],
+        "Material": "WoodPlanks",
+        "TopSurface": "Smooth",
+        "BottomSurface": "Smooth"
+       }
+      },
+      "Slot20": {
+       "$className": "Part",
+       "$properties": {
+        "Anchored": true,
+        "Size": [
+         6,
+         6.4,
+         6
+        ],
+        "CFrame": [
+         -116,
+         4.2,
          206.5,
          1,
          0,
@@ -12520,12 +14243,12 @@
         "Anchored": true,
         "Size": [
          6,
-         1.6,
+         1.2,
          6
         ],
         "CFrame": [
-         78,
-         1.8,
+         72,
+         1.6,
          173.5,
          1,
          0,
@@ -12553,12 +14276,12 @@
         "Anchored": true,
         "Size": [
          6,
-         1.6,
+         1.2,
          6
         ],
         "CFrame": [
-         78,
-         1.8,
+         72,
+         1.6,
          184.5,
          1,
          0,
@@ -12586,12 +14309,12 @@
         "Anchored": true,
         "Size": [
          6,
-         1.6,
+         1.2,
          6
         ],
         "CFrame": [
-         78,
-         1.8,
+         72,
+         1.6,
          195.5,
          1,
          0,
@@ -12619,12 +14342,12 @@
         "Anchored": true,
         "Size": [
          6,
-         1.6,
+         1.2,
          6
         ],
         "CFrame": [
-         78,
-         1.8,
+         72,
+         1.6,
          206.5,
          1,
          0,
@@ -12652,12 +14375,12 @@
         "Anchored": true,
         "Size": [
          6,
-         3.2,
+         2.5,
          6
         ],
         "CFrame": [
-         93,
-         2.6,
+         83,
+         2.25,
          173.5,
          1,
          0,
@@ -12685,12 +14408,12 @@
         "Anchored": true,
         "Size": [
          6,
-         3.2,
+         2.5,
          6
         ],
         "CFrame": [
-         93,
-         2.6,
+         83,
+         2.25,
          184.5,
          1,
          0,
@@ -12718,12 +14441,12 @@
         "Anchored": true,
         "Size": [
          6,
-         3.2,
+         2.5,
          6
         ],
         "CFrame": [
-         93,
-         2.6,
+         83,
+         2.25,
          195.5,
          1,
          0,
@@ -12751,12 +14474,12 @@
         "Anchored": true,
         "Size": [
          6,
-         3.2,
+         2.5,
          6
         ],
         "CFrame": [
-         93,
-         2.6,
+         83,
+         2.25,
          206.5,
          1,
          0,
@@ -12784,12 +14507,12 @@
         "Anchored": true,
         "Size": [
          6,
-         4.800000000000001,
+         3.8,
          6
         ],
         "CFrame": [
-         108,
-         3.4000000000000004,
+         94,
+         2.9,
          173.5,
          1,
          0,
@@ -12817,12 +14540,12 @@
         "Anchored": true,
         "Size": [
          6,
-         4.800000000000001,
+         3.8,
          6
         ],
         "CFrame": [
-         108,
-         3.4000000000000004,
+         94,
+         2.9,
          184.5,
          1,
          0,
@@ -12850,12 +14573,12 @@
         "Anchored": true,
         "Size": [
          6,
-         4.800000000000001,
+         3.8,
          6
         ],
         "CFrame": [
-         108,
-         3.4000000000000004,
+         94,
+         2.9,
          195.5,
          1,
          0,
@@ -12883,12 +14606,276 @@
         "Anchored": true,
         "Size": [
          6,
-         4.800000000000001,
+         3.8,
          6
         ],
         "CFrame": [
-         108,
-         3.4000000000000004,
+         94,
+         2.9,
+         206.5,
+         1,
+         0,
+         0,
+         0,
+         1,
+         0,
+         0,
+         0,
+         1
+        ],
+        "Color": [
+         0.6902,
+         0.651,
+         0.5725
+        ],
+        "Material": "WoodPlanks",
+        "TopSurface": "Smooth",
+        "BottomSurface": "Smooth"
+       }
+      },
+      "Slot13": {
+       "$className": "Part",
+       "$properties": {
+        "Anchored": true,
+        "Size": [
+         6,
+         5.1000000000000005,
+         6
+        ],
+        "CFrame": [
+         105,
+         3.5500000000000003,
+         173.5,
+         1,
+         0,
+         0,
+         0,
+         1,
+         0,
+         0,
+         0,
+         1
+        ],
+        "Color": [
+         0.6902,
+         0.651,
+         0.5725
+        ],
+        "Material": "WoodPlanks",
+        "TopSurface": "Smooth",
+        "BottomSurface": "Smooth"
+       }
+      },
+      "Slot14": {
+       "$className": "Part",
+       "$properties": {
+        "Anchored": true,
+        "Size": [
+         6,
+         5.1000000000000005,
+         6
+        ],
+        "CFrame": [
+         105,
+         3.5500000000000003,
+         184.5,
+         1,
+         0,
+         0,
+         0,
+         1,
+         0,
+         0,
+         0,
+         1
+        ],
+        "Color": [
+         0.6902,
+         0.651,
+         0.5725
+        ],
+        "Material": "WoodPlanks",
+        "TopSurface": "Smooth",
+        "BottomSurface": "Smooth"
+       }
+      },
+      "Slot15": {
+       "$className": "Part",
+       "$properties": {
+        "Anchored": true,
+        "Size": [
+         6,
+         5.1000000000000005,
+         6
+        ],
+        "CFrame": [
+         105,
+         3.5500000000000003,
+         195.5,
+         1,
+         0,
+         0,
+         0,
+         1,
+         0,
+         0,
+         0,
+         1
+        ],
+        "Color": [
+         0.6902,
+         0.651,
+         0.5725
+        ],
+        "Material": "WoodPlanks",
+        "TopSurface": "Smooth",
+        "BottomSurface": "Smooth"
+       }
+      },
+      "Slot16": {
+       "$className": "Part",
+       "$properties": {
+        "Anchored": true,
+        "Size": [
+         6,
+         5.1000000000000005,
+         6
+        ],
+        "CFrame": [
+         105,
+         3.5500000000000003,
+         206.5,
+         1,
+         0,
+         0,
+         0,
+         1,
+         0,
+         0,
+         0,
+         1
+        ],
+        "Color": [
+         0.6902,
+         0.651,
+         0.5725
+        ],
+        "Material": "WoodPlanks",
+        "TopSurface": "Smooth",
+        "BottomSurface": "Smooth"
+       }
+      },
+      "Slot17": {
+       "$className": "Part",
+       "$properties": {
+        "Anchored": true,
+        "Size": [
+         6,
+         6.4,
+         6
+        ],
+        "CFrame": [
+         116,
+         4.2,
+         173.5,
+         1,
+         0,
+         0,
+         0,
+         1,
+         0,
+         0,
+         0,
+         1
+        ],
+        "Color": [
+         0.6902,
+         0.651,
+         0.5725
+        ],
+        "Material": "WoodPlanks",
+        "TopSurface": "Smooth",
+        "BottomSurface": "Smooth"
+       }
+      },
+      "Slot18": {
+       "$className": "Part",
+       "$properties": {
+        "Anchored": true,
+        "Size": [
+         6,
+         6.4,
+         6
+        ],
+        "CFrame": [
+         116,
+         4.2,
+         184.5,
+         1,
+         0,
+         0,
+         0,
+         1,
+         0,
+         0,
+         0,
+         1
+        ],
+        "Color": [
+         0.6902,
+         0.651,
+         0.5725
+        ],
+        "Material": "WoodPlanks",
+        "TopSurface": "Smooth",
+        "BottomSurface": "Smooth"
+       }
+      },
+      "Slot19": {
+       "$className": "Part",
+       "$properties": {
+        "Anchored": true,
+        "Size": [
+         6,
+         6.4,
+         6
+        ],
+        "CFrame": [
+         116,
+         4.2,
+         195.5,
+         1,
+         0,
+         0,
+         0,
+         1,
+         0,
+         0,
+         0,
+         1
+        ],
+        "Color": [
+         0.6902,
+         0.651,
+         0.5725
+        ],
+        "Material": "WoodPlanks",
+        "TopSurface": "Smooth",
+        "BottomSurface": "Smooth"
+       }
+      },
+      "Slot20": {
+       "$className": "Part",
+       "$properties": {
+        "Anchored": true,
+        "Size": [
+         6,
+         6.4,
+         6
+        ],
+        "CFrame": [
+         116,
+         4.2,
          206.5,
          1,
          0,
