@@ -15,8 +15,9 @@
 | 놓기 | G | 놓기 |
 
 ## 코드 위치
-- `src/shared/Catalog.luau`: 말랑이 20종, 등급별 확률과 박스 색, 초당 수입, 몬스터 이름과 속도
+- `src/shared/Catalog.luau`: 말랑이 60종, 등급별 확률과 박스 색, 초당 수입, 몬스터 이름과 속도
 - `src/shared/Rules.luau`: 늘어남, 속도, 강화 비용 계산식
+- `src/shared/Looks.luau`: 말랑이 모양과 장식
 - `src/server/Carry.luau`: 잡기, 놓치기, 배달 판정
 - `src/server/Monsters.luau`: 몬스터 추격
 - `src/server/Shop.luau`: 코인, 강화, 진열
@@ -24,7 +25,7 @@
 - `src/client/Portrait.luau`: 도감과 획득 화면의 말랑이 그림
 - `src/client/Effects.client.luau`: 화면 효과와 소리
 - `src/client/`: 화면과 조작
-- `build_ui.py`: UI 기본 틀 (색 없음)
+- `build_ui.py`: 캔디·베이커리 테마 UI (gogang04 제작)
 - `build_world.py`: 월드의 바닥, 벽, 둥지, 가게 배치
 
 스튜디오의 `ReplicatedStorage > Shared > MallangiConfig` 속성에서 속도, 화폐 이름 등을 바꿀 수 있습니다.

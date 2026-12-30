@@ -7,7 +7,7 @@ def P(size,pos,color,mat="SmoothPlastic",attrs=None,**kw):
 def R(size,pos,color,ry,rz,mat="SmoothPlastic",**kw): # 기울인 장식
     d=P(size,pos,color,mat,**kw);a,b=math.radians(ry),math.radians(rz);ca,sa,cb,sb=math.cos(a),math.sin(a),math.cos(b),math.sin(b)
     d["$properties"]["CFrame"]=pos+[round(v,5) for v in (ca*cb,-ca*sb,sa, sb,cb,0, -sa*cb,sa*sb,ca)];return d
-HALF,LOBBY_HALF,LOBBY_LEN,ZONE_LEN=75,150,240,255 # 월드 폭의 절반(양옆 둥지에서 벽까지 50), 로비 폭의 절반, 로비 길이, 구역 길이
+HALF,LOBBY_HALF,LOBBY_LEN,ZONE_LEN=75,150,255,255 # 월드 폭의 절반(양옆 둥지에서 벽까지 50), 로비 폭의 절반, 로비 길이, 구역 길이
 WALL_H=34
 def border(size,pos): return P(size,pos,(255,255,255),Transparency=1,CastShadow=False) # 담 위의 보이지 않는 경계
 W={"$className":"Folder"}
@@ -24,9 +24,9 @@ for s,n in((-1,"L"),(1,"R")):
 deco["FenceBack"]=P([LOBBY_HALF*2,12,3],[0,6,LOBBY_LEN+1.5],(112,84,60),"WoodPlanks");deco["FenceBackTop"]=border([LOBBY_HALF*2,50,3],[0,37,LOBBY_LEN+1.5])
 W["LobbyDeco"]=deco
 # 이름, 바닥(색, 재질), 벽(색, 재질), 벽 윗단(색, 재질), 벽 기둥(색, 재질)
-Z=[("말랑 언덕",((96,124,76),"Grass"),((116,86,62),"Ground"),((84,112,64),"Grass"),((98,72,52),"Mud")),
-   ("사암 유적",((172,150,112),"Sand"),((168,138,96),"Brick"),((186,160,116),"Sandstone"),((150,120,82),"Sandstone")),
-   ("얼음 협곡",((150,166,178),"Snow"),((116,148,170),"Glacier"),((176,190,200),"Snow"),((98,134,160),"Ice")),
+Z=[("장난감 언덕",((96,124,76),"Grass"),((116,86,62),"Ground"),((84,112,64),"Grass"),((98,72,52),"Mud")),
+   ("과일 유적",((172,150,112),"Sand"),((168,138,96),"Brick"),((186,160,116),"Sandstone"),((150,120,82),"Sandstone")),
+   ("동물 협곡",((150,166,178),"Snow"),((116,148,170),"Glacier"),((176,190,200),"Snow"),((98,134,160),"Ice")),
    ("별빛 동굴",((74,66,98),"Slate"),((56,48,74),"Basalt"),((92,72,120),"Slate"),((104,78,138),"Basalt"))]
 end=-ZONE_LEN*len(Z)
 for i,(name,floor,wall,cap,rib) in enumerate(Z):
@@ -60,19 +60,19 @@ for k in range(9): # 출발점에서 보이는 최종 목표
 plots={"$className":"Folder"}
 pc=[(158,104,118),(98,128,148),(112,136,92),(166,128,84),(122,106,148),(92,136,126)]
 for i in range(6):
-    side=-1 if i%2==0 else 1;z=50+70*(i//2);cx=side*92
+    side=-1 if i%2==0 else 1;z=44+78*(i//2);cx=side*91
     p={"$className":"Folder","$attributes":{"Owner":{"Float64":0},"OwnerName":{"String":""},"Income":{"Float64":0}}}
-    p["Base"]=P([56,1,46],[cx,0.5,z],pc[i])
-    p["Sign"]=P([1,3,20],[side*119,8,z],(176,166,146),"WoodPlanks")
-    p["Front"]=P([1,0.2,20],[side*58,0.2,z],pc[i],Transparency=1,CanCollide=False)
-    for k in range(20): # 한 줄에 4칸씩 5줄
-        row_,colm=divmod(k,4);h=1.2+row_*1.3
-        p[f"Slot{k+1}"]=P([6,h,6],[side*(72+row_*11),1+h/2,z-16.5+colm*11],(176,166,146),"WoodPlanks")
+    p["Base"]=P([70,1,62],[cx,0.5,z],pc[i])
+    p["Sign"]=P([1,3,20],[side*127,11,z],(176,166,146),"WoodPlanks")
+    p["Front"]=P([1,0.2,20],[side*49,0.2,z],pc[i],Transparency=1,CanCollide=False)
+    for k in range(60): # 한 줄에 10칸씩 6줄
+        row_,colm=divmod(k,10);h=1+row_*1.4
+        p[f"Slot{k+1}"]=P([6,h,5.2],[side*(63+row_*11),1+h/2,z-26.1+colm*5.8],(176,166,146),"WoodPlanks")
     # 진열대 바로 앞 모서리의 상점 가판대
-    c=P([4,4,12],[side*61,2,z+30],(200,200,200));c["OpenShop"]={"$className":"ProximityPrompt","$properties":{"ActionText":"열기","ObjectText":"상점","RequiresLineOfSight":False,"MaxActivationDistance":14}}
+    c=P([4,4,12],[side*50,2,z+37],(200,200,200));c["OpenShop"]={"$className":"ProximityPrompt","$properties":{"ActionText":"열기","ObjectText":"상점","RequiresLineOfSight":False,"MaxActivationDistance":14}}
     c["$attributes"]={"Label":{"String":"상점"},"LabelHeight":{"Float64":7},"LabelSize":{"Float64":2.4}}
-    p["ShopCounter"]=c;p["ShopRoof"]=P([8,1,16],[side*61,9,z+30],(230,230,230))
-    for q,dz in enumerate((-7,7)): p[f"ShopPole{q+1}"]=P([1,9,1],[side*61,4.5,z+30+dz],(170,170,170))
+    p["ShopCounter"]=c;p["ShopRoof"]=P([8,1,16],[side*50,9,z+37],(230,230,230))
+    for q,dz in enumerate((-7,7)): p[f"ShopPole{q+1}"]=P([1,9,1],[side*50,4.5,z+37+dz],(170,170,170))
     plots[f"Plot{i+1}"]=p
 W["Plots"]=plots
 F=lambda v:{"Float64":v}

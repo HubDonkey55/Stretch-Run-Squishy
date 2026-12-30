@@ -83,7 +83,7 @@ function Shop.collect(player: Player, kind: any, together: boolean): (number, nu
 		local slot = p.plot:FindFirstChild("Slot" .. index)
 		if slot and slot:IsA("BasePart") then
 			local model = Looks.display(kind)
-			model:PivotTo(slot.CFrame * CFrame.new(0, slot.Size.Y / 2 + 1.3, 0))
+			model:PivotTo(slot.CFrame * CFrame.new(0, slot.Size.Y / 2 + model.PrimaryPart.Size.Y / 2, 0) * CFrame.Angles(0, if slot.Position.X < 0 then -math.pi / 2 else math.pi / 2, 0))
 			model.Parent = p.plot
 			p.shelf[kind.id] = model
 		end
@@ -93,7 +93,8 @@ function Shop.collect(player: Player, kind: any, together: boolean): (number, nu
 		local per = Rules.income(kind.income, stars)
 		p.shelf[kind.id]:SetAttribute("PerSecond", per)
 		p.shelf[kind.id]:SetAttribute("LabelHeight", 4)
-		p.shelf[kind.id]:SetAttribute("LabelSize", 2.2)
+		p.shelf[kind.id]:SetAttribute("LabelSize", 1.5)
+		p.shelf[kind.id]:SetAttribute("LabelDistance", 45)
 		p.shelf[kind.id]:SetAttribute("Label", string.format('<font color="%s">%s</font>\n%s %s\n<font color="#7CFF7C">+%s/초</font>', rarity.hex, rarity.name, kind.name, string.rep("★", stars), Rules.short(per)))
 	end
 	player:SetAttribute("Star_" .. kind.id, stars)

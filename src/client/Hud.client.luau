@@ -79,10 +79,16 @@ refreshMoney()
 local grid, template, badge = find("IndexPanel/List"), find("IndexPanel/Template"), find("Hud/IndexButton/Badge")
 template.Visible = false
 local fresh, known = 0, {} :: { [string]: boolean }
+local zoneShown = 0 -- 0이면 전체
 local function refreshTitle()
-	local count = 0
-	for _, kind in Catalog.list do if player:GetAttribute("Star_" .. kind.id) then count += 1 end end
-	find("IndexPanel/Title").Text = string.format("말랑이 도감 %d/%d", count, #Catalog.list)
+	local count, total = 0, 0
+	for _, kind in Catalog.list do
+		if zoneShown == 0 or kind.zone == zoneShown then
+			total += 1
+			if player:GetAttribute("Star_" .. kind.id) then count += 1 end
+		end
+	end
+	find("IndexPanel/Title").Text = string.format("말랑이 도감 %s%d/%d", if zoneShown == 0 then "" else zoneShown .. "구역 ", count, total)
 	badge.Visible, badge.Text = fresh > 0, tostring(fresh)
 end
 for i, kind in Catalog.list do
@@ -93,7 +99,11 @@ for i, kind in Catalog.list do
 	local function refresh()
 		local stars = player:GetAttribute("Star_" .. kind.id)
 		local rarity = Catalog.rarity(kind)
-		rarityText.Text, rarityText.TextColor3 = rarity.name, rarity.color
+		-- 등급은 색 바탕에 진한 글씨로: 작은 글씨에 테두리를 두르면 뭉개집니다
+		rarityText.Text, rarityText.TextStrokeTransparency = rarity.name, 1
+		rarityText.BackgroundTransparency, rarityText.BackgroundColor3 = 0, rarity.color
+		local bright = rarity.color.R * 0.3 + rarity.color.G * 0.59 + rarity.color.B * 0.11 > 0.55
+		rarityText.TextColor3 = if bright then Color3.fromRGB(45, 20, 40) else Color3.new(1, 1, 1)
 		picture.BackgroundColor3 = rarity.color:Lerp(Color3.new(0, 0, 0), 0.35)
 		picture:WaitForChild("Mark").Visible = type(stars) ~= "number"
 		if type(stars) == "number" then
@@ -113,6 +123,17 @@ for i, kind in Catalog.list do
 	refresh()
 	player:GetAttributeChangedSignal("Star_" .. kind.id):Connect(refresh)
 end
+-- 구역별로 골라 보기
+local tabs = { [0] = find("IndexPanel/Tabs/All"), find("IndexPanel/Tabs/Zone1"), find("IndexPanel/Tabs/Zone2"), find("IndexPanel/Tabs/Zone3"), find("IndexPanel/Tabs/Zone4") }
+local function showZone(zone: number)
+	zoneShown = zone
+	for _, kind in Catalog.list do grid:WaitForChild(kind.id).Visible = zone == 0 or kind.zone == zone end
+	for i, tab in tabs do tab.TextTransparency = if i == zone then 0 else 0.45 end
+	grid.CanvasPosition = Vector2.new(0, 0)
+	refreshTitle()
+end
+for zone, tab in tabs do tab.Activated:Connect(function() showZone(zone) end) end
+showZone(0)
 find("Hud/IndexButton").Activated:Connect(function()
 	open(indexPanel)
 	fresh = 0

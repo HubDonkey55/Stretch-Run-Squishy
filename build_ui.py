@@ -623,7 +623,7 @@ def ui():
     cell = E(
         "Frame",
         U(0, 0, 0, 0),
-        U(0, 140, 0, 162),
+        U(0, 180, 0, 180),
         {
             "Corner": corner(18),
             "Outline": stroke(PLUM, 3),
@@ -654,19 +654,19 @@ def ui():
             "Title": T(
                 "TextLabel",
                 U(0, 4, 0, 72),
-                U(1, -8, 0, 22),
+                U(1, -8, 0, 24),
                 "이름",
-                14,
+                17,
                 TextColor3=PLUM,
                 TextScaled=False,
                 ZIndex=7,
             ),
             "Rarity": T(
                 "TextLabel",
-                U(0.5, 0, 0, 96),
-                U(0, 66, 0, 20),
+                U(0.5, 0, 0, 99),
+                U(0, 88, 0, 26),
                 "등급",
-                12,
+                17,
                 {"Corner": corner(999), "Outline": stroke(PLUM, 1.5)},
                 AnchorPoint=[0.5, 0],
                 BackgroundTransparency=0,
@@ -676,10 +676,10 @@ def ui():
             ),
             "Detail": T(
                 "TextLabel",
-                U(0, 4, 0, 118),
-                U(1, -8, 0, 38),
+                U(0, 4, 0, 130),
+                U(1, -8, 0, 44),
                 "설명",
-                13,
+                17,
                 TextColor3=rgb("#248C50"),
                 TextWrapped=True,
                 ZIndex=7,
@@ -690,7 +690,7 @@ def ui():
         ZIndex=6,
     )
     index = {
-        "SizeLimit": limit(700, 540),
+        "SizeLimit": limit(860, 640),
         "Corner": corner(28),
         "Outline": stroke(PLUM, 5),
         "Awning": E(
@@ -738,22 +738,22 @@ def ui():
         ),
         "Tray": E(
             "Frame",
-            U(0, 12, 0, 90),
-            U(1, -24, 1, -102),
+            U(0, 12, 0, 140),
+            U(1, -24, 1, -152),
             {"Corner": corner(20), "Outline": stroke(CREAM_DARK, 2)},
             BackgroundColor3=CREAM_SOFT,
             ZIndex=5,
         ),
         "List": E(
             "ScrollingFrame",
-            U(0, 20, 0, 98),
-            U(1, -40, 1, -118),
+            U(0, 20, 0, 148),
+            U(1, -40, 1, -168),
             {
                 "Layout": {
                     "$className": "UIGridLayout",
                     "$properties": {
                         "SortOrder": "LayoutOrder",
-                        "CellSize": U(0.25, -10, 0, 162),
+                        "CellSize": U(0.25, -10, 0, 180),
                         "CellPadding": U(0, 10, 0, 10),
                     },
                 }
@@ -766,6 +766,18 @@ def ui():
             ZIndex=6,
         ),
         "Template": cell,
+        # 구역별로 골라 보는 버튼
+        "Tabs": E(
+            "Frame",
+            U(0, 14, 0, 90),
+            U(1, -28, 0, 44),
+            {
+                n: candy_button(U(k * 0.2, 2, 0, 0), U(0.2, -8, 1, 0), cap, SKY_LT, SKY, SKY_DK, 18, rad=12, z=8)
+                for k, (n, cap) in enumerate((("All", "전체"), ("Zone1", "1구역"), ("Zone2", "2구역"), ("Zone3", "3구역"), ("Zone4", "4구역")))
+            },
+            BackgroundTransparency=1,
+            ZIndex=7,
+        ),
     }
 
     # --- 상시 노출 PC HUD (기본 채팅창이 있는 좌측 상단을 완전히 피해서 배치!) ---
@@ -1129,7 +1141,7 @@ def ui():
             "TextLabel",
             U(1, -116, 1, -30),
             U(0, 102, 0, 22),
-            "v5 · Candy",
+            "v6 · Candy",
             12,
             {"Corner": corner(999), "Outline": stroke(PLUM, 2)},
             BackgroundTransparency=0.25,

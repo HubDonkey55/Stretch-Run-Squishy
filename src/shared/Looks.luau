@@ -17,20 +17,83 @@ function Looks.ball(parent: Instance, name: string, size: Vector3, color: Color3
 	p.Parent = parent
 	return p
 end
-local function face(model: Model, r: number, y: number, z: number)
+local function face(model: Model, r: number, y: number, z: number, flat: boolean?)
 	for _, side in { -1, 1 } do
 		Looks.ball(model, "Eye", Vector3.one * r * 0.24, Looks.INK, CFrame.new(side * r * 0.32, y, -z))
-		Looks.ball(model, "Cheek", Vector3.new(r * 0.3, r * 0.18, r * 0.1), Looks.CHEEK, CFrame.new(side * r * 0.58, y - r * 0.24, -z * 0.9))
+		Looks.ball(model, "Cheek", Vector3.new(r * 0.3, r * 0.18, r * 0.1), Looks.CHEEK, CFrame.new(side * r * 0.58, y - r * 0.24, -z * (if flat then 1 else 0.9)))
 	end
 end
+local WHITE, GREEN, BROWN = Color3.fromRGB(255, 255, 255), Color3.fromRGB(95, 175, 75), Color3.fromRGB(120, 80, 50)
+type Body = { m: Model, w: number, h: number, d: number, c: Color3, t: Color3 } -- 폭, 높이, 앞뒤 두께
+local function bit(b: Body, x: number, y: number, z: number, sx: number, sy: number, sz: number, color: Color3, turn: CFrame?): Part
+	-- 위치와 크기를 몸 크기에 대한 비율로 적습니다. 앞은 -z입니다.
+	return Looks.ball(b.m, "Deco", Vector3.new(sx * b.w, sy * b.h, sz * b.d), color, CFrame.new(x * b.w, y * b.h, z * b.d) * (turn or CFrame.new()))
+end
+local function pair(b: Body, x: number, y: number, z: number, sx: number, sy: number, sz: number, color: Color3, tilt: number?)
+	for _, side in { -1, 1 } do bit(b, side * x, y, z, sx, sy, sz, color, CFrame.Angles(0, 0, side * (tilt or 0))) end
+end
+-- 장식. 이름을 목록의 deco 칸에 적으면 붙습니다.
+local DECO: { [string]: (Body) -> () } = {
+	leaf = function(b) bit(b, 0.12, 1.06, 0, 0.36, 0.1, 0.2, GREEN, CFrame.Angles(0, 0, 0.4)) end,
+	stem = function(b) bit(b, 0, 1.08, 0, 0.09, 0.26, 0.09, BROWN) end,
+	spiky = function(b) for i = -1, 1 do bit(b, i * 0.16, 1.14, 0, 0.13, 0.42, 0.13, GREEN, CFrame.Angles(0, 0, -i * 0.5)) end end,
+	crown = function(b) for i = -1, 1 do bit(b, i * 0.2, 1.06, 0, 0.14, 0.32, 0.14, b.t) end end,
+	seeds = function(b) for i, p in { { -0.3, 0.3 }, { 0.32, 0.28 }, { -0.36, 0.72 }, { 0.36, 0.74 }, { 0, 0.88 }, { -0.12, 0.16 } } do bit(b, p[1], p[2], -0.5 * math.sqrt(math.max(0.05, 1 - (p[1] * 2) ^ 2 - (p[2] * 2 - 1) ^ 2)), 0.06, 0.08, 0.06, b.t) end end,
+	sparkle = function(b) for _, p in { { -0.62, 0.95 }, { 0.66, 0.8 }, { 0.5, 1.2 } } do bit(b, p[1], p[2], 0, 0.1, 0.12, 0.1, b.t).Material = Enum.Material.Neon end end,
+	stripes = function(b) for _, x in { -0.28, 0, 0.28 } do local s = math.sqrt(1 - (x * 2) ^ 2); bit(b, x, 0.52, 0.03, 0.07, 1.02 * s, 1.04 * s, b.t) end end,
+	blush = function(b) bit(b, 0.24, 0.62, -0.16, 0.5, 0.6, 0.66, b.t) end,
+	cap = function(b) bit(b, 0, 0.86, 0, 0.72, 0.36, 0.72, b.t) end,
+	cream = function(b) bit(b, 0, 0.98, 0, 0.7, 0.32, 0.7, WHITE) end,
+	berry = function(b) bit(b, 0, 1.2, 0, 0.26, 0.34, 0.26, Color3.fromRGB(235, 70, 85)) end,
+	yolk = function(b) bit(b, 0, 0.92, 0, 0.5, 0.28, 0.5, b.t) end,
+	crust = function(b) bit(b, 0, 0.98, 0, 1.08, 0.26, 1.06, b.t) end,
+	fold = function(b) for i = -2, 2 do bit(b, i * 0.15, 0.98 - math.abs(i) * 0.05, 0, 0.12, 0.26, 0.4, b.t) end end,
+	swirl = function(b) bit(b, 0, 0.98, 0, 0.3, 0.2, 0.3, b.t) end,
+	cluster = function(b) for i = 0, 6 do local a = i / 7 * math.pi * 2; bit(b, math.cos(a) * 0.4, 0.72 + math.sin(i * 2) * 0.08, math.sin(a) * 0.36 + 0.1, 0.36, 0.42, 0.36, b.t) end end,
+	longears = function(b) pair(b, 0.2, 1.3, 0.05, 0.18, 0.8, 0.14, b.c, -0.15); pair(b, 0.2, 1.3, -0.01, 0.09, 0.56, 0.08, b.t, -0.15) end,
+	pointears = function(b) pair(b, 0.3, 1, 0, 0.24, 0.44, 0.16, b.c, -0.45); pair(b, 0.3, 1, -0.05, 0.12, 0.26, 0.1, b.t, -0.45) end,
+	roundears = function(b) pair(b, 0.34, 0.95, 0, 0.28, 0.34, 0.16, b.t) end,
+	bigears = function(b) pair(b, 0.52, 0.85, 0, 0.42, 0.52, 0.18, b.c); pair(b, 0.52, 0.85, -0.05, 0.26, 0.34, 0.14, b.t) end,
+	floppyears = function(b) pair(b, 0.48, 0.62, -0.02, 0.2, 0.62, 0.26, b.t, 0.25) end,
+	snout = function(b) bit(b, 0, 0.42, -0.46, 0.34, 0.28, 0.2, b.t); bit(b, 0, 0.48, -0.56, 0.12, 0.1, 0.06, Looks.INK) end,
+	nose = function(b) bit(b, 0, 0.5, -0.5, 0.16, 0.26, 0.12, Looks.INK) end,
+	beak = function(b) bit(b, 0, 0.46, -0.54, 0.24, 0.16, 0.26, b.t) end,
+	whiskers = function(b) for _, y in { 0.4, 0.48 } do pair(b, 0.5, y, -0.3, 0.34, 0.025, 0.03, Looks.INK, 0.12) end end,
+	tuft = function(b) for i = -1, 1 do bit(b, i * 0.07, 1.06, 0, 0.07, 0.26, 0.07, b.t, CFrame.Angles(0, 0, -i * 0.4)) end end,
+	belly = function(b) bit(b, 0, 0.36, -0.12, 0.66, 0.66, 0.8, WHITE) end,
+	patches = function(b) pair(b, 0.17, 0.6, -0.4, 0.22, 0.28, 0.16, b.t, 0.3) end,
+	frogeyes = function(b) pair(b, 0.26, 1, -0.12, 0.28, 0.34, 0.26, b.c); pair(b, 0.26, 1.03, -0.24, 0.12, 0.18, 0.08, Looks.INK) end,
+	horn = function(b) for i = 0, 3 do bit(b, 0, 1.04 + i * 0.13, -0.16, 0.16 - i * 0.03, 0.2, 0.16 - i * 0.03, Color3.fromRGB(255, 215, 110)) end end,
+	mane = function(b) for i, color in { Color3.fromRGB(255, 160, 190), Color3.fromRGB(255, 220, 130), Color3.fromRGB(140, 215, 240), b.t } do bit(b, 0.1, 1.05 - i * 0.16, 0.18 + i * 0.09, 0.3, 0.34, 0.3, color) end end,
+	spout = function(b) bit(b, 0, 1.12, 0, 0.08, 0.34, 0.08, b.t); pair(b, 0.12, 1.3, 0, 0.24, 0.12, 0.1, b.t, -0.4) end,
+}
+local SHAPE = { bun = { 2.3, 1.7, 2 }, ball = { 2.1, 2.05, 2.1 }, cube = { 1.95, 1.75, 1.75 }, stick = { 2.6, 1.35, 1.5 }, egg = { 1.9, 2.25, 1.9 }, ring = { 2.4, 1.6, 2 } }
 function Looks.display(kind: any): Model
 	local m = Instance.new("Model")
 	m.Name = kind.id
 	local r = 1.5 * kind.scale ^ 0.5
-	local body = Looks.ball(m, "Body", Vector3.new(r * 2.3, r * 1.7, r * 2), kind.color, CFrame.new(0, r * 0.85, 0))
-	Looks.ball(m, "Skirt", Vector3.new(r * 2.5, r * 0.7, r * 2.2), kind.tip, CFrame.new(0, r * 0.35, 0))
+	local size = (SHAPE :: any)[kind.shape] or SHAPE.bun
+	local b: Body = { m = m, w = size[1] * r, h = size[2] * r, d = size[3] * r, c = kind.color, t = kind.tip }
+	local body: Part
+	if kind.shape == "cube" or kind.shape == "stick" then -- 네모난 말랑이: 상자에 둥근 옆면을 덧댑니다
+		body = Looks.ball(m, "Body", Vector3.new(b.w, b.h, b.d), b.c, CFrame.new(0, b.h / 2, 0))
+		local mesh = body:FindFirstChildOfClass("SpecialMesh")
+		if mesh then mesh:Destroy() end
+	elseif kind.shape == "ring" then
+		body = Looks.ball(m, "Body", Vector3.new(b.w * 0.5, b.h * 0.5, b.d * 0.4), b.c, CFrame.new(0, b.h * 0.25, 0))
+		for i = 0, 11 do
+			local a = i / 12 * math.pi * 2
+			bit(b, math.cos(a) * 0.34, 0.5 + math.sin(a) * 0.34, 0, 0.36, 0.36, 0.5, b.c)
+		end
+	else
+		body = Looks.ball(m, "Body", Vector3.new(b.w, b.h, b.d), b.c, CFrame.new(0, b.h / 2, 0))
+	end
+	if kind.shape == "bun" then Looks.ball(m, "Skirt", Vector3.new(b.w * 1.07, b.h * 0.4, b.d * 1.08), b.c:Lerp(b.t, 0.35), CFrame.new(0, b.h * 0.2, 0)) end
+	for _, name in string.split(kind.deco, " ") do
+		if DECO[name] then DECO[name](b) end
+	end
 	if kind.glow then body.Material = Enum.Material.Neon end
-	face(m, r, r * 1.05, r * 0.96)
+	if not string.find(kind.deco, "frogeyes") then face(m, r * 0.95, b.h * 0.58, b.d * 0.49, kind.shape == "cube" or kind.shape == "stick") end
 	m.PrimaryPart = body
 	return m
 end

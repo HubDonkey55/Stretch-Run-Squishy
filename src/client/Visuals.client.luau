@@ -24,7 +24,7 @@ local function tag(adornee: Instance, text: string, height: number, size: number
 	gui.Name = "Tag"
 	gui.Size = UDim2.fromScale(size * 5, size)
 	gui.StudsOffsetWorldSpace = Vector3.new(0, height, 0)
-	gui.MaxDistance = 170
+	gui.MaxDistance = math.clamp(size * 60, 60, 260) -- 멀어서 글씨가 뭉개질 만큼 작아지면 숨깁니다
 	gui.LightInfluence = 0
 	local label = Instance.new("TextLabel")
 	label.Size = UDim2.fromScale(1, 1)
@@ -33,7 +33,7 @@ local function tag(adornee: Instance, text: string, height: number, size: number
 	label.TextScaled = true
 	label.TextColor3 = Color3.new(1, 1, 1)
 	label.TextStrokeColor3 = Looks.INK
-	label.TextStrokeTransparency = 0
+	label.TextStrokeTransparency = 0.35
 	label.Text = text
 	label.Parent = gui
 	gui.Parent = adornee
@@ -273,7 +273,7 @@ local function drawPops(dt: number, eye: Vector3)
 			continue
 		end
 		local t = (popClock + pop.phase) % 1
-		pop.gui.Enabled = (base.Position - eye).Magnitude < 90
+		pop.gui.Enabled = (base.Position - eye).Magnitude < 45
 		pop.gui.StudsOffsetWorldSpace = Vector3.new(2.2, 1 + t * 3, 0)
 		pop.label.Text = "+" .. Rules.short((model:GetAttribute("PerSecond") or 0) :: number)
 		pop.label.TextTransparency, pop.label.TextStrokeTransparency = t * t, t * t
@@ -291,6 +291,8 @@ local function watchLabel(part: Instance)
 			local base = if part:IsA("Model") then part.PrimaryPart or part else part
 			local made = tag(base, text, (part:GetAttribute("LabelHeight") or 3) :: number, (part:GetAttribute("LabelSize") or 1.1) :: number)
 			made.RichText = true
+			local far = part:GetAttribute("LabelDistance")
+			if type(far) == "number" then (made.Parent :: BillboardGui).MaxDistance = far end
 			label = made
 			if part:IsA("Model") and part:GetAttribute("PerSecond") and part.PrimaryPart then
 				local money = tag(part.PrimaryPart, "", 1, 1.2)
