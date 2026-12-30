@@ -5,6 +5,7 @@ local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local ProximityPromptService = game:GetService("ProximityPromptService")
 local RunService = game:GetService("RunService")
+local UserInputService = game:GetService("UserInputService")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Catalog = require(Shared:WaitForChild("Catalog")) :: any
 local Rules = require(Shared:WaitForChild("Rules")) :: any
@@ -35,12 +36,20 @@ local function text(parent: Instance, position: UDim2, size: UDim2, textSize: nu
 	label.Parent = parent
 	return label
 end
-local money = text(gui, UDim2.new(0, 16, 0.42, 0), UDim2.fromOffset(240, 34), 26)
+-- 왼쪽 아래에 속도와 돈을 크게. 휴대폰은 그 자리에 이동 조작이 있어 버튼 위로 올립니다.
+local touch = UserInputService.TouchEnabled
+local function corner3(phoneOffset: number, desktopOffset: number): UDim2
+	return if touch then UDim2.new(0, 16, 0.42, phoneOffset) else UDim2.new(0, 16, 1, desktopOffset)
+end
+local speedText = text(gui, corner3(-62, -118), UDim2.fromOffset(300, 34), if touch then 20 else 28)
+speedText.TextXAlignment = Enum.TextXAlignment.Left
+local money = text(gui, corner3(-32, -80), UDim2.fromOffset(300, 40), if touch then 26 else 36)
+money.TextColor3 = Color3.fromRGB(110, 255, 110)
 money.TextXAlignment = Enum.TextXAlignment.Left
-local perSecond = text(gui, UDim2.new(0, 16, 0.42, 34), UDim2.fromOffset(240, 24), 18)
+local perSecond = text(gui, corner3(2, -40), UDim2.fromOffset(300, 24), 18)
 perSecond.TextXAlignment = Enum.TextXAlignment.Left
 local upgrade = Instance.new("TextButton")
-upgrade.Position, upgrade.Size = UDim2.new(0, 16, 0.42, 66), UDim2.fromOffset(176, 58)
+upgrade.Position, upgrade.Size = UDim2.new(0, 16, 0.42, 32), UDim2.fromOffset(176, 58)
 upgrade.Font = Enum.Font.GothamBold
 upgrade.TextSize = 17
 upgrade.TextColor3 = Looks.INK
@@ -53,6 +62,7 @@ local function refreshMoney()
 	local coins = (player:GetAttribute("Coins") or 0) :: number
 	local level = (player:GetAttribute("SpeedLevel") or 0) :: number
 	money.Text = Rules.short(coins) .. " " .. currency
+	speedText.Text = string.format("속도 %s", Rules.short(math.floor(Rules.walkSpeed(level, cfg("BaseSpeed"), cfg("SpeedPerLevel")))))
 	perSecond.Text = "초당 +" .. Rules.short(player:GetAttribute("Income") or 0)
 	if level >= cfg("MaxLevel") then
 		upgrade.Text, upgrade.BackgroundColor3 = "속도 최고!", CREAM
@@ -73,7 +83,7 @@ local function button(parent: Instance, position: UDim2, size: UDim2, color: Col
 	round.Parent = b
 	return b
 end
-local indexButton = button(gui, UDim2.new(0, 16, 0.42, 132), UDim2.fromOffset(176, 44), Color3.fromRGB(120, 205, 255), "도감")
+local indexButton = button(gui, UDim2.new(0, 16, 0.42, 98), UDim2.fromOffset(176, 44), Color3.fromRGB(120, 205, 255), "도감")
 local badge = button(indexButton, UDim2.new(1, -16, 0, -10), UDim2.fromOffset(28, 28), RED, "")
 badge.TextColor3, badge.Visible = Color3.new(1, 1, 1), false
 local panel = Instance.new("Frame")

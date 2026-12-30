@@ -287,8 +287,23 @@ local plots = world:WaitForChild("Plots")
 for _, plot in plots:GetChildren() do
 	local sign = plot:WaitForChild("Sign")
 	local label = tag(sign, "빈 가게", 3.5, 2)
+	-- 가게 위에 주인 얼굴을 띄워 멀리서도 내 가게를 찾습니다
+	local portrait = Instance.new("BillboardGui")
+	portrait.Name = "Portrait"
+	portrait.Size, portrait.StudsOffsetWorldSpace = UDim2.fromScale(9, 9), Vector3.new(0, 14, 0)
+	portrait.LightInfluence, portrait.MaxDistance, portrait.Enabled = 0, 400, false
+	local image = Instance.new("ImageLabel")
+	image.Size, image.BackgroundColor3 = UDim2.fromScale(1, 1), Color3.fromRGB(255, 248, 227)
+	image.Parent = portrait
+	local circle = Instance.new("UICorner")
+	circle.CornerRadius = UDim.new(0.5, 0)
+	circle.Parent = image
+	portrait.Parent = sign
 	local function refresh()
-		local owned = (plot:GetAttribute("Owner") or 0) ~= 0
+		local owner = (plot:GetAttribute("Owner") or 0) :: number
+		local owned = owner ~= 0
+		portrait.Enabled = owned
+		if owned then image.Image = string.format("rbxthumb://type=AvatarHeadShot&id=%d&w=150&h=150", owner) end
 		label.Text = if owned then string.format("%s의 말랑이 가게\n초당 %s%s", (plot:GetAttribute("OwnerName") or "") :: string, Rules.short(plot:GetAttribute("Income") or 0), config:GetAttribute("CurrencyName") :: string) else "빈 가게"
 	end
 	refresh()
