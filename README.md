@@ -20,12 +20,19 @@
 - `src/server/Carry.luau`: 잡기, 놓치기, 배달 판정
 - `src/server/Monsters.luau`: 몬스터 추격
 - `src/server/Shop.luau`: 코인, 강화, 진열
+- `src/client/Avatars.luau`: 친구 아바타 불러오기 (AI 동료, 손님)
 - `src/client/`: 화면과 조작
+- `build_ui.py`: UI 기본 틀 (색 없음)
 - `build_world.py`: 월드의 바닥, 벽, 둥지, 가게 배치
 
 스튜디오의 `ReplicatedStorage > Shared > MallangiConfig` 속성에서 속도, 화폐 이름 등을 바꿀 수 있습니다.
 
+## UI 꾸미기
+스튜디오의 `StarterGui > MallangiUI`에서 색, 크기, 위치, 글꼴을 바꿉니다. 코드가 이름으로 찾으므로 **이름(Name)은 바꾸지 마세요.**
+
 ## 파일 다시 만들기
+아래 명령은 월드와 UI를 처음 상태로 다시 만듭니다. 스튜디오에서 꾸민 내용은 들어가지 않습니다.
+
     python3 build_world.py
     rojo build default.project.json -o MallangiStage2.rbxlx
 

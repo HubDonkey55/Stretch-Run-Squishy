@@ -7,6 +7,7 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Catalog = require(Shared:WaitForChild("Catalog")) :: any
 local Rules = require(Shared:WaitForChild("Rules")) :: any
 local Looks = require(Shared:WaitForChild("Looks")) :: any
+local Avatars = require(script.Parent:WaitForChild("Avatars")) :: any
 local config = Shared:WaitForChild("MallangiConfig")
 local items = ReplicatedStorage:WaitForChild("Items")
 local actorFolder = ReplicatedStorage:WaitForChild("Actors")
@@ -40,8 +41,9 @@ local function tag(adornee: Instance, text: string, height: number, size: number
 end
 
 -- 배우(몬스터, AI 동료)
-type Actor = { folder: Instance, model: Model, pos: Vector3, look: Vector3, label: TextLabel?, bob: number, angry: boolean }
+type Actor = { folder: Instance, model: Model, body: any, pos: Vector3, look: Vector3, label: TextLabel?, bob: number, angry: boolean }
 local actors: { [Instance]: Actor } = {}
+local dressLater: (Instance) -> ()
 local function addActor(folder: Instance)
 	local pos = folder:GetAttribute("Pos") :: Vector3
 	local extra = folder:GetAttribute("Extra") :: number
@@ -56,7 +58,25 @@ local function addActor(folder: Instance)
 		model = Looks.actor("partner", Color3.fromRGB(28, 143, 209), 0.9)
 	end
 	model.Parent = visuals
-	actors[folder] = { folder = folder, model = model, pos = pos, look = Vector3.new(0, 0, 1), label = label, bob = 0, angry = false }
+	actors[folder] = { folder = folder, model = model, body = Avatars.simple(model), pos = pos, look = Vector3.new(0, 0, 1), label = label, bob = 0, angry = false }
+	folder:GetAttributeChangedSignal("Avatar"):Connect(function() task.spawn(dressLater, folder) end)
+	task.spawn(dressLater, folder)
+end
+-- 동그란 임시 캐릭터를 친구 아바타로 바꿉니다
+local function dress(a: Actor)
+	local id = a.folder:GetAttribute("Avatar")
+	if type(id) ~= "number" or id == 0 then return end
+	local body = Avatars.load(id, visuals)
+	if not body then return end
+	if actors[a.folder] ~= a then
+		body.model:Destroy()
+		return
+	end
+	a.model:Destroy()
+	a.model, a.body = body.model, body
+end
+dressLater = function(folder: Instance)
+	if actors[folder] then dress(actors[folder]) end
 end
 for _, f in actorFolder:GetChildren() do addActor(f) end
 actorFolder.ChildAdded:Connect(addActor)
@@ -73,9 +93,8 @@ local function drawActors(dt: number)
 		local walking = flat.Magnitude > 0.15
 		if walking then a.look = a.look:Lerp(flat.Unit, math.min(1, dt * 10)) end
 		a.bob += dt * (if walking then 16 else 2)
-		local hop = if walking then math.abs(math.sin(a.bob)) * 0.7 else 0
 		local lookAt = if a.look.Magnitude > 0.05 then a.look else Vector3.new(0, 0, 1)
-		a.model:PivotTo(CFrame.lookAt(a.pos, a.pos + lookAt) * CFrame.new(0, hop + (a.model.PrimaryPart :: BasePart).Size.Y / 2, 0))
+		Avatars.move(a.body, a.pos, lookAt, walking, a.bob)
 		if a.label then
 			local info = Catalog.monsters[folder:GetAttribute("Extra")]
 			local mode = folder:GetAttribute("Mode")
@@ -208,34 +227,6 @@ local function drawSquish(q: Squish, dt: number, eye: Vector3)
 	end
 end
 
--- 문: 덜 늘린 말랑이를 든 사람에게만 막힙니다
-local films: { BasePart } = {}
-for _, film in world:WaitForChild("Gates"):GetChildren() do
-	if film:IsA("BasePart") then
-		table.insert(films, film)
-		tag(film, string.format("%.1f배로 늘려야 통과", film:GetAttribute("Need") :: number), 9, 3)
-	end
-end
-local function myStretch(): number?
-	for _, q in squishes do
-		local f = q.folder
-		if f:GetAttribute("Phase") == "held" and (f:GetAttribute("A") == player.UserId or (f:GetAttribute("B") == player.UserId and not f:GetAttribute("Ai"))) then
-			local a, b = hands(f)
-			return if a and b then Rules.stretch((a - b).Magnitude, cfg("RestLength")) else nil
-		end
-	end
-	return nil
-end
-local function drawGates()
-	local s, root = myStretch(), rootOf(player.UserId)
-	for _, film in films do
-		local closed = s ~= nil and s < (film:GetAttribute("Need") :: number)
-		if closed and root and math.abs(root.Position.Z - film.Position.Z) < 2 then closed = film.CanCollide end
-		film.CanCollide = closed
-		film.Color = if closed then Color3.fromRGB(240, 66, 47) else Color3.fromRGB(89, 196, 141)
-	end
-end
-
 -- 진열된 말랑이 위로 버는 돈이 떠오릅니다
 type Pop = { model: Model, label: TextLabel, gui: BillboardGui, phase: number }
 local pops: { [Instance]: Pop } = {}
@@ -309,16 +300,39 @@ for _, plot in plots:GetChildren() do
 	refresh()
 	for _, name in { "Owner", "OwnerName", "Income" } do plot:GetAttributeChangedSignal(name):Connect(refresh) end
 end
-type Guest = { model: Model, pos: Vector3, goal: Vector3, plot: Instance?, stage: string, timer: number, label: TextLabel, bob: number }
+type Guest = { body: any, pos: Vector3, goal: Vector3, plot: Instance?, stage: string, timer: number, label: TextLabel, bob: number }
 local guests: { Guest } = {}
 local random = Random.new()
 local colors = { Color3.fromRGB(240, 120, 90), Color3.fromRGB(120, 190, 110), Color3.fromRGB(240, 190, 70), Color3.fromRGB(150, 120, 210), Color3.fromRGB(240, 140, 190) }
 for i = 1, 8 do
 	local model = Looks.actor("guest", colors[(i - 1) % #colors + 1], 0.85)
-	local pos = Vector3.new(random:NextNumber(-10, 10), 0, random:NextNumber(20, 130))
+	local pos = Vector3.new(random:NextNumber(-16, 16), 0, random:NextNumber(20, 200))
 	model.Parent = visuals
-	guests[i] = { model = model, pos = pos, goal = pos, plot = nil, stage = "idle", timer = i * 0.7, label = tag(model.PrimaryPart :: BasePart, "", 4.5, 1.4), bob = i }
+	guests[i] = { body = Avatars.simple(model), pos = pos, goal = pos, plot = nil, stage = "idle", timer = i * 0.7, label = tag(model.PrimaryPart :: BasePart, "", 4.5, 1.4), bob = i }
 end
+-- 손님도 내 친구들의 모습으로 (내 화면에서만)
+task.spawn(function()
+	local friends = Avatars.friends(player.UserId)
+	for i = #friends, 2, -1 do
+		local k = random:NextInteger(1, i)
+		friends[i], friends[k] = friends[k], friends[i]
+	end
+	local at = 0
+	for _, g in guests do
+		local body = nil
+		while not body and at < #friends do -- 불러오지 못한 친구는 건너뜁니다
+			at += 1
+			body = Avatars.load(friends[at], visuals)
+		end
+		if body then
+			local bubble = g.label.Parent :: BillboardGui
+			bubble.Parent = body.model.PrimaryPart
+			g.body.model:Destroy()
+			g.body = body
+			Avatars.move(body, g.pos, Vector3.new(0, 0, 1), false, 0)
+		end
+	end
+end)
 local function openShops(): { Instance }
 	local list = {}
 	for _, plot in plots:GetChildren() do if ((plot:GetAttribute("Income") or 0) :: number) > 0 then table.insert(list, plot) end end
@@ -330,11 +344,17 @@ local function drawGuests(dt: number)
 			local move = Vector3.new(g.goal.X - g.pos.X, 0, g.goal.Z - g.pos.Z)
 			if move.Magnitude < 0.3 then
 				g.stage, g.timer = if g.plot then "look" else "idle", random:NextNumber(1, 2)
-				if g.plot then g.label.Text = "음, 말랑해 보여!" end
+				if g.plot then
+					g.label.Text = "음, 말랑해 보여!"
+					local shelf = (g.plot:WaitForChild("Base") :: BasePart).Position
+					Avatars.move(g.body, g.pos, Vector3.new(shelf.X - g.pos.X, 0, 0), false, 0)
+				else
+					Avatars.move(g.body, g.pos, Vector3.new(0, 0, 1), false, 0)
+				end
 			else
 				g.pos += move.Unit * math.min(move.Magnitude, 8 * dt)
 				g.bob += dt * 14
-				g.model:PivotTo(CFrame.lookAt(g.pos, g.pos + move) * CFrame.new(0, 1.4 + math.abs(math.sin(g.bob)) * 0.4, 0))
+Avatars.move(g.body, g.pos, move, true, g.bob)
 			end
 		else
 			g.timer -= dt
@@ -350,7 +370,7 @@ local function drawGuests(dt: number)
 						local front = (plot:WaitForChild("Front") :: BasePart).Position
 						g.plot, g.goal = plot, Vector3.new(front.X, 0, front.Z + random:NextNumber(-6, 6))
 					else
-						g.plot, g.goal = nil, Vector3.new(random:NextNumber(-12, 12), 0, random:NextNumber(15, 135))
+						g.plot, g.goal = nil, Vector3.new(random:NextNumber(-18, 18), 0, random:NextNumber(15, 205))
 					end
 					g.stage = "walk"
 				end
@@ -365,7 +385,6 @@ RunService.RenderStepped:Connect(function(dt: number)
 	if not camera then return end
 	drawActors(dt)
 	for _, q in squishes do drawSquish(q, dt, camera.CFrame.Position) end
-	drawGates()
 	drawPops(dt, camera.CFrame.Position)
 	drawGuests(dt)
 end)

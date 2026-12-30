@@ -56,15 +56,17 @@ function Shop.speed(player: Player): number
 	local p = profiles[player]
 	return Rules.walkSpeed(if p then p.level else 0, cfg("BaseSpeed"), cfg("SpeedPerLevel"))
 end
-function Shop.upgrade(player: Player): boolean
+function Shop.upgrade(player: Player, most: number): boolean
 	local p = profiles[player]
-	if not p or p.level >= cfg("MaxLevel") then return false end
-	local cost = Rules.upgradeCost(p.level)
-	if p.coins < cost then return false end
-	p.coins -= cost
-	p.level += 1
-	publish(player, p)
-	return true
+	if not p then return false end
+	local count = Rules.affordable(p.level, p.coins, cfg("MaxLevel"))
+	count = math.min(count, most)
+	for _ = 1, count do
+		p.coins -= Rules.upgradeCost(p.level)
+		p.level += 1
+	end
+	if count > 0 then publish(player, p) end
+	return count > 0
 end
 -- 처음 가져오면 진열되고, 다시 가져오면 별이 올라 수입이 늘어납니다.
 function Shop.collect(player: Player, kind: any, together: boolean): (number, number)

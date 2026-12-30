@@ -15,12 +15,6 @@ local notice = Instance.new("RemoteEvent")
 notice.Name = "MallangiNotice"
 notice.Parent = ReplicatedStorage
 
-local gates = world:WaitForChild("Gates")
-for _, film in gates:GetChildren() do
-	if film:IsA("BasePart") then
-		table.insert(Carry.gates, { x = film.Position.X, z = film.Position.Z, half = film.Size.X / 2, need = film:GetAttribute("Need") })
-	end
-end
 Carry.speedOf = function(userId: number): number
 	local player = Players:GetPlayerByUserId(userId)
 	return if player then Shop.speed(player) else 16
@@ -62,20 +56,34 @@ local function actor(name: string, role: string, pos: Vector3, extra: number): F
 	return f
 end
 
+-- AI 동료의 모습이 될 친구를 한 명 고릅니다. 모두의 화면에서 같은 친구로 보입니다.
+local avatarOf: { [number]: number } = {}
+local function chooseFriend(player: Player)
+	local ok, pages = pcall(function() return Players:GetFriendsAsync(player.UserId) end)
+	if not ok or not pages then return end
+	local list = pages:GetCurrentPage()
+	if #list > 0 and player.Parent then avatarOf[player.UserId] = list[math.random(1, #list)].Id end
+end
+
 local lastAction: { [Player]: number } = {}
 remote.OnServerEvent:Connect(function(player: Player, action: unknown)
 	local now = os.clock()
 	if now - (lastAction[player] or 0) < 0.08 then return end
 	lastAction[player] = now
-	if action == "upgrade" then Shop.upgrade(player) else Carry.input(player, action) end
+	if action == "upgrade" then Shop.upgrade(player, 1) elseif action == "upgradeMax" then Shop.upgrade(player, math.huge) else Carry.input(player, action) end
 end)
 remote.Parent = ReplicatedStorage
-Players.PlayerAdded:Connect(Shop.join)
-for _, player in Players:GetPlayers() do Shop.join(player) end
+local function join(player: Player)
+	Shop.join(player)
+	task.spawn(chooseFriend, player)
+end
+Players.PlayerAdded:Connect(join)
+for _, player in Players:GetPlayers() do join(player) end
 Players.PlayerRemoving:Connect(function(player: Player)
 	Carry.leave(player.UserId)
 	Shop.leave(player)
 	lastAction[player] = nil
+	avatarOf[player.UserId] = nil
 	local f = actors:FindFirstChild("Partner" .. player.UserId)
 	if f then f:Destroy() end
 end)
@@ -98,5 +106,5 @@ RunService.Heartbeat:Connect(function(dt: number)
 	if sendTimer < 1 / 20 then return end
 	sendTimer = 0
 	for i, m in Monsters.list do actor("Monster" .. i, "monster", m.pos, m.zone):SetAttribute("Mode", m.mode) end
-	for id, pos in Carry.partners do actor("Partner" .. id, "partner", pos, id) end
+	for id, pos in Carry.partners do actor("Partner" .. id, "partner", pos, id):SetAttribute("Avatar", avatarOf[id] or 0) end
 end)

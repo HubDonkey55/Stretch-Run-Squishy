@@ -44,7 +44,7 @@ function Monsters.update(dt: number)
 		if not target then
 			if m.mode ~= "sleep" then
 				m.mode = "return"
-				m.pos = Rules.step(m.pos, m.home, m.speed * dt, Carry.gates)
+				m.pos = Rules.step(m.pos, m.home, m.speed * dt)
 				if flat(m.pos, m.home) < 0.5 then m.mode = "sleep" end
 			end
 			continue
@@ -56,7 +56,7 @@ function Monsters.update(dt: number)
 			continue
 		end
 		m.mode = "chase"
-		local pos = Rules.step(m.pos, target, m.speed * cfg("MonsterSpeed") * dt, Carry.gates)
+		local pos = Rules.step(m.pos, target, m.speed * cfg("MonsterSpeed") * dt)
 		m.pos = Vector3.new(pos.X, pos.Y, math.min(pos.Z, SAFE_Z))
 		-- 깨어 있는 몬스터에 닿으면 누구든 죽습니다
 		for _, player in Players:GetPlayers() do

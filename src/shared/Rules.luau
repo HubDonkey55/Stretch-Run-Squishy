@@ -2,7 +2,6 @@
 -- 게임 규칙의 계산식만 모았습니다. 서버와 클라이언트가 같은 식을 씁니다.
 local Rules = {}
 export type Zone = "clump" | "good" | "danger" | "slip"
-export type Gate = { x: number, z: number, half: number, need: number }
 
 Rules.GOOD_FROM, Rules.TUG_FROM = 1.2, 1.35
 Rules.AI_CLOSE, Rules.AI_STRETCH = 1.08, 2.0
@@ -33,6 +32,15 @@ end
 -- 성장
 function Rules.walkSpeed(level: number, base: number, perLevel: number): number return base + perLevel * level end
 function Rules.upgradeCost(level: number): number return math.floor(60 * 1.6 ^ level) end
+-- 가진 돈으로 살 수 있는 단계 수와 값
+function Rules.affordable(level: number, coins: number, maxLevel: number): (number, number)
+	local count, total = 0, 0
+	while level + count < maxLevel and total + Rules.upgradeCost(level + count) <= coins do
+		total += Rules.upgradeCost(level + count)
+		count += 1
+	end
+	return count, total
+end
 function Rules.income(base: number, stars: number): number
 	return if stars <= 0 then 0 else base * (1 + 0.25 * (math.min(stars, Rules.MAX_STARS) - 1))
 end
@@ -45,30 +53,10 @@ function Rules.short(n: number): string
 	return if n < 100 and n % 1 ~= 0 then string.format("%.1f", n) else tostring(math.floor(n))
 end
 
--- 벽에 난 문을 지나 목표로 가는 다음 지점
-function Rules.nextPoint(pos: Vector3, target: Vector3, gates: { Gate }): Vector3
-	local dir = if target.Z > pos.Z then 1 else -1
-	local best: Gate? = nil
-	for _, g in gates do
-		if (g.z - pos.Z) * dir > 0 and (target.Z - g.z) * dir > 0 and (not best or (g.z - best.z) * dir < 0) then best = g end
-	end
-	if not best then return target end
-	if math.abs(pos.X - best.x) > best.half - 2 then return Vector3.new(best.x, pos.Y, best.z - dir * 5) end
-	return Vector3.new(best.x, pos.Y, best.z + dir * 5)
-end
-function Rules.step(pos: Vector3, target: Vector3, distance: number, gates: { Gate }): Vector3
-	local goal = Rules.nextPoint(pos, target, gates)
-	local flat = Vector3.new(goal.X - pos.X, 0, goal.Z - pos.Z)
+-- 목표 쪽으로 최대 distance만큼 움직인 자리
+function Rules.step(pos: Vector3, target: Vector3, distance: number): Vector3
+	local flat = Vector3.new(target.X - pos.X, 0, target.Z - pos.Z)
 	if flat.Magnitude < 0.05 then return pos end
 	return pos + flat.Unit * math.min(flat.Magnitude, distance)
-end
--- 덜 늘어난 말랑이를 든 동료는 문을 지나지 못합니다.
-function Rules.blockAtGate(from: Vector3, to: Vector3, s: number, gates: { Gate }): Vector3
-	for _, g in gates do
-		if (from.Z - g.z) * (to.Z - g.z) <= 0 and from.Z ~= to.Z and s < g.need then
-			return Vector3.new(to.X, to.Y, g.z + (if from.Z >= g.z then 1 else -1) * 0.5)
-		end
-	end
-	return to
 end
 return Rules

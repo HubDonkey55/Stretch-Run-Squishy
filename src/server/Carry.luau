@@ -10,7 +10,7 @@ export type Item = {
 	folder: Folder, grab: Part, kind: any, zone: number, nest: Vector3, phase: string, a: number, b: number, ai: boolean,
 	stretching: boolean, pos: Vector3, wait: number, slip: number, free: number, stolen: boolean,
 }
-local Carry = { items = {} :: { Item }, partners = {} :: { [number]: Vector3 }, gates = {} :: { any } }
+local Carry = { items = {} :: { Item }, partners = {} :: { [number]: Vector3 } }
 Carry.onDelivered = nil :: any
 Carry.speedOf = nil :: any
 local GRAB_RANGE, HOME_Z = 14, 5
@@ -79,7 +79,7 @@ function Carry.drop(item: Item, slipped: boolean)
 		return
 	end
 	if slipped then item.folder:SetAttribute("Slips", ((item.folder:GetAttribute("Slips") or 0) :: number) + 1) end
-	clear(item, "free", Vector3.new(math.clamp(pos.X, -62, 62), item.nest.Y, pos.Z))
+	clear(item, "free", Vector3.new(math.clamp(pos.X, -cfg("ZoneHalfWidth") + 6, cfg("ZoneHalfWidth") - 6), item.nest.Y, pos.Z))
 end
 function Carry.returnToNest(item: Item)
 	item.stolen = false
@@ -154,7 +154,7 @@ function Carry.update(dt: number)
 			if not pos or flat(pos, ground) > 60 then
 				Carry.partners[id] = ground + Vector3.new(5, 0, 0)
 			elseif flat(pos, ground) > 7 then
-				Carry.partners[id] = Rules.step(pos, ground, Carry.speedOf(id) * 1.1 * dt, Carry.gates)
+				Carry.partners[id] = Rules.step(pos, ground, Carry.speedOf(id) * 1.1 * dt)
 			end
 		end
 	end
@@ -176,7 +176,7 @@ function Carry.update(dt: number)
 			if not root or (root.Position - item.pos).Magnitude > GRAB_RANGE + 8 then
 				Carry.drop(item, false)
 			elseif partner and (item.wait > cfg("AiWait") or not friendNear(item)) then
-				partner = Rules.step(partner, item.pos, Carry.speedOf(item.a) * 1.4 * dt, Carry.gates)
+				partner = Rules.step(partner, item.pos, Carry.speedOf(item.a) * 1.4 * dt)
 				Carry.partners[item.a] = partner
 				if flat(partner, item.pos) < 5 then
 					item.b, item.ai, item.phase, item.stolen, item.slip = item.a, true, "held", true, 0
@@ -192,9 +192,7 @@ function Carry.update(dt: number)
 			local s = Rules.stretch((pa - pb).Magnitude, rest)
 			local speed = Carry.speedOf(item.a)
 			if item.ai then
-				local from = Carry.partners[item.a]
-				local to = Rules.step(from, pa, Rules.partnerSpeed(s, item.stretching, speed, clump) * dt, Carry.gates)
-				Carry.partners[item.a] = Rules.blockAtGate(from, to, s, Carry.gates)
+				Carry.partners[item.a] = Rules.step(Carry.partners[item.a], pa, Rules.partnerSpeed(s, item.stretching, speed, clump) * dt)
 			end
 			item.pos = (pa + pb) / 2
 			item.grab.Position = item.pos

@@ -9,174 +9,119 @@ local UserInputService = game:GetService("UserInputService")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Catalog = require(Shared:WaitForChild("Catalog")) :: any
 local Rules = require(Shared:WaitForChild("Rules")) :: any
-local Looks = require(Shared:WaitForChild("Looks")) :: any
 local config = Shared:WaitForChild("MallangiConfig")
 local remote = ReplicatedStorage:WaitForChild("MallangiInput") :: RemoteEvent
 local notice = ReplicatedStorage:WaitForChild("MallangiNotice") :: RemoteEvent
 local items = ReplicatedStorage:WaitForChild("Items")
 local actors = ReplicatedStorage:WaitForChild("Actors")
 local player = Players.LocalPlayer
-local CREAM, GREEN, RED = Color3.fromRGB(255, 248, 227), Color3.fromRGB(89, 196, 141), Color3.fromRGB(240, 66, 47)
 local function cfg(name: string): number return config:GetAttribute(name) :: number end
 local currency = config:GetAttribute("CurrencyName") :: string
 
-local gui = Instance.new("ScreenGui")
-gui.Name = "MallangiHud"
-gui.ResetOnSpawn = false
-local function text(parent: Instance, position: UDim2, size: UDim2, textSize: number): TextLabel
-	local label = Instance.new("TextLabel")
-	label.Position, label.Size = position, size
-	label.BackgroundTransparency = 1
-	label.Font = Enum.Font.GothamBold
-	label.TextSize = textSize
-	label.TextColor3 = Color3.new(1, 1, 1)
-	label.TextStrokeColor3 = Looks.INK
-	label.TextStrokeTransparency = 0
-	label.Text = ""
-	label.Parent = parent
-	return label
+-- UI의 모양과 위치는 스튜디오의 StarterGui > MallangiUI 에서 바꿉니다. 여기서는 이름으로 찾아 값만 넣습니다.
+-- 이름(Name)만 그대로 두면 색, 크기, 위치, 글꼴은 마음대로 바꿔도 됩니다.
+local gui = player:WaitForChild("PlayerGui"):WaitForChild("MallangiUI")
+local function find(path: string): any
+	local at: Instance = gui
+	for _, name in string.split(path, "/") do at = at:WaitForChild(name) end
+	return at
 end
--- 왼쪽 아래에 속도와 돈을 크게. 휴대폰은 그 자리에 이동 조작이 있어 버튼 위로 올립니다.
-local touch = UserInputService.TouchEnabled
-local function corner3(phoneOffset: number, desktopOffset: number): UDim2
-	return if touch then UDim2.new(0, 16, 0.42, phoneOffset) else UDim2.new(0, 16, 1, desktopOffset)
+local shopPanel, indexPanel = find("ShopPanel"), find("IndexPanel")
+if UserInputService.TouchEnabled then -- 휴대폰은 왼쪽 아래에 이동 조작이 있어 위로 옮깁니다
+	find("Hud/Stats").Position = UDim2.new(0, 16, 0.4, -110)
 end
-local speedText = text(gui, corner3(-62, -118), UDim2.fromOffset(300, 34), if touch then 20 else 28)
-speedText.TextXAlignment = Enum.TextXAlignment.Left
-local money = text(gui, corner3(-32, -80), UDim2.fromOffset(300, 40), if touch then 26 else 36)
-money.TextColor3 = Color3.fromRGB(110, 255, 110)
-money.TextXAlignment = Enum.TextXAlignment.Left
-local perSecond = text(gui, corner3(2, -40), UDim2.fromOffset(300, 24), 18)
-perSecond.TextXAlignment = Enum.TextXAlignment.Left
-local upgrade = Instance.new("TextButton")
-upgrade.Position, upgrade.Size = UDim2.new(0, 16, 0.42, 32), UDim2.fromOffset(176, 58)
-upgrade.Font = Enum.Font.GothamBold
-upgrade.TextSize = 17
-upgrade.TextColor3 = Looks.INK
-upgrade.Parent = gui
-local corner = Instance.new("UICorner")
-corner.CornerRadius = UDim.new(0, 14)
-corner.Parent = upgrade
-upgrade.Activated:Connect(function() remote:FireServer("upgrade") end)
+
+local function open(panel: any)
+	local show = panel ~= nil and not panel.Visible
+	shopPanel.Visible, indexPanel.Visible = false, false
+	if show then panel.Visible = true end
+end
+find("ShopPanel/Close").Activated:Connect(function() open(nil) end)
+find("IndexPanel/Close").Activated:Connect(function() open(nil) end)
+find("Hud/ShopButton").Activated:Connect(function() open(shopPanel) end)
+-- 진열대 옆 상점 가판대
+for _, plot in workspace:WaitForChild("World"):WaitForChild("Plots"):GetChildren() do
+	local prompt = plot:WaitForChild("ShopCounter"):WaitForChild("OpenShop") :: ProximityPrompt
+	prompt.Triggered:Connect(function() if not shopPanel.Visible then open(shopPanel) end end)
+end
+
+local buyOne, buyMax = find("ShopPanel/List/Speed/BuyOne"), find("ShopPanel/List/Speed/BuyMax")
+buyOne.Activated:Connect(function() remote:FireServer("upgrade") end)
+buyMax.Activated:Connect(function() remote:FireServer("upgradeMax") end)
 local function refreshMoney()
 	local coins = (player:GetAttribute("Coins") or 0) :: number
 	local level = (player:GetAttribute("SpeedLevel") or 0) :: number
-	money.Text = Rules.short(coins) .. " " .. currency
-	speedText.Text = string.format("속도 %s", Rules.short(math.floor(Rules.walkSpeed(level, cfg("BaseSpeed"), cfg("SpeedPerLevel")))))
-	perSecond.Text = "초당 +" .. Rules.short(player:GetAttribute("Income") or 0)
-	if level >= cfg("MaxLevel") then
-		upgrade.Text, upgrade.BackgroundColor3 = "속도 최고!", CREAM
-	else
-		local cost = Rules.upgradeCost(level)
-		upgrade.Text = string.format("속도 올리기 Lv.%d\n%s %s", level + 1, Rules.short(cost), currency)
-		upgrade.BackgroundColor3 = if coins >= cost then GREEN else CREAM
+	local top = cfg("MaxLevel")
+	local function speedAt(l: number): string return Rules.short(math.floor(Rules.walkSpeed(l, cfg("BaseSpeed"), cfg("SpeedPerLevel")))) end
+	find("Hud/Stats/Speed").Text = "속도 " .. speedAt(level)
+	find("Hud/Stats/Coins").Text = Rules.short(coins) .. " " .. currency
+	find("Hud/Stats/PerSecond").Text = "초당 +" .. Rules.short((player:GetAttribute("Income") or 0) :: number)
+	find("ShopPanel/Coins").Text = Rules.short(coins) .. " " .. currency
+	local detail = find("ShopPanel/List/Speed/Detail")
+	if level >= top then
+		detail.Text, buyOne.Text, buyMax.Text = string.format("Lv.%d (최고)  속도 %s", level, speedAt(level)), "완료", "완료"
+		buyOne.AutoButtonColor, buyMax.AutoButtonColor = false, false
+		return
 	end
+	local cost = Rules.upgradeCost(level)
+	local count, total = Rules.affordable(level, coins, top)
+	detail.Text = string.format("Lv.%d → %d   속도 %s → %s", level, level + 1, speedAt(level), speedAt(level + 1))
+	buyOne.Text = string.format("+1\n%s", Rules.short(cost))
+	buyMax.Text = if count > 1 then string.format("+%d\n%s", count, Rules.short(total)) else "최대"
+	buyOne.TextTransparency = if count > 0 then 0 else 0.5
+	buyMax.TextTransparency = if count > 1 then 0 else 0.5
 end
--- 도감
-local function button(parent: Instance, position: UDim2, size: UDim2, color: Color3, caption: string): TextButton
-	local b = Instance.new("TextButton")
-	b.Position, b.Size, b.BackgroundColor3 = position, size, color
-	b.Font, b.TextSize, b.TextColor3, b.Text = Enum.Font.GothamBold, 18, Looks.INK, caption
-	b.Parent = parent
-	local round = Instance.new("UICorner")
-	round.CornerRadius = UDim.new(0, 14)
-	round.Parent = b
-	return b
-end
-local indexButton = button(gui, UDim2.new(0, 16, 0.42, 98), UDim2.fromOffset(176, 44), Color3.fromRGB(120, 205, 255), "도감")
-local badge = button(indexButton, UDim2.new(1, -16, 0, -10), UDim2.fromOffset(28, 28), RED, "")
-badge.TextColor3, badge.Visible = Color3.new(1, 1, 1), false
-local panel = Instance.new("Frame")
-panel.AnchorPoint, panel.Position, panel.Size = Vector2.new(0.5, 0.5), UDim2.fromScale(0.5, 0.5), UDim2.fromScale(0.9, 0.8)
-panel.BackgroundColor3, panel.Visible, panel.ZIndex = CREAM, false, 5
-panel.Parent = gui
-local panelLimit = Instance.new("UISizeConstraint")
-panelLimit.MaxSize = Vector2.new(560, 440)
-panelLimit.Parent = panel
-local title = text(panel, UDim2.fromOffset(16, 8), UDim2.new(1, -80, 0, 36), 24)
-title.TextXAlignment = Enum.TextXAlignment.Left
-local close = button(panel, UDim2.new(1, -52, 0, 8), UDim2.fromOffset(44, 44), RED, "X")
-local grid = Instance.new("ScrollingFrame")
-grid.Position, grid.Size = UDim2.fromOffset(12, 58), UDim2.new(1, -24, 1, -70)
-grid.BackgroundTransparency, grid.BorderSizePixel, grid.ScrollBarThickness = 1, 0, 6
-grid.CanvasSize, grid.AutomaticCanvasSize = UDim2.new(), Enum.AutomaticSize.Y
-grid.Parent = panel
-local layout = Instance.new("UIGridLayout")
-layout.CellSize, layout.CellPadding = UDim2.new(0.25, -8, 0, 108), UDim2.fromOffset(8, 8)
-layout.SortOrder = Enum.SortOrder.LayoutOrder
-layout.Parent = grid
+for _, name in { "Coins", "SpeedLevel", "Income" } do player:GetAttributeChangedSignal(name):Connect(refreshMoney) end
+refreshMoney()
+
+-- 도감: Template 한 칸을 복사해 말랑이 수만큼 만듭니다
+local grid, template, badge = find("IndexPanel/List"), find("IndexPanel/Template"), find("Hud/IndexButton/Badge")
+template.Visible = false
 local fresh, known = 0, {} :: { [string]: boolean }
-local cells: { [string]: () -> () } = {}
 local function refreshTitle()
 	local count = 0
 	for _, kind in Catalog.list do if player:GetAttribute("Star_" .. kind.id) then count += 1 end end
-	title.Text = string.format("말랑이 도감 %d/%d", count, #Catalog.list)
+	find("IndexPanel/Title").Text = string.format("말랑이 도감 %d/%d", count, #Catalog.list)
 	badge.Visible, badge.Text = fresh > 0, tostring(fresh)
 end
 for i, kind in Catalog.list do
-	local cell = Instance.new("Frame")
-	cell.LayoutOrder, cell.BackgroundColor3 = i, Color3.new(1, 1, 1)
+	local cell = template:Clone()
+	cell.Name, cell.LayoutOrder, cell.Visible = kind.id, i, true
 	cell.Parent = grid
-	local dot = Instance.new("Frame")
-	dot.AnchorPoint, dot.Position, dot.Size = Vector2.new(0.5, 0), UDim2.new(0.5, 0, 0, 8), UDim2.fromOffset(52, 38)
-	dot.Parent = cell
-	local round = Instance.new("UICorner")
-	round.CornerRadius = UDim.new(0.5, 0)
-	round.Parent = dot
-	local caption = text(cell, UDim2.new(0, 2, 0, 50), UDim2.new(1, -4, 0, 54), 13)
-	caption.TextColor3, caption.TextStrokeTransparency, caption.TextWrapped = Looks.INK, 1, true
-	cells[kind.id] = function()
+	local picture, title, rarityText, detail = cell:WaitForChild("Picture"), cell:WaitForChild("Title"), cell:WaitForChild("Rarity"), cell:WaitForChild("Detail")
+	local function refresh()
 		local stars = player:GetAttribute("Star_" .. kind.id)
-		local rarity = Catalog.rarity(kind)
+		rarityText.Text = Catalog.rarity(kind)
 		if type(stars) == "number" then
-			dot.BackgroundColor3 = kind.color
-			caption.Text = string.format("%s\n%s %s\n+%s/초", kind.name, rarity, string.rep("★", stars), Rules.short(Rules.income(kind.income, stars)))
+			picture.BackgroundColor3 = kind.color
+			title.Text = kind.name
+			detail.Text = string.format("%s\n+%s/초", string.rep("★", stars), Rules.short(Rules.income(kind.income, stars)))
 			if not known[kind.id] then
 				known[kind.id] = true
 				fresh += 1
 			end
 		else
-			dot.BackgroundColor3 = Color3.fromRGB(120, 110, 125)
-			caption.Text = string.format("???\n%s\n%d구역", rarity, kind.zone)
+			picture.BackgroundColor3 = Color3.fromRGB(120, 120, 120)
+			title.Text = "???"
+			detail.Text = string.format("%d구역", kind.zone)
 		end
 		refreshTitle()
 	end
-	cells[kind.id]()
-	player:GetAttributeChangedSignal("Star_" .. kind.id):Connect(cells[kind.id])
+	refresh()
+	player:GetAttributeChangedSignal("Star_" .. kind.id):Connect(refresh)
 end
-indexButton.Activated:Connect(function()
-	panel.Visible = not panel.Visible
+find("Hud/IndexButton").Activated:Connect(function()
+	open(indexPanel)
 	fresh = 0
 	refreshTitle()
 end)
-close.Activated:Connect(function() panel.Visible = false end)
 
-for _, name in { "Coins", "SpeedLevel", "Income" } do player:GetAttributeChangedSignal(name):Connect(refreshMoney) end
-refreshMoney()
-
-local bar = Instance.new("Frame")
-bar.AnchorPoint, bar.Position, bar.Size = Vector2.new(0.5, 0), UDim2.new(0.5, 0, 0, 14), UDim2.new(0.5, 0, 0, 22)
-bar.BackgroundColor3 = CREAM
-bar.Parent = gui
-local limit = Instance.new("UISizeConstraint")
-limit.MaxSize = Vector2.new(420, 22)
-limit.Parent = bar
+local bar, good, danger, needle = find("StretchBar"), find("StretchBar/Good"), find("StretchBar/Danger"), find("StretchBar/Needle")
 local function at(s: number): number return math.clamp((s - 0.6) / 2.8, 0, 1) end
-local function segment(color: Color3): Frame
-	local f = Instance.new("Frame")
-	f.BorderSizePixel = 0
-	f.BackgroundColor3 = color
-	f.Parent = bar
-	return f
-end
-local good, danger, needle = segment(GREEN), segment(RED), segment(Looks.INK)
-needle.AnchorPoint, needle.Size, needle.ZIndex = Vector2.new(0.5, 0.5), UDim2.new(0, 8, 1.5, 0), 3
-local function span(f: Frame, from: number, to: number)
+local function span(f: any, from: number, to: number)
 	f.Position, f.Size = UDim2.fromScale(at(from), 0), UDim2.fromScale(at(to) - at(from), 1)
 end
-local status = text(gui, UDim2.new(0.05, 0, 0, 44), UDim2.new(0.9, 0, 0, 28), 20)
-local toast = text(gui, UDim2.new(0.05, 0, 0.24, 0), UDim2.new(0.9, 0, 0, 70), 28)
-gui.Parent = player:WaitForChild("PlayerGui")
+local status, toast = find("Status"), find("Toast")
 local toastTime = 0
 local function say(message: string, seconds: number) toast.Text, toastTime = message, seconds end
 notice.OnClientEvent:Connect(function(id: string, stars: number, reward: number, together: boolean)
