@@ -1,8 +1,7 @@
-# Stretch Run Squishy — PC 로블록스용 캔디·베이커리 테마 UI (StarterGui > MallangiUI)
-# 친구 스크립트(src/client/Hud.client.luau)가 이름으로 찾는 모든 Name/경로를 100% 그대로 유지합니다.
-# 수정 후:
-#   python3 build_world.py
-#   rojo build default.project.json -o MallangiStage2.rbxlx
+# Stretch Run Squishy — PC 로블록스용 캔디·베이커리 테마 UI v3.1 (StarterGui > MallangiUI)
+# - 외부 이미지 업로드(rbxassetid) 없이도 F5 즉시 100% 선명하게 보이는 순수 로블록스 벡터 캔디 UI
+# - 친구 스크립트(src/client/Hud.client.luau)가 이름으로 찾는 모든 경로/Name 100% 유지
+# - 수정 후: python3 build_world.py && rojo build default.project.json -o MallangiStage2.rbxlx
 
 
 def U(sx, ox, sy, oy):
@@ -18,37 +17,39 @@ def rgb(hex_str):
     return [round(int(h[i : i + 2], 16) / 255.0, 4) for i in (0, 2, 4)]
 
 
-# 확정 컬러 팔레트 (Catalog.luau / Looks.luau / 나노바나나 시안 일치)
+# 확정 캔디·베이커리 팔레트 (Catalog.luau / Looks.luau / 나노바나나 시안 일치)
 CREAM = rgb("#FFF8E3")
-CREAM_SOFT = rgb("#FFFDF6")
+CREAM_SOFT = rgb("#FFFDF7")
 CREAM_DARK = rgb("#F2DEC0")
 PLUM = rgb("#3A1230")
+PLUM_MID = rgb("#5A234B")
 PLUM_CARD = rgb("#3A1632")
-PLUM_DEEP = rgb("#280C22")
-GREEN = rgb("#59C48D")
-GREEN_LT = rgb("#82E8B0")
+PLUM_DEEP = rgb("#240A1E")
+GREEN = rgb("#46BA7E")
+GREEN_LT = rgb("#88F0B6")
+GREEN_DK = rgb("#226E48")
 RED = rgb("#F0422F")
-RED_LT = rgb("#FF7664")
-SKY = rgb("#78CDFF")
-SKY_LT = rgb("#AEE4FF")
+RED_LT = rgb("#FF8070")
+RED_DK = rgb("#992118")
+SKY = rgb("#55B6FA")
+SKY_LT = rgb("#B2E8FF")
+SKY_DK = rgb("#24689E")
 GOLD = rgb("#FFBE3C")
-GOLD_LT = rgb("#FFE680")
-LIME = rgb("#6EFF6E")
+GOLD_LT = rgb("#FFE882")
+GOLD_DK = rgb("#B57410")
+PINK = rgb("#FF86AB")
+PINK_LT = rgb("#FFC0D5")
+LIME = rgb("#8BFF9B")
+COIN_YEL = rgb("#FFE866")
 WHITE = [1, 1, 1]
 PEACH = rgb("#FFD5A2")
-MUTED = rgb("#ECE4F0")
+MUTED_BG = rgb("#F2EBF5")
+MUTED_TXT = rgb("#7A617A")
 
 FONT_BOLD = {
     "Font": {
         "family": "rbxasset://fonts/families/GothamSSm.json",
         "weight": "Bold",
-        "style": "Normal",
-    }
-}
-FONT_HEAVY = {
-    "Font": {
-        "family": "rbxasset://fonts/families/FredokaOne.json",
-        "weight": "Regular",
         "style": "Normal",
     }
 }
@@ -87,18 +88,6 @@ def grad(top_c, bot_c, rot=90):
     }
 
 
-def pad(l=0, r=0, t=0, b=0):
-    return {
-        "$className": "UIPadding",
-        "$properties": {
-            "PaddingLeft": UD(0, l),
-            "PaddingRight": UD(0, r),
-            "PaddingTop": UD(0, t),
-            "PaddingBottom": UD(0, b),
-        },
-    }
-
-
 def limit(x, y):
     return {"$className": "UISizeConstraint", "$properties": {"MaxSize": [x, y]}}
 
@@ -128,165 +117,505 @@ def T(cls, pos, size, text, ts=18, children=None, **p):
     return E(cls, pos, size, children, **base)
 
 
-def candy_button(pos, size, caption, top_c, bot_c, ts=20, extra=None, text_color=WHITE, rad=16):
+def gloss_bar(pos=U(0.06, 0, 0, 4), size=U(0.88, 0, 0.28, 0), trans=0.66, z=2):
+    return E(
+        "Frame",
+        pos,
+        size,
+        {"Corner": corner(999)},
+        BackgroundColor3=WHITE,
+        BackgroundTransparency=trans,
+        ZIndex=z,
+        Active=False,
+    )
+
+
+def candy_button(
+    pos,
+    size,
+    caption,
+    top_c,
+    bot_c,
+    shadow_c=PLUM,
+    ts=20,
+    extra=None,
+    text_color=WHITE,
+    rad=18,
+    z=3,
+    text_stroke=True,
+):
     kids = {
         "Corner": corner(rad),
         "Outline": stroke(PLUM, 3.5),
         "Shade": grad(top_c, bot_c, 90),
-        "Gloss": E(
+        "Gloss": gloss_bar(U(0.06, 0, 0, 4), U(0.88, 0, 0.28, 0), 0.62, z + 1),
+        "Bevel": E(
             "Frame",
-            U(0.08, 0, 0, 4),
-            U(0.84, 0, 0.28, 0),
-            {"Corner": corner(999)},
-            BackgroundColor3=WHITE,
-            BackgroundTransparency=0.68,
-            ZIndex=2,
+            U(0, 0, 1, -6),
+            U(1, 0, 0, 6),
+            {"Corner": corner(rad)},
+            BackgroundColor3=shadow_c,
+            BackgroundTransparency=0.35,
+            ZIndex=z,
             Active=False,
         ),
     }
     if extra:
         kids.update(extra)
-    return T(
-        "TextButton",
+    btn_props = {
+        "BackgroundColor3": bot_c,
+        "TextColor3": text_color,
+        "ZIndex": z,
+    }
+    if text_stroke:
+        btn_props["TextStrokeColor3"] = PLUM
+        btn_props["TextStrokeTransparency"] = 0
+    return T("TextButton", pos, size, caption, ts, kids, **btn_props)
+
+
+# --- 순수 로블록스 벡터 아이콘 부품 (업로드 없이 100% 선명!) ---
+def icon_coin(pos, sz=38, z=5):
+    return E(
+        "Frame",
         pos,
-        size,
-        caption,
-        ts,
-        kids,
-        BackgroundColor3=bot_c,
-        TextColor3=text_color,
-        TextStrokeColor3=PLUM,
-        TextStrokeTransparency=0,
-        ZIndex=3,
+        U(0, sz, 0, sz),
+        {
+            "Corner": corner(999),
+            "Outline": stroke(PLUM, 3),
+            "Shade": grad(GOLD_LT, GOLD, 90),
+            "Inner": E(
+                "Frame",
+                U(0.16, 0, 0.16, 0),
+                U(0.68, 0, 0.68, 0),
+                {"Corner": corner(999), "Outline": stroke(GOLD_DK, 1.5)},
+                BackgroundColor3=GOLD_LT,
+                ZIndex=z + 1,
+                Active=False,
+            ),
+            "Shine": E(
+                "Frame",
+                U(0.32, 0, 0.24, 0),
+                U(0.16, 0, 0.52, 0),
+                {"Corner": corner(999)},
+                BackgroundColor3=WHITE,
+                BackgroundTransparency=0.45,
+                ZIndex=z + 2,
+                Active=False,
+            ),
+        },
+        BackgroundColor3=GOLD,
+        ZIndex=z,
+        Active=False,
     )
 
 
-def row(order, name, detail, buttons):
+def icon_speed(pos, sz=34, z=5):
+    return E(
+        "Frame",
+        pos,
+        U(0, sz, 0, sz),
+        {
+            "Corner": corner(999),
+            "Outline": stroke(PLUM, 2.5),
+            "Shade": grad(GREEN_LT, GREEN, 90),
+            "Bar1": E(
+                "Frame",
+                U(0.24, 0, 0.26, 0),
+                U(0.56, 0, 0.16, 0),
+                {"Corner": corner(999)},
+                BackgroundColor3=WHITE,
+                ZIndex=z + 1,
+                Active=False,
+            ),
+            "Bar2": E(
+                "Frame",
+                U(0.16, 0, 0.48, 0),
+                U(0.68, 0, 0.16, 0),
+                {"Corner": corner(999)},
+                BackgroundColor3=GOLD_LT,
+                ZIndex=z + 1,
+                Active=False,
+            ),
+            "Bar3": E(
+                "Frame",
+                U(0.28, 0, 0.70, 0),
+                U(0.46, 0, 0.14, 0),
+                {"Corner": corner(999)},
+                BackgroundColor3=WHITE,
+                ZIndex=z + 1,
+                Active=False,
+            ),
+        },
+        BackgroundColor3=GREEN,
+        ZIndex=z,
+        Active=False,
+    )
+
+
+def icon_income(pos, sz=34, z=5):
+    return E(
+        "Frame",
+        pos,
+        U(0, sz, 0, sz),
+        {
+            "Corner": corner(999),
+            "Outline": stroke(PLUM, 2.5),
+            "Shade": grad(SKY_LT, SKY, 90),
+            "P1": E(
+                "Frame",
+                U(0.20, 0, 0.56, 0),
+                U(0.16, 0, 0.24, 0),
+                {"Corner": corner(3)},
+                BackgroundColor3=WHITE,
+                ZIndex=z + 1,
+                Active=False,
+            ),
+            "P2": E(
+                "Frame",
+                U(0.42, 0, 0.40, 0),
+                U(0.16, 0, 0.40, 0),
+                {"Corner": corner(3)},
+                BackgroundColor3=GOLD_LT,
+                ZIndex=z + 1,
+                Active=False,
+            ),
+            "P3": E(
+                "Frame",
+                U(0.64, 0, 0.22, 0),
+                U(0.16, 0, 0.58, 0),
+                {"Corner": corner(3)},
+                BackgroundColor3=LIME,
+                ZIndex=z + 1,
+                Active=False,
+            ),
+        },
+        BackgroundColor3=SKY,
+        ZIndex=z,
+        Active=False,
+    )
+
+
+def icon_shop_badge(pos, sz=46, z=5):
+    return E(
+        "Frame",
+        pos,
+        U(0, sz, 0, sz),
+        {
+            "Corner": corner(999),
+            "Outline": stroke(PLUM, 3),
+            "Shade": grad(CREAM_SOFT, CREAM_DARK, 90),
+            "Roof": E(
+                "Frame",
+                U(0.16, 0, 0.20, 0),
+                U(0.68, 0, 0.26, 0),
+                {
+                    "Corner": corner(6),
+                    "Outline": stroke(PLUM, 2),
+                    "Stripe": E(
+                        "Frame",
+                        U(0.34, 0, 0, 0),
+                        U(0.32, 0, 1, 0),
+                        BackgroundColor3=CREAM_SOFT,
+                        ZIndex=z + 3,
+                        Active=False,
+                    ),
+                },
+                BackgroundColor3=PINK,
+                ZIndex=z + 2,
+                Active=False,
+            ),
+            "Base": E(
+                "Frame",
+                U(0.22, 0, 0.44, 0),
+                U(0.56, 0, 0.34, 0),
+                {
+                    "Corner": corner(5),
+                    "Outline": stroke(PLUM, 2),
+                    "Door": E(
+                        "Frame",
+                        U(0.34, 0, 0.32, 0),
+                        U(0.32, 0, 0.68, 0),
+                        {"Corner": corner(4)},
+                        BackgroundColor3=GOLD,
+                        ZIndex=z + 2,
+                        Active=False,
+                    ),
+                },
+                BackgroundColor3=CREAM_SOFT,
+                ZIndex=z + 1,
+                Active=False,
+            ),
+        },
+        BackgroundColor3=CREAM,
+        ZIndex=z,
+        Active=False,
+    )
+
+
+def icon_squishy_badge(pos, sz=46, z=5):
+    return E(
+        "Frame",
+        pos,
+        U(0, sz, 0, sz),
+        {
+            "Corner": corner(999),
+            "Outline": stroke(PLUM, 3),
+            "Shade": grad(CREAM_SOFT, CREAM_DARK, 90),
+            "Blob": E(
+                "Frame",
+                U(0.18, 0, 0.28, 0),
+                U(0.64, 0, 0.50, 0),
+                {
+                    "Corner": corner(999),
+                    "Outline": stroke(PLUM, 2),
+                    "Shade": grad(PINK_LT, PINK, 90),
+                    "EyeL": E(
+                        "Frame",
+                        U(0.26, 0, 0.34, 0),
+                        U(0, 5, 0, 5),
+                        {"Corner": corner(999)},
+                        BackgroundColor3=PLUM,
+                        ZIndex=z + 2,
+                        Active=False,
+                    ),
+                    "EyeR": E(
+                        "Frame",
+                        U(0.60, 0, 0.34, 0),
+                        U(0, 5, 0, 5),
+                        {"Corner": corner(999)},
+                        BackgroundColor3=PLUM,
+                        ZIndex=z + 2,
+                        Active=False,
+                    ),
+                    "CheekL": E(
+                        "Frame",
+                        U(0.16, 0, 0.56, 0),
+                        U(0, 5, 0, 3),
+                        {"Corner": corner(999)},
+                        BackgroundColor3=RED_LT,
+                        ZIndex=z + 2,
+                        Active=False,
+                    ),
+                    "CheekR": E(
+                        "Frame",
+                        U(0.68, 0, 0.56, 0),
+                        U(0, 5, 0, 3),
+                        {"Corner": corner(999)},
+                        BackgroundColor3=RED_LT,
+                        ZIndex=z + 2,
+                        Active=False,
+                    ),
+                },
+                BackgroundColor3=PINK,
+                ZIndex=z + 1,
+                Active=False,
+            ),
+        },
+        BackgroundColor3=CREAM,
+        ZIndex=z,
+        Active=False,
+    )
+
+
+def awning_stripes(count=8, z=6):
+    d = {}
+    w = 1.0 / count
+    for i in range(count):
+        col = PINK if i % 2 == 0 else CREAM_SOFT
+        d[f"St{i+1}"] = E(
+            "Frame",
+            U(round(i * w, 4), 0, 0, 0),
+            U(round(w, 4), 1, 1, 0),
+            {"Corner": corner(8)},
+            BackgroundColor3=col,
+            ZIndex=z,
+            Active=False,
+        )
+    return d
+
+
+def row(order, name, detail, buttons, icon_widget=None):
     kids = {
         "Corner": corner(18),
         "Outline": stroke(PLUM, 3),
-        "Shade": grad(CREAM_SOFT, CREAM_DARK if not buttons else rgb("#E5FAEE"), 90),
+        "Shade": grad(
+            rgb("#F0FFF6") if buttons else MUTED_BG,
+            rgb("#DDF7E8") if buttons else rgb("#E6DCEB"),
+            90,
+        ),
         "Title": T(
             "TextLabel",
-            U(0, 16, 0, 10),
-            U(0.56, 0, 0, 28),
+            U(0, 72 if icon_widget else 16, 0, 12),
+            U(0.46, 0, 0, 28),
             name,
             20,
             TextXAlignment="Left",
-            TextColor3=PLUM,
-            ZIndex=6,
+            TextColor3=PLUM if buttons else MUTED_TXT,
+            ZIndex=7,
         ),
         "Detail": T(
             "TextLabel",
-            U(0, 16, 0, 42),
-            U(0.56, 0, 0, 32),
+            U(0, 72 if icon_widget else 16, 0, 44),
+            U(0.46, 0, 0, 34),
             detail,
-            15,
+            14,
             TextXAlignment="Left",
-            TextColor3=rgb("#5A344E"),
+            TextColor3=rgb("#4A2A40") if buttons else MUTED_TXT,
             TextWrapped=True,
-            ZIndex=6,
+            ZIndex=7,
         ),
     }
+    if icon_widget:
+        kids["Icon"] = icon_widget
     if buttons:
         kids["BuyOne"] = candy_button(
-            U(1, -184, 0.5, -28),
+            U(1, -186, 0.5, -28),
             U(0, 84, 0, 56),
             "+1",
             GREEN_LT,
             GREEN,
+            GREEN_DK,
             16,
             rad=14,
+            z=7,
         )
         kids["BuyMax"] = candy_button(
-            U(1, -92, 0.5, -28),
+            U(1, -94, 0.5, -28),
             U(0, 84, 0, 56),
             "최대",
             GOLD_LT,
             GOLD,
+            GOLD_DK,
             16,
             rad=14,
+            z=7,
         )
     return E(
         "Frame",
         U(0, 0, 0, 0),
-        U(1, -8, 0, 86),
+        U(1, -8, 0, 90),
         kids,
-        BackgroundColor3=CREAM_SOFT if not buttons else rgb("#E5FAEE"),
+        BackgroundColor3=rgb("#E5FAEE") if buttons else MUTED_BG,
         LayoutOrder=order,
-        ZIndex=5,
+        ZIndex=6,
     )
 
 
 def ui():
     # --- 상점 모달 (ShopPanel) ---
-    speed = row(1, "속도 올리기", "달리기 속도가 빨라져요", True)
+    speed = row(1, "속도 올리기", "달리기 속도가 빨라져요", True, icon_speed(U(0, 14, 0.5, -22), 44, 7))
+    slot2 = row(
+        2,
+        "빈 칸 (준비 중)",
+        "새 상품이 들어올 자리예요",
+        False,
+        E(
+            "Frame",
+            U(0, 14, 0.5, -22),
+            U(0, 44, 0, 44),
+            {"Corner": corner(14), "Outline": stroke(PLUM, 2)},
+            BackgroundColor3=CREAM_DARK,
+            ZIndex=7,
+        ),
+    )
+    slot3 = row(
+        3,
+        "빈 칸 (준비 중)",
+        "새 상품이 들어올 자리예요",
+        False,
+        E(
+            "Frame",
+            U(0, 14, 0.5, -22),
+            U(0, 44, 0, 44),
+            {"Corner": corner(14), "Outline": stroke(PLUM, 2)},
+            BackgroundColor3=PEACH,
+            ZIndex=7,
+        ),
+    )
     shop = {
-        "SizeLimit": limit(600, 440),
-        "Corner": corner(26),
-        "Outline": stroke(PLUM, 4.5),
+        "SizeLimit": limit(620, 460),
+        "Corner": corner(28),
+        "Outline": stroke(PLUM, 5),
+        "Awning": E(
+            "Frame",
+            U(0, 14, 0, 8),
+            U(1, -28, 0, 24),
+            {"Corner": corner(10), **awning_stripes(8, 6)},
+            BackgroundColor3=PINK,
+            ZIndex=5,
+        ),
         "HeaderBand": E(
             "Frame",
-            U(0, 10, 0, 10),
-            U(1, -20, 0, 56),
+            U(0, 10, 0, 28),
+            U(1, -20, 0, 52),
             {
-                "Corner": corner(18),
+                "Corner": corner(16),
                 "Outline": stroke(PLUM, 3),
                 "Shade": grad(GOLD_LT, GOLD, 90),
             },
             BackgroundColor3=GOLD,
-            ZIndex=5,
+            ZIndex=6,
         ),
         "Title": T(
             "TextLabel",
-            U(0, 26, 0, 14),
-            U(0.4, 0, 0, 48),
+            U(0, 26, 0, 30),
+            U(0.38, 0, 0, 48),
             "상점",
             26,
             TextXAlignment="Left",
             TextColor3=PLUM,
-            ZIndex=6,
+            ZIndex=8,
         ),
         "Coins": T(
             "TextLabel",
-            U(0.4, 0, 0, 14),
-            U(0.6, -86, 0, 48),
+            U(0.36, 0, 0, 30),
+            U(0.64, -90, 0, 48),
             "0 코인",
             22,
             TextXAlignment="Right",
             TextColor3=WHITE,
             TextStrokeColor3=PLUM,
             TextStrokeTransparency=0,
-            ZIndex=6,
+            ZIndex=8,
         ),
         "Close": candy_button(
-            U(1, -60, 0, 15),
-            U(0, 46, 0, 46),
+            U(1, -60, 0, 31),
+            U(0, 44, 0, 44),
             "X",
             RED_LT,
             RED,
+            RED_DK,
             22,
             rad=14,
+            z=8,
+        ),
+        "Tray": E(
+            "Frame",
+            U(0, 12, 0, 90),
+            U(1, -24, 1, -102),
+            {"Corner": corner(20), "Outline": stroke(CREAM_DARK, 2)},
+            BackgroundColor3=CREAM_SOFT,
+            ZIndex=5,
         ),
         "List": E(
             "ScrollingFrame",
-            U(0, 14, 0, 76),
-            U(1, -28, 1, -90),
+            U(0, 20, 0, 98),
+            U(1, -40, 1, -118),
             {
                 "Layout": {
                     "$className": "UIListLayout",
                     "$properties": {"SortOrder": "LayoutOrder", "Padding": UD(0, 10)},
                 },
                 "Speed": speed,
-                "Slot2": row(2, "빈 칸 (준비 중)", "새 상품 자리", False),
-                "Slot3": row(3, "빈 칸 (준비 중)", "새 상품 자리", False),
+                "Slot2": slot2,
+                "Slot3": slot3,
             },
             BackgroundTransparency=1,
             ScrollBarThickness=6,
             ScrollBarImageColor3=PLUM,
             CanvasSize=U(0, 0, 0, 0),
             AutomaticCanvasSize="Y",
-            ZIndex=5,
+            ZIndex=6,
         ),
     }
 
@@ -302,23 +631,15 @@ def ui():
             "Picture": E(
                 "Frame",
                 U(0.5, 0, 0, 10),
-                U(0, 68, 0, 56),
+                U(0, 70, 0, 56),
                 {
                     "Corner": corner(999),
                     "Outline": stroke(PLUM, 2.5),
-                    "Gloss": E(
-                        "Frame",
-                        U(0.2, 0, 0, 6),
-                        U(0.45, 0, 0.25, 0),
-                        {"Corner": corner(999)},
-                        BackgroundColor3=WHITE,
-                        BackgroundTransparency=0.55,
-                        ZIndex=7,
-                    ),
+                    "Gloss": gloss_bar(U(0.20, 0, 0, 6), U(0.46, 0, 0.26, 0), 0.52, 8),
                 },
                 AnchorPoint=[0.5, 0],
                 BackgroundColor3=rgb("#887B94"),
-                ZIndex=6,
+                ZIndex=7,
             ),
             "Title": T(
                 "TextLabel",
@@ -328,12 +649,12 @@ def ui():
                 14,
                 TextColor3=PLUM,
                 TextScaled=False,
-                ZIndex=6,
+                ZIndex=7,
             ),
             "Rarity": T(
                 "TextLabel",
                 U(0.5, 0, 0, 96),
-                U(0, 60, 0, 20),
+                U(0, 66, 0, 20),
                 "등급",
                 12,
                 {"Corner": corner(999), "Outline": stroke(PLUM, 1.5)},
@@ -341,7 +662,7 @@ def ui():
                 BackgroundTransparency=0,
                 BackgroundColor3=CREAM_DARK,
                 TextColor3=PLUM,
-                ZIndex=6,
+                ZIndex=7,
             ),
             "Detail": T(
                 "TextLabel",
@@ -349,54 +670,74 @@ def ui():
                 U(1, -8, 0, 38),
                 "설명",
                 13,
-                TextColor3=rgb("#289456"),
+                TextColor3=rgb("#248C50"),
                 TextWrapped=True,
-                ZIndex=6,
+                ZIndex=7,
             ),
         },
         BackgroundColor3=CREAM_SOFT,
         Visible=False,
-        ZIndex=5,
+        ZIndex=6,
     )
     index = {
-        "SizeLimit": limit(680, 520),
-        "Corner": corner(26),
-        "Outline": stroke(PLUM, 4.5),
+        "SizeLimit": limit(700, 540),
+        "Corner": corner(28),
+        "Outline": stroke(PLUM, 5),
+        "Awning": E(
+            "Frame",
+            U(0, 14, 0, 8),
+            U(1, -28, 0, 24),
+            {"Corner": corner(10), **awning_stripes(10, 6)},
+            BackgroundColor3=SKY,
+            ZIndex=5,
+        ),
         "HeaderBand": E(
             "Frame",
-            U(0, 10, 0, 10),
-            U(1, -20, 0, 56),
+            U(0, 10, 0, 28),
+            U(1, -20, 0, 52),
             {
-                "Corner": corner(18),
+                "Corner": corner(16),
                 "Outline": stroke(PLUM, 3),
-                "Shade": grad(GOLD_LT, GOLD, 90),
+                "Shade": grad(SKY_LT, SKY, 90),
             },
-            BackgroundColor3=GOLD,
-            ZIndex=5,
+            BackgroundColor3=SKY,
+            ZIndex=6,
         ),
         "Title": T(
             "TextLabel",
-            U(0, 26, 0, 14),
-            U(1, -96, 0, 48),
+            U(0, 26, 0, 30),
+            U(1, -100, 0, 48),
             "말랑이 도감",
             26,
             TextXAlignment="Left",
-            TextColor3=PLUM,
-            ZIndex=6,
+            TextColor3=WHITE,
+            TextStrokeColor3=PLUM,
+            TextStrokeTransparency=0,
+            ZIndex=8,
         ),
         "Close": candy_button(
-            U(1, -60, 0, 15),
-            U(0, 46, 0, 46),
+            U(1, -60, 0, 31),
+            U(0, 44, 0, 44),
             "X",
             RED_LT,
             RED,
+            RED_DK,
             22,
             rad=14,
+            z=8,
+        ),
+        "Tray": E(
+            "Frame",
+            U(0, 12, 0, 90),
+            U(1, -24, 1, -102),
+            {"Corner": corner(20), "Outline": stroke(CREAM_DARK, 2)},
+            BackgroundColor3=CREAM_SOFT,
+            ZIndex=5,
         ),
         "List": E(
             "ScrollingFrame",
-            U(0, 14, 0, 76),
-            U(1, -28, 1, -90),
+            U(0, 20, 0, 98),
+            U(1, -40, 1, -118),
             {
                 "Layout": {
                     "$className": "UIGridLayout",
@@ -412,112 +753,295 @@ def ui():
             ScrollBarImageColor3=PLUM,
             CanvasSize=U(0, 0, 0, 0),
             AutomaticCanvasSize="Y",
-            ZIndex=5,
+            ZIndex=6,
         ),
         "Template": cell,
     }
 
-    # --- PC 좌측 하단 스탯 + 좌측 중단 상점/도감 버튼 ---
+    # --- 상시 노출 PC HUD (기본 채팅창이 있는 좌측 상단을 완전히 피해서 배치!) ---
     hud = {
-        "ShopButton": candy_button(
-            U(0, 20, 0.5, -62),
-            U(0, 156, 0, 56),
-            "상점",
-            GREEN_LT,
-            GREEN,
-            22,
-            rad=16,
-        ),
-        "IndexButton": candy_button(
-            U(0, 20, 0.5, 6),
-            U(0, 156, 0, 56),
-            "도감",
-            SKY_LT,
-            SKY,
-            22,
-            {
-                "Badge": T(
-                    "TextLabel",
-                    U(1, -14, 0, -12),
-                    U(0, 30, 0, 30),
-                    "1",
-                    15,
-                    {
-                        "Corner": corner(999),
-                        "Outline": stroke(PLUM, 2.5),
-                        "Shade": grad(RED_LT, RED, 90),
-                    },
-                    BackgroundTransparency=0,
-                    BackgroundColor3=RED,
-                    TextColor3=WHITE,
-                    TextStrokeColor3=PLUM,
-                    TextStrokeTransparency=0,
-                    Visible=False,
-                    ZIndex=6,
-                )
-            },
-            rad=16,
-        ),
-        "Stats": E(
+        # 우측 상단 게임 타이틀 & 조작키 배지
+        "GameBadge": E(
             "Frame",
-            U(0, 20, 1, -144),
-            U(0, 290, 0, 124),
+            U(1, -20, 0, 14),
+            U(0, 232, 0, 50),
             {
-                "Corner": corner(20),
+                "Corner": corner(999),
                 "Outline": stroke(PLUM, 4),
-                "Shade": grad(rgb("#5B2349"), PLUM_DEEP, 90),
-                "Pad": pad(16, 14, 10, 10),
-                "Speed": T(
+                "Shade": grad(CREAM_SOFT, PEACH, 90),
+                "Gloss": gloss_bar(U(0.08, 0, 0, 4), U(0.84, 0, 0.28, 0), 0.55, 4),
+                "LogoA": E(
+                    "Frame",
+                    U(0, 14, 0.5, -11),
+                    U(0, 22, 0, 22),
+                    {"Corner": corner(999), "Outline": stroke(PLUM, 2)},
+                    BackgroundColor3=PINK,
+                    ZIndex=4,
+                    Active=False,
+                ),
+                "LogoB": E(
+                    "Frame",
+                    U(0, 28, 0.5, -13),
+                    U(0, 22, 0, 22),
+                    {"Corner": corner(999), "Outline": stroke(PLUM, 2)},
+                    BackgroundColor3=GREEN_LT,
+                    ZIndex=5,
+                    Active=False,
+                ),
+                "LogoC": E(
+                    "Frame",
+                    U(0, 42, 0.5, -10),
+                    U(0, 20, 0, 20),
+                    {"Corner": corner(999), "Outline": stroke(PLUM, 2)},
+                    BackgroundColor3=GOLD_LT,
+                    ZIndex=4,
+                    Active=False,
+                ),
+                "Name": T(
                     "TextLabel",
-                    U(0, 0, 0, 0),
-                    U(1, 0, 0, 30),
-                    "속도 22",
+                    U(0, 68, 0, 0),
+                    U(1, -78, 1, 0),
+                    "말랑이 쭈욱!",
                     22,
                     TextXAlignment="Left",
-                    TextColor3=CREAM,
-                    TextStrokeColor3=PLUM,
-                    TextStrokeTransparency=0,
-                    ZIndex=3,
-                ),
-                "Coins": T(
-                    "TextLabel",
-                    U(0, 0, 0, 32),
-                    U(1, 0, 0, 44),
-                    "0 코인",
-                    34,
-                    TextXAlignment="Left",
-                    TextColor3=LIME,
-                    TextStrokeColor3=PLUM,
-                    TextStrokeTransparency=0,
-                    ZIndex=3,
-                ),
-                "PerSecond": T(
-                    "TextLabel",
-                    U(0, 0, 0, 78),
-                    U(1, 0, 0, 24),
-                    "초당 +0",
-                    17,
-                    TextXAlignment="Left",
-                    TextColor3=rgb("#C8FFD3"),
-                    TextStrokeColor3=PLUM,
-                    TextStrokeTransparency=0,
-                    ZIndex=3,
+                    TextColor3=PLUM,
+                    ZIndex=6,
                 ),
             },
-            BackgroundColor3=PLUM_CARD,
-            ZIndex=2,
+            AnchorPoint=[1, 0],
+            BackgroundColor3=CREAM,
+            ZIndex=3,
         ),
+        "KeyHints": E(
+            "Frame",
+            U(1, -20, 0, 70),
+            U(0, 232, 0, 28),
+            {
+                "Corner": corner(999),
+                "Outline": stroke(PLUM, 2.5),
+                "Text": T(
+                    "TextLabel",
+                    U(0, 8, 0, 0),
+                    U(1, -16, 1, 0),
+                    "E 잡기 · F 늘리기 · G 놓기",
+                    13,
+                    TextColor3=CREAM,
+                    ZIndex=4,
+                ),
+            },
+            AnchorPoint=[1, 0],
+            BackgroundColor3=PLUM_CARD,
+            BackgroundTransparency=0.14,
+            ZIndex=3,
+        ),
+        # 우측 중앙 3D 캔디 액션 버튼 (상점 / 도감) — 아래에서 AnchorPoint 포함해 대입
+        "ShopButton": None,
+        "IndexButton": None,
+        "Stats": None,
     }
+    # 명시적 AnchorPoint 설정 (위 dict 리터럴 깔끔하게 대입)
+    hud["ShopButton"] = candy_button(
+        U(1, -20, 0.5, -74),
+        U(0, 182, 0, 66),
+        "",
+        GREEN_LT,
+        GREEN,
+        GREEN_DK,
+        22,
+        {
+            "Icon": icon_shop_badge(U(0, 12, 0.5, -23), 46, 5),
+            "Label": T(
+                "TextLabel",
+                U(0, 66, 0, 8),
+                U(1, -78, 0, 30),
+                "상점",
+                24,
+                TextXAlignment="Left",
+                TextColor3=WHITE,
+                TextStrokeColor3=PLUM,
+                TextStrokeTransparency=0,
+                ZIndex=6,
+            ),
+            "Sub": T(
+                "TextLabel",
+                U(0, 67, 0, 36),
+                U(1, -78, 0, 18),
+                "속도 강화",
+                13,
+                TextXAlignment="Left",
+                TextColor3=CREAM,
+                TextStrokeColor3=GREEN_DK,
+                TextStrokeTransparency=0.1,
+                ZIndex=6,
+            ),
+        },
+        rad=22,
+        z=3,
+        text_stroke=False,
+    )
+    hud["ShopButton"]["$properties"]["AnchorPoint"] = [1, 0]
+
+    hud["IndexButton"] = candy_button(
+        U(1, -20, 0.5, 4),
+        U(0, 182, 0, 66),
+        "",
+        SKY_LT,
+        SKY,
+        SKY_DK,
+        22,
+        {
+            "Icon": icon_squishy_badge(U(0, 12, 0.5, -23), 46, 5),
+            "Label": T(
+                "TextLabel",
+                U(0, 66, 0, 8),
+                U(1, -78, 0, 30),
+                "도감",
+                24,
+                TextXAlignment="Left",
+                TextColor3=WHITE,
+                TextStrokeColor3=PLUM,
+                TextStrokeTransparency=0,
+                ZIndex=6,
+            ),
+            "Sub": T(
+                "TextLabel",
+                U(0, 67, 0, 36),
+                U(1, -78, 0, 18),
+                "말랑이 12종",
+                13,
+                TextXAlignment="Left",
+                TextColor3=CREAM,
+                TextStrokeColor3=SKY_DK,
+                TextStrokeTransparency=0.1,
+                ZIndex=6,
+            ),
+            "Badge": T(
+                "TextLabel",
+                U(0, -8, 0, -10),
+                U(0, 30, 0, 30),
+                "1",
+                15,
+                {
+                    "Corner": corner(999),
+                    "Outline": stroke(PLUM, 2.5),
+                    "Shade": grad(RED_LT, RED, 90),
+                },
+                BackgroundTransparency=0,
+                BackgroundColor3=RED,
+                TextColor3=WHITE,
+                TextStrokeColor3=PLUM,
+                TextStrokeTransparency=0,
+                Visible=False,
+                ZIndex=8,
+            ),
+        },
+        rad=22,
+        z=3,
+        text_stroke=False,
+    )
+    hud["IndexButton"]["$properties"]["AnchorPoint"] = [1, 0]
+
+    # 하단 중앙 가로 캔디 스탯 독 (AnchorPoint=[0,1] 유지 → 모바일 터치 위치 보정에도 안 잘림!)
+    hud["Stats"] = E(
+        "Frame",
+        U(0.5, -276, 1, -18),
+        U(0, 552, 0, 74),
+        {
+            "Corner": corner(24),
+            "Outline": stroke(PLUM, 4.5),
+            "Shade": grad(PLUM_MID, PLUM_DEEP, 90),
+            "Gloss": gloss_bar(U(0.03, 0, 0, 4), U(0.94, 0, 0.24, 0), 0.80, 3),
+            # 3개 컬러 스탯 슬롯 배경 (Speed / Coins / PerSecond는 Hud.client.luau용 직계 자식으로 유지!)
+            "SpeedBg": E(
+                "Frame",
+                U(0, 12, 0, 11),
+                U(0, 154, 0, 52),
+                {
+                    "Corner": corner(16),
+                    "Outline": stroke(GREEN, 2),
+                    "Icon": icon_speed(U(0, 8, 0.5, -17), 34, 5),
+                },
+                BackgroundColor3=rgb("#1F091A"),
+                ZIndex=3,
+                Active=False,
+            ),
+            "CoinsBg": E(
+                "Frame",
+                U(0, 176, 0, 9),
+                U(0, 200, 0, 56),
+                {
+                    "Corner": corner(18),
+                    "Outline": stroke(GOLD, 2.5),
+                    "Icon": icon_coin(U(0, 9, 0.5, -19), 38, 5),
+                },
+                BackgroundColor3=rgb("#1C0716"),
+                ZIndex=3,
+                Active=False,
+            ),
+            "PerSecBg": E(
+                "Frame",
+                U(0, 386, 0, 11),
+                U(0, 154, 0, 52),
+                {
+                    "Corner": corner(16),
+                    "Outline": stroke(SKY, 2),
+                    "Icon": icon_income(U(0, 8, 0.5, -17), 34, 5),
+                },
+                BackgroundColor3=rgb("#1F091A"),
+                ZIndex=3,
+                Active=False,
+            ),
+            "Speed": T(
+                "TextLabel",
+                U(0, 62, 0, 11),
+                U(0, 96, 0, 52),
+                "속도 22",
+                20,
+                TextXAlignment="Left",
+                TextColor3=CREAM,
+                TextStrokeColor3=PLUM,
+                TextStrokeTransparency=0,
+                ZIndex=6,
+            ),
+            "Coins": T(
+                "TextLabel",
+                U(0, 232, 0, 9),
+                U(0, 134, 0, 56),
+                "0 코인",
+                25,
+                TextXAlignment="Left",
+                TextColor3=COIN_YEL,
+                TextStrokeColor3=PLUM,
+                TextStrokeTransparency=0,
+                ZIndex=6,
+            ),
+            "PerSecond": T(
+                "TextLabel",
+                U(0, 436, 0, 11),
+                U(0, 96, 0, 52),
+                "초당 +0",
+                18,
+                TextXAlignment="Left",
+                TextColor3=LIME,
+                TextStrokeColor3=PLUM,
+                TextStrokeTransparency=0,
+                ZIndex=6,
+            ),
+        },
+        AnchorPoint=[0, 1],
+        BackgroundColor3=PLUM_CARD,
+        ZIndex=2,
+    )
 
     mid = {
         "AnchorPoint": [0.5, 0.5],
         "BackgroundColor3": CREAM,
         "Visible": False,
         "Active": True,
-        "ZIndex": 5,
+        "ZIndex": 9,
     }
 
-    def seg(c, z=1):
+    def seg(c, z=2):
         return E(
             "Frame",
             U(0, 0, 0, 0),
@@ -529,41 +1053,56 @@ def ui():
 
     return {
         "$className": "ScreenGui",
-        "$properties": {"ResetOnSpawn": False, "ZIndexBehavior": "Sibling"},
+        "$properties": {
+            "Enabled": True,
+            "ResetOnSpawn": False,
+            "IgnoreGuiInset": False,
+            "DisplayOrder": 10,
+            "ZIndexBehavior": "Sibling",
+        },
         "Hud": E("Frame", U(0, 0, 0, 0), U(1, 0, 1, 0), hud, BackgroundTransparency=1),
         "StretchBar": E(
             "Frame",
             U(0.5, 0, 0, 18),
-            U(0.42, 0, 0, 30),
+            U(0.42, 0, 0, 34),
             {
-                "SizeLimit": limit(480, 30),
+                "SizeLimit": limit(500, 34),
                 "Corner": corner(999),
                 "Outline": stroke(PLUM, 4),
-                "Good": seg(GREEN, 1),
-                "Danger": seg(RED, 2),
+                "Good": seg(GREEN, 2),
+                "Danger": seg(RED, 3),
                 "Needle": E(
                     "Frame",
                     U(0, 0, 0.5, 0),
-                    U(0, 20, 1.55, 0),
-                    {"Corner": corner(10), "Outline": stroke(PLUM, 3)},
+                    U(0, 26, 1.5, 0),
+                    {
+                        "Corner": corner(999),
+                        "Outline": stroke(PLUM, 3),
+                        "EyeL": E("Frame", U(0.22, 0, 0.34, 0), U(0, 5, 0, 5), {"Corner": corner(999)}, BackgroundColor3=PLUM, ZIndex=7),
+                        "EyeR": E("Frame", U(0.60, 0, 0.34, 0), U(0, 5, 0, 5), {"Corner": corner(999)}, BackgroundColor3=PLUM, ZIndex=7),
+                        "CheekL": E("Frame", U(0.14, 0, 0.56, 0), U(0, 5, 0, 3), {"Corner": corner(999)}, BackgroundColor3=PINK, ZIndex=7),
+                        "CheekR": E("Frame", U(0.66, 0, 0.56, 0), U(0, 5, 0, 3), {"Corner": corner(999)}, BackgroundColor3=PINK, ZIndex=7),
+                    },
                     AnchorPoint=[0.5, 0.5],
                     BackgroundColor3=CREAM_SOFT,
-                    ZIndex=4,
+                    ZIndex=6,
                 ),
             },
             AnchorPoint=[0.5, 0],
             BackgroundColor3=PEACH,
             Visible=False,
+            ZIndex=5,
         ),
         "Status": T(
             "TextLabel",
-            U(0.2, 0, 0, 56),
+            U(0.2, 0, 0, 62),
             U(0.6, 0, 0, 32),
             "",
             21,
             TextColor3=WHITE,
             TextStrokeColor3=PLUM,
             TextStrokeTransparency=0,
+            ZIndex=6,
         ),
         "Toast": T(
             "TextLabel",
@@ -574,17 +1113,20 @@ def ui():
             TextColor3=GOLD_LT,
             TextStrokeColor3=PLUM,
             TextStrokeTransparency=0,
+            ZIndex=8,
         ),
         "Version": T(
             "TextLabel",
-            U(1, -110, 1, -26),
-            U(0, 96, 0, 20),
-            "v3 · candy UI",
+            U(1, -116, 1, -30),
+            U(0, 102, 0, 22),
+            "v3.1 · Candy",
             12,
-            TextXAlignment="Right",
+            {"Corner": corner(999), "Outline": stroke(PLUM, 2)},
+            BackgroundTransparency=0.25,
+            BackgroundColor3=PLUM_CARD,
+            TextXAlignment="Center",
             TextColor3=CREAM,
-            TextStrokeColor3=PLUM,
-            TextStrokeTransparency=0.35,
+            ZIndex=4,
         ),
         "ShopPanel": E("Frame", U(0.5, 0, 0.5, 0), U(0.86, 0, 0.78, 0), shop, **mid),
         "IndexPanel": E("Frame", U(0.5, 0, 0.5, 0), U(0.88, 0, 0.82, 0), index, **mid),
