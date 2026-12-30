@@ -44,7 +44,7 @@ local DECO: { [string]: (Body) -> () } = {
 	spiky = function(b) for i = -1, 1 do bit(b, i * 0.16, 1.14, 0, 0.13, 0.42, 0.13, GREEN, CFrame.Angles(0, 0, -i * 0.5)) end end,
 	crown = function(b) for i = -1, 1 do bit(b, i * 0.2, 1.06, 0, 0.14, 0.32, 0.14, b.t) end end,
 	seeds = function(b) for i, p in { { -0.3, 0.3 }, { 0.32, 0.28 }, { -0.36, 0.72 }, { 0.36, 0.74 }, { 0, 0.88 }, { -0.12, 0.16 } } do bit(b, p[1], p[2], -0.5 * math.sqrt(math.max(0.05, 1 - (p[1] * 2) ^ 2 - (p[2] * 2 - 1) ^ 2)), 0.06, 0.08, 0.06, b.t) end end,
-	sparkle = function(b) for _, p in { { -0.62, 0.95 }, { 0.66, 0.8 }, { 0.5, 1.2 } } do bit(b, p[1], p[2], 0, 0.1, 0.12, 0.1, b.t).Material = Enum.Material.Neon end end,
+	sparkle = function(b) for _, p in { { -0.62, 0.95 }, { 0.66, 0.8 }, { 0.5, 1.2 } } do bit(b, p[1], p[2], 0, 0.1, 0.12, 0.1, b.t) -- Neon은 눈이 아파 파스텔 유지 end end,
 	stripes = function(b) for _, x in { -0.3, -0.1, 0.1, 0.3 } do local s = math.sqrt(math.max(0.1, 1 - (x * 2) ^ 2)); bit(b, x, 0.52, 0.02, 0.09, 1.0 * s, 1.02 * s, b.t) end end,
 	blush = function(b) bit(b, 0.24, 0.62, -0.16, 0.5, 0.6, 0.66, b.t) end,
 	cap = function(b) bit(b, 0, 0.88, 0, 0.74, 0.34, 0.74, b.t); for i = -2, 2 do bit(b, i * 0.18, 0.72 - (math.abs(i) % 2) * 0.08, -0.4, 0.14, 0.32, 0.1, b.t) end; bit(b, 0, 0.1, 0, 0.8, 0.14, 0.8, b.t:Lerp(WHITE, 0.35)) end, -- 캐러멜 흘러내림 + 접시
@@ -202,13 +202,13 @@ function Looks.pedestal(color: Color3, rarity: number): Model
 	for i = 0, 11 do -- 링 둘레 구슬: 등급이 높을수록 촘촘하게 빛납니다
 		local a = i / 12 * math.pi * 2
 		local bead = Looks.ball(m, "RingBead", Vector3.one * (0.55 + rarity * 0.09), color, CFrame.new(math.cos(a) * 4.35, -2.45, math.sin(a) * 4.35))
-		if rarity >= 3 then bead.Material = Enum.Material.Neon end
+		-- 구슬은 Neon 없이 등급 색만으로 표시 (V7.1 색감)
 	end
 	if rarity >= 2 then -- 반짝이 별: 본체를 가리지 않게 옆으로만
 		for i, at in { { -4.6, 1.6 }, { 4.6, 2.6 }, { -3.9, 4.2 }, { 4.0, 5.0 } } do
 			if i <= rarity then
 				local star = Looks.ball(m, "Sparkle", Vector3.new(0.85, 0.85, 0.3), color, CFrame.new(at[1], at[2], 0))
-				star.Material, star.Transparency, star.CastShadow = Enum.Material.Neon, 0.25, false
+				star.Transparency, star.CastShadow = 0.25, false
 			end
 		end
 	end
