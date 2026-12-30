@@ -7,16 +7,16 @@ def E(cls,pos,size,children=None,**p):
 def T(cls,pos,size,text,ts=18,children=None,**p):
     base={"Text":text,"TextSize":ts,"TextColor3":G(0.1),"FontFace":{"Font":{"family":"rbxasset://fonts/families/GothamSSm.json","weight":"Bold","style":"Normal"}}}
     if cls=="TextLabel": base["BackgroundTransparency"]=1
-    else: base["BackgroundColor3"]=G(0.8)
+    else: base["BackgroundColor3"]=G(0.62)
     base.update(p);return E(cls,pos,size,children,**base)
 W={"TextColor3":G(1),"TextStrokeTransparency":0,"TextStrokeColor3":G(0)}
-mid={"AnchorPoint":[0.5,0.5],"BackgroundColor3":G(0.93),"Visible":False,"ZIndex":5}
+mid={"AnchorPoint":[0.5,0.5],"BackgroundColor3":G(0.72),"Visible":False,"ZIndex":5}
 def limit(x,y): return {"$className":"UISizeConstraint","$properties":{"MaxSize":[x,y]}}
 def row(order,name,detail,buttons):
     c={"Title":T("TextLabel",U(0,12,0,8),U(0.55,0,0,24),name,18,TextXAlignment="Left"),"Detail":T("TextLabel",U(0,12,0,36),U(0.55,0,0,30),detail,14,TextXAlignment="Left",TextWrapped=True)}
     if buttons:
         c["BuyOne"]=T("TextButton",U(1,-176,0,10),U(0,80,0,56),"+1",16);c["BuyMax"]=T("TextButton",U(1,-88,0,10),U(0,80,0,56),"최대",16)
-    return E("Frame",U(0,0,0,0),U(1,-8,0,76),c,BackgroundColor3=G(1),LayoutOrder=order)
+    return E("Frame",U(0,0,0,0),U(1,-8,0,76),c,BackgroundColor3=G(0.8),LayoutOrder=order)
 def ui():
     speed=row(1,"속도 올리기","",True)
     shop={"SizeLimit":limit(560,420),"Title":T("TextLabel",U(0,16,0,8),U(0.4,0,0,40),"상점",24,TextXAlignment="Left"),
@@ -27,7 +27,7 @@ def ui():
         BackgroundTransparency=1,ScrollBarThickness=6,CanvasSize=U(0,0,0,0),AutomaticCanvasSize="Y")}
     cell=E("Frame",U(0,0,0,0),U(0,120,0,150),{"Picture":E("Frame",U(0.5,0,0,8),U(0,64,0,52),AnchorPoint=[0.5,0],BackgroundColor3=G(0.5)),
       "Title":T("TextLabel",U(0,2,0,64),U(1,-4,0,22),"이름",14,TextScaled=False),"Rarity":T("TextLabel",U(0,2,0,86),U(1,-4,0,18),"등급",12),
-      "Detail":T("TextLabel",U(0,2,0,104),U(1,-4,0,40),"설명",13,TextWrapped=True)},BackgroundColor3=G(1),Visible=False)
+      "Detail":T("TextLabel",U(0,2,0,104),U(1,-4,0,40),"설명",13,TextWrapped=True)},BackgroundColor3=G(0.8),Visible=False)
     index={"SizeLimit":limit(620,480),"Title":T("TextLabel",U(0,16,0,8),U(1,-80,0,40),"말랑이 도감",24,TextXAlignment="Left"),"Close":T("TextButton",U(1,-52,0,8),U(0,44,0,44),"X",20),
       "List":E("ScrollingFrame",U(0,12,0,60),U(1,-24,1,-72),{"Layout":{"$className":"UIGridLayout","$properties":{"SortOrder":"LayoutOrder","CellSize":U(0.25,-8,0,150),"CellPadding":U(0,8,0,8)}}},
         BackgroundTransparency=1,ScrollBarThickness=6,CanvasSize=U(0,0,0,0),AutomaticCanvasSize="Y"),"Template":cell}
@@ -39,5 +39,5 @@ def ui():
       "Hud":E("Frame",U(0,0,0,0),U(1,0,1,0),hud,BackgroundTransparency=1),
       "StretchBar":E("Frame",U(0.5,0,0,14),U(0.5,0,0,22),{"SizeLimit":limit(420,22),"Good":seg([0.4,0.75,0.5]),"Danger":seg([0.9,0.3,0.25]),"Needle":E("Frame",U(0,0,0.5,0),U(0,8,1.5,0),AnchorPoint=[0.5,0.5],BackgroundColor3=G(0.1),ZIndex=3)},AnchorPoint=[0.5,0],BackgroundColor3=G(0.9),Visible=False),
       "Status":T("TextLabel",U(0.05,0,0,44),U(0.9,0,0,28),"",20,**W),"Toast":T("TextLabel",U(0.05,0,0.22,0),U(0.9,0,0,70),"",28,**W),
-      "Version":T("TextLabel",U(1,-60,1,-22),U(0,52,0,18),"v3",12,TextXAlignment="Right",**W),
+      "Version":T("TextLabel",U(1,-60,1,-22),U(0,52,0,18),"v4",12,TextXAlignment="Right",**W),
       "ShopPanel":E("Frame",U(0.5,0,0.5,0),U(0.9,0,0.8,0),shop,**mid),"IndexPanel":E("Frame",U(0.5,0,0.5,0),U(0.9,0,0.8,0),index,**mid)}

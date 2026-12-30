@@ -8,7 +8,7 @@ local Rules = require(Shared:WaitForChild("Rules")) :: any
 local config = Shared:WaitForChild("MallangiConfig")
 export type Item = {
 	folder: Folder, grab: Part, kind: any, zone: number, nest: Vector3, phase: string, a: number, b: number, ai: boolean,
-	stretching: boolean, pos: Vector3, wait: number, slip: number, free: number, stolen: boolean,
+	stretching: boolean, pos: Vector3, wait: number, slip: number, free: number, stolen: boolean, luck: number,
 }
 local Carry = { items = {} :: { Item }, partners = {} :: { [number]: Vector3 } }
 Carry.onDelivered = nil :: any
@@ -113,9 +113,10 @@ function Carry.addNest(part: BasePart, zone: number)
 	prompt.MaxActivationDistance = GRAB_RANGE
 	prompt.Parent = g
 	local nest = part.Position + Vector3.new(0, part.Size.Y / 2 + 2.4, 0)
+	local luck = (part:GetAttribute("Luck") or 1) :: number
 	local item: Item = {
-		folder = f, grab = g, kind = Catalog.pick(zone, math.random()), zone = zone, nest = nest, phase = "nest", a = 0, b = 0,
-		ai = false, stretching = false, pos = nest, wait = 0, slip = 0, free = 0, stolen = false,
+		folder = f, grab = g, kind = Catalog.pick(zone, math.random(), luck), zone = zone, nest = nest, phase = "nest", a = 0, b = 0,
+		ai = false, stretching = false, pos = nest, wait = 0, slip = 0, free = 0, stolen = false, luck = luck,
 	}
 	table.insert(Carry.items, item)
 	publish(item)
@@ -162,7 +163,7 @@ function Carry.update(dt: number)
 		if item.phase == "gone" then
 			item.wait += dt
 			if item.wait > cfg("NestRespawn") then
-				item.kind = Catalog.pick(item.zone, math.random())
+				item.kind = Catalog.pick(item.zone, math.random(), item.luck)
 				item.stolen = false
 				clear(item, "nest", item.nest)
 			end

@@ -56,7 +56,9 @@ function Monsters.update(dt: number)
 			continue
 		end
 		m.mode = "chase"
-		local pos = Rules.step(m.pos, target, m.speed * cfg("MonsterSpeed") * dt)
+		-- 멀어지면 속도를 높여 늘 바로 뒤에서 쫓기는 느낌을 줍니다
+		local rush = if flat(target, m.pos) > cfg("MonsterCatchDistance") then cfg("MonsterCatchUp") else 1
+		local pos = Rules.step(m.pos, target, m.speed * rush * cfg("MonsterSpeed") * dt)
 		m.pos = Vector3.new(pos.X, pos.Y, math.min(pos.Z, SAFE_Z))
 		-- 깨어 있는 몬스터에 닿으면 누구든 죽습니다
 		for _, player in Players:GetPlayers() do

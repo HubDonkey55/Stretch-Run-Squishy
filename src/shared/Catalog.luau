@@ -36,7 +36,8 @@ function Catalog.rarity(kind: Kind): (string, Color3, string)
 	return "전설", rgb(255, 190, 60), "#FFBE3C"
 end
 -- roll은 0 이상 1 미만의 난수
-function Catalog.pick(zone: number, roll: number): Kind
+function Catalog.pick(zone: number, roll: number, luck: number?): Kind
+	roll = roll ^ (1 / (luck or 1)) -- 행운이 클수록 희귀한 쪽으로 치우칩니다
 	local total, last = 0, list[1]
 	for _, kind in list do if kind.zone == zone then total += kind.weight end end
 	local left = roll * total
