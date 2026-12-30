@@ -27,7 +27,7 @@
       <Item class="ModuleScript" referent="3">
         <Properties>
           <string name="Name">Catalog</string>
-          <string name="Source"><![CDATA[--!strict
+          <string name="Source">--!strict
 -- 말랑이 목록. 줄을 추가하면 새 말랑이가 생깁니다. (진열대 자리는 순서대로, 지금은 12칸)
 -- income: 초당 수입, weight: 둥지에 나올 확률 비중, slipAt: 놓치는 배율
 export type Kind = {
@@ -60,8 +60,8 @@ Catalog.monsters = {
 	{ name = "별먹는 용", speed = 37, color = rgb(120, 70, 190) },
 }
 function Catalog.rarity(kind: Kind): (string, Color3, string)
-	if kind.weight >= 60 then return "일반", rgb(200, 230, 200), "#C8E6C8" end
-	if kind.weight >= 30 then return "희귀", rgb(110, 190, 255), "#6EBEFF" end
+	if kind.weight &gt;= 60 then return "일반", rgb(200, 230, 200), "#C8E6C8" end
+	if kind.weight &gt;= 30 then return "희귀", rgb(110, 190, 255), "#6EBEFF" end
 	return "전설", rgb(255, 190, 60), "#FFBE3C"
 end
 -- roll은 0 이상 1 미만의 난수
@@ -73,19 +73,19 @@ function Catalog.pick(zone: number, roll: number): Kind
 		if kind.zone == zone then
 			last = kind
 			left -= kind.weight
-			if left < 0 then return kind end
+			if left &lt; 0 then return kind end
 		end
 	end
 	return last
 end
 return Catalog
-]]></string>
+</string>
         </Properties>
       </Item>
       <Item class="ModuleScript" referent="4">
         <Properties>
           <string name="Name">Looks</string>
-          <string name="Source"><![CDATA[--!strict
+          <string name="Source">--!strict
 -- 진열용 말랑이와 캐릭터 모양. 외부 모델 없이 공과 상자로 만듭니다.
 local Looks = {}
 Looks.INK = Color3.fromRGB(58, 18, 48)
@@ -97,7 +97,7 @@ function Looks.ball(parent: Instance, name: string, size: Vector3, color: Color3
 	p.Color = color
 	p.CFrame = cframe
 	p.Material = Enum.Material.SmoothPlastic
-	p.Anchored, p.CanCollide, p.CanQuery, p.CanTouch, p.CastShadow = true, false, false, false, size.X > 1
+	p.Anchored, p.CanCollide, p.CanQuery, p.CanTouch, p.CastShadow = true, false, false, false, size.X &gt; 1
 	local mesh = Instance.new("SpecialMesh") -- 납작한 공을 만들 수 있습니다
 	mesh.MeshType = Enum.MeshType.Sphere
 	mesh.Parent = p
@@ -141,7 +141,7 @@ function Looks.actor(role: string, color: Color3, size: number): Model
 	return m
 end
 return Looks
-]]></string>
+</string>
         </Properties>
       </Item>
       <Item class="Configuration" referent="5">
@@ -153,7 +153,7 @@ return Looks
       <Item class="ModuleScript" referent="6">
         <Properties>
           <string name="Name">Rules</string>
-          <string name="Source"><![CDATA[--!strict
+          <string name="Source">--!strict
 -- 게임 규칙의 계산식만 모았습니다. 서버와 클라이언트가 같은 식을 씁니다.
 local Rules = {}
 export type Zone = "clump" | "good" | "danger" | "slip"
@@ -165,9 +165,9 @@ Rules.MAX_STARS = 5
 function Rules.stretch(distance: number, restLength: number): number return distance / math.max(restLength, 0.01) end
 function Rules.dangerFrom(slipAt: number): number return slipAt - 0.4 end
 function Rules.zone(s: number, slipAt: number): Zone
-	if s > slipAt then return "slip" end
-	if s >= Rules.dangerFrom(slipAt) then return "danger" end
-	if s >= Rules.GOOD_FROM then return "good" end
+	if s &gt; slipAt then return "slip" end
+	if s &gt;= Rules.dangerFrom(slipAt) then return "danger" end
+	if s &gt;= Rules.GOOD_FROM then return "good" end
 	return "clump"
 end
 function Rules.radius(s: number, restRadius: number): number return restRadius / math.max(0.8, s) ^ 0.9 end
@@ -176,11 +176,11 @@ function Rules.speedFactor(s: number, clumpSpeed: number): number
 	return clumpSpeed + (1 - clumpSpeed) * math.clamp((s - Rules.GOOD_FROM) / 0.6, 0, 1)
 end
 function Rules.tug(s: number): number return math.max(0, s - Rules.TUG_FROM) end
-function Rules.slipTimer(timer: number, s: number, slipAt: number, dt: number): number return if s > slipAt then timer + dt else 0 end
+function Rules.slipTimer(timer: number, s: number, slipAt: number, dt: number): number return if s &gt; slipAt then timer + dt else 0 end
 
 -- AI 동료: 늘리기 모드면 2배 근처까지 버티다가 따라갑니다.
 function Rules.partnerSpeed(s: number, stretching: boolean, speed: number, clumpSpeed: number): number
-	if s <= (if stretching then Rules.AI_STRETCH else Rules.AI_CLOSE) then return 0 end
+	if s &lt;= (if stretching then Rules.AI_STRETCH else Rules.AI_CLOSE) then return 0 end
 	return speed * Rules.speedFactor(s, clumpSpeed) + (if stretching then math.max(0, s - Rules.AI_STRETCH) else Rules.tug(s)) * speed
 end
 
@@ -190,32 +190,32 @@ function Rules.upgradeCost(level: number): number return math.floor(60 * 1.6 ^ l
 -- 가진 돈으로 살 수 있는 단계 수와 값
 function Rules.affordable(level: number, coins: number, maxLevel: number): (number, number)
 	local count, total = 0, 0
-	while level + count < maxLevel and total + Rules.upgradeCost(level + count) <= coins do
+	while level + count &lt; maxLevel and total + Rules.upgradeCost(level + count) &lt;= coins do
 		total += Rules.upgradeCost(level + count)
 		count += 1
 	end
 	return count, total
 end
 function Rules.income(base: number, stars: number): number
-	return if stars <= 0 then 0 else base * (1 + 0.25 * (math.min(stars, Rules.MAX_STARS) - 1))
+	return if stars &lt;= 0 then 0 else base * (1 + 0.25 * (math.min(stars, Rules.MAX_STARS) - 1))
 end
 function Rules.reward(base: number, together: boolean): number return base * (if together then 20 else 10) end
 function Rules.short(n: number): string
 	for _, unit in { { 1e12, "조" }, { 1e8, "억" }, { 1e4, "만" } } do
 		local size = unit[1] :: number
-		if n >= size then return string.format("%.1f%s", math.floor(n / size * 10) / 10, unit[2] :: string) end
+		if n &gt;= size then return string.format("%.1f%s", math.floor(n / size * 10) / 10, unit[2] :: string) end
 	end
-	return if n < 100 and n % 1 ~= 0 then string.format("%.1f", n) else tostring(math.floor(n))
+	return if n &lt; 100 and n % 1 ~= 0 then string.format("%.1f", n) else tostring(math.floor(n))
 end
 
 -- 목표 쪽으로 최대 distance만큼 움직인 자리
 function Rules.step(pos: Vector3, target: Vector3, distance: number): Vector3
 	local flat = Vector3.new(target.X - pos.X, 0, target.Z - pos.Z)
-	if flat.Magnitude < 0.05 then return pos end
+	if flat.Magnitude &lt; 0.05 then return pos end
 	return pos + flat.Unit * math.min(flat.Magnitude, distance)
 end
 return Rules
-]]></string>
+</string>
         </Properties>
       </Item>
     </Item>
@@ -231,7 +231,7 @@ return Rules
       <Item class="ModuleScript" referent="9">
         <Properties>
           <string name="Name">Carry</string>
-          <string name="Source"><![CDATA[--!strict
+          <string name="Source">--!strict
 -- 말랑이 잡기, 늘리기, 놓치기, 배달을 판정합니다.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -256,7 +256,7 @@ function Carry.root(userId: number): BasePart?
 	local player = Players:GetPlayerByUserId(userId)
 	local character = player and player.Character
 	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
-	if not character or not humanoid or humanoid.Health <= 0 then return nil end
+	if not character or not humanoid or humanoid.Health &lt;= 0 then return nil end
 	return character:FindFirstChild("HumanoidRootPart") :: BasePart?
 end
 local function publish(item: Item)
@@ -322,7 +322,7 @@ local function grab(item: Item, player: Player)
 	local id = player.UserId
 	local root = Carry.root(id)
 	if not root or Carry.held(id) or item.phase == "gone" then return end
-	if (root.Position - item.pos).Magnitude > GRAB_RANGE + 4 or (item.phase == "free" and item.free < 0.4) then return end
+	if (root.Position - item.pos).Magnitude &gt; GRAB_RANGE + 4 or (item.phase == "free" and item.free &lt; 0.4) then return end
 	if item.phase == "nest" or item.phase == "free" then
 		item.a, item.phase, item.wait = id, "waiting", 0
 	elseif item.phase == "waiting" or (item.phase == "held" and item.ai) then
@@ -369,7 +369,7 @@ end
 local function friendNear(item: Item): boolean
 	for _, player in Players:GetPlayers() do
 		local root = if player.UserId ~= item.a then Carry.root(player.UserId) else nil
-		if root and (root.Position - item.pos).Magnitude < 40 then return true end
+		if root and (root.Position - item.pos).Magnitude &lt; 40 then return true end
 	end
 	return false
 end
@@ -384,9 +384,9 @@ function Carry.update(dt: number)
 		if root and not Carry.held(id) then
 			local ground = root.Position - Vector3.new(0, 3, 0)
 			local pos = Carry.partners[id]
-			if not pos or flat(pos, ground) > 60 then
+			if not pos or flat(pos, ground) &gt; 60 then
 				Carry.partners[id] = ground + Vector3.new(5, 0, 0)
-			elseif flat(pos, ground) > 7 then
+			elseif flat(pos, ground) &gt; 7 then
 				Carry.partners[id] = Rules.step(pos, ground, Carry.speedOf(id) * 1.1 * dt)
 			end
 		end
@@ -394,24 +394,24 @@ function Carry.update(dt: number)
 	for _, item in Carry.items do
 		if item.phase == "gone" then
 			item.wait += dt
-			if item.wait > cfg("NestRespawn") then
+			if item.wait &gt; cfg("NestRespawn") then
 				item.kind = Catalog.pick(item.zone, math.random())
 				item.stolen = false
 				clear(item, "nest", item.nest)
 			end
 		elseif item.phase == "free" then
 			item.free += dt
-			if item.free > 25 then Carry.returnToNest(item) end
+			if item.free &gt; 25 then Carry.returnToNest(item) end
 		elseif item.phase == "waiting" then
 			item.wait += dt
 			local root = Carry.root(item.a)
 			local partner = Carry.partners[item.a]
-			if not root or (root.Position - item.pos).Magnitude > GRAB_RANGE + 8 then
+			if not root or (root.Position - item.pos).Magnitude &gt; GRAB_RANGE + 8 then
 				Carry.drop(item, false)
-			elseif partner and (item.wait > cfg("AiWait") or not friendNear(item)) then
+			elseif partner and (item.wait &gt; cfg("AiWait") or not friendNear(item)) then
 				partner = Rules.step(partner, item.pos, Carry.speedOf(item.a) * 1.4 * dt)
 				Carry.partners[item.a] = partner
-				if flat(partner, item.pos) < 5 then
+				if flat(partner, item.pos) &lt; 5 then
 					item.b, item.ai, item.phase, item.stolen, item.slip = item.a, true, "held", true, 0
 					publish(item)
 				end
@@ -430,9 +430,9 @@ function Carry.update(dt: number)
 			item.pos = (pa + pb) / 2
 			item.grab.Position = item.pos
 			item.slip = Rules.slipTimer(item.slip, s, item.kind.slipAt, dt)
-			if item.slip > cfg("SlipGrace") then
+			if item.slip &gt; cfg("SlipGrace") then
 				Carry.drop(item, true)
-			elseif pa.Z > HOME_Z and pb.Z > HOME_Z then
+			elseif pa.Z &gt; HOME_Z and pb.Z &gt; HOME_Z then
 				local humans, kind = Carry.humans(item), item.kind
 				clear(item, "gone", item.nest)
 				item.stolen = false
@@ -457,14 +457,14 @@ function Carry.leave(userId: number)
 	Carry.partners[userId] = nil
 end
 return Carry
-]]></string>
+</string>
         </Properties>
       </Item>
       <Item class="Script" referent="10">
         <Properties>
           <string name="Name">Main</string>
           <token name="RunContext">0</token>
-          <string name="Source"><![CDATA[--!strict
+          <string name="Source">--!strict
 -- 시작점: 월드의 둥지·몬스터·문을 읽어 시스템을 연결합니다.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -489,8 +489,8 @@ Carry.onDelivered = function(humans: { number }, kind: any)
 	for _, id in humans do
 		local player = Players:GetPlayerByUserId(id)
 		if player then
-			local stars, reward = Shop.collect(player, kind, #humans > 1)
-			notice:FireClient(player, kind.id, stars, reward, #humans > 1)
+			local stars, reward = Shop.collect(player, kind, #humans &gt; 1)
+			notice:FireClient(player, kind.id, stars, reward, #humans &gt; 1)
 		end
 	end
 end
@@ -528,13 +528,13 @@ local function chooseFriend(player: Player)
 	local ok, pages = pcall(function() return Players:GetFriendsAsync(player.UserId) end)
 	if not ok or not pages then return end
 	local list = pages:GetCurrentPage()
-	if #list > 0 and player.Parent then avatarOf[player.UserId] = list[math.random(1, #list)].Id end
+	if #list &gt; 0 and player.Parent then avatarOf[player.UserId] = list[math.random(1, #list)].Id end
 end
 
 local lastAction: { [Player]: number } = {}
 remote.OnServerEvent:Connect(function(player: Player, action: unknown)
 	local now = os.clock()
-	if now - (lastAction[player] or 0) < 0.08 then return end
+	if now - (lastAction[player] or 0) &lt; 0.08 then return end
 	lastAction[player] = now
 	if action == "upgrade" then Shop.upgrade(player, 1) elseif action == "upgradeMax" then Shop.upgrade(player, math.huge) else Carry.input(player, action) end
 end)
@@ -565,22 +565,22 @@ RunService.Heartbeat:Connect(function(dt: number)
 		local humanoid = root and (root.Parent :: Instance):FindFirstChildOfClass("Humanoid")
 		if humanoid then
 			local speed = Carry.walkSpeed(player.UserId)
-			if math.abs(humanoid.WalkSpeed - speed) > 0.25 then humanoid.WalkSpeed = speed end
+			if math.abs(humanoid.WalkSpeed - speed) &gt; 0.25 then humanoid.WalkSpeed = speed end
 		end
 	end
 	sendTimer += dt
-	if sendTimer < 1 / 20 then return end
+	if sendTimer &lt; 1 / 20 then return end
 	sendTimer = 0
 	for i, m in Monsters.list do actor("Monster" .. i, "monster", m.pos, m.zone):SetAttribute("Mode", m.mode) end
 	for id, pos in Carry.partners do actor("Partner" .. id, "partner", pos, id):SetAttribute("Avatar", avatarOf[id] or 0) end
 end)
-]]></string>
+</string>
         </Properties>
       </Item>
       <Item class="ModuleScript" referent="11">
         <Properties>
           <string name="Name">Monsters</string>
-          <string name="Source"><![CDATA[--!strict
+          <string name="Source">--!strict
 -- 몬스터: 자기 구역의 말랑이를 빼앗기면 깨어나 쫓고, 닿으면 플레이어가 죽습니다.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -614,7 +614,7 @@ local function quarry(m: Monster): (Vector3?, any)
 			end
 			for _, spot in spots do
 				local d = flat(spot, m.pos)
-				if d < bestDistance then best, bestItem, bestDistance = spot, item, d end
+				if d &lt; bestDistance then best, bestItem, bestDistance = spot, item, d end
 			end
 		end
 	end
@@ -627,14 +627,14 @@ function Monsters.update(dt: number)
 			if m.mode ~= "sleep" then
 				m.mode = "return"
 				m.pos = Rules.step(m.pos, m.home, m.speed * dt)
-				if flat(m.pos, m.home) < 0.5 then m.mode = "sleep" end
+				if flat(m.pos, m.home) &lt; 0.5 then m.mode = "sleep" end
 			end
 			continue
 		end
 		if m.mode == "sleep" then m.mode, m.timer = "alert", cfg("MonsterWake") end
 		if m.mode == "alert" then
 			m.timer -= dt
-			if m.timer <= 0 then m.mode = "chase" end
+			if m.timer &lt;= 0 then m.mode = "chase" end
 			continue
 		end
 		m.mode = "chase"
@@ -643,22 +643,22 @@ function Monsters.update(dt: number)
 		-- 깨어 있는 몬스터에 닿으면 누구든 죽습니다
 		for _, player in Players:GetPlayers() do
 			local root = Carry.root(player.UserId)
-			if root and flat(root.Position, m.pos) < cfg("MonsterReach") and math.abs(root.Position.Y - m.pos.Y) < 12 then
+			if root and flat(root.Position, m.pos) &lt; cfg("MonsterReach") and math.abs(root.Position.Y - m.pos.Y) &lt; 12 then
 				local humanoid = (root.Parent :: Instance):FindFirstChildOfClass("Humanoid")
 				if humanoid then humanoid.Health = 0 end
 			end
 		end
-		if item.phase == "free" and flat(item.pos, m.pos) < 5 then Carry.returnToNest(item) end
+		if item.phase == "free" and flat(item.pos, m.pos) &lt; 5 then Carry.returnToNest(item) end
 	end
 end
 return Monsters
-]]></string>
+</string>
         </Properties>
       </Item>
       <Item class="ModuleScript" referent="12">
         <Properties>
           <string name="Name">Shop</string>
-          <string name="Source"><![CDATA[--!strict
+          <string name="Source">--!strict
 -- 가게: 코인, 초당 수입, 속도 강화, 진열. 손님은 화면 연출이고 수입은 여기서만 계산합니다.
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
@@ -725,8 +725,8 @@ function Shop.upgrade(player: Player, most: number): boolean
 		p.coins -= Rules.upgradeCost(p.level)
 		p.level += 1
 	end
-	if count > 0 then publish(player, p) end
-	return count > 0
+	if count &gt; 0 then publish(player, p) end
+	return count &gt; 0
 end
 -- 처음 가져오면 진열되고, 다시 가져오면 별이 올라 수입이 늘어납니다.
 function Shop.collect(player: Player, kind: any, together: boolean): (number, number)
@@ -754,7 +754,7 @@ function Shop.collect(player: Player, kind: any, together: boolean): (number, nu
 		p.shelf[kind.id]:SetAttribute("PerSecond", per)
 		p.shelf[kind.id]:SetAttribute("LabelHeight", 4)
 		p.shelf[kind.id]:SetAttribute("LabelSize", 2.2)
-		p.shelf[kind.id]:SetAttribute("Label", string.format('<font color="%s">%s</font>\n%s %s\n<font color="#7CFF7C">+%s/초</font>', hex, rarity, kind.name, string.rep("★", stars), Rules.short(per)))
+		p.shelf[kind.id]:SetAttribute("Label", string.format('&lt;font color="%s"&gt;%s&lt;/font&gt;\n%s %s\n&lt;font color="#7CFF7C"&gt;+%s/초&lt;/font&gt;', hex, rarity, kind.name, string.rep("★", stars), Rules.short(per)))
 	end
 	player:SetAttribute("Star_" .. kind.id, stars)
 	publish(player, p)
@@ -763,7 +763,7 @@ end
 local timer = 0
 function Shop.update(dt: number)
 	timer += dt
-	if timer < 1 then return end
+	if timer &lt; 1 then return end
 	timer -= 1
 	for player, p in profiles do
 		p.coins += p.income
@@ -772,7 +772,7 @@ function Shop.update(dt: number)
 end
 function Shop.get(player: Player): Profile? return profiles[player] end
 return Shop
-]]></string>
+</string>
         </Properties>
       </Item>
     </Item>
@@ -781,17 +781,15 @@ return Shop
     <Properties>
       <string name="Name">StarterGui</string>
     </Properties>
-    <Item class="ScreenGui" referent="14">
+    <Item class="ScreenGui" referent="590">
       <Properties>
         <string name="Name">MallangiUI</string>
         <bool name="ResetOnSpawn">false</bool>
         <token name="ZIndexBehavior">1</token>
       </Properties>
-      <Item class="Frame" referent="15">
+      <Item class="Frame" referent="591">
         <Properties>
           <string name="Name">Hud</string>
-          <float name="BackgroundTransparency">1</float>
-          <int name="BorderSizePixel">1</int>
           <UDim2 name="Position">
             <XS>0</XS>
             <XO>0</XO>
@@ -804,16 +802,32 @@ return Shop
             <YS>1</YS>
             <YO>0</YO>
           </UDim2>
+          <int name="BorderSizePixel">0</int>
+          <float name="BackgroundTransparency">1</float>
         </Properties>
-        <Item class="TextButton" referent="16">
+        <Item class="TextButton" referent="592">
           <Properties>
-            <string name="Name">IndexButton</string>
-            <Color3 name="BackgroundColor3">
-              <R>0.8</R>
-              <G>0.8</G>
-              <B>0.8</B>
+            <string name="Name">ShopButton</string>
+            <UDim2 name="Position">
+              <XS>0</XS>
+              <XO>20</XO>
+              <YS>0.5</YS>
+              <YO>-62</YO>
+            </UDim2>
+            <UDim2 name="Size">
+              <XS>0</XS>
+              <XO>156</XO>
+              <YS>0</YS>
+              <YO>56</YO>
+            </UDim2>
+            <int name="BorderSizePixel">0</int>
+            <string name="Text">상점</string>
+            <float name="TextSize">22</float>
+            <Color3 name="TextColor3">
+              <R>1</R>
+              <G>1</G>
+              <B>1</B>
             </Color3>
-            <int name="BorderSizePixel">1</int>
             <Font name="FontFace">
               <Family>
                 <url>rbxasset://fonts/families/GothamSSm.json</url>
@@ -821,43 +835,196 @@ return Shop
               <Weight>700</Weight>
               <Style>Normal</Style>
             </Font>
+            <Color3 name="BackgroundColor3">
+              <R>0.349</R>
+              <G>0.7686</G>
+              <B>0.5529</B>
+            </Color3>
+            <bool name="AutoButtonColor">true</bool>
+            <Color3 name="TextStrokeColor3">
+              <R>0.2275</R>
+              <G>0.0706</G>
+              <B>0.1882</B>
+            </Color3>
+            <float name="TextStrokeTransparency">0</float>
+            <int name="ZIndex">3</int>
+          </Properties>
+          <Item class="UICorner" referent="593">
+            <Properties>
+              <string name="Name">Corner</string>
+              <UDim name="CornerRadius">
+                <S>0</S>
+                <O>16</O>
+              </UDim>
+            </Properties>
+          </Item>
+          <Item class="UIStroke" referent="594">
+            <Properties>
+              <string name="Name">Outline</string>
+              <Color3 name="Color">
+                <R>0.2275</R>
+                <G>0.0706</G>
+                <B>0.1882</B>
+              </Color3>
+              <float name="Thickness">3.5</float>
+              <token name="ApplyStrokeMode">1</token>
+              <token name="LineJoinMode">0</token>
+            </Properties>
+          </Item>
+          <Item class="UIGradient" referent="595">
+            <Properties>
+              <string name="Name">Shade</string>
+              <ColorSequence name="Color">0 0.5098 0.9098 0.6902 0 1 0.349 0.7686 0.5529 0 </ColorSequence>
+              <float name="Rotation">90</float>
+            </Properties>
+          </Item>
+          <Item class="Frame" referent="596">
+            <Properties>
+              <string name="Name">Gloss</string>
+              <UDim2 name="Position">
+                <XS>0.08</XS>
+                <XO>0</XO>
+                <YS>0</YS>
+                <YO>4</YO>
+              </UDim2>
+              <UDim2 name="Size">
+                <XS>0.84</XS>
+                <XO>0</XO>
+                <YS>0.28</YS>
+                <YO>0</YO>
+              </UDim2>
+              <int name="BorderSizePixel">0</int>
+              <Color3 name="BackgroundColor3">
+                <R>1</R>
+                <G>1</G>
+                <B>1</B>
+              </Color3>
+              <float name="BackgroundTransparency">0.68</float>
+              <int name="ZIndex">2</int>
+              <bool name="Active">false</bool>
+            </Properties>
+            <Item class="UICorner" referent="597">
+              <Properties>
+                <string name="Name">Corner</string>
+                <UDim name="CornerRadius">
+                  <S>0</S>
+                  <O>999</O>
+                </UDim>
+              </Properties>
+            </Item>
+          </Item>
+        </Item>
+        <Item class="TextButton" referent="598">
+          <Properties>
+            <string name="Name">IndexButton</string>
             <UDim2 name="Position">
               <XS>0</XS>
-              <XO>16</XO>
-              <YS>0.4</YS>
-              <YO>62</YO>
+              <XO>20</XO>
+              <YS>0.5</YS>
+              <YO>6</YO>
             </UDim2>
             <UDim2 name="Size">
               <XS>0</XS>
-              <XO>150</XO>
+              <XO>156</XO>
               <YS>0</YS>
-              <YO>52</YO>
+              <YO>56</YO>
             </UDim2>
+            <int name="BorderSizePixel">0</int>
             <string name="Text">도감</string>
+            <float name="TextSize">22</float>
             <Color3 name="TextColor3">
-              <R>0.1</R>
-              <G>0.1</G>
-              <B>0.1</B>
+              <R>1</R>
+              <G>1</G>
+              <B>1</B>
             </Color3>
-            <float name="TextSize">20</float>
+            <Font name="FontFace">
+              <Family>
+                <url>rbxasset://fonts/families/GothamSSm.json</url>
+              </Family>
+              <Weight>700</Weight>
+              <Style>Normal</Style>
+            </Font>
+            <Color3 name="BackgroundColor3">
+              <R>0.4706</R>
+              <G>0.8039</G>
+              <B>1.0</B>
+            </Color3>
+            <bool name="AutoButtonColor">true</bool>
+            <Color3 name="TextStrokeColor3">
+              <R>0.2275</R>
+              <G>0.0706</G>
+              <B>0.1882</B>
+            </Color3>
+            <float name="TextStrokeTransparency">0</float>
+            <int name="ZIndex">3</int>
           </Properties>
-          <Item class="TextLabel" referent="17">
+          <Item class="UICorner" referent="599">
+            <Properties>
+              <string name="Name">Corner</string>
+              <UDim name="CornerRadius">
+                <S>0</S>
+                <O>16</O>
+              </UDim>
+            </Properties>
+          </Item>
+          <Item class="UIStroke" referent="600">
+            <Properties>
+              <string name="Name">Outline</string>
+              <Color3 name="Color">
+                <R>0.2275</R>
+                <G>0.0706</G>
+                <B>0.1882</B>
+              </Color3>
+              <float name="Thickness">3.5</float>
+              <token name="ApplyStrokeMode">1</token>
+              <token name="LineJoinMode">0</token>
+            </Properties>
+          </Item>
+          <Item class="UIGradient" referent="601">
+            <Properties>
+              <string name="Name">Shade</string>
+              <ColorSequence name="Color">0 0.6824 0.8941 1.0 0 1 0.4706 0.8039 1.0 0 </ColorSequence>
+              <float name="Rotation">90</float>
+            </Properties>
+          </Item>
+          <Item class="Frame" referent="602">
+            <Properties>
+              <string name="Name">Gloss</string>
+              <UDim2 name="Position">
+                <XS>0.08</XS>
+                <XO>0</XO>
+                <YS>0</YS>
+                <YO>4</YO>
+              </UDim2>
+              <UDim2 name="Size">
+                <XS>0.84</XS>
+                <XO>0</XO>
+                <YS>0.28</YS>
+                <YO>0</YO>
+              </UDim2>
+              <int name="BorderSizePixel">0</int>
+              <Color3 name="BackgroundColor3">
+                <R>1</R>
+                <G>1</G>
+                <B>1</B>
+              </Color3>
+              <float name="BackgroundTransparency">0.68</float>
+              <int name="ZIndex">2</int>
+              <bool name="Active">false</bool>
+            </Properties>
+            <Item class="UICorner" referent="603">
+              <Properties>
+                <string name="Name">Corner</string>
+                <UDim name="CornerRadius">
+                  <S>0</S>
+                  <O>999</O>
+                </UDim>
+              </Properties>
+            </Item>
+          </Item>
+          <Item class="TextLabel" referent="604">
             <Properties>
               <string name="Name">Badge</string>
-              <Color3 name="BackgroundColor3">
-                <R>0.85</R>
-                <G>0.2</G>
-                <B>0.2</B>
-              </Color3>
-              <float name="BackgroundTransparency">0</float>
-              <int name="BorderSizePixel">0</int>
-              <Font name="FontFace">
-                <Family>
-                  <url>rbxasset://fonts/families/GothamSSm.json</url>
-                </Family>
-                <Weight>700</Weight>
-                <Style>Normal</Style>
-              </Font>
               <UDim2 name="Position">
                 <XS>1</XS>
                 <XO>-14</XO>
@@ -866,81 +1033,18 @@ return Shop
               </UDim2>
               <UDim2 name="Size">
                 <XS>0</XS>
-                <XO>28</XO>
+                <XO>30</XO>
                 <YS>0</YS>
-                <YO>28</YO>
+                <YO>30</YO>
               </UDim2>
+              <int name="BorderSizePixel">0</int>
               <string name="Text">1</string>
+              <float name="TextSize">15</float>
               <Color3 name="TextColor3">
                 <R>1</R>
                 <G>1</G>
                 <B>1</B>
               </Color3>
-              <float name="TextSize">15</float>
-              <bool name="Visible">false</bool>
-            </Properties>
-          </Item>
-        </Item>
-        <Item class="TextButton" referent="18">
-          <Properties>
-            <string name="Name">ShopButton</string>
-            <Color3 name="BackgroundColor3">
-              <R>0.8</R>
-              <G>0.8</G>
-              <B>0.8</B>
-            </Color3>
-            <int name="BorderSizePixel">1</int>
-            <Font name="FontFace">
-              <Family>
-                <url>rbxasset://fonts/families/GothamSSm.json</url>
-              </Family>
-              <Weight>700</Weight>
-              <Style>Normal</Style>
-            </Font>
-            <UDim2 name="Position">
-              <XS>0</XS>
-              <XO>16</XO>
-              <YS>0.4</YS>
-              <YO>0</YO>
-            </UDim2>
-            <UDim2 name="Size">
-              <XS>0</XS>
-              <XO>150</XO>
-              <YS>0</YS>
-              <YO>52</YO>
-            </UDim2>
-            <string name="Text">상점</string>
-            <Color3 name="TextColor3">
-              <R>0.1</R>
-              <G>0.1</G>
-              <B>0.1</B>
-            </Color3>
-            <float name="TextSize">20</float>
-          </Properties>
-        </Item>
-        <Item class="Frame" referent="19">
-          <Properties>
-            <string name="Name">Stats</string>
-            <float name="BackgroundTransparency">1</float>
-            <int name="BorderSizePixel">1</int>
-            <UDim2 name="Position">
-              <XS>0</XS>
-              <XO>16</XO>
-              <YS>1</YS>
-              <YO>-122</YO>
-            </UDim2>
-            <UDim2 name="Size">
-              <XS>0</XS>
-              <XO>300</XO>
-              <YS>0</YS>
-              <YO>106</YO>
-            </UDim2>
-          </Properties>
-          <Item class="TextLabel" referent="20">
-            <Properties>
-              <string name="Name">Coins</string>
-              <float name="BackgroundTransparency">1</float>
-              <int name="BorderSizePixel">0</int>
               <Font name="FontFace">
                 <Family>
                   <url>rbxasset://fonts/families/GothamSSm.json</url>
@@ -948,39 +1052,148 @@ return Shop
                 <Weight>700</Weight>
                 <Style>Normal</Style>
               </Font>
+              <float name="BackgroundTransparency">0</float>
+              <Color3 name="BackgroundColor3">
+                <R>0.9412</R>
+                <G>0.2588</G>
+                <B>0.1843</B>
+              </Color3>
+              <Color3 name="TextStrokeColor3">
+                <R>0.2275</R>
+                <G>0.0706</G>
+                <B>0.1882</B>
+              </Color3>
+              <float name="TextStrokeTransparency">0</float>
+              <bool name="Visible">false</bool>
+              <int name="ZIndex">6</int>
+            </Properties>
+            <Item class="UICorner" referent="605">
+              <Properties>
+                <string name="Name">Corner</string>
+                <UDim name="CornerRadius">
+                  <S>0</S>
+                  <O>999</O>
+                </UDim>
+              </Properties>
+            </Item>
+            <Item class="UIStroke" referent="606">
+              <Properties>
+                <string name="Name">Outline</string>
+                <Color3 name="Color">
+                  <R>0.2275</R>
+                  <G>0.0706</G>
+                  <B>0.1882</B>
+                </Color3>
+                <float name="Thickness">2.5</float>
+                <token name="ApplyStrokeMode">1</token>
+                <token name="LineJoinMode">0</token>
+              </Properties>
+            </Item>
+            <Item class="UIGradient" referent="607">
+              <Properties>
+                <string name="Name">Shade</string>
+                <ColorSequence name="Color">0 1.0 0.4627 0.3922 0 1 0.9412 0.2588 0.1843 0 </ColorSequence>
+                <float name="Rotation">90</float>
+              </Properties>
+            </Item>
+          </Item>
+        </Item>
+        <Item class="Frame" referent="608">
+          <Properties>
+            <string name="Name">Stats</string>
+            <UDim2 name="Position">
+              <XS>0</XS>
+              <XO>20</XO>
+              <YS>1</YS>
+              <YO>-144</YO>
+            </UDim2>
+            <UDim2 name="Size">
+              <XS>0</XS>
+              <XO>290</XO>
+              <YS>0</YS>
+              <YO>124</YO>
+            </UDim2>
+            <int name="BorderSizePixel">0</int>
+            <Color3 name="BackgroundColor3">
+              <R>0.2275</R>
+              <G>0.0863</G>
+              <B>0.1961</B>
+            </Color3>
+            <int name="ZIndex">2</int>
+          </Properties>
+          <Item class="UICorner" referent="609">
+            <Properties>
+              <string name="Name">Corner</string>
+              <UDim name="CornerRadius">
+                <S>0</S>
+                <O>20</O>
+              </UDim>
+            </Properties>
+          </Item>
+          <Item class="UIStroke" referent="610">
+            <Properties>
+              <string name="Name">Outline</string>
+              <Color3 name="Color">
+                <R>0.2275</R>
+                <G>0.0706</G>
+                <B>0.1882</B>
+              </Color3>
+              <float name="Thickness">4</float>
+              <token name="ApplyStrokeMode">1</token>
+              <token name="LineJoinMode">0</token>
+            </Properties>
+          </Item>
+          <Item class="UIGradient" referent="611">
+            <Properties>
+              <string name="Name">Shade</string>
+              <ColorSequence name="Color">0 0.3569 0.1373 0.2863 0 1 0.1569 0.0471 0.1333 0 </ColorSequence>
+              <float name="Rotation">90</float>
+            </Properties>
+          </Item>
+          <Item class="UIPadding" referent="612">
+            <Properties>
+              <string name="Name">Pad</string>
+              <UDim name="PaddingLeft">
+                <S>0</S>
+                <O>16</O>
+              </UDim>
+              <UDim name="PaddingRight">
+                <S>0</S>
+                <O>14</O>
+              </UDim>
+              <UDim name="PaddingTop">
+                <S>0</S>
+                <O>10</O>
+              </UDim>
+              <UDim name="PaddingBottom">
+                <S>0</S>
+                <O>10</O>
+              </UDim>
+            </Properties>
+          </Item>
+          <Item class="TextLabel" referent="613">
+            <Properties>
+              <string name="Name">Speed</string>
               <UDim2 name="Position">
                 <XS>0</XS>
                 <XO>0</XO>
                 <YS>0</YS>
-                <YO>34</YO>
+                <YO>0</YO>
               </UDim2>
               <UDim2 name="Size">
                 <XS>1</XS>
                 <XO>0</XO>
                 <YS>0</YS>
-                <YO>42</YO>
+                <YO>30</YO>
               </UDim2>
-              <string name="Text">0</string>
-              <Color3 name="TextColor3">
-                <R>1</R>
-                <G>1</G>
-                <B>1</B>
-              </Color3>
-              <float name="TextSize">34</float>
-              <Color3 name="TextStrokeColor3">
-                <R>0</R>
-                <G>0</G>
-                <B>0</B>
-              </Color3>
-              <float name="TextStrokeTransparency">0</float>
-              <token name="TextXAlignment">0</token>
-            </Properties>
-          </Item>
-          <Item class="TextLabel" referent="21">
-            <Properties>
-              <string name="Name">PerSecond</string>
-              <float name="BackgroundTransparency">1</float>
               <int name="BorderSizePixel">0</int>
+              <string name="Text">속도 22</string>
+              <float name="TextSize">22</float>
+              <Color3 name="TextColor3">
+                <R>1.0</R>
+                <G>0.9725</G>
+                <B>0.8902</B>
+              </Color3>
               <Font name="FontFace">
                 <Family>
                   <url>rbxasset://fonts/families/GothamSSm.json</url>
@@ -988,6 +1201,61 @@ return Shop
                 <Weight>700</Weight>
                 <Style>Normal</Style>
               </Font>
+              <float name="BackgroundTransparency">1</float>
+              <token name="TextXAlignment">0</token>
+              <Color3 name="TextStrokeColor3">
+                <R>0.2275</R>
+                <G>0.0706</G>
+                <B>0.1882</B>
+              </Color3>
+              <float name="TextStrokeTransparency">0</float>
+              <int name="ZIndex">3</int>
+            </Properties>
+          </Item>
+          <Item class="TextLabel" referent="614">
+            <Properties>
+              <string name="Name">Coins</string>
+              <UDim2 name="Position">
+                <XS>0</XS>
+                <XO>0</XO>
+                <YS>0</YS>
+                <YO>32</YO>
+              </UDim2>
+              <UDim2 name="Size">
+                <XS>1</XS>
+                <XO>0</XO>
+                <YS>0</YS>
+                <YO>44</YO>
+              </UDim2>
+              <int name="BorderSizePixel">0</int>
+              <string name="Text">0 코인</string>
+              <float name="TextSize">34</float>
+              <Color3 name="TextColor3">
+                <R>0.4314</R>
+                <G>1.0</G>
+                <B>0.4314</B>
+              </Color3>
+              <Font name="FontFace">
+                <Family>
+                  <url>rbxasset://fonts/families/GothamSSm.json</url>
+                </Family>
+                <Weight>700</Weight>
+                <Style>Normal</Style>
+              </Font>
+              <float name="BackgroundTransparency">1</float>
+              <token name="TextXAlignment">0</token>
+              <Color3 name="TextStrokeColor3">
+                <R>0.2275</R>
+                <G>0.0706</G>
+                <B>0.1882</B>
+              </Color3>
+              <float name="TextStrokeTransparency">0</float>
+              <int name="ZIndex">3</int>
+            </Properties>
+          </Item>
+          <Item class="TextLabel" referent="615">
+            <Properties>
+              <string name="Name">PerSecond</string>
               <UDim2 name="Position">
                 <XS>0</XS>
                 <XO>0</XO>
@@ -1000,1002 +1268,95 @@ return Shop
                 <YS>0</YS>
                 <YO>24</YO>
               </UDim2>
-              <string name="Text">초당</string>
+              <int name="BorderSizePixel">0</int>
+              <string name="Text">초당 +0</string>
+              <float name="TextSize">17</float>
               <Color3 name="TextColor3">
-                <R>1</R>
-                <G>1</G>
-                <B>1</B>
+                <R>0.7843</R>
+                <G>1.0</G>
+                <B>0.8275</B>
               </Color3>
-              <float name="TextSize">18</float>
+              <Font name="FontFace">
+                <Family>
+                  <url>rbxasset://fonts/families/GothamSSm.json</url>
+                </Family>
+                <Weight>700</Weight>
+                <Style>Normal</Style>
+              </Font>
+              <float name="BackgroundTransparency">1</float>
+              <token name="TextXAlignment">0</token>
               <Color3 name="TextStrokeColor3">
-                <R>0</R>
-                <G>0</G>
-                <B>0</B>
+                <R>0.2275</R>
+                <G>0.0706</G>
+                <B>0.1882</B>
               </Color3>
               <float name="TextStrokeTransparency">0</float>
-              <token name="TextXAlignment">0</token>
-            </Properties>
-          </Item>
-          <Item class="TextLabel" referent="22">
-            <Properties>
-              <string name="Name">Speed</string>
-              <float name="BackgroundTransparency">1</float>
-              <int name="BorderSizePixel">0</int>
-              <Font name="FontFace">
-                <Family>
-                  <url>rbxasset://fonts/families/GothamSSm.json</url>
-                </Family>
-                <Weight>700</Weight>
-                <Style>Normal</Style>
-              </Font>
-              <UDim2 name="Position">
-                <XS>0</XS>
-                <XO>0</XO>
-                <YS>0</YS>
-                <YO>0</YO>
-              </UDim2>
-              <UDim2 name="Size">
-                <XS>1</XS>
-                <XO>0</XO>
-                <YS>0</YS>
-                <YO>34</YO>
-              </UDim2>
-              <string name="Text">속도</string>
-              <Color3 name="TextColor3">
-                <R>1</R>
-                <G>1</G>
-                <B>1</B>
-              </Color3>
-              <float name="TextSize">26</float>
-              <Color3 name="TextStrokeColor3">
-                <R>0</R>
-                <G>0</G>
-                <B>0</B>
-              </Color3>
-              <float name="TextStrokeTransparency">0</float>
-              <token name="TextXAlignment">0</token>
+              <int name="ZIndex">3</int>
             </Properties>
           </Item>
         </Item>
       </Item>
-      <Item class="Frame" referent="23">
-        <Properties>
-          <string name="Name">IndexPanel</string>
-          <Vector2 name="AnchorPoint">
-            <X>0.5</X>
-            <Y>0.5</Y>
-          </Vector2>
-          <Color3 name="BackgroundColor3">
-            <R>0.93</R>
-            <G>0.93</G>
-            <B>0.93</B>
-          </Color3>
-          <int name="BorderSizePixel">1</int>
-          <UDim2 name="Position">
-            <XS>0.5</XS>
-            <XO>0</XO>
-            <YS>0.5</YS>
-            <YO>0</YO>
-          </UDim2>
-          <UDim2 name="Size">
-            <XS>0.9</XS>
-            <XO>0</XO>
-            <YS>0.8</YS>
-            <YO>0</YO>
-          </UDim2>
-          <bool name="Visible">false</bool>
-          <int name="ZIndex">5</int>
-        </Properties>
-        <Item class="TextButton" referent="24">
-          <Properties>
-            <string name="Name">Close</string>
-            <Color3 name="BackgroundColor3">
-              <R>0.8</R>
-              <G>0.8</G>
-              <B>0.8</B>
-            </Color3>
-            <int name="BorderSizePixel">1</int>
-            <Font name="FontFace">
-              <Family>
-                <url>rbxasset://fonts/families/GothamSSm.json</url>
-              </Family>
-              <Weight>700</Weight>
-              <Style>Normal</Style>
-            </Font>
-            <UDim2 name="Position">
-              <XS>1</XS>
-              <XO>-52</XO>
-              <YS>0</YS>
-              <YO>8</YO>
-            </UDim2>
-            <UDim2 name="Size">
-              <XS>0</XS>
-              <XO>44</XO>
-              <YS>0</YS>
-              <YO>44</YO>
-            </UDim2>
-            <string name="Text">X</string>
-            <Color3 name="TextColor3">
-              <R>0.1</R>
-              <G>0.1</G>
-              <B>0.1</B>
-            </Color3>
-            <float name="TextSize">20</float>
-          </Properties>
-        </Item>
-        <Item class="ScrollingFrame" referent="25">
-          <Properties>
-            <string name="Name">List</string>
-            <token name="AutomaticCanvasSize">2</token>
-            <float name="BackgroundTransparency">1</float>
-            <int name="BorderSizePixel">1</int>
-            <UDim2 name="CanvasSize">
-              <XS>0</XS>
-              <XO>0</XO>
-              <YS>0</YS>
-              <YO>0</YO>
-            </UDim2>
-            <UDim2 name="Position">
-              <XS>0</XS>
-              <XO>12</XO>
-              <YS>0</YS>
-              <YO>60</YO>
-            </UDim2>
-            <int name="ScrollBarThickness">6</int>
-            <UDim2 name="Size">
-              <XS>1</XS>
-              <XO>-24</XO>
-              <YS>1</YS>
-              <YO>-72</YO>
-            </UDim2>
-          </Properties>
-          <Item class="UIGridLayout" referent="26">
-            <Properties>
-              <string name="Name">Layout</string>
-              <UDim2 name="CellPadding">
-                <XS>0</XS>
-                <XO>8</XO>
-                <YS>0</YS>
-                <YO>8</YO>
-              </UDim2>
-              <UDim2 name="CellSize">
-                <XS>0.25</XS>
-                <XO>-8</XO>
-                <YS>0</YS>
-                <YO>150</YO>
-              </UDim2>
-              <token name="SortOrder">2</token>
-            </Properties>
-          </Item>
-        </Item>
-        <Item class="UISizeConstraint" referent="27">
-          <Properties>
-            <string name="Name">SizeLimit</string>
-            <Vector2 name="MaxSize">
-              <X>620</X>
-              <Y>480</Y>
-            </Vector2>
-          </Properties>
-        </Item>
-        <Item class="Frame" referent="28">
-          <Properties>
-            <string name="Name">Template</string>
-            <Color3 name="BackgroundColor3">
-              <R>1</R>
-              <G>1</G>
-              <B>1</B>
-            </Color3>
-            <int name="BorderSizePixel">1</int>
-            <UDim2 name="Position">
-              <XS>0</XS>
-              <XO>0</XO>
-              <YS>0</YS>
-              <YO>0</YO>
-            </UDim2>
-            <UDim2 name="Size">
-              <XS>0</XS>
-              <XO>120</XO>
-              <YS>0</YS>
-              <YO>150</YO>
-            </UDim2>
-            <bool name="Visible">false</bool>
-          </Properties>
-          <Item class="TextLabel" referent="29">
-            <Properties>
-              <string name="Name">Detail</string>
-              <float name="BackgroundTransparency">1</float>
-              <int name="BorderSizePixel">0</int>
-              <Font name="FontFace">
-                <Family>
-                  <url>rbxasset://fonts/families/GothamSSm.json</url>
-                </Family>
-                <Weight>700</Weight>
-                <Style>Normal</Style>
-              </Font>
-              <UDim2 name="Position">
-                <XS>0</XS>
-                <XO>2</XO>
-                <YS>0</YS>
-                <YO>104</YO>
-              </UDim2>
-              <UDim2 name="Size">
-                <XS>1</XS>
-                <XO>-4</XO>
-                <YS>0</YS>
-                <YO>40</YO>
-              </UDim2>
-              <string name="Text">설명</string>
-              <Color3 name="TextColor3">
-                <R>0.1</R>
-                <G>0.1</G>
-                <B>0.1</B>
-              </Color3>
-              <float name="TextSize">13</float>
-              <bool name="TextWrapped">true</bool>
-            </Properties>
-          </Item>
-          <Item class="Frame" referent="30">
-            <Properties>
-              <string name="Name">Picture</string>
-              <Vector2 name="AnchorPoint">
-                <X>0.5</X>
-                <Y>0</Y>
-              </Vector2>
-              <Color3 name="BackgroundColor3">
-                <R>0.5</R>
-                <G>0.5</G>
-                <B>0.5</B>
-              </Color3>
-              <int name="BorderSizePixel">1</int>
-              <UDim2 name="Position">
-                <XS>0.5</XS>
-                <XO>0</XO>
-                <YS>0</YS>
-                <YO>8</YO>
-              </UDim2>
-              <UDim2 name="Size">
-                <XS>0</XS>
-                <XO>64</XO>
-                <YS>0</YS>
-                <YO>52</YO>
-              </UDim2>
-            </Properties>
-          </Item>
-          <Item class="TextLabel" referent="31">
-            <Properties>
-              <string name="Name">Rarity</string>
-              <float name="BackgroundTransparency">1</float>
-              <int name="BorderSizePixel">0</int>
-              <Font name="FontFace">
-                <Family>
-                  <url>rbxasset://fonts/families/GothamSSm.json</url>
-                </Family>
-                <Weight>700</Weight>
-                <Style>Normal</Style>
-              </Font>
-              <UDim2 name="Position">
-                <XS>0</XS>
-                <XO>2</XO>
-                <YS>0</YS>
-                <YO>86</YO>
-              </UDim2>
-              <UDim2 name="Size">
-                <XS>1</XS>
-                <XO>-4</XO>
-                <YS>0</YS>
-                <YO>18</YO>
-              </UDim2>
-              <string name="Text">등급</string>
-              <Color3 name="TextColor3">
-                <R>0.1</R>
-                <G>0.1</G>
-                <B>0.1</B>
-              </Color3>
-              <float name="TextSize">12</float>
-            </Properties>
-          </Item>
-          <Item class="TextLabel" referent="32">
-            <Properties>
-              <string name="Name">Title</string>
-              <float name="BackgroundTransparency">1</float>
-              <int name="BorderSizePixel">0</int>
-              <Font name="FontFace">
-                <Family>
-                  <url>rbxasset://fonts/families/GothamSSm.json</url>
-                </Family>
-                <Weight>700</Weight>
-                <Style>Normal</Style>
-              </Font>
-              <UDim2 name="Position">
-                <XS>0</XS>
-                <XO>2</XO>
-                <YS>0</YS>
-                <YO>64</YO>
-              </UDim2>
-              <UDim2 name="Size">
-                <XS>1</XS>
-                <XO>-4</XO>
-                <YS>0</YS>
-                <YO>22</YO>
-              </UDim2>
-              <string name="Text">이름</string>
-              <Color3 name="TextColor3">
-                <R>0.1</R>
-                <G>0.1</G>
-                <B>0.1</B>
-              </Color3>
-              <bool name="TextScaled">false</bool>
-              <float name="TextSize">14</float>
-            </Properties>
-          </Item>
-        </Item>
-        <Item class="TextLabel" referent="33">
-          <Properties>
-            <string name="Name">Title</string>
-            <float name="BackgroundTransparency">1</float>
-            <int name="BorderSizePixel">0</int>
-            <Font name="FontFace">
-              <Family>
-                <url>rbxasset://fonts/families/GothamSSm.json</url>
-              </Family>
-              <Weight>700</Weight>
-              <Style>Normal</Style>
-            </Font>
-            <UDim2 name="Position">
-              <XS>0</XS>
-              <XO>16</XO>
-              <YS>0</YS>
-              <YO>8</YO>
-            </UDim2>
-            <UDim2 name="Size">
-              <XS>1</XS>
-              <XO>-80</XO>
-              <YS>0</YS>
-              <YO>40</YO>
-            </UDim2>
-            <string name="Text">말랑이 도감</string>
-            <Color3 name="TextColor3">
-              <R>0.1</R>
-              <G>0.1</G>
-              <B>0.1</B>
-            </Color3>
-            <float name="TextSize">24</float>
-            <token name="TextXAlignment">0</token>
-          </Properties>
-        </Item>
-      </Item>
-      <Item class="Frame" referent="34">
-        <Properties>
-          <string name="Name">ShopPanel</string>
-          <Vector2 name="AnchorPoint">
-            <X>0.5</X>
-            <Y>0.5</Y>
-          </Vector2>
-          <Color3 name="BackgroundColor3">
-            <R>0.93</R>
-            <G>0.93</G>
-            <B>0.93</B>
-          </Color3>
-          <int name="BorderSizePixel">1</int>
-          <UDim2 name="Position">
-            <XS>0.5</XS>
-            <XO>0</XO>
-            <YS>0.5</YS>
-            <YO>0</YO>
-          </UDim2>
-          <UDim2 name="Size">
-            <XS>0.9</XS>
-            <XO>0</XO>
-            <YS>0.8</YS>
-            <YO>0</YO>
-          </UDim2>
-          <bool name="Visible">false</bool>
-          <int name="ZIndex">5</int>
-        </Properties>
-        <Item class="TextButton" referent="35">
-          <Properties>
-            <string name="Name">Close</string>
-            <Color3 name="BackgroundColor3">
-              <R>0.8</R>
-              <G>0.8</G>
-              <B>0.8</B>
-            </Color3>
-            <int name="BorderSizePixel">1</int>
-            <Font name="FontFace">
-              <Family>
-                <url>rbxasset://fonts/families/GothamSSm.json</url>
-              </Family>
-              <Weight>700</Weight>
-              <Style>Normal</Style>
-            </Font>
-            <UDim2 name="Position">
-              <XS>1</XS>
-              <XO>-52</XO>
-              <YS>0</YS>
-              <YO>8</YO>
-            </UDim2>
-            <UDim2 name="Size">
-              <XS>0</XS>
-              <XO>44</XO>
-              <YS>0</YS>
-              <YO>44</YO>
-            </UDim2>
-            <string name="Text">X</string>
-            <Color3 name="TextColor3">
-              <R>0.1</R>
-              <G>0.1</G>
-              <B>0.1</B>
-            </Color3>
-            <float name="TextSize">20</float>
-          </Properties>
-        </Item>
-        <Item class="TextLabel" referent="36">
-          <Properties>
-            <string name="Name">Coins</string>
-            <float name="BackgroundTransparency">1</float>
-            <int name="BorderSizePixel">0</int>
-            <Font name="FontFace">
-              <Family>
-                <url>rbxasset://fonts/families/GothamSSm.json</url>
-              </Family>
-              <Weight>700</Weight>
-              <Style>Normal</Style>
-            </Font>
-            <UDim2 name="Position">
-              <XS>0.4</XS>
-              <XO>0</XO>
-              <YS>0</YS>
-              <YO>8</YO>
-            </UDim2>
-            <UDim2 name="Size">
-              <XS>0.6</XS>
-              <XO>-72</XO>
-              <YS>0</YS>
-              <YO>40</YO>
-            </UDim2>
-            <string name="Text">0</string>
-            <Color3 name="TextColor3">
-              <R>0.1</R>
-              <G>0.1</G>
-              <B>0.1</B>
-            </Color3>
-            <float name="TextSize">20</float>
-            <token name="TextXAlignment">1</token>
-          </Properties>
-        </Item>
-        <Item class="ScrollingFrame" referent="37">
-          <Properties>
-            <string name="Name">List</string>
-            <token name="AutomaticCanvasSize">2</token>
-            <float name="BackgroundTransparency">1</float>
-            <int name="BorderSizePixel">1</int>
-            <UDim2 name="CanvasSize">
-              <XS>0</XS>
-              <XO>0</XO>
-              <YS>0</YS>
-              <YO>0</YO>
-            </UDim2>
-            <UDim2 name="Position">
-              <XS>0</XS>
-              <XO>12</XO>
-              <YS>0</YS>
-              <YO>60</YO>
-            </UDim2>
-            <int name="ScrollBarThickness">6</int>
-            <UDim2 name="Size">
-              <XS>1</XS>
-              <XO>-24</XO>
-              <YS>1</YS>
-              <YO>-72</YO>
-            </UDim2>
-          </Properties>
-          <Item class="UIListLayout" referent="38">
-            <Properties>
-              <string name="Name">Layout</string>
-              <UDim name="Padding">
-                <S>0</S>
-                <O>8</O>
-              </UDim>
-              <token name="SortOrder">2</token>
-            </Properties>
-          </Item>
-          <Item class="Frame" referent="39">
-            <Properties>
-              <string name="Name">Slot2</string>
-              <Color3 name="BackgroundColor3">
-                <R>1</R>
-                <G>1</G>
-                <B>1</B>
-              </Color3>
-              <int name="BorderSizePixel">1</int>
-              <int name="LayoutOrder">2</int>
-              <UDim2 name="Position">
-                <XS>0</XS>
-                <XO>0</XO>
-                <YS>0</YS>
-                <YO>0</YO>
-              </UDim2>
-              <UDim2 name="Size">
-                <XS>1</XS>
-                <XO>-8</XO>
-                <YS>0</YS>
-                <YO>76</YO>
-              </UDim2>
-            </Properties>
-            <Item class="TextLabel" referent="40">
-              <Properties>
-                <string name="Name">Detail</string>
-                <float name="BackgroundTransparency">1</float>
-                <int name="BorderSizePixel">0</int>
-                <Font name="FontFace">
-                  <Family>
-                    <url>rbxasset://fonts/families/GothamSSm.json</url>
-                  </Family>
-                  <Weight>700</Weight>
-                  <Style>Normal</Style>
-                </Font>
-                <UDim2 name="Position">
-                  <XS>0</XS>
-                  <XO>12</XO>
-                  <YS>0</YS>
-                  <YO>36</YO>
-                </UDim2>
-                <UDim2 name="Size">
-                  <XS>0.55</XS>
-                  <XO>0</XO>
-                  <YS>0</YS>
-                  <YO>30</YO>
-                </UDim2>
-                <string name="Text">새 상품 자리</string>
-                <Color3 name="TextColor3">
-                  <R>0.1</R>
-                  <G>0.1</G>
-                  <B>0.1</B>
-                </Color3>
-                <float name="TextSize">14</float>
-                <bool name="TextWrapped">true</bool>
-                <token name="TextXAlignment">0</token>
-              </Properties>
-            </Item>
-            <Item class="TextLabel" referent="41">
-              <Properties>
-                <string name="Name">Title</string>
-                <float name="BackgroundTransparency">1</float>
-                <int name="BorderSizePixel">0</int>
-                <Font name="FontFace">
-                  <Family>
-                    <url>rbxasset://fonts/families/GothamSSm.json</url>
-                  </Family>
-                  <Weight>700</Weight>
-                  <Style>Normal</Style>
-                </Font>
-                <UDim2 name="Position">
-                  <XS>0</XS>
-                  <XO>12</XO>
-                  <YS>0</YS>
-                  <YO>8</YO>
-                </UDim2>
-                <UDim2 name="Size">
-                  <XS>0.55</XS>
-                  <XO>0</XO>
-                  <YS>0</YS>
-                  <YO>24</YO>
-                </UDim2>
-                <string name="Text">빈 칸 (준비 중)</string>
-                <Color3 name="TextColor3">
-                  <R>0.1</R>
-                  <G>0.1</G>
-                  <B>0.1</B>
-                </Color3>
-                <float name="TextSize">18</float>
-                <token name="TextXAlignment">0</token>
-              </Properties>
-            </Item>
-          </Item>
-          <Item class="Frame" referent="42">
-            <Properties>
-              <string name="Name">Slot3</string>
-              <Color3 name="BackgroundColor3">
-                <R>1</R>
-                <G>1</G>
-                <B>1</B>
-              </Color3>
-              <int name="BorderSizePixel">1</int>
-              <int name="LayoutOrder">3</int>
-              <UDim2 name="Position">
-                <XS>0</XS>
-                <XO>0</XO>
-                <YS>0</YS>
-                <YO>0</YO>
-              </UDim2>
-              <UDim2 name="Size">
-                <XS>1</XS>
-                <XO>-8</XO>
-                <YS>0</YS>
-                <YO>76</YO>
-              </UDim2>
-            </Properties>
-            <Item class="TextLabel" referent="43">
-              <Properties>
-                <string name="Name">Detail</string>
-                <float name="BackgroundTransparency">1</float>
-                <int name="BorderSizePixel">0</int>
-                <Font name="FontFace">
-                  <Family>
-                    <url>rbxasset://fonts/families/GothamSSm.json</url>
-                  </Family>
-                  <Weight>700</Weight>
-                  <Style>Normal</Style>
-                </Font>
-                <UDim2 name="Position">
-                  <XS>0</XS>
-                  <XO>12</XO>
-                  <YS>0</YS>
-                  <YO>36</YO>
-                </UDim2>
-                <UDim2 name="Size">
-                  <XS>0.55</XS>
-                  <XO>0</XO>
-                  <YS>0</YS>
-                  <YO>30</YO>
-                </UDim2>
-                <string name="Text">새 상품 자리</string>
-                <Color3 name="TextColor3">
-                  <R>0.1</R>
-                  <G>0.1</G>
-                  <B>0.1</B>
-                </Color3>
-                <float name="TextSize">14</float>
-                <bool name="TextWrapped">true</bool>
-                <token name="TextXAlignment">0</token>
-              </Properties>
-            </Item>
-            <Item class="TextLabel" referent="44">
-              <Properties>
-                <string name="Name">Title</string>
-                <float name="BackgroundTransparency">1</float>
-                <int name="BorderSizePixel">0</int>
-                <Font name="FontFace">
-                  <Family>
-                    <url>rbxasset://fonts/families/GothamSSm.json</url>
-                  </Family>
-                  <Weight>700</Weight>
-                  <Style>Normal</Style>
-                </Font>
-                <UDim2 name="Position">
-                  <XS>0</XS>
-                  <XO>12</XO>
-                  <YS>0</YS>
-                  <YO>8</YO>
-                </UDim2>
-                <UDim2 name="Size">
-                  <XS>0.55</XS>
-                  <XO>0</XO>
-                  <YS>0</YS>
-                  <YO>24</YO>
-                </UDim2>
-                <string name="Text">빈 칸 (준비 중)</string>
-                <Color3 name="TextColor3">
-                  <R>0.1</R>
-                  <G>0.1</G>
-                  <B>0.1</B>
-                </Color3>
-                <float name="TextSize">18</float>
-                <token name="TextXAlignment">0</token>
-              </Properties>
-            </Item>
-          </Item>
-          <Item class="Frame" referent="45">
-            <Properties>
-              <string name="Name">Speed</string>
-              <Color3 name="BackgroundColor3">
-                <R>1</R>
-                <G>1</G>
-                <B>1</B>
-              </Color3>
-              <int name="BorderSizePixel">1</int>
-              <int name="LayoutOrder">1</int>
-              <UDim2 name="Position">
-                <XS>0</XS>
-                <XO>0</XO>
-                <YS>0</YS>
-                <YO>0</YO>
-              </UDim2>
-              <UDim2 name="Size">
-                <XS>1</XS>
-                <XO>-8</XO>
-                <YS>0</YS>
-                <YO>76</YO>
-              </UDim2>
-            </Properties>
-            <Item class="TextButton" referent="46">
-              <Properties>
-                <string name="Name">BuyMax</string>
-                <Color3 name="BackgroundColor3">
-                  <R>0.8</R>
-                  <G>0.8</G>
-                  <B>0.8</B>
-                </Color3>
-                <int name="BorderSizePixel">1</int>
-                <Font name="FontFace">
-                  <Family>
-                    <url>rbxasset://fonts/families/GothamSSm.json</url>
-                  </Family>
-                  <Weight>700</Weight>
-                  <Style>Normal</Style>
-                </Font>
-                <UDim2 name="Position">
-                  <XS>1</XS>
-                  <XO>-88</XO>
-                  <YS>0</YS>
-                  <YO>10</YO>
-                </UDim2>
-                <UDim2 name="Size">
-                  <XS>0</XS>
-                  <XO>80</XO>
-                  <YS>0</YS>
-                  <YO>56</YO>
-                </UDim2>
-                <string name="Text">최대</string>
-                <Color3 name="TextColor3">
-                  <R>0.1</R>
-                  <G>0.1</G>
-                  <B>0.1</B>
-                </Color3>
-                <float name="TextSize">16</float>
-              </Properties>
-            </Item>
-            <Item class="TextButton" referent="47">
-              <Properties>
-                <string name="Name">BuyOne</string>
-                <Color3 name="BackgroundColor3">
-                  <R>0.8</R>
-                  <G>0.8</G>
-                  <B>0.8</B>
-                </Color3>
-                <int name="BorderSizePixel">1</int>
-                <Font name="FontFace">
-                  <Family>
-                    <url>rbxasset://fonts/families/GothamSSm.json</url>
-                  </Family>
-                  <Weight>700</Weight>
-                  <Style>Normal</Style>
-                </Font>
-                <UDim2 name="Position">
-                  <XS>1</XS>
-                  <XO>-176</XO>
-                  <YS>0</YS>
-                  <YO>10</YO>
-                </UDim2>
-                <UDim2 name="Size">
-                  <XS>0</XS>
-                  <XO>80</XO>
-                  <YS>0</YS>
-                  <YO>56</YO>
-                </UDim2>
-                <string name="Text">+1</string>
-                <Color3 name="TextColor3">
-                  <R>0.1</R>
-                  <G>0.1</G>
-                  <B>0.1</B>
-                </Color3>
-                <float name="TextSize">16</float>
-              </Properties>
-            </Item>
-            <Item class="TextLabel" referent="48">
-              <Properties>
-                <string name="Name">Detail</string>
-                <float name="BackgroundTransparency">1</float>
-                <int name="BorderSizePixel">0</int>
-                <Font name="FontFace">
-                  <Family>
-                    <url>rbxasset://fonts/families/GothamSSm.json</url>
-                  </Family>
-                  <Weight>700</Weight>
-                  <Style>Normal</Style>
-                </Font>
-                <UDim2 name="Position">
-                  <XS>0</XS>
-                  <XO>12</XO>
-                  <YS>0</YS>
-                  <YO>36</YO>
-                </UDim2>
-                <UDim2 name="Size">
-                  <XS>0.55</XS>
-                  <XO>0</XO>
-                  <YS>0</YS>
-                  <YO>30</YO>
-                </UDim2>
-                <string name="Text"></string>
-                <Color3 name="TextColor3">
-                  <R>0.1</R>
-                  <G>0.1</G>
-                  <B>0.1</B>
-                </Color3>
-                <float name="TextSize">14</float>
-                <bool name="TextWrapped">true</bool>
-                <token name="TextXAlignment">0</token>
-              </Properties>
-            </Item>
-            <Item class="TextLabel" referent="49">
-              <Properties>
-                <string name="Name">Title</string>
-                <float name="BackgroundTransparency">1</float>
-                <int name="BorderSizePixel">0</int>
-                <Font name="FontFace">
-                  <Family>
-                    <url>rbxasset://fonts/families/GothamSSm.json</url>
-                  </Family>
-                  <Weight>700</Weight>
-                  <Style>Normal</Style>
-                </Font>
-                <UDim2 name="Position">
-                  <XS>0</XS>
-                  <XO>12</XO>
-                  <YS>0</YS>
-                  <YO>8</YO>
-                </UDim2>
-                <UDim2 name="Size">
-                  <XS>0.55</XS>
-                  <XO>0</XO>
-                  <YS>0</YS>
-                  <YO>24</YO>
-                </UDim2>
-                <string name="Text">속도 올리기</string>
-                <Color3 name="TextColor3">
-                  <R>0.1</R>
-                  <G>0.1</G>
-                  <B>0.1</B>
-                </Color3>
-                <float name="TextSize">18</float>
-                <token name="TextXAlignment">0</token>
-              </Properties>
-            </Item>
-          </Item>
-        </Item>
-        <Item class="UISizeConstraint" referent="50">
-          <Properties>
-            <string name="Name">SizeLimit</string>
-            <Vector2 name="MaxSize">
-              <X>560</X>
-              <Y>420</Y>
-            </Vector2>
-          </Properties>
-        </Item>
-        <Item class="TextLabel" referent="51">
-          <Properties>
-            <string name="Name">Title</string>
-            <float name="BackgroundTransparency">1</float>
-            <int name="BorderSizePixel">0</int>
-            <Font name="FontFace">
-              <Family>
-                <url>rbxasset://fonts/families/GothamSSm.json</url>
-              </Family>
-              <Weight>700</Weight>
-              <Style>Normal</Style>
-            </Font>
-            <UDim2 name="Position">
-              <XS>0</XS>
-              <XO>16</XO>
-              <YS>0</YS>
-              <YO>8</YO>
-            </UDim2>
-            <UDim2 name="Size">
-              <XS>0.4</XS>
-              <XO>0</XO>
-              <YS>0</YS>
-              <YO>40</YO>
-            </UDim2>
-            <string name="Text">상점</string>
-            <Color3 name="TextColor3">
-              <R>0.1</R>
-              <G>0.1</G>
-              <B>0.1</B>
-            </Color3>
-            <float name="TextSize">24</float>
-            <token name="TextXAlignment">0</token>
-          </Properties>
-        </Item>
-      </Item>
-      <Item class="TextLabel" referent="52">
-        <Properties>
-          <string name="Name">Status</string>
-          <float name="BackgroundTransparency">1</float>
-          <int name="BorderSizePixel">0</int>
-          <Font name="FontFace">
-            <Family>
-              <url>rbxasset://fonts/families/GothamSSm.json</url>
-            </Family>
-            <Weight>700</Weight>
-            <Style>Normal</Style>
-          </Font>
-          <UDim2 name="Position">
-            <XS>0.05</XS>
-            <XO>0</XO>
-            <YS>0</YS>
-            <YO>44</YO>
-          </UDim2>
-          <UDim2 name="Size">
-            <XS>0.9</XS>
-            <XO>0</XO>
-            <YS>0</YS>
-            <YO>28</YO>
-          </UDim2>
-          <string name="Text"></string>
-          <Color3 name="TextColor3">
-            <R>1</R>
-            <G>1</G>
-            <B>1</B>
-          </Color3>
-          <float name="TextSize">20</float>
-          <Color3 name="TextStrokeColor3">
-            <R>0</R>
-            <G>0</G>
-            <B>0</B>
-          </Color3>
-          <float name="TextStrokeTransparency">0</float>
-        </Properties>
-      </Item>
-      <Item class="Frame" referent="53">
+      <Item class="Frame" referent="616">
         <Properties>
           <string name="Name">StretchBar</string>
+          <UDim2 name="Position">
+            <XS>0.5</XS>
+            <XO>0</XO>
+            <YS>0</YS>
+            <YO>18</YO>
+          </UDim2>
+          <UDim2 name="Size">
+            <XS>0.42</XS>
+            <XO>0</XO>
+            <YS>0</YS>
+            <YO>30</YO>
+          </UDim2>
+          <int name="BorderSizePixel">0</int>
           <Vector2 name="AnchorPoint">
             <X>0.5</X>
             <Y>0</Y>
           </Vector2>
           <Color3 name="BackgroundColor3">
-            <R>0.9</R>
-            <G>0.9</G>
-            <B>0.9</B>
+            <R>1.0</R>
+            <G>0.8353</G>
+            <B>0.6353</B>
           </Color3>
-          <int name="BorderSizePixel">1</int>
-          <UDim2 name="Position">
-            <XS>0.5</XS>
-            <XO>0</XO>
-            <YS>0</YS>
-            <YO>14</YO>
-          </UDim2>
-          <UDim2 name="Size">
-            <XS>0.5</XS>
-            <XO>0</XO>
-            <YS>0</YS>
-            <YO>22</YO>
-          </UDim2>
           <bool name="Visible">false</bool>
         </Properties>
-        <Item class="Frame" referent="54">
+        <Item class="UISizeConstraint" referent="617">
           <Properties>
-            <string name="Name">Danger</string>
-            <Color3 name="BackgroundColor3">
-              <R>0.9</R>
-              <G>0.3</G>
-              <B>0.25</B>
-            </Color3>
-            <int name="BorderSizePixel">1</int>
-            <UDim2 name="Position">
-              <XS>0</XS>
-              <XO>0</XO>
-              <YS>0</YS>
-              <YO>0</YO>
-            </UDim2>
-            <UDim2 name="Size">
-              <XS>0</XS>
-              <XO>0</XO>
-              <YS>1</YS>
-              <YO>0</YO>
-            </UDim2>
-            <int name="ZIndex">1</int>
+            <string name="Name">SizeLimit</string>
+            <Vector2 name="MaxSize">
+              <X>480</X>
+              <Y>30</Y>
+            </Vector2>
           </Properties>
         </Item>
-        <Item class="Frame" referent="55">
+        <Item class="UICorner" referent="618">
+          <Properties>
+            <string name="Name">Corner</string>
+            <UDim name="CornerRadius">
+              <S>0</S>
+              <O>999</O>
+            </UDim>
+          </Properties>
+        </Item>
+        <Item class="UIStroke" referent="619">
+          <Properties>
+            <string name="Name">Outline</string>
+            <Color3 name="Color">
+              <R>0.2275</R>
+              <G>0.0706</G>
+              <B>0.1882</B>
+            </Color3>
+            <float name="Thickness">4</float>
+            <token name="ApplyStrokeMode">1</token>
+            <token name="LineJoinMode">0</token>
+          </Properties>
+        </Item>
+        <Item class="Frame" referent="620">
           <Properties>
             <string name="Name">Good</string>
-            <Color3 name="BackgroundColor3">
-              <R>0.4</R>
-              <G>0.75</G>
-              <B>0.5</B>
-            </Color3>
-            <int name="BorderSizePixel">1</int>
             <UDim2 name="Position">
               <XS>0</XS>
               <XO>0</XO>
@@ -2008,22 +1369,60 @@ return Shop
               <YS>1</YS>
               <YO>0</YO>
             </UDim2>
+            <int name="BorderSizePixel">0</int>
+            <Color3 name="BackgroundColor3">
+              <R>0.349</R>
+              <G>0.7686</G>
+              <B>0.5529</B>
+            </Color3>
             <int name="ZIndex">1</int>
           </Properties>
+          <Item class="UICorner" referent="621">
+            <Properties>
+              <string name="Name">Corner</string>
+              <UDim name="CornerRadius">
+                <S>0</S>
+                <O>999</O>
+              </UDim>
+            </Properties>
+          </Item>
         </Item>
-        <Item class="Frame" referent="56">
+        <Item class="Frame" referent="622">
+          <Properties>
+            <string name="Name">Danger</string>
+            <UDim2 name="Position">
+              <XS>0</XS>
+              <XO>0</XO>
+              <YS>0</YS>
+              <YO>0</YO>
+            </UDim2>
+            <UDim2 name="Size">
+              <XS>0</XS>
+              <XO>0</XO>
+              <YS>1</YS>
+              <YO>0</YO>
+            </UDim2>
+            <int name="BorderSizePixel">0</int>
+            <Color3 name="BackgroundColor3">
+              <R>0.9412</R>
+              <G>0.2588</G>
+              <B>0.1843</B>
+            </Color3>
+            <int name="ZIndex">2</int>
+          </Properties>
+          <Item class="UICorner" referent="623">
+            <Properties>
+              <string name="Name">Corner</string>
+              <UDim name="CornerRadius">
+                <S>0</S>
+                <O>999</O>
+              </UDim>
+            </Properties>
+          </Item>
+        </Item>
+        <Item class="Frame" referent="624">
           <Properties>
             <string name="Name">Needle</string>
-            <Vector2 name="AnchorPoint">
-              <X>0.5</X>
-              <Y>0.5</Y>
-            </Vector2>
-            <Color3 name="BackgroundColor3">
-              <R>0.1</R>
-              <G>0.1</G>
-              <B>0.1</B>
-            </Color3>
-            <int name="BorderSizePixel">1</int>
             <UDim2 name="Position">
               <XS>0</XS>
               <XO>0</XO>
@@ -2032,28 +1431,69 @@ return Shop
             </UDim2>
             <UDim2 name="Size">
               <XS>0</XS>
-              <XO>8</XO>
-              <YS>1.5</YS>
+              <XO>20</XO>
+              <YS>1.55</YS>
               <YO>0</YO>
             </UDim2>
-            <int name="ZIndex">3</int>
-          </Properties>
-        </Item>
-        <Item class="UISizeConstraint" referent="57">
-          <Properties>
-            <string name="Name">SizeLimit</string>
-            <Vector2 name="MaxSize">
-              <X>420</X>
-              <Y>22</Y>
+            <int name="BorderSizePixel">0</int>
+            <Vector2 name="AnchorPoint">
+              <X>0.5</X>
+              <Y>0.5</Y>
             </Vector2>
+            <Color3 name="BackgroundColor3">
+              <R>1.0</R>
+              <G>0.9922</G>
+              <B>0.9647</B>
+            </Color3>
+            <int name="ZIndex">4</int>
           </Properties>
+          <Item class="UICorner" referent="625">
+            <Properties>
+              <string name="Name">Corner</string>
+              <UDim name="CornerRadius">
+                <S>0</S>
+                <O>10</O>
+              </UDim>
+            </Properties>
+          </Item>
+          <Item class="UIStroke" referent="626">
+            <Properties>
+              <string name="Name">Outline</string>
+              <Color3 name="Color">
+                <R>0.2275</R>
+                <G>0.0706</G>
+                <B>0.1882</B>
+              </Color3>
+              <float name="Thickness">3</float>
+              <token name="ApplyStrokeMode">1</token>
+              <token name="LineJoinMode">0</token>
+            </Properties>
+          </Item>
         </Item>
       </Item>
-      <Item class="TextLabel" referent="58">
+      <Item class="TextLabel" referent="627">
         <Properties>
-          <string name="Name">Toast</string>
-          <float name="BackgroundTransparency">1</float>
+          <string name="Name">Status</string>
+          <UDim2 name="Position">
+            <XS>0.2</XS>
+            <XO>0</XO>
+            <YS>0</YS>
+            <YO>56</YO>
+          </UDim2>
+          <UDim2 name="Size">
+            <XS>0.6</XS>
+            <XO>0</XO>
+            <YS>0</YS>
+            <YO>32</YO>
+          </UDim2>
           <int name="BorderSizePixel">0</int>
+          <string name="Text" />
+          <float name="TextSize">21</float>
+          <Color3 name="TextColor3">
+            <R>1</R>
+            <G>1</G>
+            <B>1</B>
+          </Color3>
           <Font name="FontFace">
             <Family>
               <url>rbxasset://fonts/families/GothamSSm.json</url>
@@ -2061,38 +1501,38 @@ return Shop
             <Weight>700</Weight>
             <Style>Normal</Style>
           </Font>
+          <float name="BackgroundTransparency">1</float>
+          <Color3 name="TextStrokeColor3">
+            <R>0.2275</R>
+            <G>0.0706</G>
+            <B>0.1882</B>
+          </Color3>
+          <float name="TextStrokeTransparency">0</float>
+        </Properties>
+      </Item>
+      <Item class="TextLabel" referent="628">
+        <Properties>
+          <string name="Name">Toast</string>
           <UDim2 name="Position">
-            <XS>0.05</XS>
+            <XS>0.15</XS>
             <XO>0</XO>
-            <YS>0.22</YS>
+            <YS>0.16</YS>
             <YO>0</YO>
           </UDim2>
           <UDim2 name="Size">
-            <XS>0.9</XS>
+            <XS>0.7</XS>
             <XO>0</XO>
             <YS>0</YS>
-            <YO>70</YO>
+            <YO>74</YO>
           </UDim2>
-          <string name="Text"></string>
-          <Color3 name="TextColor3">
-            <R>1</R>
-            <G>1</G>
-            <B>1</B>
-          </Color3>
-          <float name="TextSize">28</float>
-          <Color3 name="TextStrokeColor3">
-            <R>0</R>
-            <G>0</G>
-            <B>0</B>
-          </Color3>
-          <float name="TextStrokeTransparency">0</float>
-        </Properties>
-      </Item>
-      <Item class="TextLabel" referent="59">
-        <Properties>
-          <string name="Name">Version</string>
-          <float name="BackgroundTransparency">1</float>
           <int name="BorderSizePixel">0</int>
+          <string name="Text" />
+          <float name="TextSize">30</float>
+          <Color3 name="TextColor3">
+            <R>1.0</R>
+            <G>0.902</G>
+            <B>0.502</B>
+          </Color3>
           <Font name="FontFace">
             <Family>
               <url>rbxasset://fonts/families/GothamSSm.json</url>
@@ -2100,33 +1540,1571 @@ return Shop
             <Weight>700</Weight>
             <Style>Normal</Style>
           </Font>
+          <float name="BackgroundTransparency">1</float>
+          <Color3 name="TextStrokeColor3">
+            <R>0.2275</R>
+            <G>0.0706</G>
+            <B>0.1882</B>
+          </Color3>
+          <float name="TextStrokeTransparency">0</float>
+        </Properties>
+      </Item>
+      <Item class="TextLabel" referent="629">
+        <Properties>
+          <string name="Name">Version</string>
           <UDim2 name="Position">
             <XS>1</XS>
-            <XO>-60</XO>
+            <XO>-110</XO>
             <YS>1</YS>
-            <YO>-22</YO>
+            <YO>-26</YO>
           </UDim2>
           <UDim2 name="Size">
             <XS>0</XS>
-            <XO>52</XO>
+            <XO>96</XO>
             <YS>0</YS>
-            <YO>18</YO>
+            <YO>20</YO>
           </UDim2>
-          <string name="Text">v3</string>
-          <Color3 name="TextColor3">
-            <R>1</R>
-            <G>1</G>
-            <B>1</B>
-          </Color3>
+          <int name="BorderSizePixel">0</int>
+          <string name="Text">v3 · candy UI</string>
           <float name="TextSize">12</float>
-          <Color3 name="TextStrokeColor3">
-            <R>0</R>
-            <G>0</G>
-            <B>0</B>
+          <Color3 name="TextColor3">
+            <R>1.0</R>
+            <G>0.9725</G>
+            <B>0.8902</B>
           </Color3>
-          <float name="TextStrokeTransparency">0</float>
+          <Font name="FontFace">
+            <Family>
+              <url>rbxasset://fonts/families/GothamSSm.json</url>
+            </Family>
+            <Weight>700</Weight>
+            <Style>Normal</Style>
+          </Font>
+          <float name="BackgroundTransparency">1</float>
           <token name="TextXAlignment">1</token>
+          <Color3 name="TextStrokeColor3">
+            <R>0.2275</R>
+            <G>0.0706</G>
+            <B>0.1882</B>
+          </Color3>
+          <float name="TextStrokeTransparency">0.35</float>
         </Properties>
+      </Item>
+      <Item class="Frame" referent="630">
+        <Properties>
+          <string name="Name">ShopPanel</string>
+          <UDim2 name="Position">
+            <XS>0.5</XS>
+            <XO>0</XO>
+            <YS>0.5</YS>
+            <YO>0</YO>
+          </UDim2>
+          <UDim2 name="Size">
+            <XS>0.86</XS>
+            <XO>0</XO>
+            <YS>0.78</YS>
+            <YO>0</YO>
+          </UDim2>
+          <int name="BorderSizePixel">0</int>
+          <Vector2 name="AnchorPoint">
+            <X>0.5</X>
+            <Y>0.5</Y>
+          </Vector2>
+          <Color3 name="BackgroundColor3">
+            <R>1.0</R>
+            <G>0.9725</G>
+            <B>0.8902</B>
+          </Color3>
+          <bool name="Visible">false</bool>
+          <bool name="Active">true</bool>
+          <int name="ZIndex">5</int>
+        </Properties>
+        <Item class="UISizeConstraint" referent="631">
+          <Properties>
+            <string name="Name">SizeLimit</string>
+            <Vector2 name="MaxSize">
+              <X>600</X>
+              <Y>440</Y>
+            </Vector2>
+          </Properties>
+        </Item>
+        <Item class="UICorner" referent="632">
+          <Properties>
+            <string name="Name">Corner</string>
+            <UDim name="CornerRadius">
+              <S>0</S>
+              <O>26</O>
+            </UDim>
+          </Properties>
+        </Item>
+        <Item class="UIStroke" referent="633">
+          <Properties>
+            <string name="Name">Outline</string>
+            <Color3 name="Color">
+              <R>0.2275</R>
+              <G>0.0706</G>
+              <B>0.1882</B>
+            </Color3>
+            <float name="Thickness">4.5</float>
+            <token name="ApplyStrokeMode">1</token>
+            <token name="LineJoinMode">0</token>
+          </Properties>
+        </Item>
+        <Item class="Frame" referent="634">
+          <Properties>
+            <string name="Name">HeaderBand</string>
+            <UDim2 name="Position">
+              <XS>0</XS>
+              <XO>10</XO>
+              <YS>0</YS>
+              <YO>10</YO>
+            </UDim2>
+            <UDim2 name="Size">
+              <XS>1</XS>
+              <XO>-20</XO>
+              <YS>0</YS>
+              <YO>56</YO>
+            </UDim2>
+            <int name="BorderSizePixel">0</int>
+            <Color3 name="BackgroundColor3">
+              <R>1.0</R>
+              <G>0.7451</G>
+              <B>0.2353</B>
+            </Color3>
+            <int name="ZIndex">5</int>
+          </Properties>
+          <Item class="UICorner" referent="635">
+            <Properties>
+              <string name="Name">Corner</string>
+              <UDim name="CornerRadius">
+                <S>0</S>
+                <O>18</O>
+              </UDim>
+            </Properties>
+          </Item>
+          <Item class="UIStroke" referent="636">
+            <Properties>
+              <string name="Name">Outline</string>
+              <Color3 name="Color">
+                <R>0.2275</R>
+                <G>0.0706</G>
+                <B>0.1882</B>
+              </Color3>
+              <float name="Thickness">3</float>
+              <token name="ApplyStrokeMode">1</token>
+              <token name="LineJoinMode">0</token>
+            </Properties>
+          </Item>
+          <Item class="UIGradient" referent="637">
+            <Properties>
+              <string name="Name">Shade</string>
+              <ColorSequence name="Color">0 1.0 0.902 0.502 0 1 1.0 0.7451 0.2353 0 </ColorSequence>
+              <float name="Rotation">90</float>
+            </Properties>
+          </Item>
+        </Item>
+        <Item class="TextLabel" referent="638">
+          <Properties>
+            <string name="Name">Title</string>
+            <UDim2 name="Position">
+              <XS>0</XS>
+              <XO>26</XO>
+              <YS>0</YS>
+              <YO>14</YO>
+            </UDim2>
+            <UDim2 name="Size">
+              <XS>0.4</XS>
+              <XO>0</XO>
+              <YS>0</YS>
+              <YO>48</YO>
+            </UDim2>
+            <int name="BorderSizePixel">0</int>
+            <string name="Text">상점</string>
+            <float name="TextSize">26</float>
+            <Color3 name="TextColor3">
+              <R>0.2275</R>
+              <G>0.0706</G>
+              <B>0.1882</B>
+            </Color3>
+            <Font name="FontFace">
+              <Family>
+                <url>rbxasset://fonts/families/GothamSSm.json</url>
+              </Family>
+              <Weight>700</Weight>
+              <Style>Normal</Style>
+            </Font>
+            <float name="BackgroundTransparency">1</float>
+            <token name="TextXAlignment">0</token>
+            <int name="ZIndex">6</int>
+          </Properties>
+        </Item>
+        <Item class="TextLabel" referent="639">
+          <Properties>
+            <string name="Name">Coins</string>
+            <UDim2 name="Position">
+              <XS>0.4</XS>
+              <XO>0</XO>
+              <YS>0</YS>
+              <YO>14</YO>
+            </UDim2>
+            <UDim2 name="Size">
+              <XS>0.6</XS>
+              <XO>-86</XO>
+              <YS>0</YS>
+              <YO>48</YO>
+            </UDim2>
+            <int name="BorderSizePixel">0</int>
+            <string name="Text">0 코인</string>
+            <float name="TextSize">22</float>
+            <Color3 name="TextColor3">
+              <R>1</R>
+              <G>1</G>
+              <B>1</B>
+            </Color3>
+            <Font name="FontFace">
+              <Family>
+                <url>rbxasset://fonts/families/GothamSSm.json</url>
+              </Family>
+              <Weight>700</Weight>
+              <Style>Normal</Style>
+            </Font>
+            <float name="BackgroundTransparency">1</float>
+            <token name="TextXAlignment">1</token>
+            <Color3 name="TextStrokeColor3">
+              <R>0.2275</R>
+              <G>0.0706</G>
+              <B>0.1882</B>
+            </Color3>
+            <float name="TextStrokeTransparency">0</float>
+            <int name="ZIndex">6</int>
+          </Properties>
+        </Item>
+        <Item class="TextButton" referent="640">
+          <Properties>
+            <string name="Name">Close</string>
+            <UDim2 name="Position">
+              <XS>1</XS>
+              <XO>-60</XO>
+              <YS>0</YS>
+              <YO>15</YO>
+            </UDim2>
+            <UDim2 name="Size">
+              <XS>0</XS>
+              <XO>46</XO>
+              <YS>0</YS>
+              <YO>46</YO>
+            </UDim2>
+            <int name="BorderSizePixel">0</int>
+            <string name="Text">X</string>
+            <float name="TextSize">22</float>
+            <Color3 name="TextColor3">
+              <R>1</R>
+              <G>1</G>
+              <B>1</B>
+            </Color3>
+            <Font name="FontFace">
+              <Family>
+                <url>rbxasset://fonts/families/GothamSSm.json</url>
+              </Family>
+              <Weight>700</Weight>
+              <Style>Normal</Style>
+            </Font>
+            <Color3 name="BackgroundColor3">
+              <R>0.9412</R>
+              <G>0.2588</G>
+              <B>0.1843</B>
+            </Color3>
+            <bool name="AutoButtonColor">true</bool>
+            <Color3 name="TextStrokeColor3">
+              <R>0.2275</R>
+              <G>0.0706</G>
+              <B>0.1882</B>
+            </Color3>
+            <float name="TextStrokeTransparency">0</float>
+            <int name="ZIndex">3</int>
+          </Properties>
+          <Item class="UICorner" referent="641">
+            <Properties>
+              <string name="Name">Corner</string>
+              <UDim name="CornerRadius">
+                <S>0</S>
+                <O>14</O>
+              </UDim>
+            </Properties>
+          </Item>
+          <Item class="UIStroke" referent="642">
+            <Properties>
+              <string name="Name">Outline</string>
+              <Color3 name="Color">
+                <R>0.2275</R>
+                <G>0.0706</G>
+                <B>0.1882</B>
+              </Color3>
+              <float name="Thickness">3.5</float>
+              <token name="ApplyStrokeMode">1</token>
+              <token name="LineJoinMode">0</token>
+            </Properties>
+          </Item>
+          <Item class="UIGradient" referent="643">
+            <Properties>
+              <string name="Name">Shade</string>
+              <ColorSequence name="Color">0 1.0 0.4627 0.3922 0 1 0.9412 0.2588 0.1843 0 </ColorSequence>
+              <float name="Rotation">90</float>
+            </Properties>
+          </Item>
+          <Item class="Frame" referent="644">
+            <Properties>
+              <string name="Name">Gloss</string>
+              <UDim2 name="Position">
+                <XS>0.08</XS>
+                <XO>0</XO>
+                <YS>0</YS>
+                <YO>4</YO>
+              </UDim2>
+              <UDim2 name="Size">
+                <XS>0.84</XS>
+                <XO>0</XO>
+                <YS>0.28</YS>
+                <YO>0</YO>
+              </UDim2>
+              <int name="BorderSizePixel">0</int>
+              <Color3 name="BackgroundColor3">
+                <R>1</R>
+                <G>1</G>
+                <B>1</B>
+              </Color3>
+              <float name="BackgroundTransparency">0.68</float>
+              <int name="ZIndex">2</int>
+              <bool name="Active">false</bool>
+            </Properties>
+            <Item class="UICorner" referent="645">
+              <Properties>
+                <string name="Name">Corner</string>
+                <UDim name="CornerRadius">
+                  <S>0</S>
+                  <O>999</O>
+                </UDim>
+              </Properties>
+            </Item>
+          </Item>
+        </Item>
+        <Item class="ScrollingFrame" referent="646">
+          <Properties>
+            <string name="Name">List</string>
+            <UDim2 name="Position">
+              <XS>0</XS>
+              <XO>14</XO>
+              <YS>0</YS>
+              <YO>76</YO>
+            </UDim2>
+            <UDim2 name="Size">
+              <XS>1</XS>
+              <XO>-28</XO>
+              <YS>1</YS>
+              <YO>-90</YO>
+            </UDim2>
+            <int name="BorderSizePixel">0</int>
+            <float name="BackgroundTransparency">1</float>
+            <float name="ScrollBarThickness">6</float>
+            <Color3 name="ScrollBarImageColor3">
+              <R>0.2275</R>
+              <G>0.0706</G>
+              <B>0.1882</B>
+            </Color3>
+            <UDim2 name="CanvasSize">
+              <XS>0</XS>
+              <XO>0</XO>
+              <YS>0</YS>
+              <YO>0</YO>
+            </UDim2>
+            <token name="AutomaticCanvasSize">2</token>
+            <int name="ZIndex">5</int>
+          </Properties>
+          <Item class="UIListLayout" referent="647">
+            <Properties>
+              <string name="Name">Layout</string>
+              <token name="SortOrder">2</token>
+              <UDim name="Padding">
+                <S>0</S>
+                <O>10</O>
+              </UDim>
+            </Properties>
+          </Item>
+          <Item class="Frame" referent="648">
+            <Properties>
+              <string name="Name">Speed</string>
+              <UDim2 name="Position">
+                <XS>0</XS>
+                <XO>0</XO>
+                <YS>0</YS>
+                <YO>0</YO>
+              </UDim2>
+              <UDim2 name="Size">
+                <XS>1</XS>
+                <XO>-8</XO>
+                <YS>0</YS>
+                <YO>86</YO>
+              </UDim2>
+              <int name="BorderSizePixel">0</int>
+              <Color3 name="BackgroundColor3">
+                <R>0.898</R>
+                <G>0.9804</G>
+                <B>0.9333</B>
+              </Color3>
+              <int name="LayoutOrder">1</int>
+              <int name="ZIndex">5</int>
+            </Properties>
+            <Item class="UICorner" referent="649">
+              <Properties>
+                <string name="Name">Corner</string>
+                <UDim name="CornerRadius">
+                  <S>0</S>
+                  <O>18</O>
+                </UDim>
+              </Properties>
+            </Item>
+            <Item class="UIStroke" referent="650">
+              <Properties>
+                <string name="Name">Outline</string>
+                <Color3 name="Color">
+                  <R>0.2275</R>
+                  <G>0.0706</G>
+                  <B>0.1882</B>
+                </Color3>
+                <float name="Thickness">3</float>
+                <token name="ApplyStrokeMode">1</token>
+                <token name="LineJoinMode">0</token>
+              </Properties>
+            </Item>
+            <Item class="UIGradient" referent="651">
+              <Properties>
+                <string name="Name">Shade</string>
+                <ColorSequence name="Color">0 1.0 0.9922 0.9647 0 1 0.898 0.9804 0.9333 0 </ColorSequence>
+                <float name="Rotation">90</float>
+              </Properties>
+            </Item>
+            <Item class="TextLabel" referent="652">
+              <Properties>
+                <string name="Name">Title</string>
+                <UDim2 name="Position">
+                  <XS>0</XS>
+                  <XO>16</XO>
+                  <YS>0</YS>
+                  <YO>10</YO>
+                </UDim2>
+                <UDim2 name="Size">
+                  <XS>0.56</XS>
+                  <XO>0</XO>
+                  <YS>0</YS>
+                  <YO>28</YO>
+                </UDim2>
+                <int name="BorderSizePixel">0</int>
+                <string name="Text">속도 올리기</string>
+                <float name="TextSize">20</float>
+                <Color3 name="TextColor3">
+                  <R>0.2275</R>
+                  <G>0.0706</G>
+                  <B>0.1882</B>
+                </Color3>
+                <Font name="FontFace">
+                  <Family>
+                    <url>rbxasset://fonts/families/GothamSSm.json</url>
+                  </Family>
+                  <Weight>700</Weight>
+                  <Style>Normal</Style>
+                </Font>
+                <float name="BackgroundTransparency">1</float>
+                <token name="TextXAlignment">0</token>
+                <int name="ZIndex">6</int>
+              </Properties>
+            </Item>
+            <Item class="TextLabel" referent="653">
+              <Properties>
+                <string name="Name">Detail</string>
+                <UDim2 name="Position">
+                  <XS>0</XS>
+                  <XO>16</XO>
+                  <YS>0</YS>
+                  <YO>42</YO>
+                </UDim2>
+                <UDim2 name="Size">
+                  <XS>0.56</XS>
+                  <XO>0</XO>
+                  <YS>0</YS>
+                  <YO>32</YO>
+                </UDim2>
+                <int name="BorderSizePixel">0</int>
+                <string name="Text">달리기 속도가 빨라져요</string>
+                <float name="TextSize">15</float>
+                <Color3 name="TextColor3">
+                  <R>0.3529</R>
+                  <G>0.2039</G>
+                  <B>0.3059</B>
+                </Color3>
+                <Font name="FontFace">
+                  <Family>
+                    <url>rbxasset://fonts/families/GothamSSm.json</url>
+                  </Family>
+                  <Weight>700</Weight>
+                  <Style>Normal</Style>
+                </Font>
+                <float name="BackgroundTransparency">1</float>
+                <token name="TextXAlignment">0</token>
+                <bool name="TextWrapped">true</bool>
+                <int name="ZIndex">6</int>
+              </Properties>
+            </Item>
+            <Item class="TextButton" referent="654">
+              <Properties>
+                <string name="Name">BuyOne</string>
+                <UDim2 name="Position">
+                  <XS>1</XS>
+                  <XO>-184</XO>
+                  <YS>0.5</YS>
+                  <YO>-28</YO>
+                </UDim2>
+                <UDim2 name="Size">
+                  <XS>0</XS>
+                  <XO>84</XO>
+                  <YS>0</YS>
+                  <YO>56</YO>
+                </UDim2>
+                <int name="BorderSizePixel">0</int>
+                <string name="Text">+1</string>
+                <float name="TextSize">16</float>
+                <Color3 name="TextColor3">
+                  <R>1</R>
+                  <G>1</G>
+                  <B>1</B>
+                </Color3>
+                <Font name="FontFace">
+                  <Family>
+                    <url>rbxasset://fonts/families/GothamSSm.json</url>
+                  </Family>
+                  <Weight>700</Weight>
+                  <Style>Normal</Style>
+                </Font>
+                <Color3 name="BackgroundColor3">
+                  <R>0.349</R>
+                  <G>0.7686</G>
+                  <B>0.5529</B>
+                </Color3>
+                <bool name="AutoButtonColor">true</bool>
+                <Color3 name="TextStrokeColor3">
+                  <R>0.2275</R>
+                  <G>0.0706</G>
+                  <B>0.1882</B>
+                </Color3>
+                <float name="TextStrokeTransparency">0</float>
+                <int name="ZIndex">3</int>
+              </Properties>
+              <Item class="UICorner" referent="655">
+                <Properties>
+                  <string name="Name">Corner</string>
+                  <UDim name="CornerRadius">
+                    <S>0</S>
+                    <O>14</O>
+                  </UDim>
+                </Properties>
+              </Item>
+              <Item class="UIStroke" referent="656">
+                <Properties>
+                  <string name="Name">Outline</string>
+                  <Color3 name="Color">
+                    <R>0.2275</R>
+                    <G>0.0706</G>
+                    <B>0.1882</B>
+                  </Color3>
+                  <float name="Thickness">3.5</float>
+                  <token name="ApplyStrokeMode">1</token>
+                  <token name="LineJoinMode">0</token>
+                </Properties>
+              </Item>
+              <Item class="UIGradient" referent="657">
+                <Properties>
+                  <string name="Name">Shade</string>
+                  <ColorSequence name="Color">0 0.5098 0.9098 0.6902 0 1 0.349 0.7686 0.5529 0 </ColorSequence>
+                  <float name="Rotation">90</float>
+                </Properties>
+              </Item>
+              <Item class="Frame" referent="658">
+                <Properties>
+                  <string name="Name">Gloss</string>
+                  <UDim2 name="Position">
+                    <XS>0.08</XS>
+                    <XO>0</XO>
+                    <YS>0</YS>
+                    <YO>4</YO>
+                  </UDim2>
+                  <UDim2 name="Size">
+                    <XS>0.84</XS>
+                    <XO>0</XO>
+                    <YS>0.28</YS>
+                    <YO>0</YO>
+                  </UDim2>
+                  <int name="BorderSizePixel">0</int>
+                  <Color3 name="BackgroundColor3">
+                    <R>1</R>
+                    <G>1</G>
+                    <B>1</B>
+                  </Color3>
+                  <float name="BackgroundTransparency">0.68</float>
+                  <int name="ZIndex">2</int>
+                  <bool name="Active">false</bool>
+                </Properties>
+                <Item class="UICorner" referent="659">
+                  <Properties>
+                    <string name="Name">Corner</string>
+                    <UDim name="CornerRadius">
+                      <S>0</S>
+                      <O>999</O>
+                    </UDim>
+                  </Properties>
+                </Item>
+              </Item>
+            </Item>
+            <Item class="TextButton" referent="660">
+              <Properties>
+                <string name="Name">BuyMax</string>
+                <UDim2 name="Position">
+                  <XS>1</XS>
+                  <XO>-92</XO>
+                  <YS>0.5</YS>
+                  <YO>-28</YO>
+                </UDim2>
+                <UDim2 name="Size">
+                  <XS>0</XS>
+                  <XO>84</XO>
+                  <YS>0</YS>
+                  <YO>56</YO>
+                </UDim2>
+                <int name="BorderSizePixel">0</int>
+                <string name="Text">최대</string>
+                <float name="TextSize">16</float>
+                <Color3 name="TextColor3">
+                  <R>1</R>
+                  <G>1</G>
+                  <B>1</B>
+                </Color3>
+                <Font name="FontFace">
+                  <Family>
+                    <url>rbxasset://fonts/families/GothamSSm.json</url>
+                  </Family>
+                  <Weight>700</Weight>
+                  <Style>Normal</Style>
+                </Font>
+                <Color3 name="BackgroundColor3">
+                  <R>1.0</R>
+                  <G>0.7451</G>
+                  <B>0.2353</B>
+                </Color3>
+                <bool name="AutoButtonColor">true</bool>
+                <Color3 name="TextStrokeColor3">
+                  <R>0.2275</R>
+                  <G>0.0706</G>
+                  <B>0.1882</B>
+                </Color3>
+                <float name="TextStrokeTransparency">0</float>
+                <int name="ZIndex">3</int>
+              </Properties>
+              <Item class="UICorner" referent="661">
+                <Properties>
+                  <string name="Name">Corner</string>
+                  <UDim name="CornerRadius">
+                    <S>0</S>
+                    <O>14</O>
+                  </UDim>
+                </Properties>
+              </Item>
+              <Item class="UIStroke" referent="662">
+                <Properties>
+                  <string name="Name">Outline</string>
+                  <Color3 name="Color">
+                    <R>0.2275</R>
+                    <G>0.0706</G>
+                    <B>0.1882</B>
+                  </Color3>
+                  <float name="Thickness">3.5</float>
+                  <token name="ApplyStrokeMode">1</token>
+                  <token name="LineJoinMode">0</token>
+                </Properties>
+              </Item>
+              <Item class="UIGradient" referent="663">
+                <Properties>
+                  <string name="Name">Shade</string>
+                  <ColorSequence name="Color">0 1.0 0.902 0.502 0 1 1.0 0.7451 0.2353 0 </ColorSequence>
+                  <float name="Rotation">90</float>
+                </Properties>
+              </Item>
+              <Item class="Frame" referent="664">
+                <Properties>
+                  <string name="Name">Gloss</string>
+                  <UDim2 name="Position">
+                    <XS>0.08</XS>
+                    <XO>0</XO>
+                    <YS>0</YS>
+                    <YO>4</YO>
+                  </UDim2>
+                  <UDim2 name="Size">
+                    <XS>0.84</XS>
+                    <XO>0</XO>
+                    <YS>0.28</YS>
+                    <YO>0</YO>
+                  </UDim2>
+                  <int name="BorderSizePixel">0</int>
+                  <Color3 name="BackgroundColor3">
+                    <R>1</R>
+                    <G>1</G>
+                    <B>1</B>
+                  </Color3>
+                  <float name="BackgroundTransparency">0.68</float>
+                  <int name="ZIndex">2</int>
+                  <bool name="Active">false</bool>
+                </Properties>
+                <Item class="UICorner" referent="665">
+                  <Properties>
+                    <string name="Name">Corner</string>
+                    <UDim name="CornerRadius">
+                      <S>0</S>
+                      <O>999</O>
+                    </UDim>
+                  </Properties>
+                </Item>
+              </Item>
+            </Item>
+          </Item>
+          <Item class="Frame" referent="666">
+            <Properties>
+              <string name="Name">Slot2</string>
+              <UDim2 name="Position">
+                <XS>0</XS>
+                <XO>0</XO>
+                <YS>0</YS>
+                <YO>0</YO>
+              </UDim2>
+              <UDim2 name="Size">
+                <XS>1</XS>
+                <XO>-8</XO>
+                <YS>0</YS>
+                <YO>86</YO>
+              </UDim2>
+              <int name="BorderSizePixel">0</int>
+              <Color3 name="BackgroundColor3">
+                <R>1.0</R>
+                <G>0.9922</G>
+                <B>0.9647</B>
+              </Color3>
+              <int name="LayoutOrder">2</int>
+              <int name="ZIndex">5</int>
+            </Properties>
+            <Item class="UICorner" referent="667">
+              <Properties>
+                <string name="Name">Corner</string>
+                <UDim name="CornerRadius">
+                  <S>0</S>
+                  <O>18</O>
+                </UDim>
+              </Properties>
+            </Item>
+            <Item class="UIStroke" referent="668">
+              <Properties>
+                <string name="Name">Outline</string>
+                <Color3 name="Color">
+                  <R>0.2275</R>
+                  <G>0.0706</G>
+                  <B>0.1882</B>
+                </Color3>
+                <float name="Thickness">3</float>
+                <token name="ApplyStrokeMode">1</token>
+                <token name="LineJoinMode">0</token>
+              </Properties>
+            </Item>
+            <Item class="UIGradient" referent="669">
+              <Properties>
+                <string name="Name">Shade</string>
+                <ColorSequence name="Color">0 1.0 0.9922 0.9647 0 1 0.949 0.8706 0.7529 0 </ColorSequence>
+                <float name="Rotation">90</float>
+              </Properties>
+            </Item>
+            <Item class="TextLabel" referent="670">
+              <Properties>
+                <string name="Name">Title</string>
+                <UDim2 name="Position">
+                  <XS>0</XS>
+                  <XO>16</XO>
+                  <YS>0</YS>
+                  <YO>10</YO>
+                </UDim2>
+                <UDim2 name="Size">
+                  <XS>0.56</XS>
+                  <XO>0</XO>
+                  <YS>0</YS>
+                  <YO>28</YO>
+                </UDim2>
+                <int name="BorderSizePixel">0</int>
+                <string name="Text">빈 칸 (준비 중)</string>
+                <float name="TextSize">20</float>
+                <Color3 name="TextColor3">
+                  <R>0.2275</R>
+                  <G>0.0706</G>
+                  <B>0.1882</B>
+                </Color3>
+                <Font name="FontFace">
+                  <Family>
+                    <url>rbxasset://fonts/families/GothamSSm.json</url>
+                  </Family>
+                  <Weight>700</Weight>
+                  <Style>Normal</Style>
+                </Font>
+                <float name="BackgroundTransparency">1</float>
+                <token name="TextXAlignment">0</token>
+                <int name="ZIndex">6</int>
+              </Properties>
+            </Item>
+            <Item class="TextLabel" referent="671">
+              <Properties>
+                <string name="Name">Detail</string>
+                <UDim2 name="Position">
+                  <XS>0</XS>
+                  <XO>16</XO>
+                  <YS>0</YS>
+                  <YO>42</YO>
+                </UDim2>
+                <UDim2 name="Size">
+                  <XS>0.56</XS>
+                  <XO>0</XO>
+                  <YS>0</YS>
+                  <YO>32</YO>
+                </UDim2>
+                <int name="BorderSizePixel">0</int>
+                <string name="Text">새 상품 자리</string>
+                <float name="TextSize">15</float>
+                <Color3 name="TextColor3">
+                  <R>0.3529</R>
+                  <G>0.2039</G>
+                  <B>0.3059</B>
+                </Color3>
+                <Font name="FontFace">
+                  <Family>
+                    <url>rbxasset://fonts/families/GothamSSm.json</url>
+                  </Family>
+                  <Weight>700</Weight>
+                  <Style>Normal</Style>
+                </Font>
+                <float name="BackgroundTransparency">1</float>
+                <token name="TextXAlignment">0</token>
+                <bool name="TextWrapped">true</bool>
+                <int name="ZIndex">6</int>
+              </Properties>
+            </Item>
+          </Item>
+          <Item class="Frame" referent="672">
+            <Properties>
+              <string name="Name">Slot3</string>
+              <UDim2 name="Position">
+                <XS>0</XS>
+                <XO>0</XO>
+                <YS>0</YS>
+                <YO>0</YO>
+              </UDim2>
+              <UDim2 name="Size">
+                <XS>1</XS>
+                <XO>-8</XO>
+                <YS>0</YS>
+                <YO>86</YO>
+              </UDim2>
+              <int name="BorderSizePixel">0</int>
+              <Color3 name="BackgroundColor3">
+                <R>1.0</R>
+                <G>0.9922</G>
+                <B>0.9647</B>
+              </Color3>
+              <int name="LayoutOrder">3</int>
+              <int name="ZIndex">5</int>
+            </Properties>
+            <Item class="UICorner" referent="673">
+              <Properties>
+                <string name="Name">Corner</string>
+                <UDim name="CornerRadius">
+                  <S>0</S>
+                  <O>18</O>
+                </UDim>
+              </Properties>
+            </Item>
+            <Item class="UIStroke" referent="674">
+              <Properties>
+                <string name="Name">Outline</string>
+                <Color3 name="Color">
+                  <R>0.2275</R>
+                  <G>0.0706</G>
+                  <B>0.1882</B>
+                </Color3>
+                <float name="Thickness">3</float>
+                <token name="ApplyStrokeMode">1</token>
+                <token name="LineJoinMode">0</token>
+              </Properties>
+            </Item>
+            <Item class="UIGradient" referent="675">
+              <Properties>
+                <string name="Name">Shade</string>
+                <ColorSequence name="Color">0 1.0 0.9922 0.9647 0 1 0.949 0.8706 0.7529 0 </ColorSequence>
+                <float name="Rotation">90</float>
+              </Properties>
+            </Item>
+            <Item class="TextLabel" referent="676">
+              <Properties>
+                <string name="Name">Title</string>
+                <UDim2 name="Position">
+                  <XS>0</XS>
+                  <XO>16</XO>
+                  <YS>0</YS>
+                  <YO>10</YO>
+                </UDim2>
+                <UDim2 name="Size">
+                  <XS>0.56</XS>
+                  <XO>0</XO>
+                  <YS>0</YS>
+                  <YO>28</YO>
+                </UDim2>
+                <int name="BorderSizePixel">0</int>
+                <string name="Text">빈 칸 (준비 중)</string>
+                <float name="TextSize">20</float>
+                <Color3 name="TextColor3">
+                  <R>0.2275</R>
+                  <G>0.0706</G>
+                  <B>0.1882</B>
+                </Color3>
+                <Font name="FontFace">
+                  <Family>
+                    <url>rbxasset://fonts/families/GothamSSm.json</url>
+                  </Family>
+                  <Weight>700</Weight>
+                  <Style>Normal</Style>
+                </Font>
+                <float name="BackgroundTransparency">1</float>
+                <token name="TextXAlignment">0</token>
+                <int name="ZIndex">6</int>
+              </Properties>
+            </Item>
+            <Item class="TextLabel" referent="677">
+              <Properties>
+                <string name="Name">Detail</string>
+                <UDim2 name="Position">
+                  <XS>0</XS>
+                  <XO>16</XO>
+                  <YS>0</YS>
+                  <YO>42</YO>
+                </UDim2>
+                <UDim2 name="Size">
+                  <XS>0.56</XS>
+                  <XO>0</XO>
+                  <YS>0</YS>
+                  <YO>32</YO>
+                </UDim2>
+                <int name="BorderSizePixel">0</int>
+                <string name="Text">새 상품 자리</string>
+                <float name="TextSize">15</float>
+                <Color3 name="TextColor3">
+                  <R>0.3529</R>
+                  <G>0.2039</G>
+                  <B>0.3059</B>
+                </Color3>
+                <Font name="FontFace">
+                  <Family>
+                    <url>rbxasset://fonts/families/GothamSSm.json</url>
+                  </Family>
+                  <Weight>700</Weight>
+                  <Style>Normal</Style>
+                </Font>
+                <float name="BackgroundTransparency">1</float>
+                <token name="TextXAlignment">0</token>
+                <bool name="TextWrapped">true</bool>
+                <int name="ZIndex">6</int>
+              </Properties>
+            </Item>
+          </Item>
+        </Item>
+      </Item>
+      <Item class="Frame" referent="678">
+        <Properties>
+          <string name="Name">IndexPanel</string>
+          <UDim2 name="Position">
+            <XS>0.5</XS>
+            <XO>0</XO>
+            <YS>0.5</YS>
+            <YO>0</YO>
+          </UDim2>
+          <UDim2 name="Size">
+            <XS>0.88</XS>
+            <XO>0</XO>
+            <YS>0.82</YS>
+            <YO>0</YO>
+          </UDim2>
+          <int name="BorderSizePixel">0</int>
+          <Vector2 name="AnchorPoint">
+            <X>0.5</X>
+            <Y>0.5</Y>
+          </Vector2>
+          <Color3 name="BackgroundColor3">
+            <R>1.0</R>
+            <G>0.9725</G>
+            <B>0.8902</B>
+          </Color3>
+          <bool name="Visible">false</bool>
+          <bool name="Active">true</bool>
+          <int name="ZIndex">5</int>
+        </Properties>
+        <Item class="UISizeConstraint" referent="679">
+          <Properties>
+            <string name="Name">SizeLimit</string>
+            <Vector2 name="MaxSize">
+              <X>680</X>
+              <Y>520</Y>
+            </Vector2>
+          </Properties>
+        </Item>
+        <Item class="UICorner" referent="680">
+          <Properties>
+            <string name="Name">Corner</string>
+            <UDim name="CornerRadius">
+              <S>0</S>
+              <O>26</O>
+            </UDim>
+          </Properties>
+        </Item>
+        <Item class="UIStroke" referent="681">
+          <Properties>
+            <string name="Name">Outline</string>
+            <Color3 name="Color">
+              <R>0.2275</R>
+              <G>0.0706</G>
+              <B>0.1882</B>
+            </Color3>
+            <float name="Thickness">4.5</float>
+            <token name="ApplyStrokeMode">1</token>
+            <token name="LineJoinMode">0</token>
+          </Properties>
+        </Item>
+        <Item class="Frame" referent="682">
+          <Properties>
+            <string name="Name">HeaderBand</string>
+            <UDim2 name="Position">
+              <XS>0</XS>
+              <XO>10</XO>
+              <YS>0</YS>
+              <YO>10</YO>
+            </UDim2>
+            <UDim2 name="Size">
+              <XS>1</XS>
+              <XO>-20</XO>
+              <YS>0</YS>
+              <YO>56</YO>
+            </UDim2>
+            <int name="BorderSizePixel">0</int>
+            <Color3 name="BackgroundColor3">
+              <R>1.0</R>
+              <G>0.7451</G>
+              <B>0.2353</B>
+            </Color3>
+            <int name="ZIndex">5</int>
+          </Properties>
+          <Item class="UICorner" referent="683">
+            <Properties>
+              <string name="Name">Corner</string>
+              <UDim name="CornerRadius">
+                <S>0</S>
+                <O>18</O>
+              </UDim>
+            </Properties>
+          </Item>
+          <Item class="UIStroke" referent="684">
+            <Properties>
+              <string name="Name">Outline</string>
+              <Color3 name="Color">
+                <R>0.2275</R>
+                <G>0.0706</G>
+                <B>0.1882</B>
+              </Color3>
+              <float name="Thickness">3</float>
+              <token name="ApplyStrokeMode">1</token>
+              <token name="LineJoinMode">0</token>
+            </Properties>
+          </Item>
+          <Item class="UIGradient" referent="685">
+            <Properties>
+              <string name="Name">Shade</string>
+              <ColorSequence name="Color">0 1.0 0.902 0.502 0 1 1.0 0.7451 0.2353 0 </ColorSequence>
+              <float name="Rotation">90</float>
+            </Properties>
+          </Item>
+        </Item>
+        <Item class="TextLabel" referent="686">
+          <Properties>
+            <string name="Name">Title</string>
+            <UDim2 name="Position">
+              <XS>0</XS>
+              <XO>26</XO>
+              <YS>0</YS>
+              <YO>14</YO>
+            </UDim2>
+            <UDim2 name="Size">
+              <XS>1</XS>
+              <XO>-96</XO>
+              <YS>0</YS>
+              <YO>48</YO>
+            </UDim2>
+            <int name="BorderSizePixel">0</int>
+            <string name="Text">말랑이 도감</string>
+            <float name="TextSize">26</float>
+            <Color3 name="TextColor3">
+              <R>0.2275</R>
+              <G>0.0706</G>
+              <B>0.1882</B>
+            </Color3>
+            <Font name="FontFace">
+              <Family>
+                <url>rbxasset://fonts/families/GothamSSm.json</url>
+              </Family>
+              <Weight>700</Weight>
+              <Style>Normal</Style>
+            </Font>
+            <float name="BackgroundTransparency">1</float>
+            <token name="TextXAlignment">0</token>
+            <int name="ZIndex">6</int>
+          </Properties>
+        </Item>
+        <Item class="TextButton" referent="687">
+          <Properties>
+            <string name="Name">Close</string>
+            <UDim2 name="Position">
+              <XS>1</XS>
+              <XO>-60</XO>
+              <YS>0</YS>
+              <YO>15</YO>
+            </UDim2>
+            <UDim2 name="Size">
+              <XS>0</XS>
+              <XO>46</XO>
+              <YS>0</YS>
+              <YO>46</YO>
+            </UDim2>
+            <int name="BorderSizePixel">0</int>
+            <string name="Text">X</string>
+            <float name="TextSize">22</float>
+            <Color3 name="TextColor3">
+              <R>1</R>
+              <G>1</G>
+              <B>1</B>
+            </Color3>
+            <Font name="FontFace">
+              <Family>
+                <url>rbxasset://fonts/families/GothamSSm.json</url>
+              </Family>
+              <Weight>700</Weight>
+              <Style>Normal</Style>
+            </Font>
+            <Color3 name="BackgroundColor3">
+              <R>0.9412</R>
+              <G>0.2588</G>
+              <B>0.1843</B>
+            </Color3>
+            <bool name="AutoButtonColor">true</bool>
+            <Color3 name="TextStrokeColor3">
+              <R>0.2275</R>
+              <G>0.0706</G>
+              <B>0.1882</B>
+            </Color3>
+            <float name="TextStrokeTransparency">0</float>
+            <int name="ZIndex">3</int>
+          </Properties>
+          <Item class="UICorner" referent="688">
+            <Properties>
+              <string name="Name">Corner</string>
+              <UDim name="CornerRadius">
+                <S>0</S>
+                <O>14</O>
+              </UDim>
+            </Properties>
+          </Item>
+          <Item class="UIStroke" referent="689">
+            <Properties>
+              <string name="Name">Outline</string>
+              <Color3 name="Color">
+                <R>0.2275</R>
+                <G>0.0706</G>
+                <B>0.1882</B>
+              </Color3>
+              <float name="Thickness">3.5</float>
+              <token name="ApplyStrokeMode">1</token>
+              <token name="LineJoinMode">0</token>
+            </Properties>
+          </Item>
+          <Item class="UIGradient" referent="690">
+            <Properties>
+              <string name="Name">Shade</string>
+              <ColorSequence name="Color">0 1.0 0.4627 0.3922 0 1 0.9412 0.2588 0.1843 0 </ColorSequence>
+              <float name="Rotation">90</float>
+            </Properties>
+          </Item>
+          <Item class="Frame" referent="691">
+            <Properties>
+              <string name="Name">Gloss</string>
+              <UDim2 name="Position">
+                <XS>0.08</XS>
+                <XO>0</XO>
+                <YS>0</YS>
+                <YO>4</YO>
+              </UDim2>
+              <UDim2 name="Size">
+                <XS>0.84</XS>
+                <XO>0</XO>
+                <YS>0.28</YS>
+                <YO>0</YO>
+              </UDim2>
+              <int name="BorderSizePixel">0</int>
+              <Color3 name="BackgroundColor3">
+                <R>1</R>
+                <G>1</G>
+                <B>1</B>
+              </Color3>
+              <float name="BackgroundTransparency">0.68</float>
+              <int name="ZIndex">2</int>
+              <bool name="Active">false</bool>
+            </Properties>
+            <Item class="UICorner" referent="692">
+              <Properties>
+                <string name="Name">Corner</string>
+                <UDim name="CornerRadius">
+                  <S>0</S>
+                  <O>999</O>
+                </UDim>
+              </Properties>
+            </Item>
+          </Item>
+        </Item>
+        <Item class="ScrollingFrame" referent="693">
+          <Properties>
+            <string name="Name">List</string>
+            <UDim2 name="Position">
+              <XS>0</XS>
+              <XO>14</XO>
+              <YS>0</YS>
+              <YO>76</YO>
+            </UDim2>
+            <UDim2 name="Size">
+              <XS>1</XS>
+              <XO>-28</XO>
+              <YS>1</YS>
+              <YO>-90</YO>
+            </UDim2>
+            <int name="BorderSizePixel">0</int>
+            <float name="BackgroundTransparency">1</float>
+            <float name="ScrollBarThickness">6</float>
+            <Color3 name="ScrollBarImageColor3">
+              <R>0.2275</R>
+              <G>0.0706</G>
+              <B>0.1882</B>
+            </Color3>
+            <UDim2 name="CanvasSize">
+              <XS>0</XS>
+              <XO>0</XO>
+              <YS>0</YS>
+              <YO>0</YO>
+            </UDim2>
+            <token name="AutomaticCanvasSize">2</token>
+            <int name="ZIndex">5</int>
+          </Properties>
+          <Item class="UIGridLayout" referent="694">
+            <Properties>
+              <string name="Name">Layout</string>
+              <token name="SortOrder">2</token>
+              <UDim2 name="CellSize">
+                <XS>0.25</XS>
+                <XO>-10</XO>
+                <YS>0</YS>
+                <YO>162</YO>
+              </UDim2>
+              <UDim2 name="CellPadding">
+                <XS>0</XS>
+                <XO>10</XO>
+                <YS>0</YS>
+                <YO>10</YO>
+              </UDim2>
+            </Properties>
+          </Item>
+        </Item>
+        <Item class="Frame" referent="695">
+          <Properties>
+            <string name="Name">Template</string>
+            <UDim2 name="Position">
+              <XS>0</XS>
+              <XO>0</XO>
+              <YS>0</YS>
+              <YO>0</YO>
+            </UDim2>
+            <UDim2 name="Size">
+              <XS>0</XS>
+              <XO>140</XO>
+              <YS>0</YS>
+              <YO>162</YO>
+            </UDim2>
+            <int name="BorderSizePixel">0</int>
+            <Color3 name="BackgroundColor3">
+              <R>1.0</R>
+              <G>0.9922</G>
+              <B>0.9647</B>
+            </Color3>
+            <bool name="Visible">false</bool>
+            <int name="ZIndex">5</int>
+          </Properties>
+          <Item class="UICorner" referent="696">
+            <Properties>
+              <string name="Name">Corner</string>
+              <UDim name="CornerRadius">
+                <S>0</S>
+                <O>18</O>
+              </UDim>
+            </Properties>
+          </Item>
+          <Item class="UIStroke" referent="697">
+            <Properties>
+              <string name="Name">Outline</string>
+              <Color3 name="Color">
+                <R>0.2275</R>
+                <G>0.0706</G>
+                <B>0.1882</B>
+              </Color3>
+              <float name="Thickness">3</float>
+              <token name="ApplyStrokeMode">1</token>
+              <token name="LineJoinMode">0</token>
+            </Properties>
+          </Item>
+          <Item class="UIGradient" referent="698">
+            <Properties>
+              <string name="Name">Shade</string>
+              <ColorSequence name="Color">0 1 1 1 0 1 1.0 0.9725 0.8902 0 </ColorSequence>
+              <float name="Rotation">90</float>
+            </Properties>
+          </Item>
+          <Item class="Frame" referent="699">
+            <Properties>
+              <string name="Name">Picture</string>
+              <UDim2 name="Position">
+                <XS>0.5</XS>
+                <XO>0</XO>
+                <YS>0</YS>
+                <YO>10</YO>
+              </UDim2>
+              <UDim2 name="Size">
+                <XS>0</XS>
+                <XO>68</XO>
+                <YS>0</YS>
+                <YO>56</YO>
+              </UDim2>
+              <int name="BorderSizePixel">0</int>
+              <Vector2 name="AnchorPoint">
+                <X>0.5</X>
+                <Y>0</Y>
+              </Vector2>
+              <Color3 name="BackgroundColor3">
+                <R>0.5333</R>
+                <G>0.4824</G>
+                <B>0.5804</B>
+              </Color3>
+              <int name="ZIndex">6</int>
+            </Properties>
+            <Item class="UICorner" referent="700">
+              <Properties>
+                <string name="Name">Corner</string>
+                <UDim name="CornerRadius">
+                  <S>0</S>
+                  <O>999</O>
+                </UDim>
+              </Properties>
+            </Item>
+            <Item class="UIStroke" referent="701">
+              <Properties>
+                <string name="Name">Outline</string>
+                <Color3 name="Color">
+                  <R>0.2275</R>
+                  <G>0.0706</G>
+                  <B>0.1882</B>
+                </Color3>
+                <float name="Thickness">2.5</float>
+                <token name="ApplyStrokeMode">1</token>
+                <token name="LineJoinMode">0</token>
+              </Properties>
+            </Item>
+            <Item class="Frame" referent="702">
+              <Properties>
+                <string name="Name">Gloss</string>
+                <UDim2 name="Position">
+                  <XS>0.2</XS>
+                  <XO>0</XO>
+                  <YS>0</YS>
+                  <YO>6</YO>
+                </UDim2>
+                <UDim2 name="Size">
+                  <XS>0.45</XS>
+                  <XO>0</XO>
+                  <YS>0.25</YS>
+                  <YO>0</YO>
+                </UDim2>
+                <int name="BorderSizePixel">0</int>
+                <Color3 name="BackgroundColor3">
+                  <R>1</R>
+                  <G>1</G>
+                  <B>1</B>
+                </Color3>
+                <float name="BackgroundTransparency">0.55</float>
+                <int name="ZIndex">7</int>
+              </Properties>
+              <Item class="UICorner" referent="703">
+                <Properties>
+                  <string name="Name">Corner</string>
+                  <UDim name="CornerRadius">
+                    <S>0</S>
+                    <O>999</O>
+                  </UDim>
+                </Properties>
+              </Item>
+            </Item>
+          </Item>
+          <Item class="TextLabel" referent="704">
+            <Properties>
+              <string name="Name">Title</string>
+              <UDim2 name="Position">
+                <XS>0</XS>
+                <XO>4</XO>
+                <YS>0</YS>
+                <YO>72</YO>
+              </UDim2>
+              <UDim2 name="Size">
+                <XS>1</XS>
+                <XO>-8</XO>
+                <YS>0</YS>
+                <YO>22</YO>
+              </UDim2>
+              <int name="BorderSizePixel">0</int>
+              <string name="Text">이름</string>
+              <float name="TextSize">14</float>
+              <Color3 name="TextColor3">
+                <R>0.2275</R>
+                <G>0.0706</G>
+                <B>0.1882</B>
+              </Color3>
+              <Font name="FontFace">
+                <Family>
+                  <url>rbxasset://fonts/families/GothamSSm.json</url>
+                </Family>
+                <Weight>700</Weight>
+                <Style>Normal</Style>
+              </Font>
+              <float name="BackgroundTransparency">1</float>
+              <bool name="TextScaled">false</bool>
+              <int name="ZIndex">6</int>
+            </Properties>
+          </Item>
+          <Item class="TextLabel" referent="705">
+            <Properties>
+              <string name="Name">Rarity</string>
+              <UDim2 name="Position">
+                <XS>0.5</XS>
+                <XO>0</XO>
+                <YS>0</YS>
+                <YO>96</YO>
+              </UDim2>
+              <UDim2 name="Size">
+                <XS>0</XS>
+                <XO>60</XO>
+                <YS>0</YS>
+                <YO>20</YO>
+              </UDim2>
+              <int name="BorderSizePixel">0</int>
+              <string name="Text">등급</string>
+              <float name="TextSize">12</float>
+              <Color3 name="TextColor3">
+                <R>0.2275</R>
+                <G>0.0706</G>
+                <B>0.1882</B>
+              </Color3>
+              <Font name="FontFace">
+                <Family>
+                  <url>rbxasset://fonts/families/GothamSSm.json</url>
+                </Family>
+                <Weight>700</Weight>
+                <Style>Normal</Style>
+              </Font>
+              <float name="BackgroundTransparency">0</float>
+              <Vector2 name="AnchorPoint">
+                <X>0.5</X>
+                <Y>0</Y>
+              </Vector2>
+              <Color3 name="BackgroundColor3">
+                <R>0.949</R>
+                <G>0.8706</G>
+                <B>0.7529</B>
+              </Color3>
+              <int name="ZIndex">6</int>
+            </Properties>
+            <Item class="UICorner" referent="706">
+              <Properties>
+                <string name="Name">Corner</string>
+                <UDim name="CornerRadius">
+                  <S>0</S>
+                  <O>999</O>
+                </UDim>
+              </Properties>
+            </Item>
+            <Item class="UIStroke" referent="707">
+              <Properties>
+                <string name="Name">Outline</string>
+                <Color3 name="Color">
+                  <R>0.2275</R>
+                  <G>0.0706</G>
+                  <B>0.1882</B>
+                </Color3>
+                <float name="Thickness">1.5</float>
+                <token name="ApplyStrokeMode">1</token>
+                <token name="LineJoinMode">0</token>
+              </Properties>
+            </Item>
+          </Item>
+          <Item class="TextLabel" referent="708">
+            <Properties>
+              <string name="Name">Detail</string>
+              <UDim2 name="Position">
+                <XS>0</XS>
+                <XO>4</XO>
+                <YS>0</YS>
+                <YO>118</YO>
+              </UDim2>
+              <UDim2 name="Size">
+                <XS>1</XS>
+                <XO>-8</XO>
+                <YS>0</YS>
+                <YO>38</YO>
+              </UDim2>
+              <int name="BorderSizePixel">0</int>
+              <string name="Text">설명</string>
+              <float name="TextSize">13</float>
+              <Color3 name="TextColor3">
+                <R>0.1569</R>
+                <G>0.5804</G>
+                <B>0.3373</B>
+              </Color3>
+              <Font name="FontFace">
+                <Family>
+                  <url>rbxasset://fonts/families/GothamSSm.json</url>
+                </Family>
+                <Weight>700</Weight>
+                <Style>Normal</Style>
+              </Font>
+              <float name="BackgroundTransparency">1</float>
+              <bool name="TextWrapped">true</bool>
+              <int name="ZIndex">6</int>
+            </Properties>
+          </Item>
+        </Item>
       </Item>
     </Item>
   </Item>
@@ -2142,7 +3120,7 @@ return Shop
       <Item class="ModuleScript" referent="62">
         <Properties>
           <string name="Name">Avatars</string>
-          <string name="Source"><![CDATA[--!strict
+          <string name="Source">--!strict
 -- 친구의 아바타를 불러와 AI 동료와 손님의 모습으로 씁니다. 이름은 표시하지 않습니다.
 local Players = game:GetService("Players")
 export type Body = { model: Model, lift: number, hop: boolean, walk: AnimationTrack?, idle: AnimationTrack?, moving: boolean }
@@ -2222,13 +3200,13 @@ function Avatars.move(body: Body, ground: Vector3, look: Vector3, walking: boole
 	body.model:PivotTo(CFrame.lookAt(ground, ground + look) * CFrame.new(0, up, 0))
 end
 return Avatars
-]]></string>
+</string>
         </Properties>
       </Item>
       <Item class="LocalScript" referent="63">
         <Properties>
           <string name="Name">Hud</string>
-          <string name="Source"><![CDATA[--!strict
+          <string name="Source">--!strict
 -- 조작과 화면 표시: 코인, 속도 강화, 늘어남 막대, 알림, 내 캐릭터가 끌려가는 힘
 local ContextActionService = game:GetService("ContextActionService")
 local Players = game:GetService("Players")
@@ -2248,7 +3226,7 @@ local player = Players.LocalPlayer
 local function cfg(name: string): number return config:GetAttribute(name) :: number end
 local currency = config:GetAttribute("CurrencyName") :: string
 
--- UI의 모양과 위치는 스튜디오의 StarterGui > MallangiUI 에서 바꿉니다. 여기서는 이름으로 찾아 값만 넣습니다.
+-- UI의 모양과 위치는 스튜디오의 StarterGui &gt; MallangiUI 에서 바꿉니다. 여기서는 이름으로 찾아 값만 넣습니다.
 -- 이름(Name)만 그대로 두면 색, 크기, 위치, 글꼴은 마음대로 바꿔도 됩니다.
 local gui = player:WaitForChild("PlayerGui"):WaitForChild("MallangiUI")
 local function find(path: string): any
@@ -2288,7 +3266,7 @@ local function refreshMoney()
 	find("Hud/Stats/PerSecond").Text = "초당 +" .. Rules.short((player:GetAttribute("Income") or 0) :: number)
 	find("ShopPanel/Coins").Text = Rules.short(coins) .. " " .. currency
 	local detail = find("ShopPanel/List/Speed/Detail")
-	if level >= top then
+	if level &gt;= top then
 		detail.Text, buyOne.Text, buyMax.Text = string.format("Lv.%d (최고)  속도 %s", level, speedAt(level)), "완료", "완료"
 		buyOne.AutoButtonColor, buyMax.AutoButtonColor = false, false
 		return
@@ -2297,9 +3275,9 @@ local function refreshMoney()
 	local count, total = Rules.affordable(level, coins, top)
 	detail.Text = string.format("Lv.%d → %d   속도 %s → %s", level, level + 1, speedAt(level), speedAt(level + 1))
 	buyOne.Text = string.format("+1\n%s", Rules.short(cost))
-	buyMax.Text = if count > 1 then string.format("+%d\n%s", count, Rules.short(total)) else "최대"
-	buyOne.TextTransparency = if count > 0 then 0 else 0.5
-	buyMax.TextTransparency = if count > 1 then 0 else 0.5
+	buyMax.Text = if count &gt; 1 then string.format("+%d\n%s", count, Rules.short(total)) else "최대"
+	buyOne.TextTransparency = if count &gt; 0 then 0 else 0.5
+	buyMax.TextTransparency = if count &gt; 1 then 0 else 0.5
 end
 for _, name in { "Coins", "SpeedLevel", "Income" } do player:GetAttributeChangedSignal(name):Connect(refreshMoney) end
 refreshMoney()
@@ -2312,7 +3290,7 @@ local function refreshTitle()
 	local count = 0
 	for _, kind in Catalog.list do if player:GetAttribute("Star_" .. kind.id) then count += 1 end end
 	find("IndexPanel/Title").Text = string.format("말랑이 도감 %d/%d", count, #Catalog.list)
-	badge.Visible, badge.Text = fresh > 0, tostring(fresh)
+	badge.Visible, badge.Text = fresh &gt; 0, tostring(fresh)
 end
 for i, kind in Catalog.list do
 	local cell = template:Clone()
@@ -2444,7 +3422,7 @@ RunService.RenderStepped:Connect(function(dt: number)
 		local kind = Catalog.byId[f:GetAttribute("Kind")]
 		local s = Rules.stretch((root.Position - other).Magnitude, cfg("RestLength"))
 		local flat = Vector3.new(other.X - root.Position.X, 0, other.Z - root.Position.Z)
-		if flat.Magnitude > 0.1 then power = flat.Unit * Rules.tug(s) * cfg("TugForce") * root.AssemblyMass end
+		if flat.Magnitude &gt; 0.1 then power = flat.Unit * Rules.tug(s) * cfg("TugForce") * root.AssemblyMass end
 		span(good, Rules.GOOD_FROM, Rules.dangerFrom(kind.slipAt))
 		span(danger, Rules.dangerFrom(kind.slipAt), kind.slipAt)
 		needle.Position = UDim2.fromScale(at(s), 0.5)
@@ -2457,12 +3435,12 @@ RunService.RenderStepped:Connect(function(dt: number)
 	if root then tug(root, power) end
 	if lastFolder and not held then
 		local slips = (lastFolder:GetAttribute("Slips") or 0) :: number
-		if slips > (lastSlips[lastFolder] or 0) then
+		if slips &gt; (lastSlips[lastFolder] or 0) then
 			say("퉁! 놓쳤어요. 몬스터보다 먼저 잡아요!", 2)
 			if root then
 				local away = root.Position - (lastFolder:GetAttribute("Rest") :: Vector3)
 				away = Vector3.new(away.X, 0, away.Z)
-				if away.Magnitude > 0.1 then root:ApplyImpulse((away.Unit + Vector3.new(0, 0.5, 0)) * cfg("SnapKick") * root.AssemblyMass) end
+				if away.Magnitude &gt; 0.1 then root:ApplyImpulse((away.Unit + Vector3.new(0, 0.5, 0)) * cfg("SnapKick") * root.AssemblyMass) end
 			end
 		end
 	end
@@ -2471,13 +3449,13 @@ RunService.RenderStepped:Connect(function(dt: number)
 	toastTime = math.max(0, toastTime - dt)
 	if toastTime == 0 then toast.Text = "" end
 end)
-]]></string>
+</string>
         </Properties>
       </Item>
       <Item class="LocalScript" referent="64">
         <Properties>
           <string name="Name">Visuals</string>
-          <string name="Source"><![CDATA[--!strict
+          <string name="Source">--!strict
 -- 말랑이, 몬스터, AI 동료, 손님, 문의 모습을 그립니다. 판정은 하지 않습니다.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -2522,7 +3500,7 @@ end
 -- 배우(몬스터, AI 동료)
 type Actor = { folder: Instance, model: Model, body: any, pos: Vector3, look: Vector3, label: TextLabel?, bob: number, angry: boolean }
 local actors: { [Instance]: Actor } = {}
-local dressLater: (Instance) -> ()
+local dressLater: (Instance) -&gt; ()
 local function addActor(folder: Instance)
 	local pos = folder:GetAttribute("Pos") :: Vector3
 	local extra = folder:GetAttribute("Extra") :: number
@@ -2567,12 +3545,12 @@ local function drawActors(dt: number)
 	for folder, a in actors do
 		local goal = folder:GetAttribute("Pos") :: Vector3
 		local move = goal - a.pos
-		if move.Magnitude > 40 then a.pos = goal else a.pos += move * math.min(1, dt * 14) end
+		if move.Magnitude &gt; 40 then a.pos = goal else a.pos += move * math.min(1, dt * 14) end
 		local flat = Vector3.new(move.X, 0, move.Z)
-		local walking = flat.Magnitude > 0.15
+		local walking = flat.Magnitude &gt; 0.15
 		if walking then a.look = a.look:Lerp(flat.Unit, math.min(1, dt * 10)) end
 		a.bob += dt * (if walking then 16 else 2)
-		local lookAt = if a.look.Magnitude > 0.05 then a.look else Vector3.new(0, 0, 1)
+		local lookAt = if a.look.Magnitude &gt; 0.05 then a.look else Vector3.new(0, 0, 1)
 		Avatars.move(a.body, a.pos, lookAt, walking, a.bob)
 		if a.label then
 			local info = Catalog.monsters[folder:GetAttribute("Extra")]
@@ -2656,7 +3634,7 @@ local function drawSquish(q: Squish, dt: number, eye: Vector3)
 	local rest = folder:GetAttribute("Rest") :: Vector3
 	local a, b = nil :: Vector3?, nil :: Vector3?
 	if phase == "held" then a, b = hands(folder) end
-	local visible = phase ~= "gone" and ((if a then a else rest) - eye).Magnitude < VIEW
+	local visible = phase ~= "gone" and ((if a then a else rest) - eye).Magnitude &lt; VIEW
 	if visible ~= q.shown then
 		q.shown = visible
 		q.model.Parent = if visible then visuals else nil
@@ -2682,7 +3660,7 @@ local function drawSquish(q: Squish, dt: number, eye: Vector3)
 			node.vel = (node.vel + (target - node.pos) * k * h) * damp
 			node.pos += node.vel * h
 			local r = q.radius * Rules.profile(t)
-			if not (a and b) and node.pos.Y < floor + r then
+			if not (a and b) and node.pos.Y &lt; floor + r then
 				node.pos = Vector3.new(node.pos.X, floor + r, node.pos.Z)
 				node.vel = Vector3.new(node.vel.X, math.abs(node.vel.Y) * 0.3, node.vel.Z)
 			end
@@ -2693,13 +3671,13 @@ local function drawSquish(q: Squish, dt: number, eye: Vector3)
 		node.part.CFrame = CFrame.new(node.pos)
 	end
 	local center = q.nodes[(NODES + 1) // 2].pos
-	if (eye - center).Magnitude < 0.1 then return end
+	if (eye - center).Magnitude &lt; 0.1 then return end
 	local face, r = CFrame.lookAt(center, eye), q.radius
 	local function place(p: Part, x: number, y: number, size: Vector3)
 		p.Size = size * r
 		p.CFrame = face * CFrame.new(x * r, y * r, -math.sqrt(1 - x * x - y * y) * r)
 	end
-	local wide = if phase == "held" and s > Rules.dangerFrom(q.kind.slipAt) then 0.32 else 0.22
+	local wide = if phase == "held" and s &gt; Rules.dangerFrom(q.kind.slipAt) then 0.32 else 0.22
 	for i, side in { -1, 1 } do
 		place(q.eyes[i], side * 0.28, 0.15, Vector3.one * wide)
 		place(q.cheeks[i], side * 0.52, -0.12, Vector3.new(0.28, 0.18, 0.12))
@@ -2719,7 +3697,7 @@ local function drawPops(dt: number, eye: Vector3)
 			continue
 		end
 		local t = (popClock + pop.phase) % 1
-		pop.gui.Enabled = (base.Position - eye).Magnitude < 90
+		pop.gui.Enabled = (base.Position - eye).Magnitude &lt; 90
 		pop.gui.StudsOffsetWorldSpace = Vector3.new(2.2, 1 + t * 3, 0)
 		pop.label.Text = "+" .. Rules.short((model:GetAttribute("PerSecond") or 0) :: number)
 		pop.label.TextTransparency, pop.label.TextStrokeTransparency = t * t, t * t
@@ -2773,7 +3751,7 @@ for _, plot in plots:GetChildren() do
 		local owner = (plot:GetAttribute("Owner") or 0) :: number
 		local owned = owner ~= 0
 		portrait.Enabled = owned
-		if owned then image.Image = string.format("rbxthumb://type=AvatarHeadShot&id=%d&w=150&h=150", owner) end
+		if owned then image.Image = string.format("rbxthumb://type=AvatarHeadShot&amp;id=%d&amp;w=150&amp;h=150", owner) end
 		label.Text = if owned then string.format("%s의 말랑이 가게\n초당 %s%s", (plot:GetAttribute("OwnerName") or "") :: string, Rules.short(plot:GetAttribute("Income") or 0), config:GetAttribute("CurrencyName") :: string) else "빈 가게"
 	end
 	refresh()
@@ -2799,7 +3777,7 @@ task.spawn(function()
 	local at = 0
 	for _, g in guests do
 		local body = nil
-		while not body and at < #friends do -- 불러오지 못한 친구는 건너뜁니다
+		while not body and at &lt; #friends do -- 불러오지 못한 친구는 건너뜁니다
 			at += 1
 			body = Avatars.load(friends[at], visuals)
 		end
@@ -2814,14 +3792,14 @@ task.spawn(function()
 end)
 local function openShops(): { Instance }
 	local list = {}
-	for _, plot in plots:GetChildren() do if ((plot:GetAttribute("Income") or 0) :: number) > 0 then table.insert(list, plot) end end
+	for _, plot in plots:GetChildren() do if ((plot:GetAttribute("Income") or 0) :: number) &gt; 0 then table.insert(list, plot) end end
 	return list
 end
 local function drawGuests(dt: number)
 	for _, g in guests do
 		if g.stage == "walk" then
 			local move = Vector3.new(g.goal.X - g.pos.X, 0, g.goal.Z - g.pos.Z)
-			if move.Magnitude < 0.3 then
+			if move.Magnitude &lt; 0.3 then
 				g.stage, g.timer = if g.plot then "look" else "idle", random:NextNumber(1, 2)
 				if g.plot then
 					g.label.Text = "음, 말랑해 보여!"
@@ -2837,14 +3815,14 @@ Avatars.move(g.body, g.pos, move, true, g.bob)
 			end
 		else
 			g.timer -= dt
-			if g.timer <= 0 then
+			if g.timer &lt;= 0 then
 				if g.stage == "look" and g.plot then
 					g.label.Text = string.format("샀다! +%s", Rules.short(((g.plot:GetAttribute("Income") or 0) :: number) * 3))
 					g.stage, g.timer, g.plot = "bought", 1.5, nil
 				else
 					g.label.Text = ""
 					local shops = openShops()
-					if #shops > 0 and random:NextNumber() < 0.75 then
+					if #shops &gt; 0 and random:NextNumber() &lt; 0.75 then
 						local plot = shops[random:NextInteger(1, #shops)]
 						local front = (plot:WaitForChild("Front") :: BasePart).Position
 						g.plot, g.goal = plot, Vector3.new(front.X, 0, front.Z + random:NextNumber(-6, 6))
@@ -2867,7 +3845,7 @@ RunService.RenderStepped:Connect(function(dt: number)
 	drawPops(dt, camera.CFrame.Position)
 	drawGuests(dt)
 end)
-]]></string>
+</string>
         </Properties>
       </Item>
     </Item>
