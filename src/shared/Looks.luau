@@ -65,9 +65,16 @@ local DECO: { [string]: (Body) -> () } = {
 	frogeyes = function(b) pair(b, 0.26, 1, -0.12, 0.28, 0.34, 0.26, b.c); pair(b, 0.26, 1.03, -0.24, 0.12, 0.18, 0.08, Looks.INK) end,
 	horn = function(b) for i = 0, 3 do bit(b, 0, 1.04 + i * 0.13, -0.16, 0.16 - i * 0.03, 0.2, 0.16 - i * 0.03, Color3.fromRGB(255, 215, 110)) end end,
 	mane = function(b) for i, color in { Color3.fromRGB(255, 160, 190), Color3.fromRGB(255, 220, 130), Color3.fromRGB(140, 215, 240), b.t } do bit(b, 0.1, 1.05 - i * 0.16, 0.18 + i * 0.09, 0.3, 0.34, 0.3, color) end end,
+	dots = function(b) for _, p in { { -0.34, 0.72 }, { 0.3, 0.82 }, { 0, 0.38 } } do bit(b, p[1], p[2], -0.46, 0.14, 0.14, 0.08, b.t) end end,
+	icing = function(b) bit(b, 0, 0.94, 0, 0.94, 0.3, 0.94, b.t); for i = -2, 2 do bit(b, i * 0.22, 0.78 - (i % 2) * 0.05, -0.42, 0.16, 0.3, 0.12, b.t) end end,
+	sprinkles = function(b) local cols = { Color3.fromRGB(255, 90, 120), Color3.fromRGB(90, 200, 255), Color3.fromRGB(255, 220, 80), Color3.fromRGB(130, 230, 140) }; for i, p in { { -0.34, 0.9 }, { -0.1, 1.02 }, { 0.2, 0.92 }, { 0.38, 1.04 }, { 0.02, 0.78 }, { -0.24, 0.7 } } do bit(b, p[1], p[2], -0.34, 0.16, 0.05, 0.05, cols[(i - 1) % 4 + 1], CFrame.Angles(0, 0, i * 0.7)) end end,
+	pawpads = function(b) bit(b, 0, 0.36, -0.48, 0.42, 0.32, 0.1, b.t); for i = -1, 1 do bit(b, i * 0.3, 0.72, -0.46, 0.18, 0.22, 0.1, b.t) end end,
+	scoop = function(b) bit(b, 0, 1.02, 0, 0.78, 0.62, 0.78, b.c); bit(b, 0, 0.62, -0.2, 0.5, 0.5, 0.5, b.t) end,
+	cherry = function(b) bit(b, 0.14, 1.14, -0.1, 0.24, 0.28, 0.24, Color3.fromRGB(225, 45, 70)); bit(b, 0.2, 1.3, -0.1, 0.05, 0.24, 0.05, BROWN, CFrame.Angles(0, 0, -0.35)) end,
+	filling = function(b) bit(b, 0, 0.5, 0, 1.04, 0.2, 1.04, b.t) end,
 	spout = function(b) bit(b, 0, 1.12, 0, 0.08, 0.34, 0.08, b.t); pair(b, 0.12, 1.3, 0, 0.24, 0.12, 0.1, b.t, -0.4) end,
 }
-local SHAPE = { bun = { 2.3, 1.7, 2 }, ball = { 2.1, 2.05, 2.1 }, cube = { 1.95, 1.75, 1.75 }, stick = { 2.6, 1.35, 1.5 }, egg = { 1.9, 2.25, 1.9 }, ring = { 2.4, 1.6, 2 } }
+local SHAPE = { bun = { 2.3, 1.7, 2 }, ball = { 2.1, 2.05, 2.1 }, cube = { 1.95, 1.75, 1.75 }, stick = { 2.6, 1.35, 1.5 }, egg = { 1.9, 2.25, 1.9 }, ring = { 2.4, 1.6, 2 }, loaf = { 2.2, 1.9, 1.8 }, paw = { 2.3, 1.8, 1.7 } }
 function Looks.display(kind: any): Model
 	local m = Instance.new("Model")
 	m.Name = kind.id
@@ -75,7 +82,7 @@ function Looks.display(kind: any): Model
 	local size = (SHAPE :: any)[kind.shape] or SHAPE.bun
 	local b: Body = { m = m, w = size[1] * r, h = size[2] * r, d = size[3] * r, c = kind.color, t = kind.tip }
 	local body: Part
-	if kind.shape == "cube" or kind.shape == "stick" then -- 네모난 말랑이: 상자에 둥근 옆면을 덧댑니다
+	if kind.shape == "cube" or kind.shape == "stick" or kind.shape == "loaf" then -- 네모난 말랑이: 상자에 둥근 옆면을 덧댑니다
 		body = Looks.ball(m, "Body", Vector3.new(b.w, b.h, b.d), b.c, CFrame.new(0, b.h / 2, 0))
 		local mesh = body:FindFirstChildOfClass("SpecialMesh")
 		if mesh then mesh:Destroy() end
@@ -93,7 +100,7 @@ function Looks.display(kind: any): Model
 		if DECO[name] then DECO[name](b) end
 	end
 	if kind.glow then body.Material = Enum.Material.Neon end
-	if not string.find(kind.deco, "frogeyes") then face(m, r * 0.95, b.h * 0.58, b.d * 0.49, kind.shape == "cube" or kind.shape == "stick") end
+	if not string.find(kind.deco, "frogeyes") then face(m, r * 0.95, b.h * 0.58, b.d * 0.49, kind.shape == "cube" or kind.shape == "stick" or kind.shape == "loaf") end
 	m.PrimaryPart = body
 	return m
 end
@@ -117,10 +124,12 @@ function Looks.box(color: Color3): Model
 	m.PrimaryPart = body
 	return m
 end
-function Looks.actor(role: string, color: Color3, size: number): Model
+-- style: Catalog.characters 항목 또는 몬스터 정보(deco 포함). 없으면 기본 모습입니다.
+function Looks.actor(role: string, color: Color3, size: number, style: any?): Model
 	local m = Instance.new("Model")
 	m.Name = role
 	local s = size
+	local accent: Color3 = if style and style.accent then style.accent else if style and style.tip then style.tip else Color3.new(1, 1, 1)
 	local body = Looks.ball(m, "Body", Vector3.new(3, 3.2, 2.8) * s, color, CFrame.new(0, 1.6 * s, 0))
 	if role == "monster" then
 		face(m, 1.5 * s, 2.1 * s, 1.35 * s)
@@ -129,9 +138,40 @@ function Looks.actor(role: string, color: Color3, size: number): Model
 			Looks.ball(m, "Paw", Vector3.new(1, 0.8, 1.3) * s, color:Lerp(Color3.new(1, 1, 1), 0.25), CFrame.new(side * 1.1 * s, 0.5 * s, -1.2 * s))
 			Looks.ball(m, "Tooth", Vector3.new(0.25, 0.45, 0.2) * s, Color3.new(1, 1, 1), CFrame.new(side * 0.25 * s, 1.45 * s, -1.42 * s))
 		end
+		-- 몬스터 종류별 장식(귀·뿔·줄무늬 등)을 몸 비율로 붙입니다
+		if style and style.deco then
+			local b: Body = { m = m, w = 3 * s, h = 3.2 * s, d = 2.8 * s, c = color, t = accent }
+			for _, name in string.split(style.deco, " ") do if DECO[name] then DECO[name](b) end end
+		end
 	else
 		Looks.ball(m, "Head", Vector3.new(2.4, 2.4, 2.4) * s, Color3.fromRGB(255, 217, 184), CFrame.new(0, 3.9 * s, 0))
 		face(m, 1.1 * s, 4 * s, 1.12 * s)
+		local hat = if style then style.hat else nil
+		if hat == "chef" then
+			Looks.ball(m, "Hat", Vector3.new(2.2, 1.1, 2.2) * s, accent, CFrame.new(0, 5.35 * s, 0))
+			Looks.ball(m, "HatBand", Vector3.new(2.35, 0.45, 2.35) * s, accent, CFrame.new(0, 4.85 * s, 0))
+		elseif hat == "bow" then
+			for _, side in { -1, 1 } do Looks.ball(m, "Bow", Vector3.new(1, 0.7, 0.45) * s, accent, CFrame.new(side * 0.62 * s, 5.05 * s, -0.55 * s) * CFrame.Angles(0, 0, side * 0.45)) end
+			Looks.ball(m, "BowKnot", Vector3.new(0.45, 0.45, 0.45) * s, color, CFrame.new(0, 5.05 * s, -0.6 * s))
+		elseif hat == "cap" then
+			Looks.ball(m, "Hat", Vector3.new(2.5, 0.9, 2.5) * s, color, CFrame.new(0, 4.95 * s, 0))
+			Looks.ball(m, "Brim", Vector3.new(2.1, 0.28, 1.1) * s, accent, CFrame.new(0, 4.72 * s, -1.45 * s))
+		elseif hat == "hood" then
+			Looks.ball(m, "Hood", Vector3.new(2.9, 2.9, 2.9) * s, color, CFrame.new(0, 4 * s, 0.55 * s))
+		elseif hat == "glasses" then
+			for _, side in { -1, 1 } do Looks.ball(m, "Lens", Vector3.new(0.85, 0.7, 0.18) * s, accent, CFrame.new(side * 0.48 * s, 4.05 * s, -1.18 * s)) end
+		elseif hat == "beret" then
+			Looks.ball(m, "Hat", Vector3.new(2.7, 0.65, 2.7) * s, color, CFrame.new(0.25 * s, 5.05 * s, 0) * CFrame.Angles(0, 0, -0.14))
+		elseif hat == "earmuff" then
+			for _, side in { -1, 1 } do Looks.ball(m, "Muff", Vector3.new(0.55, 1, 1) * s, accent, CFrame.new(side * 1.25 * s, 3.95 * s, 0)) end
+		elseif hat == "scarf" then
+			Looks.ball(m, "Scarf", Vector3.new(2.5, 0.65, 2.5) * s, accent, CFrame.new(0, 2.85 * s, 0))
+			Looks.ball(m, "ScarfTail", Vector3.new(0.7, 1.3, 0.3) * s, accent, CFrame.new(0.65 * s, 2.05 * s, -1.35 * s))
+		elseif hat == "headband" then
+			Looks.ball(m, "Band", Vector3.new(2.55, 0.5, 2.55) * s, accent, CFrame.new(0, 4.72 * s, 0))
+		elseif hat == "crown" then
+			for i = -1, 1 do Looks.ball(m, "Crown", Vector3.new(0.5, 0.95, 0.5) * s, accent, CFrame.new(i * 0.72 * s, 5.2 * s, 0)) end
+		end
 	end
 	m.PrimaryPart = body
 	return m

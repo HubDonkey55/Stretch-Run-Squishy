@@ -4,6 +4,7 @@
 export type Kind = {
 	id: string, name: string, zone: number, rarity: number, income: number,
 	shape: string, deco: string, color: Color3, tip: Color3, scale: number, stiffness: number, damping: number, slipAt: number, glow: boolean?,
+	desc: string, home: string, study: string,
 }
 export type Rarity = { name: string, english: string, color: Color3, hex: string, weight: number }
 local function rgb(r: number, g: number, b: number): Color3 return Color3.fromRGB(r, g, b) end
@@ -29,7 +30,8 @@ local TIMES = { 1, 2, 4, 8, 20 } -- 등급별 수입 배수
 local SCALE = { 1, 1.1, 1.2, 1.35 }
 local list: { Kind } = {}
 local tier: { [string]: number } = {} -- 같은 구역, 같은 등급의 말랑이 수
-local function add(zone: number, rarity: number, id: string, name: string, shape: string, deco: string, color: Color3, tip: Color3, feel: string)
+local ZONE_HOME = { "1구역 · 베이커리 마을", "2구역 · 과일 정원", "3구역 · 동물 협곡", "4구역 · 별빛 동굴" }
+local function add(zone: number, rarity: number, id: string, name: string, shape: string, deco: string, color: Color3, tip: Color3, feel: string, desc: string?, study: string?)
 	local key = zone .. "-" .. rarity
 	tier[key] = (tier[key] or 0) + 1
 	local f = (FEEL :: any)[feel]
@@ -37,28 +39,32 @@ local function add(zone: number, rarity: number, id: string, name: string, shape
 		id = id, name = name, zone = zone, rarity = rarity, shape = shape, deco = deco, color = color, tip = tip,
 		income = math.max(1, math.floor(BASE[zone] * TIMES[rarity] * (1 + 0.08 * (tier[key] - 1)) + 0.5)),
 		scale = SCALE[zone] * (1 + 0.05 * (rarity - 1)), stiffness = f[1], damping = f[2], slipAt = f[3], glow = rarity == 5 and zone == 4,
+		desc = desc or (name .. "입니다. 양끝을 잡고 쭈욱 늘려서 옮겨요."),
+		home = ZONE_HOME[zone],
+		study = study or "늘릴수록 빨라지지만, 한계를 넘으면 놓쳐요.",
 	})
 end
 -- 한 줄이 말랑이 하나입니다. 구역 안에서는 등급이 낮은 것부터 적습니다.
 -- add(구역, 등급, id, 이름, 모양, 장식, 몸 색, 포인트 색, 느낌)
 -- 모양: bun ball cube stick egg ring   장식: Looks.luau의 DECO 이름을 띄어쓰기로 나열
 
--- 1구역: 가게에서 파는 말랑이 장난감 (15종)
-add(1, 1, "mochi", "모찌 말랑이", "bun", "", rgb(255, 250, 240), rgb(255, 214, 224), "basic")
-add(1, 1, "steambun", "찐빵 말랑이", "bun", "swirl", rgb(250, 240, 225), rgb(225, 200, 170), "slow")
-add(1, 1, "dumpling", "만두 말랑이", "bun", "fold", rgb(255, 233, 214), rgb(243, 181, 146), "basic")
-add(1, 1, "tofu", "두부 말랑이", "cube", "", rgb(248, 244, 232), rgb(225, 218, 200), "wobbly")
-add(1, 1, "waterball", "물풍선 말랑이", "ball", "stem", rgb(110, 185, 240), rgb(60, 130, 210), "bouncy")
-add(1, 2, "butter", "버터 말랑이", "stick", "", rgb(255, 228, 92), rgb(255, 245, 180), "slow")
-add(1, 2, "bread", "식빵 말랑이", "cube", "crust", rgb(245, 215, 165), rgb(180, 115, 60), "slow")
-add(1, 2, "egg", "반숙란 말랑이", "egg", "yolk", rgb(250, 246, 238), rgb(255, 170, 40), "wobbly")
-add(1, 2, "donut", "도넛 말랑이", "ring", "seeds", rgb(250, 160, 190), rgb(255, 240, 200), "bouncy")
-add(1, 3, "icecube", "얼음 큐브 말랑이", "cube", "sparkle", rgb(180, 228, 250), rgb(255, 255, 255), "firm")
-add(1, 3, "cheesecake", "치즈케이크 말랑이", "stick", "cream berry", rgb(250, 220, 140), rgb(200, 145, 85), "slow")
-add(1, 3, "pudding", "푸딩 말랑이", "bun", "cap", rgb(255, 214, 90), rgb(166, 93, 40), "wobbly")
-add(1, 4, "grapeball", "포도알 볼 말랑이", "ball", "cluster", rgb(150, 90, 210), rgb(190, 140, 240), "bouncy")
-add(1, 4, "glitter", "반짝이 젤리 말랑이", "cube", "sparkle seeds", rgb(255, 110, 180), rgb(255, 230, 120), "stretchy")
-add(1, 5, "golddumpling", "황금 만두 말랑이", "bun", "fold crown", rgb(255, 205, 60), rgb(255, 240, 170), "basic")
+-- 1구역(월드1): 베이커리 마을 — 문구점·빵집에서 흔히 보는 말랑이 (15종)
+-- add(구역, 등급, id, 이름, 모양, 장식, 몸 색, 포인트 색, 느낌, 사전 설명, 공부 포인트)
+add(1, 1, "mochi", "모찌 말랑이", "bun", "dots", rgb(255, 250, 240), rgb(255, 190, 205), "basic", "하얀 찹쌀떡 모양. 누르면 천천히 원래대로 돌아와요.", "찹쌀떡은 찹쌀가루를 쪄서 만든 떡이에요.")
+add(1, 1, "steambun", "찐빵 말랑이", "bun", "swirl", rgb(250, 240, 225), rgb(225, 200, 170), "slow", "김이 모락모락 나는 찐빵 모양이에요.", "찐빵은 반죽을 쪄서 부풀린 빵이에요.")
+add(1, 1, "dumpling", "만두 말랑이", "bun", "fold", rgb(255, 233, 214), rgb(243, 181, 146), "basic", "주름이 예쁜 만두 모양이에요.", "만두피의 주름은 속이 새지 않게 오므린 자국이에요.")
+add(1, 1, "bread", "식빵 말랑이", "loaf", "crust", rgb(250, 224, 178), rgb(185, 118, 62), "slow", "네모난 식빵 한 덩이 모양이에요.", "식빵은 틀에 넣어 구워 네모난 모양이 돼요.")
+add(1, 1, "croissant", "크로와상 말랑이", "bun", "stripes", rgb(232, 168, 92), rgb(190, 112, 48), "basic", "겹겹이 말린 크로와상 모양이에요.", "크로와상은 반죽과 버터를 여러 겹 접어 구워요.")
+add(1, 2, "donut", "딸기 도넛 말랑이", "ring", "icing sprinkles", rgb(250, 190, 150), rgb(255, 130, 175), "bouncy", "분홍 아이싱에 알록달록 스프링클이 뿌려졌어요.", "도넛의 구멍은 속까지 골고루 익히려고 뚫어요.")
+add(1, 2, "cake", "딸기 케이크 말랑이", "cube", "cream berry icing", rgb(255, 232, 238), rgb(255, 120, 155), "wobbly", "생크림과 딸기가 올라간 케이크 한 조각이에요.", "케이크는 층층이 쌓은 스펀지와 크림으로 만들어요.")
+add(1, 2, "egg", "반숙란 말랑이", "egg", "yolk", rgb(250, 246, 238), rgb(255, 170, 40), "wobbly", "노른자가 반짝이는 반숙 달걀 모양이에요.", "반숙은 노른자가 완전히 굳지 않은 상태예요.")
+add(1, 2, "paw", "고양이 발바닥 말랑이", "paw", "pawpads", rgb(255, 240, 235), rgb(255, 150, 175), "stretchy", "분홍 젤리 발바닥이 콕콕 찍혀 있어요.", "고양이 발바닥 젤리는 걸을 때 충격을 줄여줘요.")
+add(1, 3, "icecream", "아이스크림 말랑이", "egg", "scoop sprinkles", rgb(255, 205, 225), rgb(205, 140, 80), "bouncy", "콘 위에 동그란 아이스크림이 얹혔어요.", "아이스크림은 얼리면서 저어 공기를 넣어 부드럽게 만들어요.")
+add(1, 3, "cheesecake", "치즈케이크 말랑이", "stick", "cream berry", rgb(250, 220, 140), rgb(200, 145, 85), "slow", "꾸덕한 치즈케이크 한 조각이에요.", "치즈케이크는 크림치즈가 주재료예요.")
+add(1, 3, "pudding", "푸딩 말랑이", "bun", "cap cherry", rgb(255, 214, 90), rgb(166, 93, 40), "wobbly", "캐러멜 소스가 흘러내리는 푸딩이에요.", "푸딩은 달걀과 우유를 굳혀 만든 디저트예요.")
+add(1, 4, "jellybear", "젤리곰 말랑이", "bun", "roundears snout sparkle", rgb(255, 105, 150), rgb(255, 190, 210), "stretchy", "반투명한 젤리곰 모양이에요. 길게 늘어나요.", "젤리는 젤라틴이 굳어서 탱글한 식감이 나요.")
+add(1, 4, "macaron", "마카롱 말랑이", "bun", "filling sprinkles", rgb(190, 225, 255), rgb(255, 170, 205), "firm", "파스텔 마카롱 두 장 사이에 크림이 끼었어요.", "마카롱 꼬끄는 아몬드가루와 머랭으로 만들어요.")
+add(1, 5, "golddumpling", "황금 만두 말랑이", "bun", "fold crown sparkle", rgb(255, 205, 60), rgb(255, 240, 170), "basic", "베이커리 마을의 보물. 왕관을 쓴 황금 만두예요.", "황금은 녹슬지 않아 보물로 쓰여 왔어요.")
 -- 2구역: 한정판 과일 모찌 (20종)
 add(2, 1, "strawberry", "딸기 모찌", "egg", "leaf seeds", rgb(240, 85, 100), rgb(255, 225, 150), "basic")
 add(2, 1, "tangerine", "귤 모찌", "ball", "leaf", rgb(255, 155, 50), rgb(255, 200, 120), "bouncy")
@@ -111,11 +117,46 @@ local byId: { [string]: Kind } = {}
 for _, kind in list do byId[kind.id] = kind end
 
 local Catalog = { list = list, byId = byId, rarities = rarities }
-Catalog.monsters = {
-	{ name = "졸린 두더지", speed = 16, color = rgb(150, 105, 80) },
-	{ name = "초코 곰", speed = 24, color = rgb(95, 60, 45) },
-	{ name = "눈덩이 예티", speed = 30, color = rgb(215, 235, 250) },
-	{ name = "별먹는 용", speed = 37, color = rgb(120, 70, 190) },
+-- 몬스터: 구역마다 3종. pattern은 행동 방식입니다.
+-- chase=곧장 추격, zigzag=지그재그, dash=주기적으로 돌진, guard=느리지만 닿는 범위 넓음, ambush=빨리 깨어남
+Catalog.monstersByZone = {
+	{
+		{ name = "졸린 두더지", speed = 16, color = rgb(150, 105, 80), tip = rgb(255, 205, 170), pattern = "chase", size = 1, reach = 6, wake = 0.8, deco = "roundears" },
+		{ name = "크림 도둑 고양이", speed = 19, color = rgb(255, 175, 90), tip = rgb(255, 240, 220), pattern = "zigzag", size = 0.9, reach = 5.5, wake = 0.6, deco = "pointears whiskers" },
+		{ name = "빵집 경비견", speed = 15, color = rgb(190, 140, 95), tip = rgb(120, 80, 50), pattern = "guard", size = 1.15, reach = 8, wake = 1, deco = "floppyears snout" },
+	},
+	{
+		{ name = "초코 곰", speed = 24, color = rgb(95, 60, 45), tip = rgb(215, 170, 120), pattern = "chase", size = 1.1, reach = 6.5, wake = 0.8, deco = "roundears snout" },
+		{ name = "벌침 꿀벌", speed = 27, color = rgb(255, 205, 60), tip = rgb(60, 50, 40), pattern = "dash", size = 0.8, reach = 5, wake = 0.5, deco = "stripes" },
+		{ name = "수박 거북", speed = 20, color = rgb(85, 170, 95), tip = rgb(35, 100, 50), pattern = "guard", size = 1.25, reach = 8.5, wake = 1.1, deco = "stripes" },
+	},
+	{
+		{ name = "눈덩이 예티", speed = 30, color = rgb(215, 235, 250), tip = rgb(150, 195, 230), pattern = "chase", size = 1.2, reach = 7, wake = 0.8, deco = "bigears" },
+		{ name = "얼음 여우", speed = 33, color = rgb(170, 220, 250), tip = rgb(255, 255, 255), pattern = "zigzag", size = 0.95, reach = 6, wake = 0.55, deco = "pointears belly" },
+		{ name = "펭귄 대장", speed = 28, color = rgb(60, 75, 115), tip = rgb(245, 165, 45), pattern = "dash", size = 1.05, reach = 6.5, wake = 0.7, deco = "beak belly" },
+	},
+	{
+		{ name = "별먹는 용", speed = 37, color = rgb(120, 70, 190), tip = rgb(230, 150, 255), pattern = "dash", size = 1.3, reach = 7.5, wake = 0.7, deco = "horn sparkle" },
+		{ name = "달빛 늑대", speed = 39, color = rgb(90, 95, 140), tip = rgb(220, 225, 255), pattern = "ambush", size = 1.05, reach = 6.5, wake = 0.3, deco = "pointears whiskers" },
+		{ name = "우주 해파리", speed = 34, color = rgb(255, 140, 210), tip = rgb(160, 230, 255), pattern = "zigzag", size = 1.15, reach = 8, wake = 0.9, deco = "sparkle cluster" },
+	},
+}
+-- 예전 코드 호환용: 구역 대표 몬스터
+Catalog.monsters = { Catalog.monstersByZone[1][1], Catalog.monstersByZone[2][1], Catalog.monstersByZone[3][1], Catalog.monstersByZone[4][1] }
+-- 캐릭터 스킨: AI 동료와 손님 모습. hat은 Looks.actor가 그리는 장식 이름입니다.
+Catalog.characters = {
+	{ name = "베이커리 모자", color = rgb(255, 150, 170), hat = "chef", accent = rgb(255, 255, 255) },
+	{ name = "딸기 리본", color = rgb(255, 110, 145), hat = "bow", accent = rgb(255, 220, 235) },
+	{ name = "민트 캡", color = rgb(110, 220, 180), hat = "cap", accent = rgb(40, 150, 110) },
+	{ name = "하늘 후드", color = rgb(100, 180, 250), hat = "hood", accent = rgb(210, 240, 255) },
+	{ name = "레몬 선글라스", color = rgb(255, 215, 80), hat = "glasses", accent = rgb(60, 50, 40) },
+	{ name = "포도 베레모", color = rgb(165, 120, 230), hat = "beret", accent = rgb(255, 200, 240) },
+	{ name = "복숭아 귀마개", color = rgb(255, 185, 150), hat = "earmuff", accent = rgb(255, 240, 230) },
+	{ name = "초코 스카프", color = rgb(170, 115, 75), hat = "scarf", accent = rgb(255, 230, 190) },
+	{ name = "소다 머리띠", color = rgb(90, 210, 235), hat = "headband", accent = rgb(255, 255, 255) },
+	{ name = "멜론 모자", color = rgb(150, 220, 130), hat = "cap", accent = rgb(255, 250, 200) },
+	{ name = "체리 쌍둥이 리본", color = rgb(235, 80, 105), hat = "bow", accent = rgb(255, 255, 255) },
+	{ name = "별빛 왕관", color = rgb(120, 110, 220), hat = "crown", accent = rgb(255, 220, 90) },
 }
 function Catalog.rarity(kind: Kind): Rarity return rarities[kind.rarity] end
 -- roll은 0 이상 1 미만의 난수
