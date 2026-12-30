@@ -1,111 +1,417 @@
 import json, math
 from build_ui import ui
-def P(size,pos,color,mat="SmoothPlastic",attrs=None,**kw):
-    d={"$className":kw.pop("cls","Part"),"$properties":{"Anchored":True,"Size":size,"CFrame":pos+[1,0,0,0,1,0,0,0,1],"Color":[round(c/255,4) for c in color],"Material":mat,"TopSurface":"Smooth","BottomSurface":"Smooth",**kw}}
-    if attrs: d["$attributes"]={k:({"String":v} if isinstance(v,str) else {"Float64":v}) for k,v in attrs.items()}
+
+# ── 디자인 규칙 (깨짐 방지) ─────────────────────────────────────────────
+# 1) 스냅: 모든 위치·크기는 0.5 스터드 배수로 맞춘다. 임의 소수 금지.
+# 2) 겹침: 면이 맞닿는 장식은 EPS(0.06) 이상 띄우거나 0.3 이상 파묻는다.
+#    같은 평면에 두 면이 겹치면 z-fighting으로 깜빡인다.
+# 3) 스케일: 기둥 폭 5, 벽 두께 6, 타일 15/17, 간판 높이 8~11로 통일.
+# 4) 색: V7.1 파스텔 유지. 바닥은 명도를 낮춰 하얗게 날아가지 않게 하고
+#    체커 두 색의 명도 차이를 8% 이상 둬서 패턴이 읽히게 한다.
+# 5) 이름: 서버는 Nest1~3, Den/Den2/Den3 정확한 이름만 읽는다.
+#    장식은 House*/Cushion* 로 짓는다. DenMat처럼 접두사가 겹치면
+#    몬스터 종류 번호가 밀려 경비견이 안 나오는 버그가 있었다.
+SNAP, EPS = 0.5, 0.06
+
+def P(size, pos, color, mat="SmoothPlastic", attrs=None, **kw):
+    d = {"$className": kw.pop("cls", "Part"), "$properties": {"Anchored": True, "Size": size,
+         "CFrame": pos + [1, 0, 0, 0, 1, 0, 0, 0, 1], "Color": [round(c / 255, 4) for c in color],
+         "Material": mat, "TopSurface": "Smooth", "BottomSurface": "Smooth", **kw}}
+    if attrs: d["$attributes"] = {k: ({"String": v} if isinstance(v, str) else {"Float64": v}) for k, v in attrs.items()}
     return d
-def R(size,pos,color,ry,rz,mat="SmoothPlastic",**kw): # 기울인 장식
-    d=P(size,pos,color,mat,**kw);a,b=math.radians(ry),math.radians(rz);ca,sa,cb,sb=math.cos(a),math.sin(a),math.cos(b),math.sin(b)
-    d["$properties"]["CFrame"]=pos+[round(v,5) for v in (ca*cb,-ca*sb,sa, sb,cb,0, -sa*cb,sa*sb,ca)];return d
-HALF,LOBBY_HALF,LOBBY_LEN,ZONE_LEN=75,150,255,255 # 월드 폭의 절반(양옆 둥지에서 벽까지 50), 로비 폭의 절반, 로비 길이, 구역 길이
-WALL_H=34
-def border(size,pos): return P(size,pos,(255,255,255),Transparency=1,CastShadow=False) # 담 위의 보이지 않는 경계
-W={"$className":"Folder"}
-W["Lobby"]=P([LOBBY_HALF*2,4,LOBBY_LEN],[0,-2,LOBBY_LEN/2],(242,226,209),"SmoothPlastic") # 베이커리 마을 광장: 크림 바닥
-W["Road"]=P([44,0.2,LOBBY_LEN],[0,0.1,LOBBY_LEN/2],(239,199,207),"SmoothPlastic") # 분홍 젤리 길
-W["Spawn"]=P([16,1,16],[0,0.3,60],(228,161,182),cls="SpawnLocation",Neutral=True,Duration=0)
-deco={"$className":"Folder"}
-for s,n in((-1,"L"),(1,"R")):
-    deco["Fence"+n]=P([3,12,LOBBY_LEN],[s*(LOBBY_HALF+1.5),6,LOBBY_LEN/2],(100,85,72),"WoodPlanks")
-    deco["FenceTop"+n]=border([3,50,LOBBY_LEN],[s*(LOBBY_HALF+1.5),37,LOBBY_LEN/2])
-    fw=LOBBY_HALF-HALF-6;fx=s*(LOBBY_HALF+HALF+6)/2 # 1구역 벽과 겹쳐 깜빡이지 않게 벽 두께만큼 비웁니다
-    deco["Front"+n]=P([fw,WALL_H,6],[fx,WALL_H/2,-3],(100,85,72),"Ground");deco["FrontCap"+n]=P([fw,3,8],[fx,WALL_H+1.5,-3],(86,100,76),"Grass")
-    for j,z in enumerate((12,85,155,225)):
-        x=s*(LOBBY_HALF-9);deco[f"Tree{n}{j}"]=P([3,13,3],[x,6.5,z],(88,73,62),"Wood");deco[f"Leaf{n}{j}"]=P([14,11,14],[x,16,z],(91,106,82),"LeafyGrass")
-deco["FenceBack"]=P([LOBBY_HALF*2,12,3],[0,6,LOBBY_LEN+1.5],(100,85,72),"WoodPlanks");deco["FenceBackTop"]=border([LOBBY_HALF*2,50,3],[0,37,LOBBY_LEN+1.5])
-# 로비 안내 시설(연출): 훈련 구역·일일 보상·환생·도감 간판. 실제 기능은 UI/상점에서 열립니다.
-for name,x,z,color,label in (("TrainSign",-34,18,(135,195,173),"훈련 구역\n양끝을 잡고 쭈욱!"),("DailySign",34,18,(220,196,135),"일일 보상\n준비 중"),("RebirthSign",-34,238,(196,174,231),"환생\n준비 중"),("IndexSign",34,238,(158,196,227),"말랑이 도감\n60종 수집")):
-    deco[name+"Post"]=P([1.5,9,1.5],[x,4.5,z],(132,104,88),"Wood")
-    deco[name]=P([18,7,1],[x,11,z],color,"SmoothPlastic",attrs={"Label":label,"LabelHeight":5,"LabelSize":2.6})
-for j,(x,z) in enumerate(((-26,95),(26,125),(-26,160),(26,195))): # 캔디 가로등
-    deco[f"CandyPole{j}"]=P([1.2,13,1.2],[x,6.5,z],(255,255,255),"SmoothPlastic")
-    deco[f"CandyTop{j}"]=P([5,5,5],[x,15,z],[(228,161,182),(135,195,173),(220,196,135),(158,196,227)][j],"SmoothPlastic",CanCollide=False)
-W["LobbyDeco"]=deco
-# 이름, 바닥(색, 재질), 벽(색, 재질), 벽 윗단(색, 재질), 벽 기둥(색, 재질)
-Z=[("베이커리 마을",((238,215,195),"SmoothPlastic"),((236,189,200),"SmoothPlastic"),((247,239,228),"SmoothPlastic"),((180,145,120),"Wood")),
-   ("과일 정원",((193,218,177),"Grass"),((229,199,166),"SmoothPlastic"),((240,232,205),"SmoothPlastic"),((124,105,86),"Wood")),
-   ("동물 협곡",((215,229,240),"Snow"),((169,194,216),"Glacier"),((239,247,250),"Snow"),((134,164,191),"Ice")),
-   ("별빛 동굴",((104,96,134),"Slate"),((77,71,102),"Basalt"),((159,142,198),"Slate"),((128,114,161),"Basalt"))]
-end=-ZONE_LEN*len(Z)
-for i,(name,floor,wall,cap,rib) in enumerate(Z):
-    z0=-ZONE_LEN*i;mid=z0-ZONE_LEN/2;f={"$className":"Folder"}
-    f["Ground"]=P([HALF*2+12,4,ZONE_LEN],[0,-2,mid],*floor)
-    f["Path"]=P([26,0.12,ZONE_LEN],[0,0.05,mid],tuple(int(c*0.88) for c in floor[0]),floor[1],CanCollide=False,CastShadow=False)
-    for s,n in((-1,"L"),(1,"R")):
-        f["Wall"+n]=P([6,WALL_H,ZONE_LEN],[s*(HALF+3),WALL_H/2,mid],*wall);f["Cap"+n]=P([9,3,ZONE_LEN],[s*(HALF+3.5),WALL_H+1.5,mid],*cap)
-        for k in range(6): # 달릴 때 옆으로 스쳐 지나가며 속도감을 주는 기둥
-            zz=z0-22-k*42;h=WALL_H-4-(k%3)*4
-            if i==2: f[f"Rib{n}{k}"]=R([7,h,7],[s*(HALF-1),h/2-1,zz],rib[0],20*k,-s*7,rib[1])
-            else: f[f"Rib{n}{k}"]=P([5,h,9],[s*(HALF-1),h/2,zz],*rib)
-            if i==0: f[f"Tuft{n}{k}"]=P([7,2,11],[s*(HALF-1),h+1,zz],*cap)
-            if i==1: f[f"Block{n}{k}"]=P([7,3,11],[s*(HALF-1),h+1.5,zz],*cap)
-            if i==3: f[f"Gem{n}{k}"]=R([2.4,7,2.4],[s*(HALF-5),4+k%3*6,zz-18],(155,138,182),30*k,s*32,"SmoothPlastic",CanCollide=False)
-    f["Line"]=P([HALF*2,0.14,3],[0,0.12,z0-1.5],rib[0],rib[1],CanCollide=False)
-    f["SignPost"]=P([1.5,8,1.5],[-34,4,z0-6],(88,73,62),"Wood");f["Sign"]=P([14,6,1],[-34,10,z0-6],(166,157,140),"Wood",attrs={"Label":f"{i+1}구역 · {name}","LabelHeight":5,"LabelSize":3})
-    # 몬스터 집은 자기가 지키는 둥지보다 안쪽(출구 반대편)에 둡니다. 앞을 막지 않고 뒤에서 쫓게 하려는 배치입니다.
-    f["Den"]=P([22,1,18],[0,0.5,z0-238],*rib,attrs={"Guards":3})
-    f["Den2"]=P([18,1,16],[50,0.5,z0-186],*rib,attrs={"Guards":2})
-    f["Den3"]=P([18,1,16],[-50,0.5,z0-136],*rib,attrs={"Guards":1})
-    for j,(nx,nz,luck) in enumerate(((-25,-105,1),(25,-155,1.6),(0,-205,2.6))): f[f"Nest{j+1}"]=P([13,1.4,13],[nx,0.7,z0+nz],(117,97,79),"Wood",attrs={"Luck":luck})
-    for j,(dx,dz) in enumerate(((-52,-45),(54,-72),(-56,-128),(50,-190),(16,-60),(-14,-132))): # 도망칠 때 피해야 하는 장애물
-        n=f"Deco{j+1}"
-        if i==0: # 거대 도넛·케이크·캔디 기둥
-            cols=[(231,174,193),(231,212,174),(189,219,236),(205,240,213),(229,193,166),(229,212,243)]
-            f[n]=P([3,11,3],[dx,5.5,z0+dz],(255,255,255),"SmoothPlastic");f[n+"Top"]=P([10,4,10],[dx,12.5,z0+dz],cols[j],"SmoothPlastic",CanCollide=False);f[n+"Icing"]=P([10.6,1.6,10.6],[dx,14.6,z0+dz],(250,239,243),"SmoothPlastic",CanCollide=False)
-        elif i==1: # 과일 나무
-            cols=[(227,158,163),(218,176,127),(190,209,151),(222,206,143),(199,166,229),(231,174,196)]
-            f[n]=P([2.6,10,2.6],[dx,5,z0+dz],(123,101,82),"Wood");f[n+"Top"]=P([11,9,11],[dx,14,z0+dz],cols[j],"LeafyGrass",CanCollide=False)
-        elif i==2: f[n]=R([4,12+j%3*3,4],[dx,5,z0+dz],rib[0],35*j,10,"Ice");f[n+"Top"]=P([6,3,6],[dx,11+j%3*2,z0+dz],(255,255,255),"Snow",CanCollide=False)
-        else: f[n]=R([7,6,7],[dx,2.5,z0+dz],rib[0],25*j,12,"Basalt");f[n+"Top"]=R([2.2,5,2.2],[dx,7,z0+dz],(227,210,158),30*j,20,"SmoothPlastic",CanCollide=False)
-    W[f"Zone{i+1}"]=f
-f=W["Zone4"]
-f["EndWall"]=P([HALF*2+12,WALL_H+16,6],[0,(WALL_H+16)/2,end-3],(56,48,74),"Basalt")
-for k in range(9): # 출발점에서 보이는 최종 목표
-    a=math.pi*k/8;f[f"Arch{k+1}"]=R([13,5,3],[math.cos(a)*36,5+math.sin(a)*36,end+1],[(153,113,120),(157,132,105),(159,154,119),(116,144,122),(115,138,155)][k%5],0,math.degrees(a)+90,"SmoothPlastic",CanCollide=False)
-plots={"$className":"Folder"}
-pc=[(236,189,203),(174,204,231),(185,220,190),(229,207,166),(213,197,238),(178,222,214)]
+
+def R(size, pos, color, ry, rz, mat="SmoothPlastic", **kw):  # 기울인 장식 (Y축 회전, Z축 기울기)
+    d = P(size, pos, color, mat, **kw); a, b = math.radians(ry), math.radians(rz)
+    ca, sa, cb, sb = math.cos(a), math.sin(a), math.cos(b), math.sin(b)
+    d["$properties"]["CFrame"] = pos + [round(v, 5) for v in (ca * cb, -ca * sb, sa, sb, cb, 0, -sa * cb, sa * sb, ca)]
+    return d
+
+def B(size, pos, color, mat="SmoothPlastic", **kw):  # 둥근 덩어리(잎·열매·등·장식구)
+    d = P(size, pos, color, mat, **kw)
+    d["Mesh"] = {"$className": "SpecialMesh", "$properties": {"MeshType": "Sphere"}}
+    return d
+
+def shade(c, f): return tuple(max(0, min(255, int(v * f))) for v in c)
+def mix(a, b, t): return tuple(int(a[i] + (b[i] - a[i]) * t) for i in range(3))
+
+HALF, LOBBY_HALF, LOBBY_LEN, ZONE_LEN = 75, 150, 255, 255
+WALL_H = 34
+def border(size, pos): return P(size, pos, (255, 255, 255), Transparency=1, CastShadow=False)
+
+# ── 심리스 바닥 타일 ────────────────────────────────────────────────────
+# 외부 텍스처 없이 타일 파트 그리드로 패턴을 만든다. 타일 사이 0.4 틈으로
+# 아래 줄눈(grout) 판이 비쳐 타일 경계가 읽히고, 체커가 전 구간에서
+# 같은 위상으로 이어져 이음새가 생기지 않는다. 타일 수는 구역당 60~120개.
+def floor_tiles(f, prefix, cx, cz, w, l, tile, col_a, col_b, grout, top=0.0, mat="SmoothPlastic"):
+    nx, nz = round(w / tile), round(l / tile)
+    tw, tl = w / nx, l / nz
+    f[prefix + "Grout"] = P([w, 0.5, l], [cx, top - 0.55, cz], grout, mat, CanCollide=False, CastShadow=False)
+    for ix in range(nx):
+        for iz in range(nz):
+            x = cx - w / 2 + tw * (ix + 0.5); z = cz - l / 2 + tl * (iz + 0.5)
+            f[f"{prefix}Tile{ix}_{iz}"] = P([tw - 0.4, 0.5, tl - 0.4], [x, top - 0.25, z],
+                                            col_a if (ix + iz) % 2 == 0 else col_b, mat, CastShadow=False)
+
+def road_strip(f, prefix, cz, l, w, col_a, col_b, edge, top=0.12):
+    # 가운데 길: 진행 방향 타일 + 양옆 테두리 띠. 화살표로 방향 표시.
+    nz = round(l / 15); tl = l / nz
+    for iz in range(nz):
+        z = cz - l / 2 + tl * (iz + 0.5)
+        f[f"{prefix}{iz}"] = P([w, 0.24, tl - 0.4], [0, top - 0.12, z], col_a if iz % 2 == 0 else col_b,
+                               CanCollide=False, CastShadow=False)
+    for s, n in ((-1, "L"), (1, "R")):
+        f[prefix + "Edge" + n] = P([1.5, 0.3, l], [s * (w / 2 + 0.75), top - 0.09, cz], edge,
+                                   CanCollide=False, CastShadow=False)
+    for k in range(4):  # 길 안내 화살표(납작한 셰브론 2개)
+        z = cz - l / 2 + l * (k + 0.5) / 4
+        for s in (-1, 1):
+            f[f"{prefix}Arrow{k}{'L' if s < 0 else 'R'}"] = R([7, 0.18, 2], [s * 3, top + EPS, z], (250, 246, 238),
+                                                              s * 40, 0, CanCollide=False, CastShadow=False)
+
+# ── 나무 ────────────────────────────────────────────────────────────────
+def tree(f, name, x, z, leaf, fruit, scale=1.0, trunk=(110, 88, 70)):
+    s = scale
+    f[name + "Mulch"] = B([9 * s, 0.6, 9 * s], [x, 0.3, z], shade(trunk, 0.75), "Ground", CanCollide=False)
+    f[name + "Trunk0"] = P([3.4 * s, 5 * s, 3.4 * s], [x, 2.5 * s, z], trunk, "Wood")
+    f[name + "Trunk1"] = P([2.6 * s, 4.5 * s, 2.6 * s], [x, 7 * s, z], shade(trunk, 1.08), "Wood")
+    f[name + "Trunk2"] = P([1.8 * s, 4 * s, 1.8 * s], [x, 11 * s, z], shade(trunk, 1.16), "Wood")
+    for j, (dx, dz, tilt) in enumerate(((-2.5, 0, 35), (2.5, 0.5, -35), (0, -2.5, 0))):
+        f[f"{name}Branch{j}"] = R([1.2 * s, 6 * s, 1.2 * s], [x + dx * s, 12.5 * s, z + dz * s], trunk, 0, tilt, "Wood", CanCollide=False)
+    blobs = [(0, 17.5, 0, 13), (-4.5, 15, 1, 9), (4.5, 15.5, -1, 9.5), (0.5, 14.5, 4.5, 8.5), (-1, 19.5, -3, 8)]
+    for j, (dx, y, dz, d) in enumerate(blobs):
+        f[f"{name}Leaf{j}"] = B([d * s, d * 0.82 * s, d * s], [x + dx * s, y * s, z + dz * s],
+                                shade(leaf, 1.0 if j == 0 else 0.92 + 0.05 * j), "LeafyGrass", CanCollide=False)
+    for j, (dx, y, dz) in enumerate(((-5, 14, -3), (5.5, 16, 2), (-2, 18.5, 4), (3, 13.5, -4.5), (0, 20.5, 1), (-6, 16.5, 2.5))):
+        f[f"{name}Fruit{j}"] = B([1.6 * s] * 3, [x + dx * s, y * s, z + dz * s], fruit, CanCollide=False)
+
+def bush(f, name, x, z, leaf, flower, scale=1.0):
+    s = scale
+    f[name + "Pot"] = P([4.5 * s, 2.5 * s, 4.5 * s], [x, 1.25 * s, z], (176, 138, 116), "WoodPlanks")
+    f[name + "PotRim"] = P([5.2 * s, 0.8 * s, 5.2 * s], [x, 2.7 * s, z], (196, 156, 130), "WoodPlanks")
+    for j, (dx, y, dz, d) in enumerate(((0, 5, 0, 6), (-2, 4.2, 1, 4.5), (2, 4.4, -1, 4.5))):
+        f[f"{name}Leaf{j}"] = B([d * s, d * 0.8 * s, d * s], [x + dx * s, y * s, z + dz * s], leaf, "LeafyGrass", CanCollide=False)
+    for j, (dx, y, dz) in enumerate(((-2.2, 5.8, -1.5), (1.8, 6.2, 1.2), (0, 6.8, -2), (2.6, 5, -2.2))):
+        f[f"{name}Flower{j}"] = B([1.1 * s] * 3, [x + dx * s, y * s, z + dz * s], flower, CanCollide=False)
+
+
+# ── 베이커리 소품 (참고 릴스 결: 큰 간판·테마 구역·밝은 카툰) ──────────
+def awning(f, name, x, z, w, c1=(228, 161, 182), c2=(250, 243, 230)):
+    # 줄무늬 차양: 기울인 판을 번갈아 붙이고 앞단에 scallop 구슬
+    n = max(4, round(w / 4))
+    for i in range(n):
+        xx = x - w / 2 + w * (i + 0.5) / n
+        f[f"{name}Stripe{i}"] = R([w / n + 0.15, 0.5, 9], [xx, 15.5, z], c1 if i % 2 == 0 else c2, 0, 0)
+        f[f"{name}Scallop{i}"] = B([w / n, 1.6, 1.6], [xx, 14.2, z - 4.5], c1 if i % 2 == 0 else c2, CanCollide=False)
+    for q, sx in enumerate((-1, 1)):
+        f[f"{name}Pole{q}"] = P([1, 15, 1], [x + sx * (w / 2 - 0.5), 7.5, z - 4], (150, 124, 100), "Wood")
+
+def display_case(f, name, x, z, ry=0):
+    # 유리 진열대 + 안에 빵·케이크 덩어리 (이름은 Bakery* 로 서버 이름과 안 겹침)
+    f[name + "Counter"] = P([18, 4.5, 7], [x, 2.25, z], (196, 164, 132), "WoodPlanks")
+    f[name + "CounterTop"] = P([19, 0.7, 8], [x, 4.85, z], (250, 243, 230))
+    f[name + "Glass"] = P([17, 4.5, 6], [x, 7.4, z], (205, 230, 240), Transparency=0.45, CanCollide=False)
+    f[name + "Shelf"] = P([16.5, 0.4, 5.5], [x, 7.2, z], (240, 232, 218), CanCollide=False)
+    cols = [(231, 199, 160), (228, 161, 182), (250, 240, 220), (206, 175, 138), (240, 210, 170), (222, 190, 205)]
+    for i in range(6):
+        xx = x - 6.5 + i * 2.6
+        f[f"{name}Bread{i}"] = B([2.3, 1.7, 2.3], [xx, 6.1 if i % 2 == 0 else 8.3, z], cols[i], CanCollide=False)
+        f[f"{name}Cherry{i}"] = B([0.8, 0.8, 0.8], [xx, 7.2 if i % 2 == 0 else 9.4, z], (204, 122, 129), CanCollide=False)
+
+def oven(f, name, x, z):
+    f[name + "Body"] = P([14, 13, 10], [x, 6.5, z], (176, 150, 138), "Brick")
+    f[name + "Mouth"] = P([9, 6.5, 1], [x, 5.2, z - 5.1], (74, 60, 56), CanCollide=False)
+    f[name + "Glow"] = B([7.5, 3.5, 0.8], [x, 3.8, z - 5.3], (238, 178, 120), CanCollide=False)
+    f[name + "Arch"] = B([11, 4, 1.2], [x, 9.6, z - 5.1], (196, 168, 152), "Brick", CanCollide=False)
+    f[name + "Chimney"] = P([3.5, 9, 3.5], [x + 3.5, 17, z + 1], (164, 138, 126), "Brick")
+    f[name + "Shelf"] = P([15, 0.8, 3.5], [x, 1.6, z - 6.2], (150, 124, 100), "WoodPlanks")
+    for i in range(3):
+        f[f"{name}Loaf{i}"] = B([3.2, 2, 2.4], [x - 4.5 + i * 4.5, 3, z - 6.2], (222, 190, 150), CanCollide=False)
+
+def flour_sacks(f, name, x, z):
+    for i, (dx, dz, y) in enumerate(((0, 0, 2.2), (5, 1, 2.2), (2.5, 0.5, 6.2))):
+        f[f"{name}Sack{i}"] = B([6, 4.4, 5], [x + dx, y, z + dz], (244, 238, 226))
+        f[f"{name}Tie{i}"] = B([2.2, 1.4, 2.2], [x + dx, y + 2.6, z + dz], (222, 205, 182), CanCollide=False)
+        f[f"{name}Label{i}"] = P([3.4, 2, 0.4], [x + dx, y, z + dz - 2.6], (228, 190, 170), CanCollide=False)
+
+def cake_stand(f, name, x, z, scale=1.0):
+    s = scale
+    f[name + "Pole"] = P([1.6 * s, 7 * s, 1.6 * s], [x, 3.5 * s, z], (240, 234, 222))
+    f[name + "Plate"] = B([13 * s, 1.1 * s, 13 * s], [x, 7.4 * s, z], (250, 243, 230), CanCollide=False)
+    f[name + "Cake"] = B([10.5 * s, 5.5 * s, 10.5 * s], [x, 10.6 * s, z], (246, 226, 232), CanCollide=False)
+    f[name + "Icing"] = B([11 * s, 2.4 * s, 11 * s], [x, 13.2 * s, z], (228, 161, 182), CanCollide=False)
+    for i in range(5):
+        a = i / 5 * 6.283
+        f[f"{name}Berry{i}"] = B([1.7 * s] * 3, [x + 3.6 * s * __import__("math").cos(a), 14.8 * s, z + 3.6 * s * __import__("math").sin(a)], (204, 122, 129), CanCollide=False)
+
+W = {"$className": "Folder"}
+# ── 로비 ────────────────────────────────────────────────────────────────
+# 크림 체커(명도 낮춤) + 분홍 젤리 길. 하얗게 날아가지 않는 명도대.
+W["Lobby"] = P([LOBBY_HALF * 2, 4, LOBBY_LEN], [0, -2.3, LOBBY_LEN / 2], (214, 192, 168))
+lobby_floor = {"$className": "Folder"}
+floor_tiles(lobby_floor, "Lobby", 0, LOBBY_LEN / 2, LOBBY_HALF * 2, LOBBY_LEN, 15,
+            (233, 213, 188), (216, 192, 166), (178, 152, 128))
+road_strip(lobby_floor, "Road", LOBBY_LEN / 2, LOBBY_LEN, 44, (228, 170, 186), (216, 152, 172), (196, 128, 150))
+W["LobbyFloor"] = lobby_floor
+W["Spawn"] = P([16, 1, 16], [0, 0.62, 60], (222, 152, 174), cls="SpawnLocation", Neutral=True, Duration=0)
+W["SpawnRing"] = B([20, 0.5, 20], [0, 0.18, 60], (244, 232, 214), CanCollide=False, CastShadow=False)
+
+deco = {"$className": "Folder"}
+for s, n in ((-1, "L"), (1, "R")):
+    # 로비 옆 담: 굽도리 + 본체 + 상단 띠 + 기둥 캡
+    x = s * (LOBBY_HALF + 1.5)
+    deco["FenceBase" + n] = P([4, 3, LOBBY_LEN], [x, 1.5, LOBBY_LEN / 2], (128, 104, 84), "WoodPlanks")
+    deco["Fence" + n] = P([3, 9, LOBBY_LEN], [x, 7.5, LOBBY_LEN / 2], (150, 124, 100), "WoodPlanks")
+    deco["FenceRail" + n] = P([4.5, 1.5, LOBBY_LEN], [x, 12.75, LOBBY_LEN / 2], (172, 144, 116), "Wood")
+    deco["FenceTop" + n] = border([3, 50, LOBBY_LEN], [x, 37, LOBBY_LEN / 2])
+    for k in range(6):
+        z = 21 + k * 42.5
+        deco[f"FencePost{n}{k}"] = P([5, 15, 5], [x, 7.5, z], (134, 108, 86), "Wood")
+        deco[f"FenceCap{n}{k}"] = P([6.5, 1.5, 6.5], [x, 15.75, z], (196, 164, 132), "Wood")
+        deco[f"FenceBall{n}{k}"] = B([2.6, 2.6, 2.6], [x, 17.8, z], (226, 170, 186), CanCollide=False)
+    # 앞벽(구역 입구 양옆): 굽도리·띠·창문·캡
+    fx = s * (LOBBY_HALF + HALF) / 2; fw = LOBBY_HALF - HALF
+    deco["FrontBase" + n] = P([fw, 4, 7], [fx, 2, -3], (150, 128, 108), "Ground")
+    deco["Front" + n] = P([fw, WALL_H, 6], [fx, WALL_H / 2, -3], (206, 178, 168), "SmoothPlastic")
+    deco["FrontStripe" + n] = P([fw, 3, 6.8], [fx, 24, -3], (228, 170, 186))
+    deco["FrontCap" + n] = P([fw, 3, 8.5], [fx, WALL_H + 1.5, -3], (140, 168, 128), "Grass")
+    for k in range(3):
+        wx = fx + s * (-24 + k * 24)
+        deco[f"FrontWin{n}{k}"] = P([11, 13, 0.8], [wx, 15, 0.4], (150, 182, 205), CanCollide=False)
+        deco[f"FrontWinBar{n}{k}"] = P([0.8, 13, 0.5], [wx, 15, 0.95], (240, 232, 218), CanCollide=False)
+        deco[f"FrontWinSill{n}{k}"] = P([13, 1.2, 1.6], [wx, 8, 0.6], (240, 232, 218), CanCollide=False)
+        deco[f"FrontWinArch{n}{k}"] = B([12, 5, 1], [wx, 22, 0.4], (228, 170, 186), CanCollide=False)
+    for j, z in enumerate((12, 85, 155, 225)):
+        tree(deco, f"Tree{n}{j}", s * (LOBBY_HALF - 12), z, (126, 168, 118), (226, 150, 166), 1.0)
+deco["FenceBackBase"] = P([LOBBY_HALF * 2, 3, 4], [0, 1.5, LOBBY_LEN + 1.5], (128, 104, 84), "WoodPlanks")
+deco["FenceBack"] = P([LOBBY_HALF * 2, 9, 3], [0, 7.5, LOBBY_LEN + 1.5], (150, 124, 100), "WoodPlanks")
+deco["FenceBackRail"] = P([LOBBY_HALF * 2, 1.5, 4.5], [0, 12.75, LOBBY_LEN + 1.5], (172, 144, 116), "Wood")
+deco["FenceBackTop"] = border([LOBBY_HALF * 2, 50, 3], [0, 37, LOBBY_LEN + 1.5])
+
+for name, x, z, color, label in (("TrainSign", -34, 18, (135, 195, 173), "훈련 구역\n양끝을 잡고 쭈욱!"),
+                                 ("DailySign", 34, 18, (220, 196, 135), "일일 보상\n준비 중"),
+                                 ("RebirthSign", -34, 238, (196, 174, 231), "환생\n준비 중"),
+                                 ("IndexSign", 34, 238, (158, 196, 227), "말랑이 도감\n60종 수집")):
+    deco[name + "Post"] = P([1.5, 9, 1.5], [x, 4.5, z], (132, 104, 88), "Wood")
+    deco[name + "Frame"] = P([19.5, 8.5, 0.7], [x, 11, z - 0.35], shade(color, 0.78))
+    deco[name] = P([18, 7, 1], [x, 11, z], color, attrs={"Label": label, "LabelHeight": 5, "LabelSize": 2.6})
+    deco[name + "Roof"] = R([20, 1, 4], [x, 15.6, z], shade(color, 0.85), 0, 0)
+for j, (x, z) in enumerate(((-26, 95), (26, 125), (-26, 160), (26, 195))):  # 캔디 가로등: 받침+기둥+등+갓
+    col = [(228, 161, 182), (135, 195, 173), (220, 196, 135), (158, 196, 227)][j]
+    deco[f"CandyBase{j}"] = P([3, 1.5, 3], [x, 0.75, z], (150, 128, 108), "Ground")
+    deco[f"CandyPole{j}"] = P([1.2, 13, 1.2], [x, 6.5, z], (240, 234, 222))
+    deco[f"CandyStripe{j}"] = P([1.7, 2, 1.7], [x, 8, z], col, CanCollide=False)
+    deco[f"CandyTop{j}"] = B([5, 5, 5], [x, 15, z], col, CanCollide=False)
+    deco[f"CandyCap{j}"] = B([6, 2, 6], [x, 17.8, z], shade(col, 0.82), CanCollide=False)
+# 로비 소품: 벤치·화분·울타리(길 양옆, 가게 앞은 비움)
+for j, (x, z) in enumerate(((-32, 70), (32, 105), (-32, 140), (32, 175), (-32, 210))):
+    deco[f"Bench{j}Seat"] = P([10, 0.8, 3.5], [x, 2.2, z], (176, 142, 112), "WoodPlanks")
+    deco[f"Bench{j}Back"] = P([10, 3, 0.8], [x + (2 if x < 0 else -2), 4.2, z], (176, 142, 112), "WoodPlanks")
+    for q, dz in enumerate((-4, 4)):
+        deco[f"Bench{j}Leg{q}"] = P([3, 2, 1], [x, 1, z + dz], (120, 98, 80), "Wood")
+for j, (x, z) in enumerate(((-28, 45), (28, 45), (-28, 225), (28, 225), (-40, 120), (40, 155))):
+    bush(deco, f"Planter{j}", x, z, (132, 172, 122), [(226, 150, 166), (240, 210, 150), (190, 170, 226)][j % 3])
+for s, n in ((-1, "L"), (1, "R")):  # 길 양옆 낮은 울타리(구간 끊어 가게 동선 확보)
+    for k, (z0, z1) in enumerate(((8, 36), (76, 112), (152, 188), (220, 248))):
+        x = s * 25.5; mid, ln = (z0 + z1) / 2, z1 - z0
+        deco[f"Rail{n}{k}Top"] = P([0.8, 0.8, ln], [x, 3.4, mid], (196, 164, 132), "Wood", CanCollide=False)
+        deco[f"Rail{n}{k}Low"] = P([0.8, 0.8, ln], [x, 1.6, mid], (196, 164, 132), "Wood", CanCollide=False)
+        for q in range(4):
+            deco[f"Rail{n}{k}Post{q}"] = P([1.2, 4, 1.2], [x, 2, z0 + ln * q / 3], (150, 124, 100), "Wood", CanCollide=False)
+
+# 로비 베이커리 무대: 큰 간판·차양·진열대·오븐 (길 가운데는 비움)
+deco["BakerySignPostL"] = P([2, 24, 2], [-30, 12, 34], (150, 124, 100), "Wood")
+deco["BakerySignPostR"] = P([2, 24, 2], [30, 12, 34], (150, 124, 100), "Wood")
+deco["BakerySignFrame"] = P([64, 13, 1.2], [0, 26, 33.6], (196, 150, 140), "Wood")
+deco["BakerySign"] = P([60, 10.5, 1.6], [0, 26, 34.4], (250, 240, 226),
+                       attrs={"Label": "말랑이 베이커리", "LabelHeight": 8, "LabelSize": 5})
+for i in range(7):
+    deco[f"BakerySignBall{i}"] = B([3, 3, 3], [-27 + i * 9, 33.2, 34.4],
+                                   [(228, 161, 182), (240, 220, 170), (170, 210, 190)][i % 3], CanCollide=False)
+awning(deco, "BakeryAwningL", -52, 52, 34)
+awning(deco, "BakeryAwningR", 52, 52, 34)
+display_case(deco, "BakeryCaseL", -52, 58)
+display_case(deco, "BakeryCaseR", 52, 58)
+oven(deco, "BakeryOven", -58, 150)
+flour_sacks(deco, "BakeryFlour", 52, 148)
+cake_stand(deco, "BakeryCake", 58, 205, 1.15)
+cake_stand(deco, "BakeryCakeSmall", -58, 205, 0.85)
+deco["BakeryMenu"] = P([13, 9, 1], [38, 8, 92], (92, 84, 78), attrs={"Label": "오늘의 말랑이\n모찌 · 찐빵 · 만두", "LabelHeight": 6, "LabelSize": 2.2})
+deco["BakeryMenuFrame"] = P([14.5, 10.5, 0.7], [38, 8, 92.6], (150, 124, 100), "Wood")
+deco["BakeryMenuPost"] = P([1.4, 8, 1.4], [38, 4, 92.6], (150, 124, 100), "Wood")
+W["LobbyDeco"] = deco
+
+# ── 구역 ────────────────────────────────────────────────────────────────
+# 이름, 바닥 체커(A,B,줄눈), 길(A,B,테두리), 벽, 벽 띠, 캡, 기둥, 창유리
+Z = [
+ ("베이커리 마을", ((234, 214, 190), (218, 194, 170), (182, 156, 132)), ((230, 184, 196), (218, 166, 182), (198, 140, 160)),
+  (222, 186, 194), (240, 224, 206), (246, 236, 222), (176, 142, 116), (168, 198, 216)),
+ ("과일 정원", ((158, 196, 146), (140, 180, 130), (104, 142, 96)), ((222, 196, 158), (208, 180, 142), (176, 148, 112)),
+  (226, 198, 168), (168, 200, 150), (240, 232, 205), (128, 108, 86), (170, 208, 196)),
+ ("동물 협곡", ((200, 218, 234), (182, 202, 224), (148, 174, 200)), ((222, 234, 244), (204, 222, 238), (168, 192, 216)),
+  (172, 196, 218), (232, 240, 246), (238, 246, 250), (136, 164, 192), (196, 226, 240)),
+ ("별빛 동굴", ((98, 90, 128), (84, 76, 112), (60, 54, 84)), ((124, 110, 158), (108, 96, 140), (78, 68, 106)),
+  (82, 76, 108), (150, 134, 186), (160, 144, 198), (130, 116, 164), (196, 182, 230)),
+]
+end = -ZONE_LEN * len(Z)
+for i, (name, floor, road, wall, stripe, cap, rib, glass) in enumerate(Z):
+    z0 = -ZONE_LEN * i; mid = z0 - ZONE_LEN / 2; f = {"$className": "Folder"}
+    f["Ground"] = P([HALF * 2 + 12, 4, ZONE_LEN], [0, -2.3, mid], floor[2])
+    floor_tiles(f, "Floor", 0, mid, HALF * 2 + 12, ZONE_LEN, 17, floor[0], floor[1], floor[2],
+                mat="Grass" if i == 1 else "SmoothPlastic")
+    road_strip(f, "Path", mid, ZONE_LEN, 26, road[0], road[1], road[2])
+    for s, n in ((-1, "L"), (1, "R")):
+        wx = s * (HALF + 3)
+        f["WallBase" + n] = P([7, 4, ZONE_LEN], [wx, 2, mid], shade(wall, 0.8), "Ground")
+        f["Wall" + n] = P([6, WALL_H, ZONE_LEN], [wx, WALL_H / 2, mid], wall)
+        f["WallStripe" + n] = P([6.8, 3, ZONE_LEN], [wx, 24, mid], stripe)
+        f["WallStripeLow" + n] = P([6.8, 1.5, ZONE_LEN], [wx, 6.5, mid], stripe)
+        f["Cap" + n] = P([9, 3, ZONE_LEN], [s * (HALF + 3.5), WALL_H + 1.5, mid], cap)
+        for k in range(6):  # 기둥: 몸통+받침+캡+장식구
+            zz = z0 - 22 - k * 42; h = WALL_H - 4
+            px = s * (HALF - 1)
+            if i == 2:
+                f[f"Rib{n}{k}"] = R([7, h, 7], [px, h / 2 - 1, zz], rib, 20 * k, -s * 7, "Ice")
+            else:
+                f[f"Rib{n}{k}"] = P([5, h, 9], [px, h / 2, zz], rib, "Wood" if i < 2 else "Basalt")
+                f[f"RibBase{n}{k}"] = P([6.5, 3, 10.5], [px, 1.5, zz], shade(rib, 0.82), "Ground")
+                f[f"RibCap{n}{k}"] = P([6.5, 2, 10.5], [px, h + 1, zz], cap)
+            f[f"RibBall{n}{k}"] = B([3.4, 3.4, 3.4], [px, h + 3.6, zz], stripe, CanCollide=False)
+            if i == 3:
+                f[f"Gem{n}{k}"] = R([2.4, 7, 2.4], [s * (HALF - 6), 4 + k % 3 * 6, zz - 18], (170, 152, 200), 30 * k, s * 32, CanCollide=False)
+        for k in range(5):  # 아치 창문(기둥 사이): 틀+유리+십자살+턱
+            zz = z0 - 43 - k * 42; ix = s * (HALF - 0.4)
+            f[f"WinFrame{n}{k}"] = P([0.8, 14, 13], [ix, 15.5, zz], cap, CanCollide=False)
+            f[f"WinGlass{n}{k}"] = P([0.6, 12, 11], [s * (HALF - 0.85), 15.5, zz], glass, CanCollide=False)
+            f[f"WinBarV{n}{k}"] = P([0.5, 12, 0.8], [s * (HALF - 1.25), 15.5, zz], cap, CanCollide=False)
+            f[f"WinBarH{n}{k}"] = P([0.5, 0.8, 11], [s * (HALF - 1.25), 15.5, zz], cap, CanCollide=False)
+            f[f"WinArch{n}{k}"] = B([1, 6, 13.5], [ix, 23.5, zz], stripe, CanCollide=False)
+            f[f"WinSill{n}{k}"] = P([1.8, 1.2, 14.5], [s * (HALF - 0.7), 8, zz], cap, CanCollide=False)
+    f["Line"] = P([HALF * 2, 0.3, 3], [0, 0.15, z0 - 1.5], rib, "Wood" if i < 2 else "Basalt", CanCollide=False)
+    for q, dx in enumerate((-60, -30, 0, 30, 60)):  # 입구 경계 장식구
+        f[f"LineBall{q}"] = B([2.2, 2.2, 2.2], [dx, 1.4, z0 - 1.5], stripe, CanCollide=False)
+    f["SignPost"] = P([1.5, 8, 1.5], [-34, 4, z0 - 6], (110, 90, 72), "Wood")
+    f["SignFrame"] = P([15.5, 7.5, 0.7], [-34, 10, z0 - 6.35], shade(rib, 0.8), "Wood")
+    f["Sign"] = P([14, 6, 1], [-34, 10, z0 - 6], mix(cap, (255, 255, 255), 0.3), "Wood",
+                  attrs={"Label": f"{i + 1}구역 · {name}", "LabelHeight": 5, "LabelSize": 3})
+    # 몬스터 집: 바닥판 + 지붕 아치 + 입구 어둠판 (Den 이름 유지)
+    for den, dx, dz, w, l in (("Den", 0, -238, 22, 18), ("Den2", -48, -150, 18, 16), ("Den3", 48, -95, 18, 16)):
+        f[den] = P([w, 1, l], [dx, 0.5, z0 + dz], rib, "Wood" if i < 2 else "Basalt")
+        f["House" + den + "Mat"] = P([w - 4, 0.3, l - 4], [dx, 1.15, z0 + dz], stripe, CanCollide=False, CastShadow=False)
+        for q, sx in enumerate((-1, 1)):
+            f[f"House{den}Post{q}"] = P([1.6, 9, 1.6], [dx + sx * (w / 2 - 1), 5.5, z0 + dz + l / 2 - 1], shade(rib, 0.85), "Wood")
+        f["House" + den + "Roof"] = R([w + 3, 1.2, 7], [dx, 10.8, z0 + dz + l / 2 - 2.5], shade(stripe, 0.92), 0, 0)
+        f["House" + den + "Sign"] = B([3, 3, 1], [dx, 8.6, z0 + dz + l / 2 + 0.6], stripe, CanCollide=False)
+    for j, (nx, nz, luck) in enumerate(((-25, -105, 1), (25, -155, 1.6), (0, -205, 2.6))):
+        f[f"Nest{j + 1}"] = P([13, 1.4, 13], [nx, 0.7, z0 + nz], (150, 124, 100), "Wood", attrs={"Luck": luck})
+        f[f"CushionRim{j + 1}"] = B([14.5, 1.6, 14.5], [nx, 1.5, z0 + nz], (196, 164, 132), "Wood", CanCollide=False)
+        f[f"Cushion{j + 1}"] = B([10.5, 1.8, 10.5], [nx, 1.9, z0 + nz], stripe, CanCollide=False)
+    for j, (dx, dz) in enumerate(((-52, -45), (54, -72), (-56, -128), (50, -190), (16, -60), (-14, -132))):
+        n = f"Deco{j + 1}"
+        if i == 0:  # 거대 디저트: 받침+기둥+본체+아이싱+체리
+            cols = [(231, 174, 193), (231, 212, 174), (189, 219, 236), (205, 240, 213), (229, 193, 166), (229, 212, 243)]
+            f[n + "Base"] = B([8, 1.2, 8], [dx, 0.6, z0 + dz], (196, 164, 132), "Wood")
+            f[n] = P([3, 11, 3], [dx, 5.5, z0 + dz], (244, 238, 228))
+            f[n + "Top"] = B([11, 7, 11], [dx, 13, z0 + dz], cols[j], CanCollide=False)
+            f[n + "Icing"] = B([11.6, 3, 11.6], [dx, 15.4, z0 + dz], (250, 239, 243), CanCollide=False)
+            f[n + "Cherry"] = B([2.6, 2.6, 2.6], [dx, 17.6, z0 + dz], (204, 122, 129), CanCollide=False)
+        elif i == 1:  # 과일 나무
+            cols = [(150, 196, 138), (140, 186, 128), (162, 204, 146), (146, 190, 134), (156, 200, 142), (138, 182, 126)]
+            fruits = [(227, 150, 160), (230, 180, 120), (196, 220, 150), (240, 216, 140), (199, 166, 229), (231, 174, 196)]
+            tree(f, n, dx, z0 + dz, cols[j], fruits[j], 0.95)
+        elif i == 2:  # 얼음 기둥 + 눈모자 + 받침
+            f[n + "Base"] = B([9, 1.6, 9], [dx, 0.8, z0 + dz], (210, 228, 240), "Snow")
+            f[n] = R([4.5, 12 + j % 3 * 3, 4.5], [dx, 6, z0 + dz], rib, 35 * j, 8, "Ice")
+            f[n + "Top"] = B([6.5, 3.5, 6.5], [dx, 12 + j % 3 * 2, z0 + dz], (238, 246, 250), "Snow", CanCollide=False)
+            tree(f, n + "Pine", dx + (10 if dx < 0 else -10), z0 + dz - 8, (128, 176, 160), (238, 246, 250), 0.8, (104, 88, 76))
+        else:  # 바위 + 수정 + 작은 버섯등
+            f[n] = R([8, 6.5, 8], [dx, 2.8, z0 + dz], rib, 25 * j, 10, "Basalt")
+            f[n + "Top"] = R([2.4, 6, 2.4], [dx, 8, z0 + dz], (220, 202, 152), 30 * j, 18, CanCollide=False)
+            f[n + "Shard"] = R([1.6, 4, 1.6], [dx + 4.5, 2, z0 + dz + 3], (186, 168, 220), 20 * j, -24, CanCollide=False)
+            f[n + "ShroomStem"] = P([1.2, 2.5, 1.2], [dx - 5, 1.25, z0 + dz + 4], (232, 226, 214), CanCollide=False)
+            f[n + "ShroomCap"] = B([4, 2, 4], [dx - 5, 3.2, z0 + dz + 4], (196, 164, 220), CanCollide=False)
+    # 구역 길가 화분·벤치(밀도 보강, 길은 비움)
+    for j, (dx, dz) in enumerate(((-20, -35), (20, -85), (-20, -170), (20, -220))):
+        bush(f, f"Pot{j}", dx, z0 + dz, shade(stripe, 0.9) if i != 1 else (140, 186, 128), cap, 0.9)
+
+    if i == 0:  # 1구역 베이커리 마을: 진열대·오븐·포대·차양·케이크 (길·둥지·집 동선은 비움)
+        display_case(f, "BakeryCaseA", -52, z0 - 30)
+        display_case(f, "BakeryCaseB", 52, z0 - 178)
+        awning(f, "BakeryAwningA", -52, z0 - 24, 30)
+        awning(f, "BakeryAwningB", 52, z0 - 172, 30)
+        oven(f, "BakeryOvenA", 56, z0 - 52)
+        flour_sacks(f, "BakeryFlourA", -58, z0 - 205)
+        cake_stand(f, "BakeryCakeA", -54, z0 - 88, 1.0)
+        f["BakeryMenuA"] = P([13, 9, 1], [40, 8, z0 - 18], (92, 84, 78),
+                             attrs={"Label": "경비견 주의!\n말랑이를 훔쳐라", "LabelHeight": 6, "LabelSize": 2.2})
+        f["BakeryMenuFrameA"] = P([14.5, 10.5, 0.7], [40, 8, z0 - 17.4], (150, 124, 100), "Wood")
+    W[f"Zone{i + 1}"] = f
+
+f = W["Zone4"]
+f["EndWallBase"] = P([HALF * 2 + 12, 5, 7], [0, 2.5, end - 3], (66, 58, 88), "Basalt")
+f["EndWall"] = P([HALF * 2 + 12, WALL_H + 16, 6], [0, (WALL_H + 16) / 2, end - 3], (72, 64, 96), "Basalt")
+f["EndWallStripe"] = P([HALF * 2 + 12, 3, 6.8], [0, 30, end - 3], (150, 134, 186))
+for k in range(9):  # 출발점에서 보이는 최종 목표 아치
+    a = math.pi * k / 8
+    f[f"Arch{k + 1}"] = R([13, 5, 3], [math.cos(a) * 36, 5 + math.sin(a) * 36, end + 1],
+                          [(190, 150, 158), (190, 168, 140), (190, 186, 152), (150, 180, 158), (150, 172, 190)][k % 5],
+                          0, math.degrees(a) + 90, CanCollide=False)
+    f[f"ArchBall{k + 1}"] = B([3, 3, 3], [math.cos(a) * 36, 5 + math.sin(a) * 36, end + 2.8], (240, 226, 190), CanCollide=False)
+
+plots = {"$className": "Folder"}
+pc = [(228, 182, 196), (170, 198, 226), (182, 214, 186), (224, 202, 162), (208, 192, 232), (176, 216, 208)]
 for i in range(6):
-    side=-1 if i%2==0 else 1;z=44+78*(i//2);cx=side*91
-    p={"$className":"Folder","$attributes":{"Owner":{"Float64":0},"OwnerName":{"String":""},"Income":{"Float64":0}}}
-    p["Base"]=P([70,1,62],[cx,0.5,z],pc[i])
-    p["Sign"]=P([1,3,20],[side*127,11,z],(169,164,153),"WoodPlanks")
-    p["Front"]=P([1,0.2,20],[side*49,0.2,z],pc[i],Transparency=1,CanCollide=False)
-    for k in range(60): # 한 줄에 10칸씩 6줄
-        row_,colm=divmod(k,10);h=1+row_*1.4
-        p[f"Slot{k+1}"]=P([6,h,5.2],[side*(63+row_*11),1+h/2,z-26.1+colm*5.8],(169,164,153),"WoodPlanks")
-    # 진열대 바로 앞 모서리의 상점 가판대
-    c=P([4,4,12],[side*50,2,z+37],(200,200,200));c["OpenShop"]={"$className":"ProximityPrompt","$properties":{"ActionText":"열기","ObjectText":"상점","RequiresLineOfSight":False,"MaxActivationDistance":14}}
-    c["$attributes"]={"Label":{"String":"상점"},"LabelHeight":{"Float64":7},"LabelSize":{"Float64":2.4}}
-    p["ShopCounter"]=c;p["ShopRoof"]=P([8,1,16],[side*50,9,z+37],(230,230,230))
-    for q,dz in enumerate((-7,7)): p[f"ShopPole{q+1}"]=P([1,9,1],[side*50,4.5,z+37+dz],(170,170,170))
-    plots[f"Plot{i+1}"]=p
-W["Plots"]=plots
-F=lambda v:{"Float64":v}
-cfg={"RestLength":8,"RestRadius":2.6,"SlipGrace":0.15,"BaseSpeed":22,"SpeedPerLevel":1.2,"MaxLevel":25,"ClumpSpeed":0.62,"TugForce":55,"SnapKick":32,"MonsterSpeed":1,"MonsterWake":0.8,"MonsterReach":6,"MonsterCatchUp":1.3,"MonsterJoinGap":28,"MonsterJoinSpeed":0.85,"MonsterCatchDistance":45,"ScreenShake":1,"SpeedLines":1,"SpeedView":1,"NestRespawn":6,"AiWait":4,"ZoneHalfWidth":HALF}
-DEV_SHOW_ALL=True # 개발 중에는 도감에서 모든 말랑이를 볼 수 있습니다. 출시 전에 False로 바꾸세요.
-L=lambda f:{"$path":"src/"+f}
-# 로블록스 공식 계정이 올린 소리(2026-12-30 확인). 0은 빈 자리: 스튜디오에서 SoundId를 넣으면 재생됩니다.
-SOUNDS={"Click":(15675059323,0.4,False),"Open":(15675028888,0.35,False),"Grab":(15675055424,0.6,False),"Stretch":(12222106,0.5,False),"Slip":(12222103,0.7,False),
- "MonsterWake":(9120031442,0.7,False),"Heartbeat":(12221944,0.6,False),"Wind":(15675021174,0.5,True),"Deliver":(12222253,0.5,False),"Coin":(127645268874265,0.4,False),"Buy":(10066947742,0.5,False),
- "LobbyMusic":(15675069601,0.25,True),"ChaseMusic":(0,0.5,True),"Death":(0,0.6,False)}
-proj={"name":"MallangiStage2","tree":{"$className":"DataModel",
-"ReplicatedStorage":{"$className":"ReplicatedStorage","Shared":{"$className":"Folder","Catalog":L("shared/Catalog.luau"),"Rules":L("shared/Rules.luau"),"Looks":L("shared/Looks.luau"),"MallangiConfig":{"$className":"Configuration","$attributes":{**{k:F(v) for k,v in cfg.items()},"CurrencyName":{"String":"코인"},"DevShowAll":{"Bool":DEV_SHOW_ALL}}}}},
-"ServerScriptService":{"$className":"ServerScriptService","Mallangi":{"$className":"Folder","Main":L("server/Main.server.luau"),"Carry":L("server/Carry.luau"),"Monsters":L("server/Monsters.luau"),"Shop":L("server/Shop.luau")}},
-"StarterPlayer":{"$className":"StarterPlayer","$properties":{"CharacterWalkSpeed":22},"StarterPlayerScripts":{"$className":"StarterPlayerScripts","Visuals":L("client/Visuals.client.luau"),"Hud":L("client/Hud.client.luau"),"Avatars":L("client/Avatars.luau"),"Portrait":L("client/Portrait.luau"),"Effects":L("client/Effects.client.luau")}},
-"StarterGui":{"$className":"StarterGui","MallangiUI":ui()},
-"Lighting":{"$className":"Lighting","$properties":{"Ambient":[0.55,0.53,0.55],"OutdoorAmbient":[0.68,0.66,0.68],"Brightness":1.55,"ClockTime":14.2,"ExposureCompensation":0,"EnvironmentDiffuseScale":0.6,"EnvironmentSpecularScale":0.2},
- "Calm":{"$className":"ColorCorrectionEffect","$properties":{"Saturation":-0.08,"Contrast":0.02,"Brightness":0}},
- "Haze":{"$className":"Atmosphere","$properties":{"Density":0.12,"Haze":0.5,"Glare":0,"Color":[0.7,0.72,0.74],"Decay":[0.5,0.5,0.54]}}},
-"SoundService":{"$className":"SoundService","MallangiSounds":{"$className":"Folder",**{n:{"$className":"Sound","$properties":{"SoundId":f"rbxassetid://{i}" if i else "","Volume":v,"Looped":l}} for n,(i,v,l) in SOUNDS.items()}}},
-"Workspace":{"$className":"Workspace","$properties":{"StreamingEnabled":False},"World":W}}}
-json.dump(proj,open("default.project.json","w"),ensure_ascii=False,indent=1)
+    side = -1 if i % 2 == 0 else 1; z = 44 + 78 * (i // 2); cx = side * 91
+    p = {"$className": "Folder", "$attributes": {"Owner": {"Float64": 0}, "OwnerName": {"String": ""}, "Income": {"Float64": 0}}}
+    p["Base"] = P([70, 1, 62], [cx, 0.5, z], shade(pc[i], 0.92))
+    floor_tiles(p, "Plot", cx, z, 70, 62, 14, pc[i], shade(pc[i], 0.9), shade(pc[i], 0.72), top=1.06)
+    p["SignPost"] = P([1.2, 12, 1.2], [side * 127, 6, z], (150, 124, 100), "Wood")
+    p["Sign"] = P([1, 3, 20], [side * 127, 11, z], (196, 178, 156), "WoodPlanks")
+    p["Front"] = P([1, 0.2, 20], [side * 49, 0.2, z], pc[i], Transparency=1, CanCollide=False)
+    for k in range(60):  # 한 줄에 10칸씩 6줄
+        row_, colm = divmod(k, 10); h = 1 + row_ * 1.4
+        p[f"Slot{k + 1}"] = P([6, h, 5.2], [side * (63 + row_ * 11), 1 + h / 2, z - 26.1 + colm * 5.8], (186, 168, 148), "WoodPlanks")
+        p[f"SlotTop{k + 1}"] = P([6.4, 0.35, 5.6], [side * (63 + row_ * 11), 1 + h + 0.18, z - 26.1 + colm * 5.8], shade(pc[i], 1.04), CanCollide=False)
+    c = P([4, 4, 12], [side * 50, 2, z + 37], (222, 206, 188), "WoodPlanks")
+    c["OpenShop"] = {"$className": "ProximityPrompt", "$properties": {"ActionText": "열기", "ObjectText": "상점", "RequiresLineOfSight": False, "MaxActivationDistance": 14}}
+    c["$attributes"] = {"Label": {"String": "상점"}, "LabelHeight": {"Float64": 7}, "LabelSize": {"Float64": 2.4}}
+    p["ShopCounter"] = c
+    p["ShopCounterTop"] = P([5, 0.6, 13], [side * 50, 4.3, z + 37], (240, 232, 218))
+    p["ShopRoof"] = R([9, 1, 17], [side * 50, 9.4, z + 37], shade(pc[i], 0.95), 0, side * 6)
+    p["ShopRoofTrim"] = P([9.4, 0.8, 17.4], [side * 50, 8.8, z + 37], (250, 246, 238))
+    for q, dz in enumerate((-7, 7)):
+        p[f"ShopPole{q + 1}"] = P([1, 9, 1], [side * 50, 4.5, z + 37 + dz], (176, 152, 128), "Wood")
+        p[f"ShopBall{q + 1}"] = B([1.8, 1.8, 1.8], [side * 50, 9.9, z + 37 + dz], pc[i], CanCollide=False)
+    plots[f"Plot{i + 1}"] = p
+W["Plots"] = plots
+
+F = lambda v: {"Float64": v}
+cfg = {"RestLength": 8, "RestRadius": 2.6, "SlipGrace": 0.15, "BaseSpeed": 22, "SpeedPerLevel": 1.2, "MaxLevel": 25,
+       "ClumpSpeed": 0.62, "TugForce": 55, "SnapKick": 32, "MonsterSpeed": 1, "MonsterWake": 0.8, "MonsterReach": 6,
+       "MonsterCatchUp": 1.3, "MonsterCatchDistance": 45, "ScreenShake": 1, "SpeedLines": 1, "SpeedView": 1,
+       "NestRespawn": 6, "AiWait": 4, "ZoneHalfWidth": HALF}
+L = lambda f: {"$path": "src/" + f}
+SOUNDS = {"Click": (15675059323, 0.4, False), "Open": (15675028888, 0.35, False), "Grab": (15675055424, 0.6, False),
+          "Stretch": (12222106, 0.5, False), "Slip": (12222103, 0.7, False), "MonsterWake": (9120031442, 0.7, False),
+          "Heartbeat": (12221944, 0.6, False), "Wind": (15675021174, 0.5, True), "Deliver": (12222253, 0.5, False),
+          "Coin": (127645268874265, 0.4, False), "Buy": (10066947742, 0.5, False), "LobbyMusic": (15675069601, 0.25, True),
+          "ChaseMusic": (0, 0.5, True), "Death": (0, 0.6, False)}
+proj = {"name": "MallangiStage2", "tree": {"$className": "DataModel",
+    "ReplicatedStorage": {"$className": "ReplicatedStorage", "Shared": {"$className": "Folder", "Catalog": L("shared/Catalog.luau"),
+        "Rules": L("shared/Rules.luau"), "Looks": L("shared/Looks.luau"),
+        "MallangiConfig": {"$className": "Configuration", "$attributes": {**{k: F(v) for k, v in cfg.items()}, "CurrencyName": {"String": "코인"}}}}},
+    "ServerScriptService": {"$className": "ServerScriptService", "Mallangi": {"$className": "Folder", "Main": L("server/Main.server.luau"),
+        "Carry": L("server/Carry.luau"), "Monsters": L("server/Monsters.luau"), "Shop": L("server/Shop.luau")}},
+    "StarterPlayer": {"$className": "StarterPlayer", "$properties": {"CharacterWalkSpeed": 22},
+        "StarterPlayerScripts": {"$className": "StarterPlayerScripts", "Visuals": L("client/Visuals.client.luau"),
+            "Hud": L("client/Hud.client.luau"), "Avatars": L("client/Avatars.luau"), "Portrait": L("client/Portrait.luau"),
+            "Effects": L("client/Effects.client.luau")}},
+    "StarterGui": {"$className": "StarterGui", "MallangiUI": ui()},
+    # 바닥이 하얗게 날아가지 않게 주변광·밝기를 한 단계 낮춤 (V7.1 파스텔 유지)
+    "Lighting": {"$className": "Lighting", "$properties": {"Ambient": [0.47, 0.45, 0.47], "OutdoorAmbient": [0.58, 0.56, 0.58],
+            "Brightness": 1.35, "ClockTime": 14.6, "ExposureCompensation": -0.08, "EnvironmentDiffuseScale": 0.5, "EnvironmentSpecularScale": 0.15},
+        "Calm": {"$className": "ColorCorrectionEffect", "$properties": {"Saturation": -0.08, "Contrast": 0.04, "Brightness": -0.02}},
+        "Haze": {"$className": "Atmosphere", "$properties": {"Density": 0.1, "Haze": 0.4, "Glare": 0, "Color": [0.7, 0.72, 0.74], "Decay": [0.5, 0.5, 0.54]}}},
+    "SoundService": {"$className": "SoundService", "MallangiSounds": {"$className": "Folder",
+        **{n: {"$className": "Sound", "$properties": {"SoundId": f"rbxassetid://{i}" if i else "", "Volume": v, "Looped": l}} for n, (i, v, l) in SOUNDS.items()}}},
+    "Workspace": {"$className": "Workspace", "$properties": {"StreamingEnabled": False}, "World": W}}}
+json.dump(proj, open("default.project.json", "w"), ensure_ascii=False, indent=1)
