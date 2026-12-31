@@ -34,7 +34,7 @@
 - `src/client/Avatars.luau`: 친구 아바타 불러오기 (AI 동료, 손님)
 - `src/client/Portrait.luau`: 도감과 획득 화면의 말랑이 그림
 - `src/client/Effects.client.luau`: 화면 효과와 소리
-- `src/client/Loading.client.luau`: 로딩창. 2D 말랑이를 누르고 늘리며 기다립니다. 진행률은 `Models.client.luau`가 알려 줍니다
+- `src/loading/`: 로딩창. `Toy3D.luau`는 만지면 움푹 들어가는 3D 말랑이(느낌은 맨 위 `FEEL` 값), `Toy2D.luau`는 3D를 못 쓸 때 나오는 2D 말랑이. 진행률은 `Models.client.luau`가 알려 줍니다
 - `src/client/`: 화면과 조작
 - `build_ui.py`: 캔디·베이커리 테마 UI v7.6 (gogang04 제작)
 - `build_world.py`: 베이커리 마을·과일 정원·동물 협곡·별빛 동굴 테마 월드, 둥지, 몬스터 집 3곳씩, 가게 배치
