@@ -7,6 +7,15 @@ local News = {}
 export type Entry = { id: number, version: string, date: string, title: string, popup: boolean, lines: { string } }
 News.LIST = {
 	{
+		id = 4, version = "B.0.23", date = "2027.01.01", title = "경비원들이 더 빨라졌어요. 도망쳐!", popup = true,
+		lines = {
+			"이제 말랑이를 쭈욱 늘려야 도망칠 수 있어요",
+			"밤마다 달빛 박스가 한 번 나타나요",
+			"매일 들어오면 일일 보상을 받아요",
+			"7일째에는 말랑이 선물이 기다려요!",
+		},
+	},
+	{
 		id = 3, version = "B.0.22", date = "2026.12.31", title = "마을에 낮과 밤이 찾아왔어요!", popup = true,
 		lines = {
 			"축제 마을로 바뀌고 딸기 열기구가 생겼어요",
