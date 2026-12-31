@@ -1,10 +1,11 @@
-# main에 올라간 게임을 로블록스 비공개 베타에 자동으로 게시합니다.
+# main에 새 게임 파일이 올라가면 로블록스 비공개 베타에 자동으로 게시합니다.
+# main에 합치기 전에 베타에서 시험하려면, 작업 브랜치에서 커밋 메시지에 [게시]를 적습니다.
 # 준비: Settings > Secrets and variables > Actions > Secrets에 ROBLOX_API_KEY를 넣습니다(universe의 publish 권한)
 name: 로블록스에 게시
 on:
   push:
-    branches: [main]
-    paths: ["**.rbxlx"]
+    branches: [main, main-wwaih2]
+    paths: ["**.rbxlx", ".github/workflows/publish.yml"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -12,7 +13,7 @@ concurrency:
   group: publish-roblox
 jobs:
   publish:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' || contains(github.event.head_commit.message, '[게시]')
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
