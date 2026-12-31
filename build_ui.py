@@ -464,10 +464,22 @@ def grad_many(colors, rot=0):  # 여러 색이 이어지는 그라데이션
     }
 
 
-CANDY_RAINBOW = ["#F595AC", "#FAB987", "#F7DF86", "#9CDCA8", "#8FC8F0", "#C0A2EC"]  # 형광이 아닌 파스텔 무지개
-HUD_YELLOW = rgb("#FFE07A")
+CANDY_RAINBOW = ["#FF9274", "#FFCE66", "#F7EC84", "#85E1AC", "#78D4F9", "#AE99F4", "#F89CD1"]  # 형광이 아닌 파스텔 무지개
+HUD_YELLOW = rgb("#FFDC49")
+HUD_INK = rgb("#221C32")
 FONT_FUN = {"Font": {"family": "rbxasset://fonts/families/FredokaOne.json", "weight": "Regular", "style": "Normal"}}  # 통통한 숫자와 영어. 한글은 로블록스 기본 글꼴로 나옵니다
-HUD_W, HUD_BTN, HUD_GAP = 560, 68, 12  # 하단 HUD 블록의 폭, 버튼 높이, 막대와 버튼 사이
+# PC에서는 가운데를 기준으로 좌우 버튼을 맞추고, 작은 화면에서는 최소 폭을 확보합니다.
+HUD_BTN, HUD_GAP, HUD_BOTTOM = 60, 9, 12
+STATS_H = 96
+STATS_Y = HUD_BOTTOM + HUD_BTN + HUD_GAP
+STRETCH_Y = STATS_Y + STATS_H + 14 + 28
+PHONE_HUD, PHONE_W = 0.75, 408
+PHONE_MID = 102  # 화면 너비의 18% + 102px. 가로 화면에서 오른쪽 조작 영역을 피합니다.
+
+
+def hud_bounds(button=False):
+    low, high = (200, 476) if button else (408, 960)
+    return {"$className": "UISizeConstraint", "$properties": {"MinSize": [low, 0], "MaxSize": [high, 200]}}
 
 
 def art(name, pos, size, z, replaces="", rad=0, trans=0.0):
@@ -483,42 +495,39 @@ def rim(rad, z=5):  # 안쪽의 옅은 흰 테두리
     return E("Frame", U(0, 2, 0, 2), U(1, -4, 1, -4), {"Corner": corner(rad - 2), "Line": s}, BackgroundTransparency=1, ZIndex=z, Active=False)
 
 
-def menu_button(pos, phone_pos, shade, title, sub, icon, art_icon, word, word_w, sub_art, sub_w, badge=False):  # HUD 블록 맨 아래의 큰 버튼
+def menu_button(index, phone_bottom):
+    # 아이콘과 글자를 한 쌍으로 가운데 정렬합니다. 두 메뉴 모두 즉시 구매하는 기능은 없습니다.
+    title, sprite, word = ("도감", "squishy", "word_index") if index else ("상점", "shop", "word_shop")
+    icon = icon_squishy_badge if index else icon_shop_badge
+    shade = grad_many(["#F6DA78", "#A7E68B", "#7BDEED", "#BBA2F5", "#FB93CD"], 8) if index else grad_many(["#FFF18D", "#FFCA38", "#FF9B24"], 90)
     kids = {
-        "Corner": corner(11),
-        "Outline": stroke(PLUM, 3.5),
+        "Bounds": hud_bounds(True),
+        "Corner": corner(12),
+        "Outline": stroke(HUD_INK, 2.5),
         "Shade": shade,
-        "Facets": art("facets", U(0, 0, 0, 0), U(1, 0, 1, 0), 4, rad=11),
-        "Rim": rim(11),
-        "Lip": E("Frame", U(0, 0, 1, -7), U(1, 0, 0, 7), {"Corner": corner(7)}, BackgroundColor3=PLUM, BackgroundTransparency=0.8, ZIndex=4, Active=False),
-        "Icon": bright(icon),
-        "Label": T("TextLabel", U(0, 80, 0, 0), U(1, -128, 1, -4), title, 33, {"Edge": text_stroke(PLUM, 3.5)}, TextColor3=WHITE, ZIndex=6),
-        "Sub": T("TextLabel", U(1, -108, 1, -25), U(0, 98, 0, 20), sub, 17, TextXAlignment="Right", TextColor3=PLUM, ZIndex=6),
-        # 아이콘은 버튼 위로 살짝 튀어나옵니다
-        "IconArt": art(art_icon, U(0, 16, 0, -11), U(0, 82, 0, 82), 7, "Icon"),
-        "WordArt": art(word, U(0, 104, 0.5, -28), U(0, word_w, 0, 50), 7, "Label"),
-        "SubArt": art(sub_art, U(1, -sub_w - 5, 1, -29), U(0, sub_w, 0, 27), 7, "Sub"),
+        "Facets": art("facets", U(0, 0, 0, 0), U(1, 0, 1, 0), 4, rad=12, trans=0.52),
+        "Rim": rim(12),
+        "Lip": E("Frame", U(0, 5, 1, -6), U(1, -10, 0, 5), {"Corner": corner(5)}, BackgroundColor3=HUD_INK, BackgroundTransparency=0.84, ZIndex=4, Active=False),
+        "Gloss": gloss_bar(U(0, 6, 0, 3), U(1, -12, 0, 14), 0.79, 4),
+        "Icon": bright(icon(U(0.5, -66, 0.5, -22), 44, 5)),
+        "Label": T("TextLabel", U(0.5, -19, 0, 0), U(0, 88, 1, -2), title, 30, {"Edge": text_stroke(HUD_INK, 3)}, TextColor3=WHITE, ZIndex=6),
+        "IconArt": art(sprite, U(0.5, -74, 0.5, -29), U(0, 58, 0, 58), 7, "Icon"),
+        "WordArt": art(word, U(0.5, -13, 0.5, -23), U(0, 78, 0, 46), 7, "Label"),
+        "Sub": T("TextLabel", U(0, 0, 0, 0), U(0, 0, 0, 0), "", Visible=False),
+        "SubArt": E("ImageLabel", U(0, 0, 0, 0), U(0, 0, 0, 0), Visible=False, BackgroundTransparency=1),
     }
-    if badge:
+    if index:
         kids["Badge"] = T(
-            "TextLabel",
-            U(1, -24, 0, -18),
-            U(0, 40, 0, 40),
-            "1",
-            23,
-            {"Corner": corner(999), "Outline": stroke(PLUM, 3.5), "Edge": text_stroke(PLUM, 2)},
-            BackgroundTransparency=0,
-            BackgroundColor3=RED,
-            TextColor3=WHITE,
-            FontFace=FONT_FUN,
-            Visible=False,
-            ZIndex=9,
+            "TextLabel", U(1, -31, 0, -7), U(0, 36, 0, 36), "1", 21,
+            {"Corner": corner(999), "Outline": stroke(HUD_INK, 2.5), "Edge": text_stroke(HUD_INK, 1.5)},
+            BackgroundTransparency=0, BackgroundColor3=rgb("#F53E51"), TextColor3=WHITE,
+            FontFace=FONT_FUN, Visible=False, ZIndex=9,
         )
-    b = T("TextButton", pos, U(0, HUD_W // 2 - 5, 0, HUD_BTN), "", 22, kids, AnchorPoint=[0, 1], BackgroundColor3=WHITE, AutoButtonColor=False, ZIndex=3)
-    return phone(b, phone_pos, scale=PHONE_HUD)
-
-
-PHONE_HUD = 0.72  # 휴대폰에서 HUD 블록 전체의 배율. 버튼 높이가 44보다 작아지지 않게 합니다
+    offset = 4 if index else -4
+    b = T("TextButton", U(0.5, offset, 1, -HUD_BOTTOM), U(0.25, -4, 0, HUD_BTN), "", 22, kids,
+          AnchorPoint=[0 if index else 1, 1], BackgroundColor3=WHITE, AutoButtonColor=False, ZIndex=3)
+    return phone(b, U(0.18, PHONE_MID + round(offset * PHONE_HUD), 0, phone_bottom),
+                 U(0, PHONE_W // 2 - 4, 0, HUD_BTN), scale=PHONE_HUD)
 
 
 def awning_stripes(count=8, z=6):
@@ -960,45 +969,42 @@ def ui():
             BackgroundTransparency=0.14,
             ZIndex=3,
         ),
-        # 우측 중앙 3D 캔디 액션 버튼 (상점 / 도감) — 아래에서 AnchorPoint 포함해 대입
+        # 하단 중앙 메뉴 버튼 (상점 / 도감) — 아래에서 AnchorPoint 포함해 대입
         "ShopButton": None,
         "IndexButton": None,
         "Stats": None,
     }
-    # 하단 중앙 HUD 블록: [코인 ........ 초당 수입] / [속도 강화 막대] / [상점][도감]
-    # 버튼은 Hud.client.luau가 Hud 바로 아래에서 찾으므로 Stats와 따로 두고 자리만 맞춥니다. 휴대폰에서는 블록이 왼쪽 위로 갑니다.
+    # 휴대폰 상단은 알림, 수입, 진행바, 버튼, 운반 안내 순서입니다.
     k = PHONE_HUD
-    btn_bottom = round(8 + (102 + HUD_GAP + HUD_BTN) * k)
-    hud["ShopButton"] = menu_button(
-        U(0.5, -HUD_W // 2, 1, -12), U(0, 16, 0, btn_bottom), grad(rgb("#FFDF8C"), rgb("#F2AE58"), 90), "상점", "속도 강화", icon_shop_badge(U(0, 10, 0.5, -26), 52, 5), "shop", "word_shop", 80, "sub_shop", 82,
-    )
-    hud["IndexButton"] = menu_button(
-        U(0.5, 6, 1, -12), U(0, round(16 + (HUD_W // 2 + 6) * k), 0, btn_bottom), grad_many(CANDY_RAINBOW, 15), "도감", "사전", icon_squishy_badge(U(0, 10, 0.5, -26), 52, 5), "squishy", "word_index", 85, "sub_index", 46, badge=True,
-    )
+    phone_stats = 28 + round(STATS_H * k)
+    btn_bottom = phone_stats + round((HUD_GAP + HUD_BTN) * k)
+    hud["ShopButton"] = menu_button(False, btn_bottom)
+    hud["IndexButton"] = menu_button(True, btn_bottom)
 
     def hud_text(pos, size, text, ts, color, side, z=7, edge=3):
-        return T("TextLabel", pos, size, text, ts, {"Edge": text_stroke(PLUM, edge)}, TextXAlignment=side, TextColor3=color, RichText=True, FontFace=FONT_FUN, ZIndex=z)
+        return T("TextLabel", pos, size, text, ts, {"Edge": text_stroke(HUD_INK, edge), "Fit": text_limit(ts)}, TextScaled=True, TextXAlignment=side, TextColor3=color, RichText=True, FontFace=FONT_FUN, ZIndex=z)
 
     hud["Stats"] = phone(
         E(
             "Frame",
-            U(0.5, -HUD_W // 2, 1, -(12 + HUD_BTN + HUD_GAP)),
-            U(0, HUD_W, 0, 102),
+            U(0.5, 0, 1, -STATS_Y),
+            U(0.5, 0, 0, STATS_H),
             {
-                "CoinIcon": bright(icon_coin(U(0, 2, 0, -2), 46, 5)),
-                "CoinArt": art("coin", U(0, -4, 0, -8), U(0, 60, 0, 60), 6, "CoinIcon"),
-                "Coins": hud_text(U(0, 60, 0, 2), U(0, 320, 0, 44), "0", 37, HUD_YELLOW, "Left", edge=3.5),
-                "PerSecond": hud_text(U(1, -184, 0, 15), U(0, 180, 0, 30), "+0", 23, HUD_YELLOW, "Right"),
+                "Bounds": hud_bounds(),
+                "CoinIcon": bright(icon_coin(U(0, 5, 0, 2), 39, 5)),
+                "CoinArt": art("coin", U(0, 0, 0, -3), U(0, 50, 0, 50), 6, "CoinIcon"),
+                "Coins": hud_text(U(0, 53, 0, 1), U(0.64, -56, 0, 41), "0", 32, HUD_YELLOW, "Left"),
+                "PerSecond": hud_text(U(0.64, 4, 0, 8), U(0.36, -14, 0, 31), "+0", 23, HUD_YELLOW, "Right", edge=2.5),
                 # 속도 강화 막대. LevelFill의 폭과 LevelText는 Hud.client.luau가 단계에 맞춰 바꿉니다
                 "LevelBar": E(
                     "Frame",
-                    U(0, 0, 0, 52),
+                    U(0, 0, 0, 46),
                     U(1, 0, 0, 50),
                     {
                         "Corner": corner(11),
-                        "Outline": stroke(PLUM, 3.5),
-                        "Shade": grad(rgb("#7EA4E6"), rgb("#5C80CC"), 90),
-                        "Facets": art("facets", U(0, 0, 0, 0), U(1, 0, 1, 0), 3, rad=11),
+                        "Outline": stroke(WHITE, 3),
+                        "Shade": grad_many(["#438FFC", "#245FED", "#2443C7"], 90),
+                        "Facets": art("facets", U(0, 0, 0, 0), U(1, 0, 1, 0), 3, rad=11, trans=0.55),
                         "Rim": rim(11),
                     },
                     BackgroundColor3=WHITE,
@@ -1007,13 +1013,13 @@ def ui():
                 ),
                 "LevelFill": E(
                     "Frame",
-                    U(0, 0, 0, 52),
+                    U(0, 0, 0, 46),
                     U(0, 54, 0, 50),
                     {
                         "Corner": corner(11),
                         "Shade": grad_many(CANDY_RAINBOW),
                         "Rim": rim(11, 4),
-                        "FaceArt": art("squishy", U(1, -57, 0.5, -34), U(0, 62, 0, 62), 6, "Face"),
+                        "FaceArt": art("squishy", U(1, -53, 0.5, -26), U(0, 52, 0, 52), 6, "Face"),
                         # 채워진 끝에 앉은 말랑이
                         "Face": E(
                             "Frame",
@@ -1036,18 +1042,18 @@ def ui():
                     ZIndex=4,
                     Active=False,
                 ),
-                "Speed": hud_text(U(0, 66, 0, 52), U(0, 200, 0, 50), "속도 22", 27, WHITE, "Left"),
+                "Speed": hud_text(U(0, 66, 0, 46), U(0, 200, 0, 50), "속도 22", 27, WHITE, "Left"),
                 # 그림을 쓸 수 있으면 "속도"는 주아 글씨 그림으로, 숫자는 SpeedNumber로 보여줍니다(HudArt.client.luau)
-                "SpeedArt": art("word_speed", U(0, 64, 0, 58), U(0, 61, 0, 40), 7, "Speed"),
-                "SpeedNumber": hud_text(U(0, 132, 0, 52), U(0, 120, 0, 50), "", 29, WHITE, "Left"),
-                "LevelText": hud_text(U(1, -268, 0, 52), U(0, 200, 0, 50), "0/25", 27, WHITE, "Right"),
+                "SpeedArt": art("word_speed", U(0, 64, 0, 51), U(0, 61, 0, 40), 7, "Speed"),
+                "SpeedNumber": hud_text(U(0, 132, 0, 46), U(0, 120, 0, 50), "", 29, WHITE, "Left"),
+                "LevelText": hud_text(U(1, -268, 0, 46), U(0, 200, 0, 50), "0/25", 27, WHITE, "Right"),
             },
-            AnchorPoint=[0, 1],
+            AnchorPoint=[0.5, 1],
             BackgroundTransparency=1,
             ZIndex=2,
             Active=False,
         ),
-        U(0, 16, 0, round(8 + 102 * k)), scale=k,
+        U(0.18, PHONE_MID, 0, phone_stats), U(0, PHONE_W, 0, STATS_H), scale=k,
     )
     for name in ("GameBadge", "KeyHints"):  # 휴대폰에서는 자리가 좁고 키보드 안내가 필요 없어 숨깁니다
         phone(hud[name], hidden=True)
@@ -1089,41 +1095,42 @@ def ui():
         # 초록(좋음)과 빨강(위험) 구간의 글씨는 구간 안에 있어 구간이 움직이면 함께 움직입니다
         "StretchBar": phone(E(
             "Frame",
-            U(0.5, 0, 1, -246),
-            U(0, HUD_W, 0, 34),
+            U(0.5, 0, 1, -STRETCH_Y),
+            U(0.5, 0, 0, 28),
             {
+                "Bounds": hud_bounds(),
                 "Corner": corner(11),
-                "Outline": stroke(PLUM, 4),
-                "SlowLabel": T("TextLabel", U(0, 0, 0, 0), U(0.214, 0, 1, 0), "느림", 17, TextColor3=rgb("#7A5F55"), ZIndex=4),
-                "Good": seg(rgb("#8FCDA6"), 2, "빨라요!", rgb("#1F4A33")),
-                "Danger": seg(rgb("#E58D82"), 3, "위험!", rgb("#5E1D18")),
+                "Outline": stroke(HUD_INK, 2.5),
+                "SlowLabel": T("TextLabel", U(0, 0, 0, 0), U(0.214, 0, 1, 0), "느림", 17, TextColor3=rgb("#194660"), ZIndex=4),
+                "Good": seg(rgb("#78D79C"), 2, "빨라요!", rgb("#1F4A33")),
+                "Danger": seg(rgb("#FA827D"), 3, "위험!", rgb("#5E1D18")),
                 "Needle": E(
                     "Frame",
                     U(0, 0, 0.5, 0),
-                    U(0, 11, 1.4, 0),
-                    {"Corner": corner(999), "Outline": stroke(PLUM, 3.5)},
+                    U(0, 9, 1, 10),
+                    {"Corner": corner(999), "Outline": stroke(rgb("#171522"), 2.5)},
                     AnchorPoint=[0.5, 0.5],
                     BackgroundColor3=WHITE,
                     ZIndex=6,
                 ),
             },
             AnchorPoint=[0.5, 0],
-            BackgroundColor3=PEACH,
+            BackgroundColor3=rgb("#8EDBFA"),
             Visible=False,
             ZIndex=5,
-        ), U(0, round(16 + HUD_W * k / 2), 0, btn_bottom + 14), U(0, round(HUD_W * k), 0, 28)),
+        ), U(0.18, PHONE_MID, 0, btn_bottom + 12), U(0, PHONE_W, 0, 32), scale=k),
         # 막대 바로 위(휴대폰은 바로 아래)의 안내. 길면 글씨가 줄어듭니다.
         "Status": phone(T(
             "TextLabel",
-            U(0.5, -330, 1, -292),
-            U(0, 660, 0, 36),
+            U(0.5, 0, 1, -STRETCH_Y - 44),
+            U(0.9, 0, 0, 34),
             "",
             27,
             {"Edge": text_stroke(PLUM, 3.5), "TextLimit": text_limit(27)},
             TextColor3=HUD_YELLOW,
-            TextScaled=True,
+            AnchorPoint=[0.5, 0], TextScaled=True,
             ZIndex=6,
-        ), U(0, 16, 0, btn_bottom + 50), U(0, round(HUD_W * k), 0, 24)),
+        ), U(0.18, PHONE_MID, 0, btn_bottom + 44), U(0, round(PHONE_W * k), 0, 24)),
         "Toast": phone(T(
             "TextLabel",
             U(0.2, 0, 0, 40),
@@ -1134,7 +1141,7 @@ def ui():
             TextColor3=HUD_YELLOW,
             TextScaled=True,
             ZIndex=8,
-        ), U(0, 16, 0, btn_bottom + 14), U(0, round(HUD_W * k), 0, 56)),
+        ), U(0.05, 0, 0, 0), U(0.9, 0, 0, 24)),
         "Version": phone(T(
             "TextLabel",
             U(1, -116, 1, -30),
@@ -1250,3 +1257,4 @@ def ui():
         "ShopPanel": E("Frame", U(0.5, 0, 0.5, 0), U(0.86, 0, 0.78, 0), shop, **mid),
         "IndexPanel": E("Frame", U(0.5, 0, 0.5, 0), U(0.88, 0, 0.82, 0), index, **mid),
     }
+
