@@ -9726,7 +9726,7 @@ return Shop
             <YS>0</YS>
             <YO>22</YO>
           </UDim2>
-          <string name="Text">D.0.00 · Bakery</string>
+          <string name="Text">D.0.14 · Bakery</string>
           <Color3 name="TextColor3">
             <R>1</R>
             <G>0.9647</G>
