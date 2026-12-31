@@ -484,7 +484,8 @@ F = lambda v: {"Float64": v}
 cfg = {"RestLength": 8, "RestRadius": 2.6, "SlipGrace": 0.15, "BaseSpeed": 22, "SpeedPerLevel": 1.2, "MaxLevel": 25,
        "ClumpSpeed": 0.62, "TugForce": 55, "SnapKick": 32, "MonsterSpeed": 1, "MonsterWake": 0.8, "MonsterReach": 6,
        "MonsterCatchUp": 1.3, "MonsterCatchDistance": 45, "ScreenShake": 1, "SpeedLines": 1, "SpeedView": 1,
-       "NestRegen": 600,  # 둥지의 박스가 새로 채워지는 간격(초). 시험할 때는 스튜디오에서 30처럼 줄여보세요.
+       "NestRespawn": 6,  # 박스를 가져간 둥지에 새 박스가 놓이기까지(초)
+       "NestRegen": 600,  # 아무도 집지 않은 박스가 다른 박스로 바뀌기까지(초). 시험할 때는 스튜디오에서 30처럼 줄여보세요.
        "MonsterJoinGap": 28, "MonsterJoinSpeed": 0.85, "AiWait": 4, "ZoneHalfWidth": HALF,
        "LampPower": 1}  # 가로등과 오븐 불빛 전체 세기. 0이면 꺼지고 2면 두 배
 DEV_SHOW_ALL = True  # 개발 중에는 도감에서 모든 말랑이를 볼 수 있습니다. 출시 전에 False로 바꾸세요.

@@ -72,6 +72,9 @@
       "SpeedView": {
        "Float64": 1
       },
+      "NestRespawn": {
+       "Float64": 6
+      },
       "NestRegen": {
        "Float64": 600
       },

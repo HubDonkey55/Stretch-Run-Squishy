@@ -294,26 +294,7 @@ end
 for _, f in items:GetChildren() do addSquish(f) end
 items.ChildAdded:Connect(addSquish)
 
--- 빈 둥지 위에 다음 박스까지 남은 시간을 보여줍니다
-local waits: { [Instance]: { part: Part, label: TextLabel } } = {}
-local function drawWait(folder: Instance)
-	local empty = folder:GetAttribute("Phase") == "gone"
-	local w = waits[folder]
-	if not w then
-		if not empty then return end
-		local part = Looks.ball(visuals, "NestTimer", Vector3.one, Color3.new(1, 1, 1), CFrame.new(folder:GetAttribute("Rest") :: Vector3))
-		part.Transparency = 1
-		w = { part = part, label = tag(part, "", 1.5, 1.8) }
-		waits[folder] = w
-	end
-	w.part.Parent = if empty then visuals else nil
-	if empty then
-		local left = math.max(0, math.ceil(((items:GetAttribute("NextRegen") or 0) :: number) - workspace:GetServerTimeNow()))
-		w.label.Text = string.format("다음 박스 %d:%02d", left // 60, left % 60)
-	end
-end
 local function drawSquish(q: Squish, dt: number, eye: Vector3)
-	drawWait(q.folder)
 	local folder = q.folder
 	local phase = folder:GetAttribute("Phase")
 	local rest = folder:GetAttribute("Rest") :: Vector3
@@ -363,7 +344,11 @@ local function drawSquish(q: Squish, dt: number, eye: Vector3)
 			for _, node in q.nodes do node.pos, node.vel = rest, Vector3.zero end
 		end
 	end
-	if not visible then return end
+	if not visible then
+		-- 배달했거나 멀어지면 장식도 함께 숨깁니다. 안 그러면 그 자리에 떠 있습니다.
+		if q.topper then q.topper.Parent = nil end
+		return
+	end
 	local restRadius = cfg("RestRadius") * q.kind.scale
 	local s = if a and b then Rules.stretch((a - b).Magnitude, cfg("RestLength")) else 1
 	local wanted = if a and b then Rules.radius(s, restRadius) else restRadius
