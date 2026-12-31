@@ -10,6 +10,7 @@ local Looks = require(Shared:WaitForChild("Looks")) :: any
 local Avatars = require(script.Parent:WaitForChild("Avatars")) :: any
 local ModelKit = require(script.Parent:WaitForChild("ModelKit")) :: any
 local OpenEffect = require(script.Parent:WaitForChild("OpenEffect")) :: any
+local SoftBody = require(script.Parent:WaitForChild("SoftBody")) :: any
 local config = Shared:WaitForChild("MallangiConfig")
 local items = ReplicatedStorage:WaitForChild("Items")
 local actorFolder = ReplicatedStorage:WaitForChild("Actors")
@@ -181,8 +182,36 @@ end
 
 -- 말랑이
 type Node = { pos: Vector3, vel: Vector3, part: Part }
-type Squish = { folder: Instance, model: Model, nodes: { Node }, eyes: { Part }, cheeks: { Part }, radius: number, kind: any, label: TextLabel, shown: boolean, box: Model?, boxLabel: TextLabel?, lid: BasePart?, boxBody: BasePart?, boxed: boolean, burst: number, topper: Model?, revealed: boolean, pedestal: Model? }
+type Squish = { folder: Instance, model: Model, nodes: { Node }, eyes: { Part }, cheeks: { Part }, radius: number, kind: any, label: TextLabel, shown: boolean, box: Model?, boxLabel: TextLabel?, lid: BasePart?, boxBody: BasePart?, boxed: boolean, burst: number, topper: Model?, revealed: boolean, pedestal: Model?, skinned: boolean, lastHand: Vector3? }
 local squishes: { Squish } = {}
+-- 가까운 말랑이 몇 개에만 이어진 피부를 씌웁니다. 휴대폰은 메모리가 적어 하나만(내가 든 것 우선)
+local SKIN_NEAR = 110
+local skins = SoftBody.pool(visuals, if game:GetService("UserInputService").TouchEnabled then 1 else 2)
+local function showNodes(q: Squish, on: boolean)
+	for _, node in q.nodes do node.part.Transparency = if on then 0 else 1 end
+end
+-- 피부를 씌웠으면 가운데의 굵기 배율을, 아니면 1을 돌려줍니다
+local function drawSkin(q: Squish, a: Vector3?, b: Vector3?, stretch: number, floor: number, eye: Vector3, dt: number): number
+	local center = q.nodes[(NODES + 1) // 2].pos
+	local mine = q.folder:GetAttribute("A") == player.UserId or q.folder:GetAttribute("B") == player.UserId
+	local body = skins.get(q)
+	if body and (center - eye).Magnitude > SKIN_NEAR * 1.2 then
+		skins.release(q)
+		body = nil
+	elseif not body and (center - eye).Magnitude < SKIN_NEAR then
+		body = skins.take(q, mine, q.kind.color, q.kind.tip)
+	end
+	if (body ~= nil) ~= q.skinned then
+		q.skinned = body ~= nil
+		showNodes(q, not q.skinned)
+	end
+	if not body then return 1 end
+	local held = a ~= nil and b ~= nil
+	local now = if a and b then (a + b) / 2 else center
+	local speed = if q.lastHand and held then Vector3.new(now.X - q.lastHand.X, 0, now.Z - q.lastHand.Z).Magnitude / math.max(dt, 1e-3) else 0
+	q.lastHand = if held then now else nil
+	return body.draw(q.nodes, q.radius, Rules.profile, held, math.min(speed, 60), stretch, if held then nil else floor, dt)
+end
 local OPEN_TIME, BOX_Y = 0.75, -0.95 -- 상자가 열리는 시간, 말랑이 자리에서 상자 바닥까지
 -- 컵케이크 상자. Blender 모델이 준비되기 전에는 네모 상자를 보여줍니다. 둘 다 바닥이 기준입니다.
 local function makeBox(q: Squish, color: Color3): Model
@@ -285,7 +314,7 @@ local function addSquish(folder: Instance)
 	end
 	local q: Squish = {
 		folder = folder, model = model, nodes = nodes, eyes = pair("Eye", Looks.INK), cheeks = pair("Cheek", Looks.CHEEK),
-		radius = cfg("RestRadius"), kind = Catalog.list[1], label = tag(nodes[(NODES + 1) // 2].part, "", 4.5, 1.6), shown = false, box = nil, boxLabel = nil, lid = nil, boxBody = nil, boxed = true, burst = 0, topper = nil, revealed = false, pedestal = nil,
+		radius = cfg("RestRadius"), kind = Catalog.list[1], label = tag(nodes[(NODES + 1) // 2].part, "", 4.5, 1.6), shown = false, box = nil, boxLabel = nil, lid = nil, boxBody = nil, boxed = true, burst = 0, topper = nil, revealed = false, pedestal = nil, skinned = false, lastHand = nil,
 	}
 	paint(q)
 	folder:GetAttributeChangedSignal("Kind"):Connect(function() paint(q) end)
@@ -347,6 +376,11 @@ local function drawSquish(q: Squish, dt: number, eye: Vector3)
 	if not visible then
 		-- 배달했거나 멀어지면 장식도 함께 숨깁니다. 안 그러면 그 자리에 떠 있습니다.
 		if q.topper then q.topper.Parent = nil end
+		if q.skinned then
+			skins.release(q)
+			q.skinned, q.lastHand = false, nil
+			showNodes(q, true)
+		end
 		return
 	end
 	local restRadius = cfg("RestRadius") * q.kind.scale
@@ -377,6 +411,7 @@ local function drawSquish(q: Squish, dt: number, eye: Vector3)
 		node.part.CFrame = CFrame.new(node.pos)
 	end
 	local center = q.nodes[(NODES + 1) // 2].pos
+	local swell = drawSkin(q, a, b, s, floor, eye, dt)
 	if q.topper then
 		q.topper.Parent = if visible and not boxed then visuals else nil
 		if q.topper.Parent then
@@ -387,7 +422,7 @@ local function drawSquish(q: Squish, dt: number, eye: Vector3)
 		end
 	end
 	if (eye - center).Magnitude < 0.1 then return end
-	local face, r = CFrame.lookAt(center, eye), q.radius
+	local face, r = CFrame.lookAt(center, eye), q.radius * swell
 	local function place(p: Part, x: number, y: number, size: Vector3)
 		p.Size = size * r
 		p.CFrame = face * CFrame.new(x * r, y * r, -math.sqrt(1 - x * x - y * y) * r)
