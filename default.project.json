@@ -295,6 +295,9 @@
     },
     "Chase": {
      "$path": "src/client/Chase.client.luau"
+    },
+    "SpeedSign": {
+     "$path": "src/client/SpeedSign.client.luau"
     }
    }
   },
@@ -37587,12 +37590,12 @@
        "Anchored": true,
        "Size": [
         1.5,
-        8,
+        6.3,
         1.5
        ],
        "CFrame": [
         -34,
-        4,
+        3.15,
         -261,
         1,
         0,
@@ -37688,6 +37691,60 @@
        },
        "LabelSize": {
         "Float64": 3
+       },
+       "NeedLevel": {
+        "Float64": 6
+       }
+      },
+      "TextBack": {
+       "$className": "SurfaceGui",
+       "$properties": {
+        "Face": "Back",
+        "SizingMode": "FixedSize",
+        "CanvasSize": [
+         560,
+         240
+        ],
+        "LightInfluence": 0,
+        "MaxDistance": 260
+       },
+       "Label": {
+        "$className": "TextLabel",
+        "$properties": {
+         "Position": {
+          "UDim2": [
+           [
+            0.05,
+            0
+           ],
+           [
+            0.1,
+            0
+           ]
+          ]
+         },
+         "Size": {
+          "UDim2": [
+           [
+            0.9,
+            0
+           ],
+           [
+            0.8,
+            0
+           ]
+          ]
+         },
+         "BackgroundTransparency": 1,
+         "Font": "GothamBold",
+         "TextScaled": true,
+         "TextColor3": [
+          0.2078,
+          0.0902,
+          0.1765
+         ],
+         "Text": "추천 속도 6단계"
+        }
        }
       }
      },
@@ -49675,12 +49732,12 @@
        "Anchored": true,
        "Size": [
         1.5,
-        8,
+        6.3,
         1.5
        ],
        "CFrame": [
         -34,
-        4,
+        3.15,
         -516,
         1,
         0,
@@ -49776,6 +49833,60 @@
        },
        "LabelSize": {
         "Float64": 3
+       },
+       "NeedLevel": {
+        "Float64": 10
+       }
+      },
+      "TextBack": {
+       "$className": "SurfaceGui",
+       "$properties": {
+        "Face": "Back",
+        "SizingMode": "FixedSize",
+        "CanvasSize": [
+         560,
+         240
+        ],
+        "LightInfluence": 0,
+        "MaxDistance": 260
+       },
+       "Label": {
+        "$className": "TextLabel",
+        "$properties": {
+         "Position": {
+          "UDim2": [
+           [
+            0.05,
+            0
+           ],
+           [
+            0.1,
+            0
+           ]
+          ]
+         },
+         "Size": {
+          "UDim2": [
+           [
+            0.9,
+            0
+           ],
+           [
+            0.8,
+            0
+           ]
+          ]
+         },
+         "BackgroundTransparency": 1,
+         "Font": "GothamBold",
+         "TextScaled": true,
+         "TextColor3": [
+          0.2078,
+          0.0902,
+          0.1765
+         ],
+         "Text": "추천 속도 10단계"
+        }
        }
       }
      },
@@ -63635,12 +63746,12 @@
        "Anchored": true,
        "Size": [
         1.5,
-        8,
+        6.3,
         1.5
        ],
        "CFrame": [
         -34,
-        4,
+        3.15,
         -771,
         1,
         0,
@@ -63736,6 +63847,60 @@
        },
        "LabelSize": {
         "Float64": 3
+       },
+       "NeedLevel": {
+        "Float64": 18
+       }
+      },
+      "TextBack": {
+       "$className": "SurfaceGui",
+       "$properties": {
+        "Face": "Back",
+        "SizingMode": "FixedSize",
+        "CanvasSize": [
+         560,
+         240
+        ],
+        "LightInfluence": 0,
+        "MaxDistance": 260
+       },
+       "Label": {
+        "$className": "TextLabel",
+        "$properties": {
+         "Position": {
+          "UDim2": [
+           [
+            0.05,
+            0
+           ],
+           [
+            0.1,
+            0
+           ]
+          ]
+         },
+         "Size": {
+          "UDim2": [
+           [
+            0.9,
+            0
+           ],
+           [
+            0.8,
+            0
+           ]
+          ]
+         },
+         "BackgroundTransparency": 1,
+         "Font": "GothamBold",
+         "TextScaled": true,
+         "TextColor3": [
+          0.2078,
+          0.0902,
+          0.1765
+         ],
+         "Text": "추천 속도 18단계"
+        }
        }
       }
      },
