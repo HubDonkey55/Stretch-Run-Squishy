@@ -322,6 +322,15 @@ local function addSquish(folder: Instance)
 end
 for _, f in items:GetChildren() do addSquish(f) end
 items.ChildAdded:Connect(addSquish)
+items.ChildRemoved:Connect(function(f: Instance) -- 튜토리얼 말랑이처럼 아예 없어지는 것
+	for i, q in squishes do
+		if q.folder ~= f then continue end
+		table.remove(squishes, i)
+		if q.skinned then skins.release(q) end
+		for _, thing in { q.model, q.box, q.topper, q.pedestal } :: { any } do thing:Destroy() end
+		break
+	end
+end)
 
 local function drawSquish(q: Squish, dt: number, eye: Vector3)
 	local folder = q.folder

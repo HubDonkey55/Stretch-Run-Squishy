@@ -133,6 +133,9 @@
     },
     "Save": {
      "$path": "src/server/Save.luau"
+    },
+    "Tutorial": {
+     "$path": "src/server/Tutorial.luau"
     }
    }
   },
@@ -166,6 +169,9 @@
     },
     "Jelly": {
      "$path": "src/client/Jelly.luau"
+    },
+    "Tutorial": {
+     "$path": "src/client/Tutorial.client.luau"
     },
     "Stand": {
      "$path": "src/client/Stand.client.luau"

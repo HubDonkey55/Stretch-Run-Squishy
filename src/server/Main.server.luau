@@ -7,6 +7,7 @@ local Carry = require(script.Parent:WaitForChild("Carry")) :: any
 local Monsters = require(script.Parent:WaitForChild("Monsters")) :: any
 local Shop = require(script.Parent:WaitForChild("Shop")) :: any
 local Save = require(script.Parent:WaitForChild("Save")) :: any
+local Tutorial = require(script.Parent:WaitForChild("Tutorial")) :: any
 local world = workspace:WaitForChild("World")
 Players.RespawnTime = 3
 
@@ -18,7 +19,7 @@ notice.Parent = ReplicatedStorage
 
 Carry.speedOf = function(userId: number): number
 	local player = Players:GetPlayerByUserId(userId)
-	return if player then Shop.speed(player) else 16
+	return if player then Shop.speed(player) * Tutorial.speed(userId) else 16
 end
 Carry.onDelivered = function(humans: { number }, kind: any)
 	for _, id in humans do
@@ -26,8 +27,14 @@ Carry.onDelivered = function(humans: { number }, kind: any)
 		if player then
 			local stars, reward = Shop.collect(player, kind, #humans > 1)
 			notice:FireClient(player, kind.id, stars, reward, #humans > 1)
+			Tutorial.delivered(id)
 		end
 	end
+end
+Carry.onLessonGrab = Tutorial.grabbed
+Tutorial.onSaved = function(player: Player) -- 끝낸 것을 바로 저장해, 다시 들어왔을 때 또 나오지 않게 합니다
+	local data = Shop.snapshot(player)
+	if data and Save.active(player.UserId) then task.spawn(Save.write, player.UserId, data) end
 end
 -- 둥지·몬스터 집은 정확한 이름으로만 찾습니다.
 -- 접두사로 찾으면 DenMat/DenRoof/NestRim 같은 장식까지 몬스터·둥지로 세어져
@@ -88,6 +95,9 @@ local function join(player: Player)
 		if not player.Parent then return end
 		Shop.restore(player, data)
 		player:SetAttribute("SaveState", if ok then "on" else "off") -- off면 화면에 알립니다(Hud.client.luau)
+		-- 튜토리얼은 끝낸 적이 없는 사람에게만. 저장을 못 읽었으면 끝냈는지 알 수 없어 건너뜁니다(스튜디오에서는 시험하게 보여줌)
+		local profile = Shop.get(player)
+		if profile and not profile.tutorial and (ok or RunService:IsStudio()) then Tutorial.begin(player) end
 	end)
 end
 Players.PlayerAdded:Connect(join)
@@ -102,6 +112,7 @@ end, function(id: number)
 end)
 Players.PlayerRemoving:Connect(function(player: Player)
 	Carry.leave(player.UserId)
+	Tutorial.leave(player.UserId)
 	local data = Shop.snapshot(player)
 	Shop.leave(player)
 	if data and Save.active(player.UserId) then task.spawn(Save.leave, player.UserId, data) end
@@ -115,6 +126,7 @@ local sendTimer = 0
 RunService.Heartbeat:Connect(function(dt: number)
 	dt = math.min(dt, 0.1)
 	Carry.update(dt)
+	Tutorial.update(dt)
 	Monsters.update(dt)
 	Shop.update(dt)
 	for _, player in Players:GetPlayers() do

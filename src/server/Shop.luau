@@ -6,7 +6,7 @@ local Catalog = require(Shared:WaitForChild("Catalog")) :: any
 local Rules = require(Shared:WaitForChild("Rules")) :: any
 local Looks = require(Shared:WaitForChild("Looks")) :: any
 local config = Shared:WaitForChild("MallangiConfig")
-type Profile = { coins: number, level: number, stars: { [string]: number }, plot: Instance?, income: number, shelf: { [string]: Model }, ready: boolean, stand: number, unknown: { [string]: number } }
+type Profile = { coins: number, level: number, stars: { [string]: number }, plot: Instance?, income: number, shelf: { [string]: Model }, ready: boolean, stand: number, tutorial: boolean, unknown: { [string]: number } }
 local Shop = {}
 local profiles: { [Player]: Profile } = {}
 local plots = workspace:WaitForChild("World"):WaitForChild("Plots")
@@ -27,7 +27,7 @@ local function publish(player: Player, p: Profile)
 end
 function Shop.join(player: Player)
 	if profiles[player] then return end
-	local p: Profile = { coins = 0, level = 0, stars = {}, plot = nil, income = 0, shelf = {}, ready = false, stand = 1, unknown = {} }
+	local p: Profile = { coins = 0, level = 0, stars = {}, plot = nil, income = 0, shelf = {}, ready = false, stand = 1, tutorial = false, unknown = {} }
 	profiles[player] = p
 	for i = 1, #plots:GetChildren() do
 		local plot = plots:FindFirstChild("Plot" .. i)
@@ -167,6 +167,7 @@ function Shop.restore(player: Player, data: any)
 	p.ready = true
 	if data then
 		p.coins += data.coins
+		p.tutorial = data.tutorial == true
 		p.level = math.min(data.level, cfg("MaxLevel"))
 		setStand(p, math.clamp(data.stand or 1, 1, #Rules.STANDS))
 		for id, count in data.stars do
@@ -186,7 +187,7 @@ function Shop.snapshot(player: Player): any
 	if not p or not p.ready then return nil end
 	local stars = table.clone(p.unknown)
 	for id, count in p.stars do stars[id] = count end
-	return { coins = p.coins, level = p.level, stand = p.stand, stars = stars }
+	return { coins = p.coins, level = p.level, stand = p.stand, tutorial = p.tutorial, stars = stars }
 end
 local timer = 0
 function Shop.update(dt: number)
@@ -197,6 +198,14 @@ function Shop.update(dt: number)
 		p.coins += p.income
 		publish(player, p)
 	end
+end
+-- 튜토리얼을 끝냈다고 적고 보상을 줍니다. 한 번만 받습니다.
+function Shop.finishTutorial(player: Player, bonus: number)
+	local p = profiles[player]
+	if not p or p.tutorial then return end
+	p.tutorial = true
+	p.coins += bonus
+	publish(player, p)
 end
 function Shop.get(player: Player): Profile? return profiles[player] end
 return Shop

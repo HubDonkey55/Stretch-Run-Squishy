@@ -9,11 +9,13 @@ local config = Shared:WaitForChild("MallangiConfig")
 export type Item = {
 	folder: Folder, grab: Part, kind: any, zone: number, nest: Vector3, phase: string, a: number, b: number, ai: boolean,
 	stretching: boolean, pos: Vector3, wait: number, slip: number, free: number, stolen: boolean, boxed: boolean, luck: number, place: number,
+	owner: number, goal: Vector3?, -- 튜토리얼 말랑이만 씁니다: 잡을 수 있는 사람(0이면 누구나)과 도착점(없으면 마을)
 }
-local Carry = { items = {} :: { Item }, partners = {} :: { [number]: Vector3 } }
+local Carry = { items = {} :: { Item }, partners = {} :: { [number]: Vector3 }, lesson = {} :: { [number]: number } } -- lesson: 튜토리얼 중인 사람의 단계
 Carry.onDelivered = nil :: any
 Carry.speedOf = nil :: any
-local GRAB_RANGE, HOME_Z = 14, 5
+Carry.onLessonGrab = nil :: any
+local GRAB_RANGE, HOME_Z, GOAL_RANGE = 14, 5, 18
 local folder = Instance.new("Folder")
 folder.Name = "Items"
 folder.Parent = ReplicatedStorage
@@ -38,14 +40,14 @@ local function publish(item: Item)
 	f:SetAttribute("Phase", item.phase) -- 마지막에 바꿔 화면이 새 위치를 먼저 압니다
 	item.grab.Position = item.pos
 	local prompt = item.grab:FindFirstChild("Prompt") :: ProximityPrompt
-	prompt.ObjectText = if item.boxed then Catalog.rarity(item.kind).name .. " 박스" else "???"
+	prompt.ObjectText = if item.owner ~= 0 then "첫 말랑이" elseif item.boxed then Catalog.rarity(item.kind).name .. " 박스" else "???"
 	prompt.ActionText = if item.boxed then "박스 열기" else "양끝 잡기"
 	prompt.Enabled = item.phase ~= "gone" and not (item.phase == "held" and not item.ai)
 end
 local function clear(item: Item, phase: string, pos: Vector3)
 	item.phase, item.pos, item.a, item.b, item.ai, item.stretching = phase, pos, 0, 0, false, false
 	item.wait, item.slip, item.free = 0, 0, 0
-	item.boxed = phase == "nest" or phase == "gone" -- 둥지로 돌아가면 다시 박스에 숨습니다
+	item.boxed = item.owner == 0 and (phase == "nest" or phase == "gone") -- 둥지로 돌아가면 다시 박스에 숨습니다
 	publish(item)
 end
 function Carry.held(userId: number): Item?
@@ -88,10 +90,16 @@ function Carry.returnToNest(item: Item)
 	item.stolen = false
 	clear(item, "nest", item.nest)
 end
+local nests = 0
 local function grab(item: Item, player: Player)
 	local id = player.UserId
 	local root = Carry.root(id)
 	if not root or Carry.held(id) or item.phase == "gone" then return end
+	if item.owner ~= 0 and item.owner ~= id then return end
+	if item.owner == 0 and Carry.lesson[id] then -- 튜토리얼 중에는 몬스터가 잡지 않으므로 진짜 박스는 아직 못 엽니다
+		if Carry.lesson[id] < 3 then return end
+		Carry.onLessonGrab(id)
+	end
 	if (root.Position - item.pos).Magnitude > GRAB_RANGE + 4 or (item.phase == "free" and item.free < 0.4) then return end
 	if item.phase == "nest" or item.phase == "free" then
 		item.a, item.phase, item.wait = id, "waiting", 0
@@ -103,10 +111,11 @@ local function grab(item: Item, player: Player)
 	end
 	publish(item)
 end
-function Carry.addNest(part: BasePart, zone: number)
-	local f = Instance.new("Folder")
-	f.Name = "Item" .. (#Carry.items + 1)
-	local g = Instance.new("Part")
+local function build(name: string, item: Item)
+	local f = item.folder
+	f.Name = name
+	f:SetAttribute("Owner", item.owner)
+	local g = item.grab
 	g.Name = "Grab_" .. f.Name
 	g.Size, g.Transparency, g.Anchored = Vector3.one, 1, true
 	g.CanCollide, g.CanQuery, g.CanTouch = false, false, false
@@ -116,17 +125,38 @@ function Carry.addNest(part: BasePart, zone: number)
 	prompt.RequiresLineOfSight = false
 	prompt.MaxActivationDistance = GRAB_RANGE
 	prompt.Parent = g
-	local nest = part.Position + Vector3.new(0, part.Size.Y / 2 + 2.4, 0)
-	local luck = (part:GetAttribute("Luck") or 1) :: number
-	local item: Item = {
-		folder = f, grab = g, kind = Catalog.pick(zone, math.random(), luck), zone = zone, nest = nest, phase = "nest", a = 0, b = 0,
-		ai = false, stretching = false, pos = nest, wait = 0, slip = 0, free = 0, stolen = false, boxed = true, luck = luck, place = tonumber(string.match(part.Name, "%d+")) or 1,
-	}
 	table.insert(Carry.items, item)
 	publish(item)
 	g.Parent = workspace
 	f.Parent = folder
 	prompt.Triggered:Connect(function(player: Player) grab(item, player) end)
+end
+function Carry.addNest(part: BasePart, zone: number)
+	local nest = part.Position + Vector3.new(0, part.Size.Y / 2 + 2.4, 0)
+	local luck = (part:GetAttribute("Luck") or 1) :: number
+	nests += 1
+	build("Item" .. nests, {
+		folder = Instance.new("Folder"), grab = Instance.new("Part"), kind = Catalog.pick(zone, math.random(), luck), zone = zone, nest = nest, phase = "nest", a = 0, b = 0,
+		ai = false, stretching = false, pos = nest, wait = 0, slip = 0, free = 0, stolen = false, boxed = true, luck = luck, place = tonumber(string.match(part.Name, "%d+")) or 1,
+		owner = 0, goal = nil,
+	})
+end
+-- 튜토리얼 말랑이: 상자 없이 보이고, 주인만 잡고, goal에 닿으면 배달됩니다. 구역이 0이라 몬스터가 쫓지 않습니다.
+function Carry.addLesson(owner: number, kind: any, pos: Vector3, goal: Vector3): Item
+	local item: Item = {
+		folder = Instance.new("Folder"), grab = Instance.new("Part"), kind = kind, zone = 0, nest = pos, phase = "nest", a = 0, b = 0,
+		ai = false, stretching = false, pos = pos, wait = 0, slip = 0, free = 0, stolen = false, boxed = false, luck = 1, place = 0,
+		owner = owner, goal = goal,
+	}
+	build("Lesson" .. owner, item)
+	return item
+end
+function Carry.remove(item: Item)
+	local index = table.find(Carry.items, item)
+	if index then table.remove(Carry.items, index) end
+	clear(item, "gone", item.nest)
+	item.folder:Destroy()
+	item.grab:Destroy()
 end
 function Carry.input(player: Player, action: unknown)
 	local item = Carry.held(player.UserId)
@@ -177,11 +207,11 @@ function Carry.update(dt: number)
 		if item.phase == "gone" then
 			-- 가져간 둥지는 몇 초 뒤에 새 박스가 놓입니다
 			item.wait += dt
-			if item.wait > cfg("NestRespawn") then refill(item, false) end
+			if item.owner == 0 and item.wait > cfg("NestRespawn") then refill(item, false) end
 		elseif item.phase == "nest" then
 			-- 아무도 집어 들지 않은 박스는 오래 지나면 다른 박스로 바뀝니다. 누가 집었다 놓으면 처음부터 다시 셉니다.
 			item.wait += dt
-			if item.wait > cfg("NestRegen") then refill(item, true) end
+			if item.owner == 0 and item.wait > cfg("NestRegen") then refill(item, true) end
 		elseif item.phase == "free" then
 			item.free += dt
 			if item.free > 25 then Carry.returnToNest(item) end
@@ -191,7 +221,7 @@ function Carry.update(dt: number)
 			local partner = Carry.partners[item.a]
 			if not root or (root.Position - item.pos).Magnitude > GRAB_RANGE + 8 then
 				Carry.drop(item, false)
-			elseif partner and (item.wait > cfg("AiWait") or not friendNear(item)) then
+			elseif partner and (item.wait > cfg("AiWait") or item.owner ~= 0 or not friendNear(item)) then
 				partner = Rules.step(partner, item.pos, Carry.speedOf(item.a) * 1.4 * dt)
 				Carry.partners[item.a] = partner
 				if flat(partner, item.pos) < 5 then
@@ -216,7 +246,7 @@ function Carry.update(dt: number)
 			item.slip = Rules.slipTimer(item.slip, s, item.kind.slipAt, dt)
 			if item.slip > cfg("SlipGrace") then
 				Carry.drop(item, true)
-			elseif pa.Z > HOME_Z and pb.Z > HOME_Z then
+			elseif if item.goal then flat(pa, item.goal) < GOAL_RANGE else pa.Z > HOME_Z and pb.Z > HOME_Z then
 				local humans, kind = Carry.humans(item), item.kind
 				clear(item, "gone", item.nest)
 				item.stolen = false

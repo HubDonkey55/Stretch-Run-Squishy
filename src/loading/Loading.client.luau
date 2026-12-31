@@ -229,6 +229,7 @@ local function finish()
 	toy = nil
 	ContextActionService:UnbindAction("LoadingFreeze")
 	showOthers()
+	player:SetAttribute("Entered", true) -- 첫 접속 컷신이 이때 시작합니다(Tutorial.client.luau)
 	local slide = TweenService:Create(root, TweenInfo.new(0.6, Enum.EasingStyle.Quad, Enum.EasingDirection.In), { Position = UDim2.fromScale(0, -1.05) })
 	slide:Play()
 	slide.Completed:Wait()

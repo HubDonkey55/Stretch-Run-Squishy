@@ -32,6 +32,9 @@ local function quarry(m: Monster): (Vector3?, any, boolean)
 	for _, item in Carry.items do
 		if item.zone == m.zone and item.stolen then
 			local spots: { Vector3 } = {}
+			local safe = false -- 튜토리얼 중인 사람은 쫓지 않습니다
+			for _, id in Carry.humans(item) do safe = safe or Carry.lesson[id] ~= nil end
+			if safe then continue end
 			if item.phase == "held" or item.phase == "waiting" then
 				for _, id in Carry.humans(item) do
 					local root = Carry.root(id)
@@ -96,7 +99,7 @@ function Monsters.update(dt: number)
 		-- 깨어 있는 몬스터에 닿으면 누구든 죽습니다
 		for _, player in Players:GetPlayers() do
 			local root = Carry.root(player.UserId)
-			if root and flat(root.Position, m.pos) < cfg("MonsterReach") * (m.reach / 6) and math.abs(root.Position.Y - m.pos.Y) < 12 then
+			if root and not Carry.lesson[player.UserId] and flat(root.Position, m.pos) < cfg("MonsterReach") * (m.reach / 6) and math.abs(root.Position.Y - m.pos.Y) < 12 then
 				local humanoid = (root.Parent :: Instance):FindFirstChildOfClass("Humanoid")
 				if humanoid then humanoid.Health = 0 end
 			end

@@ -38,6 +38,7 @@
 - `src/client/HudArt.client.luau`, `src/hudart/`: HUD의 입체 아이콘, 주아 글씨, 움직임. 그림은 `assets/ui/render_icons.py`와 `pack_images.py`로 만듭니다
 - `src/client/SoftBody.luau`: 들고 달리는 말랑이의 이어진 피부. 느낌은 맨 위 `FEEL` 값으로 바꿉니다
 - `src/server/Save.luau`: 코인, 속도 단계, 모은 말랑이 저장. 스튜디오에서는 게시된 게임을 열고 게임 설정 > 보안의 API 서비스 접근을 켜야 저장됨(실제 게임과 같은 데이터를 쓰니 주의)
+- `src/server/Tutorial.luau`, `src/client/Tutorial.client.luau`: 첫 접속 컷신과 3단계 튜토리얼(단계 판정 / 화면). 스튜디오에서는 저장이 꺼져 있으면 F5마다 나옴
 - `src/client/Stand.client.luau`: 가판대 재질 모습과 바꾸기 버튼. 가격과 보너스는 `src/shared/Rules.luau`의 `STANDS`
 - `src/client/SquishView.client.luau`, `Jelly.luau`: 도감에서 모은 말랑이를 크게 띄워 만지기
 - `src/client/`: 화면과 조작
