@@ -37,6 +37,7 @@
 - `src/loading/`: 로딩창. `Toy3D.luau`는 만지면 움푹 들어가는 3D 말랑이(느낌은 맨 위 `FEEL` 값), `Toy2D.luau`는 3D를 못 쓸 때 나오는 2D 말랑이. 진행률은 `Models.client.luau`가 알려 줍니다
 - `src/client/HudArt.client.luau`, `src/hudart/`: HUD의 입체 아이콘, 주아 글씨, 움직임. 그림은 `assets/ui/render_icons.py`와 `pack_images.py`로 만듭니다
 - `src/client/SoftBody.luau`: 들고 달리는 말랑이의 이어진 피부. 느낌은 맨 위 `FEEL` 값으로 바꿉니다
+- `src/client/Poke.client.luau`, `Jelly.luau`: 가게에 진열된 말랑이 만지기
 - `src/client/`: 화면과 조작
 - `build_ui.py`: 캔디·베이커리 테마 UI v7.6 (gogang04 제작)
 - `build_world.py`: 베이커리 마을·과일 정원·동물 협곡·별빛 동굴 테마 월드, 둥지, 몬스터 집 3곳씩, 가게 배치

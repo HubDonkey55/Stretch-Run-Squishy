@@ -161,6 +161,12 @@
     "SoftBody": {
      "$path": "src/client/SoftBody.luau"
     },
+    "Jelly": {
+     "$path": "src/client/Jelly.luau"
+    },
+    "Poke": {
+     "$path": "src/client/Poke.client.luau"
+    },
     "Effects": {
      "$path": "src/client/Effects.client.luau"
     },

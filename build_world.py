@@ -507,6 +507,7 @@ proj = {"name": f"Stretch Run Squishy {VERSION}", "tree": {"$className": "DataMo
         "StarterPlayerScripts": {"$className": "StarterPlayerScripts", "Visuals": L("client/Visuals.client.luau"),
             "Hud": L("client/Hud.client.luau"), "Avatars": L("client/Avatars.luau"), "Portrait": L("client/Portrait.luau"),
             "ModelKit": L("client/ModelKit.luau"), "OpenEffect": L("client/OpenEffect.luau"), "SoftBody": L("client/SoftBody.luau"),
+            "Jelly": L("client/Jelly.luau"), "Poke": L("client/Poke.client.luau"),
             "Effects": L("client/Effects.client.luau"), "Models": L("client/Models.client.luau")}},
     "StarterGui": {"$className": "StarterGui", "MallangiUI": ui()},
     # 늦은 오후 햇살: 해를 조금 낮춰 가로등 불빛이 보이게 함
