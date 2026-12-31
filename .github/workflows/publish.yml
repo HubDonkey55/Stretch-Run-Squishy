@@ -1,0 +1,40 @@
+# main에 올라간 게임을 로블록스 비공개 베타에 자동으로 게시합니다.
+# 준비: Settings > Secrets and variables > Actions 에서
+#   Secrets 탭: ROBLOX_API_KEY (비밀)   Variables 탭: ROBLOX_PLACE_ID (플레이스 번호)
+name: 로블록스에 게시
+on:
+  push:
+    branches: [main]
+    paths: ["**.rbxlx"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: publish-roblox
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        id: rojo
+        with:
+          path: ~/rojo
+          key: rojo-7.8.1-${{ runner.os }}
+      - if: steps.rojo.outputs.cache-hit != 'true'
+        run: cargo install rojo --version 7.8.1 --locked --root ~/rojo
+      - name: 저장소의 게임 파일이 최신 코드로 만든 것인지 확인
+        run: |
+          FILE=$(python3 -c "from version import GAME_FILE; print(GAME_FILE)")
+          echo "FILE=$FILE" >> "$GITHUB_ENV"
+          test -f "$FILE" || { echo "$FILE 이 없습니다. 다시 빌드해 주세요."; exit 1; }
+          python3 build_world.py
+          ~/rojo/bin/rojo build default.project.json -o "$RUNNER_TEMP/check.rbxlx"
+          cmp "$FILE" "$RUNNER_TEMP/check.rbxlx" || { echo "코드는 바뀌었는데 $FILE 을 다시 만들지 않았습니다."; exit 1; }
+      - name: 게시
+        env:
+          ROBLOX_API_KEY: ${{ secrets.ROBLOX_API_KEY }}
+          ROBLOX_PLACE_ID: ${{ vars.ROBLOX_PLACE_ID }}
+        run: python3 tools/publish_place.py "$FILE"
