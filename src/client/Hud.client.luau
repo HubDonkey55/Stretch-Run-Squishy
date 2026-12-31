@@ -177,7 +177,7 @@ for i, kind in Catalog.list do
 		if type(stars) == "number" then
 			if not known[kind.id] then Portrait.fill(picture, kind) end
 			title.Text = kind.name
-			detail.Text = string.format("%s +%s/초\n%s\n%s", string.rep("★", stars), Rules.short(Rules.income(kind.income, stars)), kind.desc, kind.study)
+			detail.Text = string.format("%s +%s/초\n%s\n%s", string.rep("★", stars), Rules.short(Rules.income(kind.income, stars) * Rules.standBonus(player:GetAttribute("StandTier"))), kind.desc, kind.study)
 			if not known[kind.id] then
 				known[kind.id] = true
 			end
@@ -193,6 +193,7 @@ for i, kind in Catalog.list do
 	end
 	refresh()
 	player:GetAttributeChangedSignal("Star_" .. kind.id):Connect(refresh)
+	player:GetAttributeChangedSignal("StandTier"):Connect(function() if type(player:GetAttribute("Star_" .. kind.id)) == "number" then refresh() end end)
 end
 -- 구역별로 골라 보기
 local tabs = { [0] = find("IndexPanel/Tabs/All"), find("IndexPanel/Tabs/Zone1"), find("IndexPanel/Tabs/Zone2"), find("IndexPanel/Tabs/Zone3"), find("IndexPanel/Tabs/Zone4") }

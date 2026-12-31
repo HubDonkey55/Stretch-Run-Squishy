@@ -77,7 +77,7 @@ remote.OnServerEvent:Connect(function(player: Player, action: unknown)
 	local now = os.clock()
 	if now - (lastAction[player] or 0) < 0.08 then return end
 	lastAction[player] = now
-	if action == "upgrade" then Shop.upgrade(player, 1) elseif action == "upgradeMax" then Shop.upgrade(player, math.huge) else Carry.input(player, action) end
+	if action == "upgrade" then Shop.upgrade(player, 1) elseif action == "stand" then Shop.upgradeStand(player) elseif action == "upgradeMax" then Shop.upgrade(player, math.huge) else Carry.input(player, action) end
 end)
 remote.Parent = ReplicatedStorage
 local function join(player: Player)

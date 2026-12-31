@@ -1,5 +1,5 @@
 --!strict
--- 코인, 속도 단계, 모은 말랑이를 저장하고 불러옵니다(로블록스 DataStore).
+-- 코인, 속도 단계, 가판대 재질, 모은 말랑이를 저장하고 불러옵니다(로블록스 DataStore).
 -- 지키는 것 두 가지:
 -- 1) 불러오지 못했으면 그 판은 저장하지 않습니다. 빈 값으로 덮어써서 모은 것이 사라지는 일을 막습니다.
 -- 2) 한 번에 한 서버만 저장합니다(잠금). 서버를 옮겨 다닐 때 옛 서버가 나중에 저장해 되돌아가는 일을 막습니다.
@@ -10,7 +10,7 @@ local STORE = "Save_v1" -- 바꾸면 모두 처음부터 시작합니다
 local AUTOSAVE = 60 -- 저절로 저장하는 간격(초)
 local LOCK_OLD = 180 -- 이만큼 갱신되지 않은 잠금은 꺼진 서버의 것으로 봅니다
 local LOCK_TRIES, LOCK_WAIT = 8, 5 -- 다른 서버가 저장을 마치기를 기다리는 횟수와 간격(초)
-export type Data = { coins: number, level: number, stars: { [string]: number } }
+export type Data = { coins: number, level: number, stand: number, stars: { [string]: number } }
 
 local Save = {}
 local me = HttpService:GenerateGUID(false) -- 이 서버의 이름표
@@ -41,7 +41,7 @@ local function clean(raw: any): Data
 			if type(id) == "string" and n > 0 then stars[id] = n end
 		end
 	end
-	return { coins = number(raw.coins, 0, 1e15), level = math.floor(number(raw.level, 0, 1000)), stars = stars }
+	return { coins = number(raw.coins, 0, 1e15), level = math.floor(number(raw.level, 0, 1000)), stand = math.floor(number(raw.stand, 1, 100)), stars = stars }
 end
 
 -- 불러오면서 이 서버의 것으로 잠급니다. 성공하면 (true, 데이터), 처음 온 사람은 (true, nil), 실패하면 (false, nil)
@@ -107,7 +107,7 @@ local function write(id: number, data: Data?, release: boolean): boolean
 					lost = true
 					return nil -- 다른 서버가 이어받았으면 덮어쓰지 않습니다
 				end
-				if data then old.coins, old.level, old.stars, old.savedAt = data.coins, data.level, data.stars, os.time() end
+				if data then old.coins, old.level, old.stand, old.stars, old.savedAt = data.coins, data.level, data.stand, data.stars, os.time() end
 				old.lock = if release then nil else { id = me, time = os.time() }
 				return old
 			end)

@@ -44,6 +44,23 @@ end
 function Rules.income(base: number, stars: number): number
 	return if stars <= 0 then 0 else base * (1 + 0.25 * (math.min(stars, Rules.MAX_STARS) - 1))
 end
+-- 가판대 재질(사용자가 정한 순서). cost: 이 단계로 바꾸는 값, bonus: 초당 수입 배율. 배달 보상에는 붙지 않습니다.
+-- color, material, clear(투명도)는 모델이 나오기 전까지 쓰는 임시 모습입니다. 1단계는 원래 모습 그대로입니다.
+Rules.STANDS = {
+	{ name = "나무", cost = 0, bonus = 1 },
+	{ name = "돌", cost = 2000, bonus = 1.1, color = { 172, 172, 168 }, material = "Slate", clear = 0 },
+	{ name = "철", cost = 10000, bonus = 1.25, color = { 176, 186, 196 }, material = "Metal", clear = 0 },
+	{ name = "대리석", cost = 50000, bonus = 1.4, color = { 236, 232, 226 }, material = "Marble", clear = 0 },
+	{ name = "금", cost = 200000, bonus = 1.6, color = { 226, 200, 128 }, material = "Metal", clear = 0 },
+	{ name = "다이아몬드", cost = 800000, bonus = 1.85, color = { 172, 216, 232 }, material = "Glass", clear = 0.1 },
+	{ name = "유리", cost = 3000000, bonus = 2.2, color = { 214, 232, 228 }, material = "Glass", clear = 0.45 },
+	{ name = "보라색 수정", cost = 10000000, bonus = 2.6, color = { 190, 162, 220 }, material = "Glass", clear = 0.15 },
+	{ name = "얼음", cost = 30000000, bonus = 3, color = { 196, 226, 240 }, material = "Ice", clear = 0.1 },
+} :: { any }
+function Rules.standBonus(tier: any): number
+	local stand = Rules.STANDS[tier]
+	return if stand then stand.bonus else 1
+end
 function Rules.reward(base: number, together: boolean): number return base * (if together then 20 else 10) end
 function Rules.short(n: number): string
 	for _, unit in { { 1e12, "조" }, { 1e8, "억" }, { 1e4, "만" } } do
