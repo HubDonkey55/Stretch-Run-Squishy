@@ -27,7 +27,7 @@ local gui = make("ScreenGui", { Name = "DailyGoals", ResetOnSpawn = false, Displ
 local side = if touch then 1 else 0
 local W, H = if touch then 196 else 264, if touch then 28 else 36 -- 폭, 버튼 높이
 local ROW = if touch then 27 else 40
-local holder = make("Frame", { Name = "Holder", AnchorPoint = Vector2.new(side, 0), Position = if touch then UDim2.new(1, -8, 0, 28) else UDim2.new(0, 14, 0.42, 0), Size = UDim2.fromOffset(W, H + 6 + ROW * 3 + (if touch then 8 else 32)), BackgroundTransparency = 1 }, gui)
+local holder = make("Frame", { Name = "Holder", AnchorPoint = Vector2.new(side, 0), Position = if touch then UDim2.new(1, -8, 0, 52) else UDim2.new(0, 14, 0.42, 0), Size = UDim2.fromOffset(W, H + 6 + ROW * 3 + (if touch then 8 else 32)), BackgroundTransparency = 1 }, gui)
 local button = make("TextButton", { Name = "Button", AnchorPoint = Vector2.new(side, 0), Position = UDim2.fromScale(side, 0), Size = UDim2.fromOffset(if touch then 116 else 176, H), BackgroundColor3 = PINK, BorderSizePixel = 0, Font = Enum.Font.GothamBold, TextSize = if touch then 13 else 16, TextColor3 = WHITE, Text = "" }, holder)
 round(button, H // 2)
 local panel = make("Frame", { Name = "Panel", Position = UDim2.fromOffset(0, H + 6), Size = UDim2.new(1, 0, 1, -H - 6), BackgroundColor3 = WHITE, BackgroundTransparency = 0.08, BorderSizePixel = 0, Visible = not touch }, holder)
@@ -101,7 +101,10 @@ end
 -- 작은 PC 창에서는 코인 버튼이 진행바 위까지 올라옵니다(Hud.client.luau). 그 위에 오도록 올립니다
 local COIN_TOP = 224 -- 화면 아래에서 코인 버튼 윗변까지의 가장 큰 거리 + 여백
 local function arrange()
-	if touch then return end
+	if touch then -- 상점과 도감 바로 아래. 세로로 든 화면에서는 그 버튼들이 한 줄 내려옵니다(Hud.client.luau)
+		holder.Position = UDim2.new(1, -8, 0, if gui.AbsoluteSize.X < 480 then 136 else 52)
+		return
+	end
 	local tall = gui.AbsoluteSize.Y
 	holder.Position = UDim2.fromOffset(14, math.max(4, math.min(math.floor(tall * 0.42), tall - COIN_TOP - holder.Size.Y.Offset)))
 end

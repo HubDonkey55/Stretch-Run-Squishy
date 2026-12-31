@@ -4081,7 +4081,7 @@ return Tutorial
               <X>0</X>
               <Y>1</Y>
             </Vector2>
-            <BinaryString name="AttributesSerialize">AwAAAA0AAABQaG9uZVBvc2l0aW9uCuxROD5pAAAAAAAAAHYAAAAKAAAAUGhvbmVTY2FsZQYAAAAAAADoPwkAAABQaG9uZVNpemUKAAAAAMgAAAAAAAAAPAAAAA==</BinaryString>
+            <BinaryString name="AttributesSerialize">AwAAAA0AAABQaG9uZVBvc2l0aW9uCgAAgD+L////AAAAAC4AAAAKAAAAUGhvbmVTY2FsZQZmZmZmZmbmPwkAAABQaG9uZVNpemUKAAAAAJwAAAAAAAAAPAAAAA==</BinaryString>
             <bool name="AutoButtonColor">false</bool>
             <Color3 name="BackgroundColor3">
               <R>1</R>
@@ -4120,6 +4120,7 @@ return Tutorial
           <Item class="TextLabel" referent="93">
             <Properties>
               <string name="Name">Badge</string>
+              <BinaryString name="AttributesSerialize">AgAAAA0AAABQaG9uZVBvc2l0aW9uCgAAgD/v////AAAAAPv///8JAAAAUGhvbmVTaXplCgAAAAAcAAAAAAAAABwAAAA=</BinaryString>
               <Color3 name="BackgroundColor3">
                 <R>0.9608</R>
                 <G>0.2431</G>
@@ -5024,7 +5025,7 @@ return Tutorial
               <X>1</X>
               <Y>1</Y>
             </Vector2>
-            <BinaryString name="AttributesSerialize">AwAAAA0AAABQaG9uZVBvc2l0aW9uCuxROD5jAAAAAAAAAHYAAAAKAAAAUGhvbmVTY2FsZQYAAAAAAADoPwkAAABQaG9uZVNpemUKAAAAAMgAAAAAAAAAPAAAAA==</BinaryString>
+            <BinaryString name="AttributesSerialize">AwAAAA0AAABQaG9uZVBvc2l0aW9uCgAAgD+F////AAAAAC4AAAAKAAAAUGhvbmVTY2FsZQZmZmZmZmbmPwkAAABQaG9uZVNpemUKAAAAAJwAAAAAAAAAPAAAAA==</BinaryString>
             <bool name="AutoButtonColor">false</bool>
             <Color3 name="BackgroundColor3">
               <R>1</R>
@@ -5722,7 +5723,7 @@ return Tutorial
               <X>0.5</X>
               <Y>1</Y>
             </Vector2>
-            <BinaryString name="AttributesSerialize">AwAAAA0AAABQaG9uZVBvc2l0aW9uCuxROD5mAAAAAAAAAEIAAAAKAAAAUGhvbmVTY2FsZQYAAAAAAADoPwkAAABQaG9uZVNpemUKAAAAAJgBAAAAAAAAMgAAAA==</BinaryString>
+            <BinaryString name="AttributesSerialize">AwAAAA0AAABQaG9uZVBvc2l0aW9uCgAAAABuAAAAAAAAAE0AAAAKAAAAUGhvbmVTY2FsZQYAAAAAAADgPwkAAABQaG9uZVNpemUKAAAAAJgBAAAAAAAAMgAAAA==</BinaryString>
             <float name="BackgroundTransparency">1</float>
             <int name="BorderSizePixel">0</int>
             <UDim2 name="Position">
@@ -5756,7 +5757,7 @@ return Tutorial
             <Properties>
               <string name="Name">CoinArt</string>
               <bool name="Active">false</bool>
-              <BinaryString name="AttributesSerialize">AgAAAAMAAABBcnQCBAAAAGNvaW4IAAAAUmVwbGFjZXMCCAAAAENvaW5JY29u</BinaryString>
+              <BinaryString name="AttributesSerialize">AwAAAAMAAABBcnQCBAAAAGNvaW4KAAAAUGhvbmVTY2FsZQZmZmZmZmb2PwgAAABSZXBsYWNlcwIIAAAAQ29pbkljb24=</BinaryString>
               <float name="BackgroundTransparency">1</float>
               <int name="BorderSizePixel">0</int>
               <float name="ImageTransparency">0</float>
@@ -5779,6 +5780,7 @@ return Tutorial
           <Item class="TextButton" referent="172">
             <Properties>
               <string name="Name">CoinButton</string>
+              <BinaryString name="AttributesSerialize">AQAAAAoAAABQaG9uZVNjYWxlBmZmZmZmZvY/</BinaryString>
               <bool name="AutoButtonColor">true</bool>
               <Color3 name="BackgroundColor3">
                 <R>1</R>
@@ -5888,6 +5890,7 @@ return Tutorial
             <Properties>
               <string name="Name">CoinIcon</string>
               <bool name="Active">false</bool>
+              <BinaryString name="AttributesSerialize">AQAAAAoAAABQaG9uZVNjYWxlBmZmZmZmZvY/</BinaryString>
               <Color3 name="BackgroundColor3">
                 <R>1</R>
                 <G>1</G>
@@ -6060,6 +6063,7 @@ return Tutorial
             <Properties>
               <string name="Name">Coins</string>
               <bool name="Active">false</bool>
+              <BinaryString name="AttributesSerialize">AQAAAAoAAABQaG9uZVNjYWxlBmZmZmZmZvY/</BinaryString>
               <float name="BackgroundTransparency">1</float>
               <int name="BorderSizePixel">0</int>
               <Font name="FontFace">
@@ -6714,6 +6718,7 @@ return Tutorial
             <Properties>
               <string name="Name">PerSecond</string>
               <bool name="Active">false</bool>
+              <BinaryString name="AttributesSerialize">AQAAAAoAAABQaG9uZVNjYWxlBmZmZmZmZvY/</BinaryString>
               <float name="BackgroundTransparency">1</float>
               <int name="BorderSizePixel">0</int>
               <Font name="FontFace">
@@ -6970,11 +6975,14 @@ end)
 
 -- 값이 오르면 통 튀어 오릅니다
 local function popper(item: any, size: number): () -> ()
-	local scale = Instance.new("UIScale")
+	-- 휴대폰에서 이미 크기를 바꿔 둔 그림(PhoneScale)이면 그 크기를 기준으로 튀어나옵니다
+	local base = (if game:GetService("UserInputService").TouchEnabled then item:GetAttribute("PhoneScale") or 1 else 1) :: number
+	local scale = item:FindFirstChildOfClass("UIScale") or Instance.new("UIScale")
+	scale.Scale = base
 	scale.Parent = item
 	return function()
-		scale.Scale = size
-		TweenService:Create(scale, TweenInfo.new(0.35, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Scale = 1 }):Play()
+		scale.Scale = base * size
+		TweenService:Create(scale, TweenInfo.new(0.35, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Scale = base }):Play()
 	end
 end
 local player = game:GetService("Players").LocalPlayer
@@ -11609,7 +11617,7 @@ return { w = 82, h = 54, colors = "35172d001d0014ff26061dff262626062a0b22ff33162
             <X>0.5</X>
             <Y>0</Y>
           </Vector2>
-          <BinaryString name="AttributesSerialize">AgAAAA0AAABQaG9uZVBvc2l0aW9uCuxROD5mAAAAAAAAAKIAAAAJAAAAUGhvbmVTaXplCgAAAAAyAQAAAAAAABgAAAA=</BinaryString>
+          <BinaryString name="AttributesSerialize">AgAAAA0AAABQaG9uZVBvc2l0aW9uCgAAAD8AAAAAAACAP5b///8JAAAAUGhvbmVTaXplCgAAAAAyAQAAAAAAABgAAAA=</BinaryString>
           <float name="BackgroundTransparency">1</float>
           <int name="BorderSizePixel">0</int>
           <Font name="FontFace">
@@ -11669,7 +11677,7 @@ return { w = 82, h = 54, colors = "35172d001d0014ff26061dff262626062a0b22ff33162
             <X>0.5</X>
             <Y>0</Y>
           </Vector2>
-          <BinaryString name="AttributesSerialize">AwAAAA0AAABQaG9uZVBvc2l0aW9uCuxROD5mAAAAAAAAAIIAAAAKAAAAUGhvbmVTY2FsZQYAAAAAAADoPwkAAABQaG9uZVNpemUKAAAAAJgBAAAAAAAAIAAAAA==</BinaryString>
+          <BinaryString name="AttributesSerialize">AwAAAA0AAABQaG9uZVBvc2l0aW9uCgAAAD8AAAAAAACAP7L///8KAAAAUGhvbmVTY2FsZQbXo3A9CtfjPwkAAABQaG9uZVNpemUKAAAAAJgBAAAAAAAAIAAAAA==</BinaryString>
           <Color3 name="BackgroundColor3">
             <R>0.5569</R>
             <G>0.8588</G>
@@ -12012,7 +12020,7 @@ return { w = 82, h = 54, colors = "35172d001d0014ff26061dff262626062a0b22ff33162
       <Item class="TextLabel" referent="457">
         <Properties>
           <string name="Name">Toast</string>
-          <BinaryString name="AttributesSerialize">AgAAAA0AAABQaG9uZVBvc2l0aW9uCs3MTD0AAAAAAAAAAAAAAAAJAAAAUGhvbmVTaXplCmZmZj8AAAAAAAAAABgAAAA=</BinaryString>
+          <BinaryString name="AttributesSerialize">AgAAAA0AAABQaG9uZVBvc2l0aW9uCs3MTD4AAAAAAAAAAFQAAAAJAAAAUGhvbmVTaXplCpqZGT8AAAAAAAAAABgAAAA=</BinaryString>
           <float name="BackgroundTransparency">1</float>
           <int name="BorderSizePixel">0</int>
           <Font name="FontFace">
@@ -12496,7 +12504,7 @@ local gui = make("ScreenGui", { Name = "DailyGoals", ResetOnSpawn = false, Displ
 local side = if touch then 1 else 0
 local W, H = if touch then 196 else 264, if touch then 28 else 36 -- 폭, 버튼 높이
 local ROW = if touch then 27 else 40
-local holder = make("Frame", { Name = "Holder", AnchorPoint = Vector2.new(side, 0), Position = if touch then UDim2.new(1, -8, 0, 28) else UDim2.new(0, 14, 0.42, 0), Size = UDim2.fromOffset(W, H + 6 + ROW * 3 + (if touch then 8 else 32)), BackgroundTransparency = 1 }, gui)
+local holder = make("Frame", { Name = "Holder", AnchorPoint = Vector2.new(side, 0), Position = if touch then UDim2.new(1, -8, 0, 52) else UDim2.new(0, 14, 0.42, 0), Size = UDim2.fromOffset(W, H + 6 + ROW * 3 + (if touch then 8 else 32)), BackgroundTransparency = 1 }, gui)
 local button = make("TextButton", { Name = "Button", AnchorPoint = Vector2.new(side, 0), Position = UDim2.fromScale(side, 0), Size = UDim2.fromOffset(if touch then 116 else 176, H), BackgroundColor3 = PINK, BorderSizePixel = 0, Font = Enum.Font.GothamBold, TextSize = if touch then 13 else 16, TextColor3 = WHITE, Text = "" }, holder)
 round(button, H // 2)
 local panel = make("Frame", { Name = "Panel", Position = UDim2.fromOffset(0, H + 6), Size = UDim2.new(1, 0, 1, -H - 6), BackgroundColor3 = WHITE, BackgroundTransparency = 0.08, BorderSizePixel = 0, Visible = not touch }, holder)
@@ -12570,7 +12578,10 @@ end
 -- 작은 PC 창에서는 코인 버튼이 진행바 위까지 올라옵니다(Hud.client.luau). 그 위에 오도록 올립니다
 local COIN_TOP = 224 -- 화면 아래에서 코인 버튼 윗변까지의 가장 큰 거리 + 여백
 local function arrange()
-	if touch then return end
+	if touch then -- 상점과 도감 바로 아래. 세로로 든 화면에서는 그 버튼들이 한 줄 내려옵니다(Hud.client.luau)
+		holder.Position = UDim2.new(1, -8, 0, if gui.AbsoluteSize.X < 480 then 136 else 52)
+		return
+	end
 	local tall = gui.AbsoluteSize.Y
 	holder.Position = UDim2.fromOffset(14, math.max(4, math.min(math.floor(tall * 0.42), tall - COIN_TOP - holder.Size.Y.Offset)))
 end
@@ -12615,7 +12626,7 @@ local function find(path: string): any
 	return at
 end
 local shopPanel, indexPanel = find("ShopPanel"), find("IndexPanel")
-if UserInputService.TouchEnabled then -- 휴대폰은 아래쪽에 이동과 점프 조작이 있어 위로 옮깁니다. 자리는 build_ui.py의 phone()에 있습니다
+if UserInputService.TouchEnabled then -- 휴대폰은 왼손(이동)과 오른손(점프, 늘려) 자리를 비웁니다. 자리는 build_ui.py의 phone()에 있습니다
 	find("Hud/Stats/PerSecond")
 	find("Hud/IndexButton/Badge")
 	for _, item in gui:GetDescendants() do
@@ -12625,7 +12636,7 @@ if UserInputService.TouchEnabled then -- 휴대폰은 아래쪽에 이동과 점
 		if item:GetAttribute("PhoneHidden") then item.Visible = false end
 		local scale = item:GetAttribute("PhoneScale")
 		if type(scale) == "number" then
-			local fit = Instance.new("UIScale")
+			local fit = item:FindFirstChildOfClass("UIScale") or Instance.new("UIScale")
 			fit.Scale = scale
 			fit.Parent = item
 		end
@@ -12653,21 +12664,29 @@ do
 	local stretch = find("StretchBar") :: Frame
 	local message = find("Status") :: TextLabel
 	local barHome, messageHome = stretch.Position, message.Position
+	local alert = find("Toast") :: TextLabel
+	local alertHome = alert.Position
+	local menuHome: { [GuiObject]: UDim2 } = {}
+	for _, path in { "Hud/ShopButton", "Hud/IndexButton" } do menuHome[find(path)] = find(path).Position end
 	local function arrange()
 		local screen = hud.AbsoluteSize
 		local fit = stats:FindFirstChildOfClass("UIScale")
 		local scale = if fit then fit.Scale else 1
 		if scale <= 0 then return end
-		local width, height = wallet.Size.X.Offset * scale, wallet.Size.Y.Offset * scale
+		local bigger = wallet:FindFirstChildOfClass("UIScale")
+		local own = if bigger then bigger.Scale else 1 -- 휴대폰에서 코인 버튼만 다시 키운 비율
+		local width, height = wallet.Size.X.Offset * scale * own, wallet.Size.Y.Offset * scale * own
 		local x, bottom = 14, 12
-		local lift = 0
+		local lift, slide = 0, 0
 		if UserInputService.TouchEnabled then
-			-- 세로 화면은 이동 스틱 위, 가로 화면은 스틱 오른쪽에 둡니다.
-			if screen.Y >= 420 or screen.X < 480 then
-				bottom = math.min(158, math.max(12, screen.Y - 248))
-			else
-				x = 124
-			end
+			-- 왼쪽 위. 아래쪽에 두면 이동하려다 눌려 상점이 열립니다
+			x, bottom = 8, screen.Y - height - 2
+			-- 세로로 든 화면은 좁아서 상점과 도감을 코인 아래 줄로 내리고, 늘어남 막대는 조작 버튼 위로 올립니다
+			local tall = screen.X < 480
+			for button, home in menuHome do button.Position = home + UDim2.fromOffset(0, if tall then 84 else 0) end
+			alert.Position = alertHome + UDim2.fromOffset(0, if tall then 92 else 0)
+			lift = if tall then 170 else 0
+			slide = if not tall and screen.X < 620 then 18 else 0 -- 아주 작은 휴대폰에서 놓기 버튼과 닿지 않게 왼쪽으로
 		elseif (screen.X - stats.AbsoluteSize.X) / 2 < width + 24 then
 			-- 좁은 PC 창에서는 메뉴와 겹치지 않게 진행바 위로 한 줄 올립니다.
 			bottom = 144
@@ -12676,9 +12695,9 @@ do
 		local origin = hud.AbsolutePosition + Vector2.new(x, screen.Y - bottom - height)
 		local delta = (origin - stats.AbsolutePosition) / scale
 		local offset = UDim2.fromOffset(math.round(delta.X), math.round(delta.Y))
-		for item, home in parts do item.Position = home + offset end
-		stretch.Position = barHome - UDim2.fromOffset(0, lift)
-		message.Position = messageHome - UDim2.fromOffset(0, lift)
+		for item, home in parts do item.Position = UDim2.fromOffset(home.X.Offset * own, home.Y.Offset * own) + offset end
+		stretch.Position = barHome - UDim2.fromOffset(slide, lift)
+		message.Position = messageHome - UDim2.fromOffset(slide, lift)
 	end
 	hud:GetPropertyChangedSignal("AbsoluteSize"):Connect(arrange)
 	stats:GetPropertyChangedSignal("AbsolutePosition"):Connect(arrange)
@@ -14517,8 +14536,8 @@ local function myItem(): Instance? return items:FindFirstChild("Lesson" .. playe
 local function guide()
 	local folder = make("Folder", { Name = "TutorialGuide" }, workspace)
 	local gui = make("ScreenGui", { Name = "TutorialGuide", ResetOnSpawn = false, DisplayOrder = 20 }, playerGui)
-	-- PC는 HUD가 아래에 있어 위쪽, 휴대폰은 HUD가 위쪽 절반에 있어 그 아래에 놓습니다
-	local line = make("TextLabel", { Name = "Line", AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.fromScale(0.5, if touch then 0.6 else 0.18), Size = UDim2.fromScale(if touch then 0.46 else 0.5, if touch then 0.1 else 0.07), BackgroundColor3 = WHITE, BackgroundTransparency = 0.1, BorderSizePixel = 0, Font = Enum.Font.GothamBold, TextScaled = true, TextColor3 = INK, Text = "" }, gui)
+	-- PC는 HUD가 아래에 있어 위쪽, 휴대폰은 위쪽 버튼과 아래쪽 늘어남 막대 사이에 놓습니다
+	local line = make("TextLabel", { Name = "Line", AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.fromScale(0.5, if touch then 0.52 else 0.18), Size = UDim2.fromScale(if touch then 0.4 else 0.5, if touch then 0.1 else 0.07), BackgroundColor3 = WHITE, BackgroundTransparency = 0.1, BorderSizePixel = 0, Font = Enum.Font.GothamBold, TextScaled = true, TextColor3 = INK, Text = "" }, gui)
 	make("UICorner", { CornerRadius = UDim.new(1, 0) }, line)
 	make("UIPadding", { PaddingTop = UDim.new(0.22, 0), PaddingBottom = UDim.new(0.22, 0), PaddingLeft = UDim.new(0.05, 0), PaddingRight = UDim.new(0.05, 0) }, line)
 	-- 도착점 표시: 바닥의 납작한 원

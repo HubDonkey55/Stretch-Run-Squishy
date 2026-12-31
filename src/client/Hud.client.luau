@@ -28,7 +28,7 @@ local function find(path: string): any
 	return at
 end
 local shopPanel, indexPanel = find("ShopPanel"), find("IndexPanel")
-if UserInputService.TouchEnabled then -- 휴대폰은 아래쪽에 이동과 점프 조작이 있어 위로 옮깁니다. 자리는 build_ui.py의 phone()에 있습니다
+if UserInputService.TouchEnabled then -- 휴대폰은 왼손(이동)과 오른손(점프, 늘려) 자리를 비웁니다. 자리는 build_ui.py의 phone()에 있습니다
 	find("Hud/Stats/PerSecond")
 	find("Hud/IndexButton/Badge")
 	for _, item in gui:GetDescendants() do
@@ -38,7 +38,7 @@ if UserInputService.TouchEnabled then -- 휴대폰은 아래쪽에 이동과 점
 		if item:GetAttribute("PhoneHidden") then item.Visible = false end
 		local scale = item:GetAttribute("PhoneScale")
 		if type(scale) == "number" then
-			local fit = Instance.new("UIScale")
+			local fit = item:FindFirstChildOfClass("UIScale") or Instance.new("UIScale")
 			fit.Scale = scale
 			fit.Parent = item
 		end
@@ -66,21 +66,29 @@ do
 	local stretch = find("StretchBar") :: Frame
 	local message = find("Status") :: TextLabel
 	local barHome, messageHome = stretch.Position, message.Position
+	local alert = find("Toast") :: TextLabel
+	local alertHome = alert.Position
+	local menuHome: { [GuiObject]: UDim2 } = {}
+	for _, path in { "Hud/ShopButton", "Hud/IndexButton" } do menuHome[find(path)] = find(path).Position end
 	local function arrange()
 		local screen = hud.AbsoluteSize
 		local fit = stats:FindFirstChildOfClass("UIScale")
 		local scale = if fit then fit.Scale else 1
 		if scale <= 0 then return end
-		local width, height = wallet.Size.X.Offset * scale, wallet.Size.Y.Offset * scale
+		local bigger = wallet:FindFirstChildOfClass("UIScale")
+		local own = if bigger then bigger.Scale else 1 -- 휴대폰에서 코인 버튼만 다시 키운 비율
+		local width, height = wallet.Size.X.Offset * scale * own, wallet.Size.Y.Offset * scale * own
 		local x, bottom = 14, 12
-		local lift = 0
+		local lift, slide = 0, 0
 		if UserInputService.TouchEnabled then
-			-- 세로 화면은 이동 스틱 위, 가로 화면은 스틱 오른쪽에 둡니다.
-			if screen.Y >= 420 or screen.X < 480 then
-				bottom = math.min(158, math.max(12, screen.Y - 248))
-			else
-				x = 124
-			end
+			-- 왼쪽 위. 아래쪽에 두면 이동하려다 눌려 상점이 열립니다
+			x, bottom = 8, screen.Y - height - 2
+			-- 세로로 든 화면은 좁아서 상점과 도감을 코인 아래 줄로 내리고, 늘어남 막대는 조작 버튼 위로 올립니다
+			local tall = screen.X < 480
+			for button, home in menuHome do button.Position = home + UDim2.fromOffset(0, if tall then 84 else 0) end
+			alert.Position = alertHome + UDim2.fromOffset(0, if tall then 92 else 0)
+			lift = if tall then 170 else 0
+			slide = if not tall and screen.X < 620 then 18 else 0 -- 아주 작은 휴대폰에서 놓기 버튼과 닿지 않게 왼쪽으로
 		elseif (screen.X - stats.AbsoluteSize.X) / 2 < width + 24 then
 			-- 좁은 PC 창에서는 메뉴와 겹치지 않게 진행바 위로 한 줄 올립니다.
 			bottom = 144
@@ -89,9 +97,9 @@ do
 		local origin = hud.AbsolutePosition + Vector2.new(x, screen.Y - bottom - height)
 		local delta = (origin - stats.AbsolutePosition) / scale
 		local offset = UDim2.fromOffset(math.round(delta.X), math.round(delta.Y))
-		for item, home in parts do item.Position = home + offset end
-		stretch.Position = barHome - UDim2.fromOffset(0, lift)
-		message.Position = messageHome - UDim2.fromOffset(0, lift)
+		for item, home in parts do item.Position = UDim2.fromOffset(home.X.Offset * own, home.Y.Offset * own) + offset end
+		stretch.Position = barHome - UDim2.fromOffset(slide, lift)
+		message.Position = messageHome - UDim2.fromOffset(slide, lift)
 	end
 	hud:GetPropertyChangedSignal("AbsoluteSize"):Connect(arrange)
 	stats:GetPropertyChangedSignal("AbsolutePosition"):Connect(arrange)

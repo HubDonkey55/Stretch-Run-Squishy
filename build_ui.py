@@ -473,8 +473,10 @@ HUD_BTN, HUD_GAP, HUD_BOTTOM = 60, 9, 12
 STATS_H = 50
 STATS_Y = HUD_BOTTOM + HUD_BTN + HUD_GAP
 STRETCH_Y = STATS_Y + STATS_H + 14 + 28
-PHONE_HUD, PHONE_W = 0.75, 408
-PHONE_MID = 102  # 화면 너비의 18% + 102px. 가로 화면에서 오른쪽 조작 영역을 피합니다.
+# 휴대폰 배치: 왼손(이동)과 오른손(점프, 늘려, 놓기) 자리를 비웁니다.
+#   왼쪽 위 코인과 얇은 속도 막대 / 오른쪽 위 상점, 도감, 오늘의 목표 / 아래 가운데 늘어남 막대(들고 있을 때만)
+PHONE_W = 408  # 줄이기 전의 폭. 안의 글씨와 그림 자리가 이 폭에 맞춰져 있습니다
+PHONE_STATS, PHONE_COIN, PHONE_BTN, PHONE_BAR = 0.5, 1.4, 0.7, 0.62  # 줄이는 비율(코인은 속도 막대 안에 있어 다시 키움)
 
 
 def hud_bounds(button=False):
@@ -495,7 +497,7 @@ def rim(rad, z=5):  # 안쪽의 옅은 흰 테두리
     return E("Frame", U(0, 2, 0, 2), U(1, -4, 1, -4), {"Corner": corner(rad - 2), "Line": s}, BackgroundTransparency=1, ZIndex=z, Active=False)
 
 
-def menu_button(index, phone_bottom):
+def menu_button(index):
     # 아이콘과 글자를 한 쌍으로 가운데 정렬합니다. 두 메뉴 모두 즉시 구매하는 기능은 없습니다.
     title, sprite, word = ("도감", "squishy", "word_index") if index else ("상점", "shop", "word_shop")
     icon = icon_squishy_badge if index else icon_shop_badge
@@ -523,11 +525,11 @@ def menu_button(index, phone_bottom):
             BackgroundTransparency=0, BackgroundColor3=rgb("#F53E51"), TextColor3=WHITE,
             FontFace=FONT_FUN, Visible=False, ZIndex=9,
         )
+        phone(kids["Badge"], U(1, -17, 0, -5), U(0, 28, 0, 28))  # 휴대폰은 버튼이 좁아 "도감" 글씨를 가리지 않게
     offset = 4 if index else -4
     b = T("TextButton", U(0.5, offset, 1, -HUD_BOTTOM), U(0.25, -4, 0, HUD_BTN), "", 22, kids,
           AnchorPoint=[0 if index else 1, 1], BackgroundColor3=WHITE, AutoButtonColor=False, ZIndex=3)
-    return phone(b, U(0.18, PHONE_MID + round(offset * PHONE_HUD), 0, phone_bottom),
-                 U(0, PHONE_W // 2 - 4, 0, HUD_BTN), scale=PHONE_HUD)
+    return phone(b, U(1, -117 if index else -123, 0, 46), U(0, 156, 0, HUD_BTN), scale=PHONE_BTN)
 
 
 def awning_stripes(count=8, z=6):
@@ -974,12 +976,8 @@ def ui():
         "IndexButton": None,
         "Stats": None,
     }
-    # 휴대폰 상단은 알림, 진행바, 버튼, 운반 안내 순서입니다.
-    k = PHONE_HUD
-    phone_stats = 28 + round(STATS_H * k)
-    btn_bottom = phone_stats + round((HUD_GAP + HUD_BTN) * k)
-    hud["ShopButton"] = menu_button(False, btn_bottom)
-    hud["IndexButton"] = menu_button(True, btn_bottom)
+    hud["ShopButton"] = menu_button(False)
+    hud["IndexButton"] = menu_button(True)
 
     def hud_text(pos, size, text, ts, color, side, z=7, edge=3):
         return T("TextLabel", pos, size, text, ts, {"Edge": text_stroke(HUD_INK, edge), "Fit": text_limit(ts)}, TextScaled=True, TextXAlignment=side, TextColor3=color, RichText=True, FontFace=FONT_FUN, ZIndex=z)
@@ -1068,8 +1066,10 @@ def ui():
             ZIndex=2,
             Active=False,
         ),
-        U(0.18, PHONE_MID, 0, phone_stats), U(0, PHONE_W, 0, STATS_H), scale=k,
+        U(0, 8 + round(PHONE_W * PHONE_STATS / 2), 0, 77), U(0, PHONE_W, 0, STATS_H), scale=PHONE_STATS,
     )
+    for name in ("CoinButton", "CoinIcon", "CoinArt", "Coins", "PerSecond"):
+        phone(hud["Stats"][name], scale=PHONE_COIN)
     for name in ("GameBadge", "KeyHints"):  # 휴대폰에서는 자리가 좁고 키보드 안내가 필요 없어 숨깁니다
         phone(hud[name], hidden=True)
 
@@ -1106,7 +1106,7 @@ def ui():
         # 그림과 움직임을 맡는 스크립트. UI와 함께 다니므로 build_world.py에 따로 적지 않습니다
         "HudArt": {"$path": "src/client/HudArt.client.luau", "Images": {"$path": "src/hudart"}},
         "Hud": E("Frame", U(0, 0, 0, 0), U(1, 0, 1, 0), hud, BackgroundTransparency=1),
-        # 늘어남 막대: 들고 있을 때만 HUD 블록 바로 위에 같은 폭으로 나옵니다(휴대폰은 블록이 위에 있어 바로 아래).
+        # 늘어남 막대: 들고 있을 때만 HUD 블록 바로 위에 같은 폭으로 나옵니다(휴대폰은 화면 아래 가운데, 두 손 사이).
         # 초록(좋음)과 빨강(위험) 구간의 글씨는 구간 안에 있어 구간이 움직이면 함께 움직입니다
         "StretchBar": phone(E(
             "Frame",
@@ -1133,8 +1133,8 @@ def ui():
             BackgroundColor3=rgb("#8EDBFA"),
             Visible=False,
             ZIndex=5,
-        ), U(0.18, PHONE_MID, 0, btn_bottom + 12), U(0, PHONE_W, 0, 32), scale=k),
-        # 막대 바로 위(휴대폰은 바로 아래)의 안내. 길면 글씨가 줄어듭니다.
+        ), U(0.5, 0, 1, -78), U(0, PHONE_W, 0, 32), scale=PHONE_BAR),
+        # 막대 바로 위의 안내. 길면 글씨가 줄어듭니다.
         "Status": phone(T(
             "TextLabel",
             U(0.5, 0, 1, -STRETCH_Y - 44),
@@ -1145,7 +1145,7 @@ def ui():
             TextColor3=HUD_YELLOW,
             AnchorPoint=[0.5, 0], TextScaled=True,
             ZIndex=6,
-        ), U(0.18, PHONE_MID, 0, btn_bottom + 44), U(0, round(PHONE_W * k), 0, 24)),
+        ), U(0.5, 0, 1, -106), U(0, 306, 0, 24)),
         "Toast": phone(T(
             "TextLabel",
             U(0.2, 0, 0, 40),
@@ -1156,7 +1156,7 @@ def ui():
             TextColor3=HUD_YELLOW,
             TextScaled=True,
             ZIndex=8,
-        ), U(0.05, 0, 0, 0), U(0.9, 0, 0, 24)),
+        ), U(0.2, 0, 0, 84), U(0.6, 0, 0, 24)),
         "Version": phone(T(
             "TextLabel",
             U(1, -116, 1, -30),

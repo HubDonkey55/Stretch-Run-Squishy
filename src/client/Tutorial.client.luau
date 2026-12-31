@@ -160,8 +160,8 @@ local function myItem(): Instance? return items:FindFirstChild("Lesson" .. playe
 local function guide()
 	local folder = make("Folder", { Name = "TutorialGuide" }, workspace)
 	local gui = make("ScreenGui", { Name = "TutorialGuide", ResetOnSpawn = false, DisplayOrder = 20 }, playerGui)
-	-- PC는 HUD가 아래에 있어 위쪽, 휴대폰은 HUD가 위쪽 절반에 있어 그 아래에 놓습니다
-	local line = make("TextLabel", { Name = "Line", AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.fromScale(0.5, if touch then 0.6 else 0.18), Size = UDim2.fromScale(if touch then 0.46 else 0.5, if touch then 0.1 else 0.07), BackgroundColor3 = WHITE, BackgroundTransparency = 0.1, BorderSizePixel = 0, Font = Enum.Font.GothamBold, TextScaled = true, TextColor3 = INK, Text = "" }, gui)
+	-- PC는 HUD가 아래에 있어 위쪽, 휴대폰은 위쪽 버튼과 아래쪽 늘어남 막대 사이에 놓습니다
+	local line = make("TextLabel", { Name = "Line", AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.fromScale(0.5, if touch then 0.52 else 0.18), Size = UDim2.fromScale(if touch then 0.4 else 0.5, if touch then 0.1 else 0.07), BackgroundColor3 = WHITE, BackgroundTransparency = 0.1, BorderSizePixel = 0, Font = Enum.Font.GothamBold, TextScaled = true, TextColor3 = INK, Text = "" }, gui)
 	make("UICorner", { CornerRadius = UDim.new(1, 0) }, line)
 	make("UIPadding", { PaddingTop = UDim.new(0.22, 0), PaddingBottom = UDim.new(0.22, 0), PaddingLeft = UDim.new(0.05, 0), PaddingRight = UDim.new(0.05, 0) }, line)
 	-- 도착점 표시: 바닥의 납작한 원

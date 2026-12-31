@@ -57,11 +57,14 @@ end)
 
 -- 값이 오르면 통 튀어 오릅니다
 local function popper(item: any, size: number): () -> ()
-	local scale = Instance.new("UIScale")
+	-- 휴대폰에서 이미 크기를 바꿔 둔 그림(PhoneScale)이면 그 크기를 기준으로 튀어나옵니다
+	local base = (if game:GetService("UserInputService").TouchEnabled then item:GetAttribute("PhoneScale") or 1 else 1) :: number
+	local scale = item:FindFirstChildOfClass("UIScale") or Instance.new("UIScale")
+	scale.Scale = base
 	scale.Parent = item
 	return function()
-		scale.Scale = size
-		TweenService:Create(scale, TweenInfo.new(0.35, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Scale = 1 }):Play()
+		scale.Scale = base * size
+		TweenService:Create(scale, TweenInfo.new(0.35, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Scale = base }):Play()
 	end
 end
 local player = game:GetService("Players").LocalPlayer
