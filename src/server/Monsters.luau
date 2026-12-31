@@ -16,7 +16,7 @@ export type Run = { pos: Vector3, mode: string, timer: number, age: number, out:
 local Monsters = { list = {} :: { Base }, runs = {} :: { [number]: { [number]: Run } }, haste = 1 } -- haste: 밤에 빨라지는 배율(Night.luau)
 local SAFE_Z = -3 -- 이 선을 넘어 마을로는 들어오지 못합니다
 -- 월드 파일에 설정이 빠져도 퇴로를 막지 않도록 기본값을 코드에 둡니다
-local DEFAULT: { [string]: number } = { MonsterJoinGap = 28, MonsterJoinSpeed = 0.85, MonsterFollow = 0.8, MonsterLimit = 0.95, MonsterRush = 1.12 }
+local DEFAULT: { [string]: number } = { MonsterJoinGap = 28, MonsterJoinSpeed = 0.85, MonsterFollow = 0.62, MonsterHardAt = 15, MonsterLimitEasy = 0.82, MonsterLimit = 0.86, MonsterRushEasy = 0.9, MonsterRush = 0.97, MonsterCatchDistanceEasy = 34 }
 local GUARDS: { [string]: number } = { Den = 3, Den2 = 2, Den3 = 1 } -- 집 이름 -> 지키는 둥지 번호
 local function cfg(name: string): number return (config:GetAttribute(name) or DEFAULT[name]) :: number end
 local function flat(a: Vector3, b: Vector3): number return Vector3.new(a.X - b.X, 0, a.Z - b.Z).Magnitude end
@@ -77,13 +77,17 @@ local function quarry(m: Base, run: Run?, loot: { any }): (Vector3?, any, boolea
 	end
 	return best, bestItem, bestOwn
 end
--- 쫓는 빠르기. 쫓기는 사람이 속도를 올리면 몬스터도 MonsterFollow만큼 따라 빨라져, 강화한 뒤에도 바로 뒤에서 쫓기는 느낌이 납니다.
--- 단, 잘 늘려서 뛰는 사람보다는 늘 조금 느립니다(MonsterLimit). 뭉쳐서 느려지거나 멈칫하면 따라잡힙니다.
+-- 쫓는 빠르기. 처음에는 느긋하고, 속도를 강화할수록(MonsterHardAt 단계까지) 서서히 아슬아슬해집니다.
+-- 설정마다 {처음 값, 익숙해진 뒤의 값}이 있습니다: ...Easy가 처음 값입니다.
+--   MonsterLimit: 잘 늘려서 뛰는 사람 속도의 몇 배까지 내는지. 늘 1보다 작아 도망칠 수 있습니다
+--   MonsterCatchDistance보다 멀어지면 MonsterRush배로 따라붙습니다. 늘 1보다 작게 둡니다. 몬스터가 사람보다 빠르면 "너무 빠르다"고 느낍니다(사용자 의견)
 -- 원래 몬스터가 더 빠른 구역은 그대로라, 속도를 올려야 갈 수 있는 것은 변하지 않습니다.
-local function chaseSpeed(m: Base, runner: number, far: boolean): number
-	local pace = (m.speed + cfg("MonsterFollow") * math.max(0, runner - cfg("BaseSpeed"))) * Monsters.haste
-	pace = math.max(m.speed, math.min(pace, runner * cfg("MonsterLimit")))
-	return if far then math.max(pace * cfg("MonsterCatchUp"), runner * cfg("MonsterRush")) else pace
+local function chaseSpeed(m: Base, runner: number, gap: number): number
+	local extra = math.max(0, runner - cfg("BaseSpeed"))
+	local hard = math.clamp(extra / math.max(0.1, cfg("SpeedPerLevel") * cfg("MonsterHardAt")), 0, 1)
+	local function ramp(name: string): number return cfg(name .. "Easy") + (cfg(name) - cfg(name .. "Easy")) * hard end
+	local pace = math.max(m.speed, math.min((m.speed + cfg("MonsterFollow") * extra) * Monsters.haste, runner * ramp("MonsterLimit")))
+	return if gap > ramp("MonsterCatchDistance") then math.max(pace, runner * ramp("MonsterRush")) else pace
 end
 -- 몬스터 하나를 움직입니다. 집에 돌아와 잠들면 false. runner는 쫓기는 사람의 제 속도입니다
 local function step(m: Base, run: Run, target: Vector3?, item: any, own: boolean, runner: number, dt: number): boolean
@@ -101,11 +105,11 @@ local function step(m: Base, run: Run, target: Vector3?, item: any, own: boolean
 	run.mode = "chase"
 	run.age += dt
 	-- 멀어지면 속도를 높여 늘 바로 뒤에서 쫓기는 느낌을 줍니다
-	local pace = chaseSpeed(m, runner, flat(target, run.pos) > cfg("MonsterCatchDistance"))
+	local pace = chaseSpeed(m, runner, flat(target, run.pos))
 	-- 행동 패턴: dash는 2.2초마다 0.55초 돌진, zigzag는 옆으로 흔들며 접근, guard는 느리게
 	local patternSpeed, aim = 1, target
 	if m.pattern == "dash" then patternSpeed = if run.age % 2.2 < 0.55 then 1.75 else 0.72
-	elseif m.pattern == "guard" then patternSpeed = 0.94
+	elseif m.pattern == "guard" then patternSpeed = 0.9
 	elseif m.pattern == "zigzag" then
 		local away = Vector3.new(target.X - run.pos.X, 0, target.Z - run.pos.Z)
 		if away.Magnitude > 1 then aim = target + Vector3.new(-away.Z, 0, away.X).Unit * math.sin(run.age * 5) * 9 end

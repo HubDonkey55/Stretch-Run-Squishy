@@ -541,14 +541,15 @@ W["Plots"] = plots
 F = lambda v: {"Float64": v}
 cfg = {"RestLength": 8, "RestRadius": 2.6, "SlipGrace": 0.15, "BaseSpeed": 22, "SpeedPerLevel": 1.2, "MaxLevel": 25,
        "ClumpSpeed": 0.62, "TugForce": 55, "SnapKick": 32, "MonsterSpeed": 1, "MonsterWake": 0.8, "MonsterReach": 6,
-       "MonsterCatchUp": 1.15, "MonsterCatchDistance": 18,  # 이보다 멀어지면 빨라져 바로 뒤까지 쫓아옵니다
-       "MonsterFollow": 0.8, "MonsterLimit": 0.95, "MonsterRush": 1.12,  # 난이도: Monsters.luau의 chaseSpeed
+       # 난이도(Monsters.luau의 chaseSpeed). Easy는 처음 값이고, 속도를 MonsterHardAt 단계까지 올리는 동안 서서히 뒤의 값으로 바뀝니다
+       "MonsterHardAt": 15, "MonsterFollow": 0.62, "MonsterLimitEasy": 0.82, "MonsterLimit": 0.86,
+       "MonsterRushEasy": 0.9, "MonsterRush": 0.97, "MonsterCatchDistanceEasy": 34, "MonsterCatchDistance": 24,
        "ScreenShake": 1, "SpeedLines": 1, "SpeedView": 1,
        "NestRespawn": 6,  # 박스를 가져간 둥지에 새 박스가 놓이기까지(초)
        "NestRegen": 600,  # 아무도 집지 않은 박스가 다른 박스로 바뀌기까지(초). 시험할 때는 스튜디오에서 30처럼 줄여보세요.
        "MonsterJoinGap": 28, "MonsterJoinSpeed": 0.85, "AiWait": 4, "ZoneHalfWidth": HALF,
        "DayMinutes": 6, "NightMinutes": 4,  # 낮과 밤의 길이(분)
-       "NightMonster": 1.1,  # 밤에 몬스터가 빨라지는 배율
+       "NightMonster": 1.05,  # 밤에 몬스터가 빨라지는 배율
        "ClockLock": -1,  # 0~24를 적으면 그 시각에 멈춤. -1이면 흐름
        "BounceLight": 1,  # 바닥에서 튕겨 올라오는 반사광 세기. 0이면 끔(Sunlight.client.luau)
        "LampPower": 1}  # 가로등과 오븐 불빛 전체 세기. 0이면 꺼지고 2면 두 배

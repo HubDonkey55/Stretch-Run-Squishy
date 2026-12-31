@@ -33,7 +33,7 @@ function Night.update(dt: number)
 	timer = 0
 	local clock, count = Rules.clock(workspace:GetServerTimeNow(), cfg("DayMinutes", 6), cfg("NightMinutes", 4), cfg("ClockLock", -1))
 	local night = Rules.isNight(clock)
-	Monsters.haste = if night then cfg("NightMonster", 1.1) else 1
+	Monsters.haste = if night then cfg("NightMonster", 1.05) else 1
 	if current and not current.moon then current = nil end
 	if night and not current and lastNight ~= count then
 		local item = choose()

@@ -1155,9 +1155,9 @@ local Catalog = { list = list, byId = byId, rarities = rarities }
 -- chase=곧장 추격, zigzag=지그재그, dash=주기적으로 돌진, guard=느리지만 닿는 범위 넓음, ambush=빨리 깨어남
 Catalog.monstersByZone = {
 	{
-		{ name = "졸린 두더지", species = "mole", body = "wide", eyes = "sleepy", tail = "stub", speed = 19.5, color = rgb(134, 110, 96), tip = rgb(236, 208, 189), pattern = "chase", size = 1, reach = 6, wake = 0.8, deco = "roundears" },
-		{ name = "크림 도둑 고양이", species = "cat", body = "long", eyes = "big", tail = "curl", speed = 20.5, color = rgb(222, 184, 143), tip = rgb(247, 239, 228), pattern = "zigzag", size = 0.9, reach = 5.5, wake = 0.6, deco = "pointears whiskers" },
-		{ name = "빵집 경비견", species = "guarddog", body = "long", eyes = "big", tail = "curl", speed = 19.5, color = rgb(169, 141, 116), tip = rgb(104, 82, 66), pattern = "guard", size = 1.2, reach = 8, wake = 1, deco = "" }, -- 외형은 Looks.actor의 guarddog 전용 그림(주둥이·목줄·경비모자·조끼)
+		{ name = "졸린 두더지", species = "mole", body = "wide", eyes = "sleepy", tail = "stub", speed = 17, color = rgb(134, 110, 96), tip = rgb(236, 208, 189), pattern = "chase", size = 1, reach = 6, wake = 0.8, deco = "roundears" },
+		{ name = "크림 도둑 고양이", species = "cat", body = "long", eyes = "big", tail = "curl", speed = 18, color = rgb(222, 184, 143), tip = rgb(247, 239, 228), pattern = "zigzag", size = 0.9, reach = 5.5, wake = 0.6, deco = "pointears whiskers" },
+		{ name = "빵집 경비견", species = "guarddog", body = "long", eyes = "big", tail = "curl", speed = 17, color = rgb(169, 141, 116), tip = rgb(104, 82, 66), pattern = "guard", size = 1.2, reach = 8, wake = 1, deco = "" }, -- 외형은 Looks.actor의 guarddog 전용 그림(주둥이·목줄·경비모자·조끼)
 	},
 	{
 		{ name = "초코 곰", species = "bear", body = "wide", eyes = "small", tail = "stub", speed = 24, color = rgb(84, 65, 56), tip = rgb(194, 169, 141), pattern = "chase", size = 1.1, reach = 6.5, wake = 0.8, deco = "roundears snout" },
@@ -1745,7 +1745,7 @@ return Looks
       <Item class="Configuration" referent="13">
         <Properties>
           <string name="Name">MallangiConfig</string>
-          <BinaryString name="AttributesSerialize">JAAAAAYAAABBaVdhaXQGAAAAAAAAEEAJAAAAQmFzZVNwZWVkBgAAAAAAADZACwAAAEJvdW5jZUxpZ2h0BgAAAAAAAPA/CQAAAENsb2NrTG9jawYAAAAAAADwvwoAAABDbHVtcFNwZWVkBtejcD0K1+M/DAAAAEN1cnJlbmN5TmFtZQIGAAAA7L2U7J24CgAAAERheU1pbnV0ZXMGAAAAAAAAGEAKAAAARGV2U2hvd0FsbAMACQAAAExhbXBQb3dlcgYAAAAAAADwPwgAAABNYXhMZXZlbAYAAAAAAAA5QBQAAABNb25zdGVyQ2F0Y2hEaXN0YW5jZQYAAAAAAAAyQA4AAABNb25zdGVyQ2F0Y2hVcAZmZmZmZmbyPw0AAABNb25zdGVyRm9sbG93BpqZmZmZmek/DgAAAE1vbnN0ZXJKb2luR2FwBgAAAAAAADxAEAAAAE1vbnN0ZXJKb2luU3BlZWQGMzMzMzMz6z8MAAAATW9uc3RlckxpbWl0BmZmZmZmZu4/DAAAAE1vbnN0ZXJSZWFjaAYAAAAAAAAYQAsAAABNb25zdGVyUnVzaAbsUbgehevxPwwAAABNb25zdGVyU3BlZWQGAAAAAAAA8D8LAAAATW9uc3Rlcldha2UGmpmZmZmZ6T8JAAAATmVzdFJlZ2VuBgAAAAAAwIJACwAAAE5lc3RSZXNwYXduBgAAAAAAABhADAAAAE5pZ2h0TWludXRlcwYAAAAAAAAQQAwAAABOaWdodE1vbnN0ZXIGmpmZmZmZ8T8OAAAAT3duZXJGcmVlQ29pbnMDAQwAAABPd25lclNob3dBbGwDAQoAAABSZXN0TGVuZ3RoBgAAAAAAACBACgAAAFJlc3RSYWRpdXMGzczMzMzMBEALAAAAU2NyZWVuU2hha2UGAAAAAAAA8D8JAAAAU2xpcEdyYWNlBjMzMzMzM8M/CAAAAFNuYXBLaWNrBgAAAAAAAEBACgAAAFNwZWVkTGluZXMGAAAAAAAA8D8NAAAAU3BlZWRQZXJMZXZlbAYzMzMzMzPzPwkAAABTcGVlZFZpZXcGAAAAAAAA8D8IAAAAVHVnRm9yY2UGAAAAAACAS0ANAAAAWm9uZUhhbGZXaWR0aAYAAAAAAMBSQA==</BinaryString>
+          <BinaryString name="AttributesSerialize">JwAAAAYAAABBaVdhaXQGAAAAAAAAEEAJAAAAQmFzZVNwZWVkBgAAAAAAADZACwAAAEJvdW5jZUxpZ2h0BgAAAAAAAPA/CQAAAENsb2NrTG9jawYAAAAAAADwvwoAAABDbHVtcFNwZWVkBtejcD0K1+M/DAAAAEN1cnJlbmN5TmFtZQIGAAAA7L2U7J24CgAAAERheU1pbnV0ZXMGAAAAAAAAGEAKAAAARGV2U2hvd0FsbAMACQAAAExhbXBQb3dlcgYAAAAAAADwPwgAAABNYXhMZXZlbAYAAAAAAAA5QBQAAABNb25zdGVyQ2F0Y2hEaXN0YW5jZQYAAAAAAAA4QBgAAABNb25zdGVyQ2F0Y2hEaXN0YW5jZUVhc3kGAAAAAAAAQUANAAAATW9uc3RlckZvbGxvdwbXo3A9CtfjPw0AAABNb25zdGVySGFyZEF0BgAAAAAAAC5ADgAAAE1vbnN0ZXJKb2luR2FwBgAAAAAAADxAEAAAAE1vbnN0ZXJKb2luU3BlZWQGMzMzMzMz6z8MAAAATW9uc3RlckxpbWl0BoXrUbgehes/EAAAAE1vbnN0ZXJMaW1pdEVhc3kGPQrXo3A96j8MAAAATW9uc3RlclJlYWNoBgAAAAAAABhACwAAAE1vbnN0ZXJSdXNoBgrXo3A9Cu8/DwAAAE1vbnN0ZXJSdXNoRWFzeQbNzMzMzMzsPwwAAABNb25zdGVyU3BlZWQGAAAAAAAA8D8LAAAATW9uc3Rlcldha2UGmpmZmZmZ6T8JAAAATmVzdFJlZ2VuBgAAAAAAwIJACwAAAE5lc3RSZXNwYXduBgAAAAAAABhADAAAAE5pZ2h0TWludXRlcwYAAAAAAAAQQAwAAABOaWdodE1vbnN0ZXIGzczMzMzM8D8OAAAAT3duZXJGcmVlQ29pbnMDAQwAAABPd25lclNob3dBbGwDAQoAAABSZXN0TGVuZ3RoBgAAAAAAACBACgAAAFJlc3RSYWRpdXMGzczMzMzMBEALAAAAU2NyZWVuU2hha2UGAAAAAAAA8D8JAAAAU2xpcEdyYWNlBjMzMzMzM8M/CAAAAFNuYXBLaWNrBgAAAAAAAEBACgAAAFNwZWVkTGluZXMGAAAAAAAA8D8NAAAAU3BlZWRQZXJMZXZlbAYzMzMzMzPzPwkAAABTcGVlZFZpZXcGAAAAAAAA8D8IAAAAVHVnRm9yY2UGAAAAAACAS0ANAAAAWm9uZUhhbGZXaWR0aAYAAAAAAMBSQA==</BinaryString>
         </Properties>
       </Item>
       <Item class="Folder" referent="14">
@@ -3324,7 +3324,7 @@ export type Run = { pos: Vector3, mode: string, timer: number, age: number, out:
 local Monsters = { list = {} :: { Base }, runs = {} :: { [number]: { [number]: Run } }, haste = 1 } -- haste: 밤에 빨라지는 배율(Night.luau)
 local SAFE_Z = -3 -- 이 선을 넘어 마을로는 들어오지 못합니다
 -- 월드 파일에 설정이 빠져도 퇴로를 막지 않도록 기본값을 코드에 둡니다
-local DEFAULT: { [string]: number } = { MonsterJoinGap = 28, MonsterJoinSpeed = 0.85, MonsterFollow = 0.8, MonsterLimit = 0.95, MonsterRush = 1.12 }
+local DEFAULT: { [string]: number } = { MonsterJoinGap = 28, MonsterJoinSpeed = 0.85, MonsterFollow = 0.62, MonsterHardAt = 15, MonsterLimitEasy = 0.82, MonsterLimit = 0.86, MonsterRushEasy = 0.9, MonsterRush = 0.97, MonsterCatchDistanceEasy = 34 }
 local GUARDS: { [string]: number } = { Den = 3, Den2 = 2, Den3 = 1 } -- 집 이름 -> 지키는 둥지 번호
 local function cfg(name: string): number return (config:GetAttribute(name) or DEFAULT[name]) :: number end
 local function flat(a: Vector3, b: Vector3): number return Vector3.new(a.X - b.X, 0, a.Z - b.Z).Magnitude end
@@ -3385,13 +3385,17 @@ local function quarry(m: Base, run: Run?, loot: { any }): (Vector3?, any, boolea
 	end
 	return best, bestItem, bestOwn
 end
--- 쫓는 빠르기. 쫓기는 사람이 속도를 올리면 몬스터도 MonsterFollow만큼 따라 빨라져, 강화한 뒤에도 바로 뒤에서 쫓기는 느낌이 납니다.
--- 단, 잘 늘려서 뛰는 사람보다는 늘 조금 느립니다(MonsterLimit). 뭉쳐서 느려지거나 멈칫하면 따라잡힙니다.
+-- 쫓는 빠르기. 처음에는 느긋하고, 속도를 강화할수록(MonsterHardAt 단계까지) 서서히 아슬아슬해집니다.
+-- 설정마다 {처음 값, 익숙해진 뒤의 값}이 있습니다: ...Easy가 처음 값입니다.
+--   MonsterLimit: 잘 늘려서 뛰는 사람 속도의 몇 배까지 내는지. 늘 1보다 작아 도망칠 수 있습니다
+--   MonsterCatchDistance보다 멀어지면 MonsterRush배로 따라붙습니다. 늘 1보다 작게 둡니다. 몬스터가 사람보다 빠르면 "너무 빠르다"고 느낍니다(사용자 의견)
 -- 원래 몬스터가 더 빠른 구역은 그대로라, 속도를 올려야 갈 수 있는 것은 변하지 않습니다.
-local function chaseSpeed(m: Base, runner: number, far: boolean): number
-	local pace = (m.speed + cfg("MonsterFollow") * math.max(0, runner - cfg("BaseSpeed"))) * Monsters.haste
-	pace = math.max(m.speed, math.min(pace, runner * cfg("MonsterLimit")))
-	return if far then math.max(pace * cfg("MonsterCatchUp"), runner * cfg("MonsterRush")) else pace
+local function chaseSpeed(m: Base, runner: number, gap: number): number
+	local extra = math.max(0, runner - cfg("BaseSpeed"))
+	local hard = math.clamp(extra / math.max(0.1, cfg("SpeedPerLevel") * cfg("MonsterHardAt")), 0, 1)
+	local function ramp(name: string): number return cfg(name .. "Easy") + (cfg(name) - cfg(name .. "Easy")) * hard end
+	local pace = math.max(m.speed, math.min((m.speed + cfg("MonsterFollow") * extra) * Monsters.haste, runner * ramp("MonsterLimit")))
+	return if gap > ramp("MonsterCatchDistance") then math.max(pace, runner * ramp("MonsterRush")) else pace
 end
 -- 몬스터 하나를 움직입니다. 집에 돌아와 잠들면 false. runner는 쫓기는 사람의 제 속도입니다
 local function step(m: Base, run: Run, target: Vector3?, item: any, own: boolean, runner: number, dt: number): boolean
@@ -3409,11 +3413,11 @@ local function step(m: Base, run: Run, target: Vector3?, item: any, own: boolean
 	run.mode = "chase"
 	run.age += dt
 	-- 멀어지면 속도를 높여 늘 바로 뒤에서 쫓기는 느낌을 줍니다
-	local pace = chaseSpeed(m, runner, flat(target, run.pos) > cfg("MonsterCatchDistance"))
+	local pace = chaseSpeed(m, runner, flat(target, run.pos))
 	-- 행동 패턴: dash는 2.2초마다 0.55초 돌진, zigzag는 옆으로 흔들며 접근, guard는 느리게
 	local patternSpeed, aim = 1, target
 	if m.pattern == "dash" then patternSpeed = if run.age % 2.2 < 0.55 then 1.75 else 0.72
-	elseif m.pattern == "guard" then patternSpeed = 0.94
+	elseif m.pattern == "guard" then patternSpeed = 0.9
 	elseif m.pattern == "zigzag" then
 		local away = Vector3.new(target.X - run.pos.X, 0, target.Z - run.pos.Z)
 		if away.Magnitude > 1 then aim = target + Vector3.new(-away.Z, 0, away.X).Unit * math.sin(run.age * 5) * 9 end
@@ -3540,7 +3544,7 @@ function Night.update(dt: number)
 	timer = 0
 	local clock, count = Rules.clock(workspace:GetServerTimeNow(), cfg("DayMinutes", 6), cfg("NightMinutes", 4), cfg("ClockLock", -1))
 	local night = Rules.isNight(clock)
-	Monsters.haste = if night then cfg("NightMonster", 1.1) else 1
+	Monsters.haste = if night then cfg("NightMonster", 1.05) else 1
 	if current and not current.moon then current = nil end
 	if night and not current and lastNight ~= count then
 		local item = choose()

@@ -172,9 +172,9 @@ local Catalog = { list = list, byId = byId, rarities = rarities }
 -- chase=곧장 추격, zigzag=지그재그, dash=주기적으로 돌진, guard=느리지만 닿는 범위 넓음, ambush=빨리 깨어남
 Catalog.monstersByZone = {
 	{
-		{ name = "졸린 두더지", species = "mole", body = "wide", eyes = "sleepy", tail = "stub", speed = 19.5, color = rgb(134, 110, 96), tip = rgb(236, 208, 189), pattern = "chase", size = 1, reach = 6, wake = 0.8, deco = "roundears" },
-		{ name = "크림 도둑 고양이", species = "cat", body = "long", eyes = "big", tail = "curl", speed = 20.5, color = rgb(222, 184, 143), tip = rgb(247, 239, 228), pattern = "zigzag", size = 0.9, reach = 5.5, wake = 0.6, deco = "pointears whiskers" },
-		{ name = "빵집 경비견", species = "guarddog", body = "long", eyes = "big", tail = "curl", speed = 19.5, color = rgb(169, 141, 116), tip = rgb(104, 82, 66), pattern = "guard", size = 1.2, reach = 8, wake = 1, deco = "" }, -- 외형은 Looks.actor의 guarddog 전용 그림(주둥이·목줄·경비모자·조끼)
+		{ name = "졸린 두더지", species = "mole", body = "wide", eyes = "sleepy", tail = "stub", speed = 17, color = rgb(134, 110, 96), tip = rgb(236, 208, 189), pattern = "chase", size = 1, reach = 6, wake = 0.8, deco = "roundears" },
+		{ name = "크림 도둑 고양이", species = "cat", body = "long", eyes = "big", tail = "curl", speed = 18, color = rgb(222, 184, 143), tip = rgb(247, 239, 228), pattern = "zigzag", size = 0.9, reach = 5.5, wake = 0.6, deco = "pointears whiskers" },
+		{ name = "빵집 경비견", species = "guarddog", body = "long", eyes = "big", tail = "curl", speed = 17, color = rgb(169, 141, 116), tip = rgb(104, 82, 66), pattern = "guard", size = 1.2, reach = 8, wake = 1, deco = "" }, -- 외형은 Looks.actor의 guarddog 전용 그림(주둥이·목줄·경비모자·조끼)
 	},
 	{
 		{ name = "초코 곰", species = "bear", body = "wide", eyes = "small", tail = "stub", speed = 24, color = rgb(84, 65, 56), tip = rgb(194, 169, 141), pattern = "chase", size = 1.1, reach = 6.5, wake = 0.8, deco = "roundears snout" },

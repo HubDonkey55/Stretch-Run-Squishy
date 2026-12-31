@@ -69,20 +69,29 @@
       "MonsterReach": {
        "Float64": 6
       },
-      "MonsterCatchUp": {
-       "Float64": 1.15
-      },
-      "MonsterCatchDistance": {
-       "Float64": 18
+      "MonsterHardAt": {
+       "Float64": 15
       },
       "MonsterFollow": {
-       "Float64": 0.8
+       "Float64": 0.62
+      },
+      "MonsterLimitEasy": {
+       "Float64": 0.82
       },
       "MonsterLimit": {
-       "Float64": 0.95
+       "Float64": 0.86
+      },
+      "MonsterRushEasy": {
+       "Float64": 0.9
       },
       "MonsterRush": {
-       "Float64": 1.12
+       "Float64": 0.97
+      },
+      "MonsterCatchDistanceEasy": {
+       "Float64": 34
+      },
+      "MonsterCatchDistance": {
+       "Float64": 24
       },
       "ScreenShake": {
        "Float64": 1
@@ -118,7 +127,7 @@
        "Float64": 4
       },
       "NightMonster": {
-       "Float64": 1.1
+       "Float64": 1.05
       },
       "ClockLock": {
        "Float64": -1
