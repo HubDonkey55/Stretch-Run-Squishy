@@ -122,10 +122,17 @@ local function point(input: InputObject): (number, number)
 	return input.Position.X + inset.X, input.Position.Y + inset.Y
 end
 local links: { RBXScriptConnection } = {}
+-- 한 번 누르면 들어가고, 톡톡 두 번 누른 채 끌면 당겨집니다. 마우스와 손가락이 똑같습니다.
+local DOUBLE, NEAR = 0.38, 0.09 -- 두 번 누르기로 보는 시간(초)과 거리(화면 높이 비율)
+local lastAt, lastX, lastY = -10, 0, 0
 table.insert(links, root.InputBegan:Connect(function(input: InputObject)
 	local touch = input.UserInputType == Enum.UserInputType.Touch
 	if leaving or not toy or not (touch or input.UserInputType == Enum.UserInputType.MouseButton1) then return end
-	toy.press(if touch then input else "mouse", point(input))
+	local x, y = point(input)
+	local now = os.clock()
+	local double = now - lastAt < DOUBLE and math.sqrt((x - lastX) ^ 2 + (y - lastY) ^ 2) < NEAR * math.max(root.AbsoluteSize.Y, 1)
+	lastAt, lastX, lastY = if double then -10 else now, x, y -- 세 번째는 다시 첫 번째로 셉니다
+	toy.press(if touch then input else "mouse", x, y, double)
 end))
 table.insert(links, UserInputService.InputChanged:Connect(function(input: InputObject)
 	local touch = input.UserInputType == Enum.UserInputType.Touch
@@ -202,6 +209,7 @@ local function finish()
 end
 RunService:BindToRenderStep("LoadingCamera", Enum.RenderPriority.Last.Value, function()
 	if solid and toy then toy.camera() end
+	UserInputService.MouseBehavior = Enum.MouseBehavior.Default -- 카메라 스크립트 때문에 마우스가 한자리에 묶이지 않게
 end)
 table.insert(links, RunService.RenderStepped:Connect(function(dt: number)
 	if toy then toy.step(dt) end

@@ -1,5 +1,6 @@
 --!strict
--- 로딩창 가운데의 3D 말랑이(분홍 찹쌀떡). 만진 자리가 움푹 들어가고, 떼면 천천히 차오르며 살짝 출렁입니다.
+-- 로딩창 가운데의 3D 말랑이(분홍 찹쌀떡). 누르면 그 자리가 움푹 들어가고, 떼면 천천히 차오르며 살짝 출렁입니다.
+-- 당기면 집은 자리가 손을 따라 쭈욱 늘어나고, 놓으면 출렁이며 돌아옵니다.
 -- 진짜 월드의 아주 높은 곳에 작은 무대를 만들고 카메라를 잠시 그리로 옮깁니다.
 -- EditableMesh를 쓰므로 Mesh / Image API가 꺼져 있거나 메모리가 부족하면 new가 nil을 돌려줍니다. 그때는 Toy2D가 나옵니다.
 local AssetService = game:GetService("AssetService")
@@ -13,6 +14,8 @@ local FEEL = {
 	PRESS_SPEED = 16, -- 눌리는 빠르기
 	RISE_TIME = 0.85, -- 천천히 차오르는 시간. 늘리면 더 쫀득해집니다
 	SPRING = 95, SPRING_DAMP = 7, -- 자국 끝부분의 작은 튕김
+	PULL_SIZE = 0.44, PULL_MAX = 1.7, -- 집히는 크기, 가장 길게 늘어나는 길이
+	PULL_SPRING = 95, PULL_DAMP = 5.5, -- 놓았을 때 되돌아오는 세기, 출렁임이 잦아드는 빠르기
 	WOBBLE = 110, WOBBLE_DAMP = 6, -- 몸 전체 출렁임: 세기, 잦아드는 빠르기
 }
 local SLOW_PART = 0.7 -- 자국 중 천천히 차오르는 몫. 나머지는 살짝 튕기며 돌아옵니다
@@ -26,6 +29,8 @@ local SKIN, SKIN_LOW, SKIN_TOP = Color3.fromRGB(240, 178, 198), Color3.fromRGB(2
 local INK, CHEEK, WHITE = Color3.fromRGB(53, 23, 45), Color3.fromRGB(226, 128, 154), Color3.fromRGB(255, 252, 246)
 local CREAM, PINK = Color3.fromRGB(250, 241, 230), Color3.fromRGB(240, 200, 212)
 
+-- 당기기. grip은 점마다 얼마나 딸려 오는지(0~1), offset은 집은 자리가 끌려간 거리
+type Pull = { px: number, py: number, dir: Vector3, grip: { number }, share: number, offset: Vector3, speed: Vector3, held: boolean }
 type Touch = { px: number, py: number, dir: Vector3, age: number, depth: number, lifted: boolean }
 
 -- 단위 공 위의 방향을 말랑이 모양으로 바꿉니다
@@ -67,7 +72,7 @@ local function sphere(): ({ Vector3 }, { { number } })
 end
 
 local Toy3D = {}
-Toy3D.HINT = "말랑이를 꾹 눌러 보세요"
+Toy3D.HINT = "꾹 누르면 쏙! 톡톡 두 번 눌러 끌면 쭈욱!"
 function Toy3D.new(_root: any): any
 	local mesh = AssetService:CreateEditableMesh() :: any
 	if not mesh then return nil end
@@ -157,6 +162,7 @@ function Toy3D.new(_root: any): any
 	local want = table.create(n, 0)
 	local sent: { Vector3 } = table.clone(pos) -- 메시에 마지막으로 보낸 자리
 	local touches: { [any]: Touch } = {}
+	local pulls: { [any]: Pull } = {}
 	local lean, leanSpeed, squash, squashSpeed = Vector3.zero, Vector3.zero, 0, 0
 	local clock, blink, skipDraw, cost, frames, leaving = 0, 2, false, 0, 0, false
 
@@ -180,15 +186,43 @@ function Toy3D.new(_root: any): any
 		camera.CFrame = CFrame.lookAt(HOME + turn(Vector3.new(0, 2.6, -far)), HOME + Vector3.new(0, far * 0.036, 0))
 	end
 	toy.camera()
-	function toy.press(key: any, px: number, py: number)
+	-- 손이 가리키는 곳까지의 거리. 집은 자리를 지나고 화면과 나란한 면에서 잽니다
+	local function reach(pull: Pull): Vector3
+		local ray = camera:ViewportPointToRay(pull.px, pull.py)
+		local from, ahead, look = unturn(ray.Origin - HOME), unturn(ray.Direction), unturn(camera.CFrame.LookVector)
+		local grab = shape(pull.dir)
+		local slant = ahead:Dot(look)
+		if slant < 0.05 then return pull.offset end
+		local goal = from + ahead * ((grab - from):Dot(look) / slant) - grab + pull.dir * R * 0.3 -- 집기만 해도 살짝 딸려 나옵니다
+		local far, most = goal.Magnitude, FEEL.PULL_MAX * R
+		return if far < 0.001 then goal else goal.Unit * most * (1 - math.exp(-far / most)) -- 멀리 당길수록 뻑뻑해집니다
+	end
+	function toy.press(key: any, px: number, py: number, pulling: boolean?)
 		local dir = aim(px, py, false)
-		if dir and not leaving then touches[key] = { px = px, py = py, dir = dir, age = 0, depth = 0, lifted = false } end
+		if dir and not leaving and pulling then
+			local grip, sum = table.create(n), 0
+			for i, d in dirs do
+				local gap = (d - dir).Magnitude / FEEL.PULL_SIZE
+				local w = 1 / (1 + gap * gap) ^ 2
+				grip[i] = w
+				sum += w
+			end
+			pulls[key] = { px = px, py = py, dir = dir, grip = grip, share = sum / n, offset = Vector3.zero, speed = Vector3.zero, held = true }
+		elseif dir and not leaving then touches[key] = { px = px, py = py, dir = dir, age = 0, depth = 0, lifted = false } end
 	end
 	function toy.move(key: any, px: number, py: number)
 		local touch = touches[key]
 		if touch and not touch.lifted then touch.px, touch.py = px, py end
+		local pull = pulls[key]
+		if pull and pull.held then pull.px, pull.py = px, py end
 	end
 	function toy.lift(key: any)
+		local pull = pulls[key]
+		if pull and pull.held then
+			pull.held = false
+			pulls[key] = nil
+			pulls[pull] = pull -- 다 돌아올 때까지 남겨 둡니다
+		end
 		local touch = touches[key]
 		if not touch then return end
 		touches[key] = nil
@@ -219,6 +253,23 @@ function Toy3D.new(_root: any): any
 			push -= at * touch.depth
 			down += touch.depth * math.max(0, at.Y + 0.25)
 		end
+		local pulledOut = 0
+		for key, pull in pulls do
+			if pull.held then
+				pull.offset = pull.offset:Lerp(reach(pull), math.min(1, dt * 18))
+				pull.speed = Vector3.zero
+			else
+				pull.speed += (pull.offset * -FEEL.PULL_SPRING - pull.speed * FEEL.PULL_DAMP) * dt
+				pull.offset += pull.speed * dt
+				if pull.offset.Magnitude < 0.02 and pull.speed.Magnitude < 0.1 then
+					pulls[key] = nil
+					continue
+				end
+			end
+			push += pull.offset * (0.3 / R) -- 몸도 당기는 쪽으로 딸려 갑니다
+			down -= pull.offset.Y / R * 0.35
+			pulledOut += pull.offset:Dot(pull.dir) * pull.share
+		end
 		-- 자국: 천천히 차오르는 몫 + 살짝 튕기는 몫
 		local press, rise = math.min(1, dt * FEEL.PRESS_SPEED), math.min(1, dt / FEEL.RISE_TIME)
 		local total = 0
@@ -233,17 +284,18 @@ function Toy3D.new(_root: any): any
 			height[i] = slow[i] + fast[i]
 			total += height[i]
 		end
-		local puff = -total / n * 0.85 -- 들어간 만큼 온몸이 부풀어 부피가 비슷하게 유지됩니다
+		local puff = -(total / n + pulledOut) * 0.85 -- 들어간 만큼 온몸이 부풀어 부피가 비슷하게 유지됩니다
 		-- 몸 전체의 기울기와 눌림. 떼면 출렁입니다
 		leanSpeed += ((push * 0.75 - lean) * FEEL.WOBBLE - leanSpeed * FEEL.WOBBLE_DAMP) * dt
 		lean += leanSpeed * dt
-		squashSpeed += ((math.min(down * 0.34, 0.3) - squash) * FEEL.WOBBLE - squashSpeed * FEEL.WOBBLE_DAMP) * dt
+		squashSpeed += ((math.clamp(down * 0.34, -0.2, 0.3) - squash) * FEEL.WOBBLE - squashSpeed * FEEL.WOBBLE_DAMP) * dt
 		squash += squashSpeed * dt
 		local breath = math.sin(clock * 2) * 0.012
 		local up, side = 1 - squash + breath, 1 + squash * 0.45 - breath * 0.5
 		local tall = high.Y - floorY
 		for i = 1, n do
 			local p = rest[i] + out[i] * (height[i] + puff)
+			for _, pull in pulls do p += pull.offset * pull.grip[i] end
 			local rise01 = math.max(0, p.Y - floorY) / tall
 			pos[i] = Vector3.new(p.X * side + lean.X * rise01, floorY + math.max(0, p.Y - floorY) * up, p.Z * side + lean.Z * rise01)
 		end
@@ -267,12 +319,15 @@ function Toy3D.new(_root: any): any
 		end
 		local pressed = 0
 		for _, touch in touches do pressed = math.max(pressed, touch.depth) end
-		local shut = if blink < 0.12 then 0.14 elseif pressed > 0.3 then 0.35 else 1 -- 꾹 누르면 눈을 질끈 감습니다
+		local pulled = 0
+		for _, pull in pulls do if pull.held then pulled = math.max(pulled, pull.offset.Magnitude / R) end end
+		local shut = if blink < 0.12 then 0.14 elseif pressed > 0.3 then 0.35 elseif pulled > 0.5 then 1.2 else 1 -- 꾹 누르면 눈을 질끈 감고, 당기면 동그랗게 뜹니다
 		for _, f in features do
 			local face = if normal[f.at].Magnitude > 1e-6 then normal[f.at].Unit else out[f.at]
 			local size = f.size
 			if f.kind == "eye" then size *= Vector3.new(1, shut, 1)
 			elseif f.kind == "shine" then size *= if shut < 1 then 0.02 else 1
+			elseif f.kind == "mouth" and pulled > 0.4 then size *= Vector3.new(1.2, 2.4, 1)
 			elseif f.kind == "mouth" and pressed > 0.05 then size *= Vector3.new(1, 1 + pressed * 3.4, 1) end
 			f.part.Size = size
 			local at = HOME + turn(pos[f.at] + f.off + face * f.lift)
@@ -302,6 +357,7 @@ function Toy3D.new(_root: any): any
 	function toy.leave()
 		leaving = true
 		touches = {}
+		for key in table.clone(pulls) do toy.lift(key) end
 		squashSpeed -= 5 -- 신나서 쭉 늘어납니다
 	end
 	function toy.destroy()
