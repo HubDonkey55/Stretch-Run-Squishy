@@ -31,9 +31,9 @@ def B(size, pos, color, mat="SmoothPlastic", **kw):  # 둥근 덩어리(잎·열
     d["Mesh"] = {"$className": "SpecialMesh", "$properties": {"MeshType": "Sphere"}}
     return d
 
-def board_text(part, text, size, face):  # 판 표면에 직접 쓰는 글씨. 공중에 띄운 이름표와 달리 지붕이나 장식에 가려지지 않습니다. face: Back=+z, Front=-z
+def board_text(part, text, size, face, px=40):  # 판 표면에 직접 쓰는 글씨. 공중에 띄운 이름표와 달리 지붕이나 장식에 가려지지 않습니다. face: Back=+z, Front=-z. 글자는 최대 100픽셀이라 px(1스터드당 픽셀)를 줄이면 커집니다
     part["Text" + face] = {"$className": "SurfaceGui", "$properties": {"Face": face, "SizingMode": "FixedSize",
-        "CanvasSize": [round(size[0] * 40), round(size[1] * 40)], "LightInfluence": 0, "MaxDistance": 260},
+        "CanvasSize": [round(size[0] * px), round(size[1] * px)], "LightInfluence": 0, "MaxDistance": 260},
         "Label": {"$className": "TextLabel", "$properties": {"Position": {"UDim2": [[0.05, 0], [0.1, 0]]}, "Size": {"UDim2": [[0.9, 0], [0.8, 0]]},
             "BackgroundTransparency": 1, "Font": "GothamBold", "TextScaled": True, "TextColor3": [0.2078, 0.0902, 0.1765], "Text": text}}}
 
@@ -269,8 +269,8 @@ for s, n in ((-1, "L"), (1, "R")):  # 길 양옆 낮은 울타리(구간 끊어 
 deco["BakerySignPostL"] = P([2, 24, 2], [-30, 12, 34], (150, 124, 100), "Wood")
 deco["BakerySignPostR"] = P([2, 24, 2], [30, 12, 34], (150, 124, 100), "Wood")
 deco["BakerySignFrame"] = P([64, 13, 1.2], [0, 26, 33.6], (196, 150, 140), "Wood")
-deco["BakerySign"] = P([60, 10.5, 1.6], [0, 26, 34.4], (250, 240, 226),
-                       attrs={"Label": "말랑이 베이커리", "LabelHeight": 8, "LabelSize": 5})
+deco["BakerySign"] = P([60, 10.5, 1.6], [0, 26, 34.4], (250, 240, 226))
+board_text(deco["BakerySign"], "말랑이 베이커리", (60, 10.5), "Back", 16); board_text(deco["BakerySignFrame"], "말랑이 베이커리", (64, 13), "Front", 16)
 for i in range(7):
     deco[f"BakerySignBall{i}"] = B([3, 3, 3], [-27 + i * 9, 33.2, 34.4],
                                    [(228, 161, 182), (240, 220, 170), (170, 210, 190)][i % 3], CanCollide=False)

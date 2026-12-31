@@ -25640,6 +25640,57 @@
        "Material": "Wood",
        "TopSurface": "Smooth",
        "BottomSurface": "Smooth"
+      },
+      "TextFront": {
+       "$className": "SurfaceGui",
+       "$properties": {
+        "Face": "Front",
+        "SizingMode": "FixedSize",
+        "CanvasSize": [
+         1024,
+         208
+        ],
+        "LightInfluence": 0,
+        "MaxDistance": 260
+       },
+       "Label": {
+        "$className": "TextLabel",
+        "$properties": {
+         "Position": {
+          "UDim2": [
+           [
+            0.05,
+            0
+           ],
+           [
+            0.1,
+            0
+           ]
+          ]
+         },
+         "Size": {
+          "UDim2": [
+           [
+            0.9,
+            0
+           ],
+           [
+            0.8,
+            0
+           ]
+          ]
+         },
+         "BackgroundTransparency": 1,
+         "Font": "GothamBold",
+         "TextScaled": true,
+         "TextColor3": [
+          0.2078,
+          0.0902,
+          0.1765
+         ],
+         "Text": "말랑이 베이커리"
+        }
+       }
       }
      },
      "BakerySign": {
@@ -25674,15 +25725,55 @@
        "TopSurface": "Smooth",
        "BottomSurface": "Smooth"
       },
-      "$attributes": {
+      "TextBack": {
+       "$className": "SurfaceGui",
+       "$properties": {
+        "Face": "Back",
+        "SizingMode": "FixedSize",
+        "CanvasSize": [
+         960,
+         168
+        ],
+        "LightInfluence": 0,
+        "MaxDistance": 260
+       },
        "Label": {
-        "String": "말랑이 베이커리"
-       },
-       "LabelHeight": {
-        "Float64": 8
-       },
-       "LabelSize": {
-        "Float64": 5
+        "$className": "TextLabel",
+        "$properties": {
+         "Position": {
+          "UDim2": [
+           [
+            0.05,
+            0
+           ],
+           [
+            0.1,
+            0
+           ]
+          ]
+         },
+         "Size": {
+          "UDim2": [
+           [
+            0.9,
+            0
+           ],
+           [
+            0.8,
+            0
+           ]
+          ]
+         },
+         "BackgroundTransparency": 1,
+         "Font": "GothamBold",
+         "TextScaled": true,
+         "TextColor3": [
+          0.2078,
+          0.0902,
+          0.1765
+         ],
+         "Text": "말랑이 베이커리"
+        }
        }
       }
      },
