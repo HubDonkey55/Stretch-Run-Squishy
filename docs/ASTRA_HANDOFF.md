@@ -14,7 +14,7 @@
   `git clone -b main-wwaih2 https://github.com/HubDonkey55/Stretch-Run-Squishy`
 - [ ] 최신인지, 다른 사람의 새 작업이 있는지 확인했다
   `git fetch origin && git status -sb && git log --oneline HEAD..origin/main`
-  맞는 결과: 마지막 명령에 아무것도 안 나옴. 나오면 협업자(gogang04)의 새 작업이니 먼저 알리기
+  맞는 결과: 마지막 명령에 아무것도 안 나옴. 나오면 다른 사람이나 AI의 새 작업이니 먼저 알리기
 - [ ] 쓰기 권한이 있는지 확인했다 (없으면 사용자에게 요청)
 - [ ] `main`에는 B.0.15까지만 있고, 그 뒤 작업은 모두 `main-wwaih2`에 있다는 것을 이해했다
 
@@ -42,18 +42,18 @@
 - [ ] 맡은 일에 해당하는 파일 (4번 표)
 
 ### 사용자에게 받을 것
-- [x] **Astra가 맡을 일: UI 전체**(HUD, 상점, 도감, 획득 화면). 말랑이와 월드는 Claude가 맡음
+- [ ] **내가 맡을 일.** `docs/AI_ROLES.md`의 역할표에서 확인
 - [ ] UI 작업을 맡는다면 레퍼런스 이미지 5장. 저장소에 없음
 - [ ] 바닥 타일을 맡는다면 로블록스 이미지 번호. 저장소에 없음
 - [ ] 백업 저장소 권한. 비공개라 따로 필요함
 
 ## 2. 지금 하고 있는 일
 
-**UI를 레퍼런스 형식으로 바꾸는 중이고, 4단계 중 1단계(HUD)를 진행하고 있습니다. UI는 Astra가 맡습니다.**
+**UI를 레퍼런스 형식으로 바꾸는 중이고, 4단계 중 1단계(HUD)를 진행하고 있습니다. 역할은 `docs/AI_ROLES.md`에 있습니다.**
 
 | 순서 | 내용 | 상태 |
 |---|---|---|
-| 1 | HUD: 코인, 속도 막대, 상점/도감 버튼, 늘어남 막대 | Astra가 이어받아 고치는 중. 베타에 게시됨 |
+| 1 | HUD: 코인, 속도 막대, 상점/도감 버튼, 늘어남 막대 | 고치는 중. 베타에 게시됨 |
 | 2 | 상점 창 (`ShopPanel`) | 시작 안 함 |
 | 3 | 도감 창 (`IndexPanel`) | 시작 안 함 |
 | 4 | 획득 화면 (`Reward`) | 시작 안 함 |
@@ -105,10 +105,8 @@
 - [ ] 백업 저장소의 `main`을 강제로 덮어쓰지 않는다. `versions/`에 옛 버전이 보관되어 있다
 - [ ] 비밀번호나 키를 올리지 않는다. 이 저장소는 공개 상태다
 
-**Claude와 동시에 작업할 때**
-- Astra의 파일: `build_ui.py`, `src/client/Hud.client.luau`, `src/client/HudArt.client.luau`, `src/hudart/`, `assets/ui/`
-- Claude의 파일: `build_world.py`, `src/client/Visuals.client.luau`, `src/client/SoftBody.luau`, `src/loading/`, `src/server/`, `assets/blender/`
-- 상대의 파일을 고쳐야 하면 먼저 사용자에게 알립니다. 새 브랜치에서 작업하는 것을 권합니다.
+**다른 AI와 동시에 작업할 때**
+- 역할과 파일별 담당은 `docs/AI_ROLES.md`를 따릅니다. 상대의 파일을 고쳐야 하면 먼저 사용자에게 알립니다. 새 브랜치에서 작업하는 것을 권합니다.
 - 올리기 직전에 `git pull`을 하고, 강제로 덮어쓰지 않습니다.
 - 커밋 메시지에 `[게시]`를 적으면 비공개 베타에 바로 올라갑니다. 게임 파일을 다시 만들지 않았으면 게시가 중단됩니다.
 

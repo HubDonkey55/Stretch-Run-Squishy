@@ -74,7 +74,7 @@
 
 ## 협업
 협업자(gogang04)도 `main`에 올린다.
-**역할(사용자가 정함):** UI는 Astra, 말랑이와 월드는 Claude. UI 파일은 `build_ui.py`, `src/client/Hud.client.luau`, `src/client/HudArt.client.luau`, `src/hudart/`, `assets/ui/`. 상대가 맡은 파일을 고쳐야 하면 먼저 사용자에게 말한다. Astra의 커밋은 사용자 계정 이름으로 올라온다.
+**역할(사용자가 정함):** Claude는 코딩, 로직, 기초 설계. 지피티는 UI, 3D 디자인, 효과음, 음악. 제미나이는 내용(글)과 글씨 폰트. 파일별 담당과 넘겨줄 때 필요한 것은 `docs/AI_ROLES.md`에 있다. 상대가 맡은 일을 해야 하면 먼저 사용자에게 말한다. 다른 AI의 커밋은 사용자 계정 이름으로 올라올 수 있다.
 작업 브랜치에서 커밋 메시지에 `[게시]`를 적거나 `main`에 새 `.rbxlx`가 올라가면 비공개 베타에 자동으로 게시된다(`.github/workflows/publish.yml`).
 1. 시작 전과 올리기 직전에 `git pull`, 모든 브랜치 확인. 새로 들어온 커밋이 있으면 사용자에게 알린다.
 2. 협업자의 새 작업이 있으면 그 버전도 따로 `.rbxlx`로 만들어 사용자에게 함께 준다.
