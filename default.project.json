@@ -21464,7 +21464,7 @@
         24
        ],
        "CFrame": [
-        -34,
+        -32.5,
         0.28,
         244,
         1,
@@ -21505,7 +21505,7 @@
         1.8
        ],
        "CFrame": [
-        -34,
+        -32.5,
         4,
         238,
         1,
@@ -21538,7 +21538,7 @@
         0.7
        ],
        "CFrame": [
-        -34,
+        -32.5,
         13,
         237.65,
         1,
@@ -21622,7 +21622,7 @@
         1
        ],
        "CFrame": [
-        -34,
+        -32.5,
         13,
         238,
         1,
@@ -21706,7 +21706,7 @@
         5
        ],
        "CFrame": [
-        -34,
+        -32.5,
         18.6,
         238,
         1.0,
@@ -21739,7 +21739,7 @@
         2.2
        ],
        "CFrame": [
-        -44,
+        -42.5,
         19.8,
         238,
         1,
@@ -21779,7 +21779,7 @@
         2.2
        ],
        "CFrame": [
-        -39,
+        -37.5,
         19.8,
         238,
         1,
@@ -21819,7 +21819,7 @@
         2.2
        ],
        "CFrame": [
-        -34,
+        -32.5,
         19.8,
         238,
         1,
@@ -21859,7 +21859,7 @@
         2.2
        ],
        "CFrame": [
-        -29,
+        -27.5,
         19.8,
         238,
         1,
@@ -21899,7 +21899,7 @@
         2.2
        ],
        "CFrame": [
-        -24,
+        -22.5,
         19.8,
         238,
         1,
@@ -21939,7 +21939,7 @@
         24
        ],
        "CFrame": [
-        34,
+        32.5,
         0.28,
         244,
         1,
@@ -21980,7 +21980,7 @@
         1.8
        ],
        "CFrame": [
-        34,
+        32.5,
         4,
         238,
         1,
@@ -22013,7 +22013,7 @@
         0.7
        ],
        "CFrame": [
-        34,
+        32.5,
         13,
         237.65,
         1,
@@ -22097,7 +22097,7 @@
         1
        ],
        "CFrame": [
-        34,
+        32.5,
         13,
         238,
         1,
@@ -22181,7 +22181,7 @@
         5
        ],
        "CFrame": [
-        34,
+        32.5,
         18.6,
         238,
         1.0,
@@ -22214,7 +22214,7 @@
         2.2
        ],
        "CFrame": [
-        24,
+        22.5,
         19.8,
         238,
         1,
@@ -22254,7 +22254,7 @@
         2.2
        ],
        "CFrame": [
-        29,
+        27.5,
         19.8,
         238,
         1,
@@ -22294,7 +22294,7 @@
         2.2
        ],
        "CFrame": [
-        34,
+        32.5,
         19.8,
         238,
         1,
@@ -22334,7 +22334,7 @@
         2.2
        ],
        "CFrame": [
-        39,
+        37.5,
         19.8,
         238,
         1,
@@ -22374,7 +22374,7 @@
         2.2
        ],
        "CFrame": [
-        44,
+        42.5,
         19.8,
         238,
         1,
@@ -27334,736 +27334,6 @@
        "TopSurface": "Smooth",
        "BottomSurface": "Smooth",
        "CanCollide": false
-      }
-     },
-     "BakeryAwningL": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        1,
-        1,
-        1
-       ],
-       "CFrame": [
-        -52,
-        0.5,
-        52,
-        -1.0,
-        0.0,
-        0.0,
-        0.0,
-        1.0,
-        0,
-        -0.0,
-        0.0,
-        -1.0
-       ],
-       "Color": [
-        0.8941,
-        0.7451,
-        0.7843
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "Transparency": 1,
-       "CastShadow": false,
-       "CanCollide": false
-      },
-      "$attributes": {
-       "Model": {
-        "String": "BakeryAwning"
-       },
-       "ScaleX": {
-        "Float64": 1.1333333333333333
-       },
-       "ScaleY": {
-        "Float64": 1
-       },
-       "ScaleZ": {
-        "Float64": 1
-       }
-      }
-     },
-     "BakeryAwningLPole0": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        1,
-        14,
-        1
-       ],
-       "CFrame": [
-        -35.907,
-        7.0,
-        56.2,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        1.0,
-        1.0,
-        1.0
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "Transparency": 1,
-       "CastShadow": false
-      }
-     },
-     "BakeryAwningLPole1": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        1,
-        14,
-        1
-       ],
-       "CFrame": [
-        -68.093,
-        7.0,
-        56.2,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        1.0,
-        1.0,
-        1.0
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "Transparency": 1,
-       "CastShadow": false
-      }
-     },
-     "BakeryAwningLPole2": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        1,
-        14,
-        1
-       ],
-       "CFrame": [
-        -35.907,
-        7.0,
-        47.6,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        1.0,
-        1.0,
-        1.0
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "Transparency": 1,
-       "CastShadow": false
-      }
-     },
-     "BakeryAwningLPole3": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        1,
-        14,
-        1
-       ],
-       "CFrame": [
-        -68.093,
-        7.0,
-        47.6,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        1.0,
-        1.0,
-        1.0
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "Transparency": 1,
-       "CastShadow": false
-      }
-     },
-     "BakeryCaseL": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        19,
-        9.8,
-        8
-       ],
-       "CFrame": [
-        -52,
-        4.9,
-        52,
-        -1.0,
-        0.0,
-        0.0,
-        0.0,
-        1.0,
-        0,
-        -0.0,
-        0.0,
-        -1.0
-       ],
-       "Color": [
-        0.8941,
-        0.7451,
-        0.7843
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "Transparency": 1,
-       "CastShadow": false
-      },
-      "$attributes": {
-       "Model": {
-        "String": "DisplayCase"
-       },
-       "ScaleX": {
-        "Float64": 1
-       },
-       "ScaleY": {
-        "Float64": 1
-       },
-       "ScaleZ": {
-        "Float64": 1
-       }
-      }
-     },
-     "BakeryAwningR": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        1,
-        1,
-        1
-       ],
-       "CFrame": [
-        52,
-        0.5,
-        52,
-        -1.0,
-        0.0,
-        0.0,
-        0.0,
-        1.0,
-        0,
-        -0.0,
-        0.0,
-        -1.0
-       ],
-       "Color": [
-        0.8941,
-        0.7451,
-        0.7843
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "Transparency": 1,
-       "CastShadow": false,
-       "CanCollide": false
-      },
-      "$attributes": {
-       "Model": {
-        "String": "BakeryAwning"
-       },
-       "ScaleX": {
-        "Float64": 1.1333333333333333
-       },
-       "ScaleY": {
-        "Float64": 1
-       },
-       "ScaleZ": {
-        "Float64": 1
-       }
-      }
-     },
-     "BakeryAwningRPole0": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        1,
-        14,
-        1
-       ],
-       "CFrame": [
-        68.093,
-        7.0,
-        56.2,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        1.0,
-        1.0,
-        1.0
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "Transparency": 1,
-       "CastShadow": false
-      }
-     },
-     "BakeryAwningRPole1": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        1,
-        14,
-        1
-       ],
-       "CFrame": [
-        35.907,
-        7.0,
-        56.2,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        1.0,
-        1.0,
-        1.0
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "Transparency": 1,
-       "CastShadow": false
-      }
-     },
-     "BakeryAwningRPole2": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        1,
-        14,
-        1
-       ],
-       "CFrame": [
-        68.093,
-        7.0,
-        47.6,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        1.0,
-        1.0,
-        1.0
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "Transparency": 1,
-       "CastShadow": false
-      }
-     },
-     "BakeryAwningRPole3": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        1,
-        14,
-        1
-       ],
-       "CFrame": [
-        35.907,
-        7.0,
-        47.6,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        1.0,
-        1.0,
-        1.0
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "Transparency": 1,
-       "CastShadow": false
-      }
-     },
-     "BakeryCaseR": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        19,
-        9.8,
-        8
-       ],
-       "CFrame": [
-        52,
-        4.9,
-        52,
-        -1.0,
-        0.0,
-        0.0,
-        0.0,
-        1.0,
-        0,
-        -0.0,
-        0.0,
-        -1.0
-       ],
-       "Color": [
-        0.8941,
-        0.7451,
-        0.7843
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "Transparency": 1,
-       "CastShadow": false
-      },
-      "$attributes": {
-       "Model": {
-        "String": "DisplayCase"
-       },
-       "ScaleX": {
-        "Float64": 1
-       },
-       "ScaleY": {
-        "Float64": 1
-       },
-       "ScaleZ": {
-        "Float64": 1
-       }
-      }
-     },
-     "BakeryOven": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        15,
-        12,
-        13
-       ],
-       "CFrame": [
-        -58,
-        6.0,
-        150,
-        1.0,
-        -0.0,
-        0.0,
-        0.0,
-        1.0,
-        0,
-        -0.0,
-        0.0,
-        1.0
-       ],
-       "Color": [
-        0.8941,
-        0.7451,
-        0.7843
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "Transparency": 1,
-       "CastShadow": false
-      },
-      "$attributes": {
-       "Model": {
-        "String": "BakeryOven"
-       },
-       "ScaleX": {
-        "Float64": 1
-       },
-       "ScaleY": {
-        "Float64": 1
-       },
-       "ScaleZ": {
-        "Float64": 1
-       }
-      }
-     },
-     "BakeryOvenGlow": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        1,
-        1,
-        1
-       ],
-       "CFrame": [
-        -58.0,
-        5,
-        142.5,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        1.0,
-        0.7451,
-        0.5098
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "Transparency": 1,
-       "CastShadow": false,
-       "CanCollide": false,
-       "CanQuery": false,
-       "CanTouch": false
-      },
-      "Light": {
-       "$className": "PointLight",
-       "$properties": {
-        "Color": [
-         1.0,
-         0.7451,
-         0.5098
-        ],
-        "Brightness": 0.275,
-        "Range": 14,
-        "Shadows": false
-       },
-       "$attributes": {
-        "Lux": {
-         "Float64": 110
-        }
-       }
-      }
-     },
-     "BakeryFlour": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        11,
-        8,
-        6.5
-       ],
-       "CFrame": [
-        54.5,
-        4.0,
-        148,
-        1.0,
-        -0.0,
-        0.0,
-        0.0,
-        1.0,
-        0,
-        -0.0,
-        0.0,
-        1.0
-       ],
-       "Color": [
-        0.8941,
-        0.7451,
-        0.7843
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "Transparency": 1,
-       "CastShadow": false
-      },
-      "$attributes": {
-       "Model": {
-        "String": "FlourSacks"
-       },
-       "ScaleX": {
-        "Float64": 1
-       },
-       "ScaleY": {
-        "Float64": 1
-       },
-       "ScaleZ": {
-        "Float64": 1
-       }
-      }
-     },
-     "BakeryCake": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        3,
-        17,
-        3
-       ],
-       "CFrame": [
-        58,
-        8.5,
-        205,
-        1.0,
-        -0.0,
-        0.0,
-        0.0,
-        1.0,
-        0,
-        -0.0,
-        0.0,
-        1.0
-       ],
-       "Color": [
-        0.8941,
-        0.7451,
-        0.7843
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "Transparency": 1,
-       "CastShadow": false
-      },
-      "$attributes": {
-       "Model": {
-        "String": "CakeStand"
-       },
-       "ScaleX": {
-        "Float64": 1.15
-       },
-       "ScaleY": {
-        "Float64": 1.15
-       },
-       "ScaleZ": {
-        "Float64": 1.15
-       }
-      }
-     },
-     "BakeryCakeSmall": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        3,
-        12,
-        3
-       ],
-       "CFrame": [
-        -58,
-        6.0,
-        205,
-        1.0,
-        -0.0,
-        0.0,
-        0.0,
-        1.0,
-        0,
-        -0.0,
-        0.0,
-        1.0
-       ],
-       "Color": [
-        0.8941,
-        0.7451,
-        0.7843
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "Transparency": 1,
-       "CastShadow": false
-      },
-      "$attributes": {
-       "Model": {
-        "String": "CakeStand"
-       },
-       "ScaleX": {
-        "Float64": 0.85
-       },
-       "ScaleY": {
-        "Float64": 0.85
-       },
-       "ScaleZ": {
-        "Float64": 0.85
-       }
       }
      },
      "BakeryMenu": {
@@ -71058,32 +70328,57 @@
        "$properties": {
         "Anchored": true,
         "Size": [
-         4,
-         4,
-         12
+         13,
+         4.6,
+         5
         ],
         "CFrame": [
          -50,
-         2,
+         2.3,
          81,
-         1,
+         0.0,
+         -0.0,
+         -1.0,
+         0.0,
+         1.0,
          0,
-         0,
-         0,
-         1,
-         0,
-         0,
-         0,
-         1
+         1.0,
+         -0.0,
+         0.0
         ],
         "Color": [
-         0.8706,
-         0.8078,
-         0.7373
+         0.8941,
+         0.7451,
+         0.7843
         ],
-        "Material": "WoodPlanks",
+        "Material": "SmoothPlastic",
         "TopSurface": "Smooth",
-        "BottomSurface": "Smooth"
+        "BottomSurface": "Smooth",
+        "Transparency": 1,
+        "CastShadow": false
+       },
+       "$attributes": {
+        "Model": {
+         "String": "MarketCloth"
+        },
+        "ScaleX": {
+         "Float64": 1
+        },
+        "ScaleY": {
+         "Float64": 1
+        },
+        "ScaleZ": {
+         "Float64": 1
+        },
+        "Label": {
+         "String": "상점"
+        },
+        "LabelHeight": {
+         "Float64": 11.5
+        },
+        "LabelSize": {
+         "Float64": 2.4
+        }
        },
        "OpenShop": {
         "$className": "ProximityPrompt",
@@ -71093,116 +70388,6 @@
          "RequiresLineOfSight": false,
          "MaxActivationDistance": 14
         }
-       },
-       "$attributes": {
-        "Label": {
-         "String": "상점"
-        },
-        "LabelHeight": {
-         "Float64": 7
-        },
-        "LabelSize": {
-         "Float64": 2.4
-        }
-       }
-      },
-      "ShopCounterTop": {
-       "$className": "Part",
-       "$properties": {
-        "Anchored": true,
-        "Size": [
-         5,
-         0.6,
-         13
-        ],
-        "CFrame": [
-         -50,
-         4.3,
-         81,
-         1,
-         0,
-         0,
-         0,
-         1,
-         0,
-         0,
-         0,
-         1
-        ],
-        "Color": [
-         0.9412,
-         0.9098,
-         0.8549
-        ],
-        "Material": "SmoothPlastic",
-        "TopSurface": "Smooth",
-        "BottomSurface": "Smooth"
-       }
-      },
-      "ShopRoof": {
-       "$className": "Part",
-       "$properties": {
-        "Anchored": true,
-        "Size": [
-         9,
-         1,
-         17
-        ],
-        "CFrame": [
-         -50,
-         9.4,
-         81,
-         0.99452,
-         0.10453,
-         0.0,
-         -0.10453,
-         0.99452,
-         0,
-         -0.0,
-         -0.0,
-         1.0
-        ],
-        "Color": [
-         0.8471,
-         0.6745,
-         0.7294
-        ],
-        "Material": "SmoothPlastic",
-        "TopSurface": "Smooth",
-        "BottomSurface": "Smooth"
-       }
-      },
-      "ShopRoofTrim": {
-       "$className": "Part",
-       "$properties": {
-        "Anchored": true,
-        "Size": [
-         9.4,
-         0.8,
-         17.4
-        ],
-        "CFrame": [
-         -50,
-         8.8,
-         81,
-         1,
-         0,
-         0,
-         0,
-         1,
-         0,
-         0,
-         0,
-         1
-        ],
-        "Color": [
-         0.9804,
-         0.9647,
-         0.9333
-        ],
-        "Material": "SmoothPlastic",
-        "TopSurface": "Smooth",
-        "BottomSurface": "Smooth"
        }
       },
       "ShopPole1": {
@@ -71210,14 +70395,14 @@
        "$properties": {
         "Anchored": true,
         "Size": [
-         1,
+         0.9,
          9,
-         1
+         0.9
         ],
         "CFrame": [
          -50,
          4.5,
-         74,
+         73.2,
          1,
          0,
          0,
@@ -71229,53 +70414,15 @@
          1
         ],
         "Color": [
-         0.6902,
-         0.5961,
-         0.502
-        ],
-        "Material": "Wood",
-        "TopSurface": "Smooth",
-        "BottomSurface": "Smooth"
-       }
-      },
-      "ShopBall1": {
-       "$className": "Part",
-       "$properties": {
-        "Anchored": true,
-        "Size": [
-         1.8,
-         1.8,
-         1.8
-        ],
-        "CFrame": [
-         -50,
-         9.9,
-         74,
-         1,
-         0,
-         0,
-         0,
-         1,
-         0,
-         0,
-         0,
-         1
-        ],
-        "Color": [
-         0.8941,
-         0.7137,
-         0.7686
+         1.0,
+         1.0,
+         1.0
         ],
         "Material": "SmoothPlastic",
         "TopSurface": "Smooth",
         "BottomSurface": "Smooth",
-        "CanCollide": false
-       },
-       "Mesh": {
-        "$className": "SpecialMesh",
-        "$properties": {
-         "MeshType": "Sphere"
-        }
+        "Transparency": 1,
+        "CastShadow": false
        }
       },
       "ShopPole2": {
@@ -71283,14 +70430,14 @@
        "$properties": {
         "Anchored": true,
         "Size": [
-         1,
+         0.9,
          9,
-         1
+         0.9
         ],
         "CFrame": [
          -50,
          4.5,
-         88,
+         88.8,
          1,
          0,
          0,
@@ -71302,52 +70449,163 @@
          1
         ],
         "Color": [
-         0.6902,
-         0.5961,
-         0.502
-        ],
-        "Material": "Wood",
-        "TopSurface": "Smooth",
-        "BottomSurface": "Smooth"
-       }
-      },
-      "ShopBall2": {
-       "$className": "Part",
-       "$properties": {
-        "Anchored": true,
-        "Size": [
-         1.8,
-         1.8,
-         1.8
-        ],
-        "CFrame": [
-         -50,
-         9.9,
-         88,
-         1,
-         0,
-         0,
-         0,
-         1,
-         0,
-         0,
-         0,
-         1
-        ],
-        "Color": [
-         0.8941,
-         0.7137,
-         0.7686
+         1.0,
+         1.0,
+         1.0
         ],
         "Material": "SmoothPlastic",
         "TopSurface": "Smooth",
         "BottomSurface": "Smooth",
+        "Transparency": 1,
+        "CastShadow": false
+       }
+      },
+      "MarketPOS": {
+       "$className": "Part",
+       "$properties": {
+        "Anchored": true,
+        "Size": [
+         1,
+         1,
+         1
+        ],
+        "CFrame": [
+         -50.11,
+         5.1,
+         78.04,
+         0.0,
+         -0.0,
+         -1.0,
+         0.0,
+         1.0,
+         0,
+         1.0,
+         -0.0,
+         0.0
+        ],
+        "Color": [
+         0.8941,
+         0.7451,
+         0.7843
+        ],
+        "Material": "SmoothPlastic",
+        "TopSurface": "Smooth",
+        "BottomSurface": "Smooth",
+        "Transparency": 1,
+        "CastShadow": false,
         "CanCollide": false
        },
-       "Mesh": {
-        "$className": "SpecialMesh",
-        "$properties": {
-         "MeshType": "Sphere"
+       "$attributes": {
+        "Model": {
+         "String": "MarketPOS"
+        },
+        "ScaleX": {
+         "Float64": 1
+        },
+        "ScaleY": {
+         "Float64": 1
+        },
+        "ScaleZ": {
+         "Float64": 1
+        }
+       }
+      },
+      "MarketSamples": {
+       "$className": "Part",
+       "$properties": {
+        "Anchored": true,
+        "Size": [
+         1,
+         1,
+         1
+        ],
+        "CFrame": [
+         -49.55,
+         5.1,
+         84.01,
+         0.0,
+         -0.0,
+         -1.0,
+         0.0,
+         1.0,
+         0,
+         1.0,
+         -0.0,
+         0.0
+        ],
+        "Color": [
+         0.8941,
+         0.7451,
+         0.7843
+        ],
+        "Material": "SmoothPlastic",
+        "TopSurface": "Smooth",
+        "BottomSurface": "Smooth",
+        "Transparency": 1,
+        "CastShadow": false,
+        "CanCollide": false
+       },
+       "$attributes": {
+        "Model": {
+         "String": "MarketSamples"
+        },
+        "ScaleX": {
+         "Float64": 1
+        },
+        "ScaleY": {
+         "Float64": 1
+        },
+        "ScaleZ": {
+         "Float64": 1
+        }
+       }
+      },
+      "MarketKiosk": {
+       "$className": "Part",
+       "$properties": {
+        "Anchored": true,
+        "Size": [
+         3.6,
+         7.6,
+         2.4
+        ],
+        "CFrame": [
+         -49.2,
+         3.8,
+         67,
+         0.0,
+         -0.0,
+         -1.0,
+         0.0,
+         1.0,
+         0,
+         1.0,
+         -0.0,
+         0.0
+        ],
+        "Color": [
+         0.8941,
+         0.7451,
+         0.7843
+        ],
+        "Material": "SmoothPlastic",
+        "TopSurface": "Smooth",
+        "BottomSurface": "Smooth",
+        "Transparency": 1,
+        "CastShadow": false
+       },
+       "$attributes": {
+        "Model": {
+         "String": "MarketKiosk"
+        },
+        "ScaleX": {
+         "Float64": 1
+        },
+        "ScaleY": {
+         "Float64": 1
+        },
+        "ScaleZ": {
+         "Float64": 1
         }
        }
       }
@@ -72208,32 +71466,57 @@
        "$properties": {
         "Anchored": true,
         "Size": [
-         4,
-         4,
-         12
+         13,
+         4.6,
+         5
         ],
         "CFrame": [
          50,
-         2,
+         2.3,
          81,
-         1,
+         0.0,
+         -0.0,
+         1.0,
+         0.0,
+         1.0,
          0,
-         0,
-         0,
-         1,
-         0,
-         0,
-         0,
-         1
+         -1.0,
+         0.0,
+         0.0
         ],
         "Color": [
-         0.8706,
-         0.8078,
-         0.7373
+         0.8941,
+         0.7451,
+         0.7843
         ],
-        "Material": "WoodPlanks",
+        "Material": "SmoothPlastic",
         "TopSurface": "Smooth",
-        "BottomSurface": "Smooth"
+        "BottomSurface": "Smooth",
+        "Transparency": 1,
+        "CastShadow": false
+       },
+       "$attributes": {
+        "Model": {
+         "String": "MarketCloth"
+        },
+        "ScaleX": {
+         "Float64": 1
+        },
+        "ScaleY": {
+         "Float64": 1
+        },
+        "ScaleZ": {
+         "Float64": 1
+        },
+        "Label": {
+         "String": "상점"
+        },
+        "LabelHeight": {
+         "Float64": 11.5
+        },
+        "LabelSize": {
+         "Float64": 2.4
+        }
        },
        "OpenShop": {
         "$className": "ProximityPrompt",
@@ -72243,116 +71526,6 @@
          "RequiresLineOfSight": false,
          "MaxActivationDistance": 14
         }
-       },
-       "$attributes": {
-        "Label": {
-         "String": "상점"
-        },
-        "LabelHeight": {
-         "Float64": 7
-        },
-        "LabelSize": {
-         "Float64": 2.4
-        }
-       }
-      },
-      "ShopCounterTop": {
-       "$className": "Part",
-       "$properties": {
-        "Anchored": true,
-        "Size": [
-         5,
-         0.6,
-         13
-        ],
-        "CFrame": [
-         50,
-         4.3,
-         81,
-         1,
-         0,
-         0,
-         0,
-         1,
-         0,
-         0,
-         0,
-         1
-        ],
-        "Color": [
-         0.9412,
-         0.9098,
-         0.8549
-        ],
-        "Material": "SmoothPlastic",
-        "TopSurface": "Smooth",
-        "BottomSurface": "Smooth"
-       }
-      },
-      "ShopRoof": {
-       "$className": "Part",
-       "$properties": {
-        "Anchored": true,
-        "Size": [
-         9,
-         1,
-         17
-        ],
-        "CFrame": [
-         50,
-         9.4,
-         81,
-         0.99452,
-         -0.10453,
-         0.0,
-         0.10453,
-         0.99452,
-         0,
-         -0.0,
-         0.0,
-         1.0
-        ],
-        "Color": [
-         0.6314,
-         0.7373,
-         0.8392
-        ],
-        "Material": "SmoothPlastic",
-        "TopSurface": "Smooth",
-        "BottomSurface": "Smooth"
-       }
-      },
-      "ShopRoofTrim": {
-       "$className": "Part",
-       "$properties": {
-        "Anchored": true,
-        "Size": [
-         9.4,
-         0.8,
-         17.4
-        ],
-        "CFrame": [
-         50,
-         8.8,
-         81,
-         1,
-         0,
-         0,
-         0,
-         1,
-         0,
-         0,
-         0,
-         1
-        ],
-        "Color": [
-         0.9804,
-         0.9647,
-         0.9333
-        ],
-        "Material": "SmoothPlastic",
-        "TopSurface": "Smooth",
-        "BottomSurface": "Smooth"
        }
       },
       "ShopPole1": {
@@ -72360,14 +71533,14 @@
        "$properties": {
         "Anchored": true,
         "Size": [
-         1,
+         0.9,
          9,
-         1
+         0.9
         ],
         "CFrame": [
          50,
          4.5,
-         74,
+         73.2,
          1,
          0,
          0,
@@ -72379,53 +71552,15 @@
          1
         ],
         "Color": [
-         0.6902,
-         0.5961,
-         0.502
-        ],
-        "Material": "Wood",
-        "TopSurface": "Smooth",
-        "BottomSurface": "Smooth"
-       }
-      },
-      "ShopBall1": {
-       "$className": "Part",
-       "$properties": {
-        "Anchored": true,
-        "Size": [
-         1.8,
-         1.8,
-         1.8
-        ],
-        "CFrame": [
-         50,
-         9.9,
-         74,
-         1,
-         0,
-         0,
-         0,
-         1,
-         0,
-         0,
-         0,
-         1
-        ],
-        "Color": [
-         0.6667,
-         0.7765,
-         0.8863
+         1.0,
+         1.0,
+         1.0
         ],
         "Material": "SmoothPlastic",
         "TopSurface": "Smooth",
         "BottomSurface": "Smooth",
-        "CanCollide": false
-       },
-       "Mesh": {
-        "$className": "SpecialMesh",
-        "$properties": {
-         "MeshType": "Sphere"
-        }
+        "Transparency": 1,
+        "CastShadow": false
        }
       },
       "ShopPole2": {
@@ -72433,14 +71568,14 @@
        "$properties": {
         "Anchored": true,
         "Size": [
-         1,
+         0.9,
          9,
-         1
+         0.9
         ],
         "CFrame": [
          50,
          4.5,
-         88,
+         88.8,
          1,
          0,
          0,
@@ -72452,52 +71587,163 @@
          1
         ],
         "Color": [
-         0.6902,
-         0.5961,
-         0.502
-        ],
-        "Material": "Wood",
-        "TopSurface": "Smooth",
-        "BottomSurface": "Smooth"
-       }
-      },
-      "ShopBall2": {
-       "$className": "Part",
-       "$properties": {
-        "Anchored": true,
-        "Size": [
-         1.8,
-         1.8,
-         1.8
-        ],
-        "CFrame": [
-         50,
-         9.9,
-         88,
-         1,
-         0,
-         0,
-         0,
-         1,
-         0,
-         0,
-         0,
-         1
-        ],
-        "Color": [
-         0.6667,
-         0.7765,
-         0.8863
+         1.0,
+         1.0,
+         1.0
         ],
         "Material": "SmoothPlastic",
         "TopSurface": "Smooth",
         "BottomSurface": "Smooth",
+        "Transparency": 1,
+        "CastShadow": false
+       }
+      },
+      "MarketPOS": {
+       "$className": "Part",
+       "$properties": {
+        "Anchored": true,
+        "Size": [
+         1,
+         1,
+         1
+        ],
+        "CFrame": [
+         50.11,
+         5.1,
+         83.96,
+         0.0,
+         -0.0,
+         1.0,
+         0.0,
+         1.0,
+         0,
+         -1.0,
+         0.0,
+         0.0
+        ],
+        "Color": [
+         0.8941,
+         0.7451,
+         0.7843
+        ],
+        "Material": "SmoothPlastic",
+        "TopSurface": "Smooth",
+        "BottomSurface": "Smooth",
+        "Transparency": 1,
+        "CastShadow": false,
         "CanCollide": false
        },
-       "Mesh": {
-        "$className": "SpecialMesh",
-        "$properties": {
-         "MeshType": "Sphere"
+       "$attributes": {
+        "Model": {
+         "String": "MarketPOS"
+        },
+        "ScaleX": {
+         "Float64": 1
+        },
+        "ScaleY": {
+         "Float64": 1
+        },
+        "ScaleZ": {
+         "Float64": 1
+        }
+       }
+      },
+      "MarketSamples": {
+       "$className": "Part",
+       "$properties": {
+        "Anchored": true,
+        "Size": [
+         1,
+         1,
+         1
+        ],
+        "CFrame": [
+         49.55,
+         5.1,
+         77.99,
+         0.0,
+         -0.0,
+         1.0,
+         0.0,
+         1.0,
+         0,
+         -1.0,
+         0.0,
+         0.0
+        ],
+        "Color": [
+         0.8941,
+         0.7451,
+         0.7843
+        ],
+        "Material": "SmoothPlastic",
+        "TopSurface": "Smooth",
+        "BottomSurface": "Smooth",
+        "Transparency": 1,
+        "CastShadow": false,
+        "CanCollide": false
+       },
+       "$attributes": {
+        "Model": {
+         "String": "MarketSamples"
+        },
+        "ScaleX": {
+         "Float64": 1
+        },
+        "ScaleY": {
+         "Float64": 1
+        },
+        "ScaleZ": {
+         "Float64": 1
+        }
+       }
+      },
+      "MarketKiosk": {
+       "$className": "Part",
+       "$properties": {
+        "Anchored": true,
+        "Size": [
+         3.6,
+         7.6,
+         2.4
+        ],
+        "CFrame": [
+         49.2,
+         3.8,
+         67,
+         0.0,
+         -0.0,
+         1.0,
+         0.0,
+         1.0,
+         0,
+         -1.0,
+         0.0,
+         0.0
+        ],
+        "Color": [
+         0.8941,
+         0.7451,
+         0.7843
+        ],
+        "Material": "SmoothPlastic",
+        "TopSurface": "Smooth",
+        "BottomSurface": "Smooth",
+        "Transparency": 1,
+        "CastShadow": false
+       },
+       "$attributes": {
+        "Model": {
+         "String": "MarketKiosk"
+        },
+        "ScaleX": {
+         "Float64": 1
+        },
+        "ScaleY": {
+         "Float64": 1
+        },
+        "ScaleZ": {
+         "Float64": 1
         }
        }
       }
@@ -73358,32 +72604,57 @@
        "$properties": {
         "Anchored": true,
         "Size": [
-         4,
-         4,
-         12
+         13,
+         4.6,
+         5
         ],
         "CFrame": [
          -50,
-         2,
+         2.3,
          159,
-         1,
+         0.0,
+         -0.0,
+         -1.0,
+         0.0,
+         1.0,
          0,
-         0,
-         0,
-         1,
-         0,
-         0,
-         0,
-         1
+         1.0,
+         -0.0,
+         0.0
         ],
         "Color": [
-         0.8706,
-         0.8078,
-         0.7373
+         0.8941,
+         0.7451,
+         0.7843
         ],
-        "Material": "WoodPlanks",
+        "Material": "SmoothPlastic",
         "TopSurface": "Smooth",
-        "BottomSurface": "Smooth"
+        "BottomSurface": "Smooth",
+        "Transparency": 1,
+        "CastShadow": false
+       },
+       "$attributes": {
+        "Model": {
+         "String": "MarketCloth"
+        },
+        "ScaleX": {
+         "Float64": 1
+        },
+        "ScaleY": {
+         "Float64": 1
+        },
+        "ScaleZ": {
+         "Float64": 1
+        },
+        "Label": {
+         "String": "상점"
+        },
+        "LabelHeight": {
+         "Float64": 11.5
+        },
+        "LabelSize": {
+         "Float64": 2.4
+        }
        },
        "OpenShop": {
         "$className": "ProximityPrompt",
@@ -73393,116 +72664,6 @@
          "RequiresLineOfSight": false,
          "MaxActivationDistance": 14
         }
-       },
-       "$attributes": {
-        "Label": {
-         "String": "상점"
-        },
-        "LabelHeight": {
-         "Float64": 7
-        },
-        "LabelSize": {
-         "Float64": 2.4
-        }
-       }
-      },
-      "ShopCounterTop": {
-       "$className": "Part",
-       "$properties": {
-        "Anchored": true,
-        "Size": [
-         5,
-         0.6,
-         13
-        ],
-        "CFrame": [
-         -50,
-         4.3,
-         159,
-         1,
-         0,
-         0,
-         0,
-         1,
-         0,
-         0,
-         0,
-         1
-        ],
-        "Color": [
-         0.9412,
-         0.9098,
-         0.8549
-        ],
-        "Material": "SmoothPlastic",
-        "TopSurface": "Smooth",
-        "BottomSurface": "Smooth"
-       }
-      },
-      "ShopRoof": {
-       "$className": "Part",
-       "$properties": {
-        "Anchored": true,
-        "Size": [
-         9,
-         1,
-         17
-        ],
-        "CFrame": [
-         -50,
-         9.4,
-         159,
-         0.99452,
-         0.10453,
-         0.0,
-         -0.10453,
-         0.99452,
-         0,
-         -0.0,
-         -0.0,
-         1.0
-        ],
-        "Color": [
-         0.6745,
-         0.7961,
-         0.6902
-        ],
-        "Material": "SmoothPlastic",
-        "TopSurface": "Smooth",
-        "BottomSurface": "Smooth"
-       }
-      },
-      "ShopRoofTrim": {
-       "$className": "Part",
-       "$properties": {
-        "Anchored": true,
-        "Size": [
-         9.4,
-         0.8,
-         17.4
-        ],
-        "CFrame": [
-         -50,
-         8.8,
-         159,
-         1,
-         0,
-         0,
-         0,
-         1,
-         0,
-         0,
-         0,
-         1
-        ],
-        "Color": [
-         0.9804,
-         0.9647,
-         0.9333
-        ],
-        "Material": "SmoothPlastic",
-        "TopSurface": "Smooth",
-        "BottomSurface": "Smooth"
        }
       },
       "ShopPole1": {
@@ -73510,14 +72671,14 @@
        "$properties": {
         "Anchored": true,
         "Size": [
-         1,
+         0.9,
          9,
-         1
+         0.9
         ],
         "CFrame": [
          -50,
          4.5,
-         152,
+         151.2,
          1,
          0,
          0,
@@ -73529,53 +72690,15 @@
          1
         ],
         "Color": [
-         0.6902,
-         0.5961,
-         0.502
-        ],
-        "Material": "Wood",
-        "TopSurface": "Smooth",
-        "BottomSurface": "Smooth"
-       }
-      },
-      "ShopBall1": {
-       "$className": "Part",
-       "$properties": {
-        "Anchored": true,
-        "Size": [
-         1.8,
-         1.8,
-         1.8
-        ],
-        "CFrame": [
-         -50,
-         9.9,
-         152,
-         1,
-         0,
-         0,
-         0,
-         1,
-         0,
-         0,
-         0,
-         1
-        ],
-        "Color": [
-         0.7137,
-         0.8392,
-         0.7294
+         1.0,
+         1.0,
+         1.0
         ],
         "Material": "SmoothPlastic",
         "TopSurface": "Smooth",
         "BottomSurface": "Smooth",
-        "CanCollide": false
-       },
-       "Mesh": {
-        "$className": "SpecialMesh",
-        "$properties": {
-         "MeshType": "Sphere"
-        }
+        "Transparency": 1,
+        "CastShadow": false
        }
       },
       "ShopPole2": {
@@ -73583,14 +72706,14 @@
        "$properties": {
         "Anchored": true,
         "Size": [
-         1,
+         0.9,
          9,
-         1
+         0.9
         ],
         "CFrame": [
          -50,
          4.5,
-         166,
+         166.8,
          1,
          0,
          0,
@@ -73602,52 +72725,163 @@
          1
         ],
         "Color": [
-         0.6902,
-         0.5961,
-         0.502
-        ],
-        "Material": "Wood",
-        "TopSurface": "Smooth",
-        "BottomSurface": "Smooth"
-       }
-      },
-      "ShopBall2": {
-       "$className": "Part",
-       "$properties": {
-        "Anchored": true,
-        "Size": [
-         1.8,
-         1.8,
-         1.8
-        ],
-        "CFrame": [
-         -50,
-         9.9,
-         166,
-         1,
-         0,
-         0,
-         0,
-         1,
-         0,
-         0,
-         0,
-         1
-        ],
-        "Color": [
-         0.7137,
-         0.8392,
-         0.7294
+         1.0,
+         1.0,
+         1.0
         ],
         "Material": "SmoothPlastic",
         "TopSurface": "Smooth",
         "BottomSurface": "Smooth",
+        "Transparency": 1,
+        "CastShadow": false
+       }
+      },
+      "MarketPOS": {
+       "$className": "Part",
+       "$properties": {
+        "Anchored": true,
+        "Size": [
+         1,
+         1,
+         1
+        ],
+        "CFrame": [
+         -50.11,
+         5.1,
+         156.04,
+         0.0,
+         -0.0,
+         -1.0,
+         0.0,
+         1.0,
+         0,
+         1.0,
+         -0.0,
+         0.0
+        ],
+        "Color": [
+         0.8941,
+         0.7451,
+         0.7843
+        ],
+        "Material": "SmoothPlastic",
+        "TopSurface": "Smooth",
+        "BottomSurface": "Smooth",
+        "Transparency": 1,
+        "CastShadow": false,
         "CanCollide": false
        },
-       "Mesh": {
-        "$className": "SpecialMesh",
-        "$properties": {
-         "MeshType": "Sphere"
+       "$attributes": {
+        "Model": {
+         "String": "MarketPOS"
+        },
+        "ScaleX": {
+         "Float64": 1
+        },
+        "ScaleY": {
+         "Float64": 1
+        },
+        "ScaleZ": {
+         "Float64": 1
+        }
+       }
+      },
+      "MarketSamples": {
+       "$className": "Part",
+       "$properties": {
+        "Anchored": true,
+        "Size": [
+         1,
+         1,
+         1
+        ],
+        "CFrame": [
+         -49.55,
+         5.1,
+         162.01,
+         0.0,
+         -0.0,
+         -1.0,
+         0.0,
+         1.0,
+         0,
+         1.0,
+         -0.0,
+         0.0
+        ],
+        "Color": [
+         0.8941,
+         0.7451,
+         0.7843
+        ],
+        "Material": "SmoothPlastic",
+        "TopSurface": "Smooth",
+        "BottomSurface": "Smooth",
+        "Transparency": 1,
+        "CastShadow": false,
+        "CanCollide": false
+       },
+       "$attributes": {
+        "Model": {
+         "String": "MarketSamples"
+        },
+        "ScaleX": {
+         "Float64": 1
+        },
+        "ScaleY": {
+         "Float64": 1
+        },
+        "ScaleZ": {
+         "Float64": 1
+        }
+       }
+      },
+      "MarketKiosk": {
+       "$className": "Part",
+       "$properties": {
+        "Anchored": true,
+        "Size": [
+         3.6,
+         7.6,
+         2.4
+        ],
+        "CFrame": [
+         -49.2,
+         3.8,
+         145,
+         0.0,
+         -0.0,
+         -1.0,
+         0.0,
+         1.0,
+         0,
+         1.0,
+         -0.0,
+         0.0
+        ],
+        "Color": [
+         0.8941,
+         0.7451,
+         0.7843
+        ],
+        "Material": "SmoothPlastic",
+        "TopSurface": "Smooth",
+        "BottomSurface": "Smooth",
+        "Transparency": 1,
+        "CastShadow": false
+       },
+       "$attributes": {
+        "Model": {
+         "String": "MarketKiosk"
+        },
+        "ScaleX": {
+         "Float64": 1
+        },
+        "ScaleY": {
+         "Float64": 1
+        },
+        "ScaleZ": {
+         "Float64": 1
         }
        }
       }
@@ -74508,32 +73742,57 @@
        "$properties": {
         "Anchored": true,
         "Size": [
-         4,
-         4,
-         12
+         13,
+         4.6,
+         5
         ],
         "CFrame": [
          50,
-         2,
+         2.3,
          159,
-         1,
+         0.0,
+         -0.0,
+         1.0,
+         0.0,
+         1.0,
          0,
-         0,
-         0,
-         1,
-         0,
-         0,
-         0,
-         1
+         -1.0,
+         0.0,
+         0.0
         ],
         "Color": [
-         0.8706,
-         0.8078,
-         0.7373
+         0.8941,
+         0.7451,
+         0.7843
         ],
-        "Material": "WoodPlanks",
+        "Material": "SmoothPlastic",
         "TopSurface": "Smooth",
-        "BottomSurface": "Smooth"
+        "BottomSurface": "Smooth",
+        "Transparency": 1,
+        "CastShadow": false
+       },
+       "$attributes": {
+        "Model": {
+         "String": "MarketCloth"
+        },
+        "ScaleX": {
+         "Float64": 1
+        },
+        "ScaleY": {
+         "Float64": 1
+        },
+        "ScaleZ": {
+         "Float64": 1
+        },
+        "Label": {
+         "String": "상점"
+        },
+        "LabelHeight": {
+         "Float64": 11.5
+        },
+        "LabelSize": {
+         "Float64": 2.4
+        }
        },
        "OpenShop": {
         "$className": "ProximityPrompt",
@@ -74543,116 +73802,6 @@
          "RequiresLineOfSight": false,
          "MaxActivationDistance": 14
         }
-       },
-       "$attributes": {
-        "Label": {
-         "String": "상점"
-        },
-        "LabelHeight": {
-         "Float64": 7
-        },
-        "LabelSize": {
-         "Float64": 2.4
-        }
-       }
-      },
-      "ShopCounterTop": {
-       "$className": "Part",
-       "$properties": {
-        "Anchored": true,
-        "Size": [
-         5,
-         0.6,
-         13
-        ],
-        "CFrame": [
-         50,
-         4.3,
-         159,
-         1,
-         0,
-         0,
-         0,
-         1,
-         0,
-         0,
-         0,
-         1
-        ],
-        "Color": [
-         0.9412,
-         0.9098,
-         0.8549
-        ],
-        "Material": "SmoothPlastic",
-        "TopSurface": "Smooth",
-        "BottomSurface": "Smooth"
-       }
-      },
-      "ShopRoof": {
-       "$className": "Part",
-       "$properties": {
-        "Anchored": true,
-        "Size": [
-         9,
-         1,
-         17
-        ],
-        "CFrame": [
-         50,
-         9.4,
-         159,
-         0.99452,
-         -0.10453,
-         0.0,
-         0.10453,
-         0.99452,
-         0,
-         -0.0,
-         0.0,
-         1.0
-        ],
-        "Color": [
-         0.8314,
-         0.749,
-         0.6
-        ],
-        "Material": "SmoothPlastic",
-        "TopSurface": "Smooth",
-        "BottomSurface": "Smooth"
-       }
-      },
-      "ShopRoofTrim": {
-       "$className": "Part",
-       "$properties": {
-        "Anchored": true,
-        "Size": [
-         9.4,
-         0.8,
-         17.4
-        ],
-        "CFrame": [
-         50,
-         8.8,
-         159,
-         1,
-         0,
-         0,
-         0,
-         1,
-         0,
-         0,
-         0,
-         1
-        ],
-        "Color": [
-         0.9804,
-         0.9647,
-         0.9333
-        ],
-        "Material": "SmoothPlastic",
-        "TopSurface": "Smooth",
-        "BottomSurface": "Smooth"
        }
       },
       "ShopPole1": {
@@ -74660,14 +73809,14 @@
        "$properties": {
         "Anchored": true,
         "Size": [
-         1,
+         0.9,
          9,
-         1
+         0.9
         ],
         "CFrame": [
          50,
          4.5,
-         152,
+         151.2,
          1,
          0,
          0,
@@ -74679,53 +73828,15 @@
          1
         ],
         "Color": [
-         0.6902,
-         0.5961,
-         0.502
-        ],
-        "Material": "Wood",
-        "TopSurface": "Smooth",
-        "BottomSurface": "Smooth"
-       }
-      },
-      "ShopBall1": {
-       "$className": "Part",
-       "$properties": {
-        "Anchored": true,
-        "Size": [
-         1.8,
-         1.8,
-         1.8
-        ],
-        "CFrame": [
-         50,
-         9.9,
-         152,
-         1,
-         0,
-         0,
-         0,
-         1,
-         0,
-         0,
-         0,
-         1
-        ],
-        "Color": [
-         0.8784,
-         0.7922,
-         0.6353
+         1.0,
+         1.0,
+         1.0
         ],
         "Material": "SmoothPlastic",
         "TopSurface": "Smooth",
         "BottomSurface": "Smooth",
-        "CanCollide": false
-       },
-       "Mesh": {
-        "$className": "SpecialMesh",
-        "$properties": {
-         "MeshType": "Sphere"
-        }
+        "Transparency": 1,
+        "CastShadow": false
        }
       },
       "ShopPole2": {
@@ -74733,14 +73844,14 @@
        "$properties": {
         "Anchored": true,
         "Size": [
-         1,
+         0.9,
          9,
-         1
+         0.9
         ],
         "CFrame": [
          50,
          4.5,
-         166,
+         166.8,
          1,
          0,
          0,
@@ -74752,52 +73863,163 @@
          1
         ],
         "Color": [
-         0.6902,
-         0.5961,
-         0.502
-        ],
-        "Material": "Wood",
-        "TopSurface": "Smooth",
-        "BottomSurface": "Smooth"
-       }
-      },
-      "ShopBall2": {
-       "$className": "Part",
-       "$properties": {
-        "Anchored": true,
-        "Size": [
-         1.8,
-         1.8,
-         1.8
-        ],
-        "CFrame": [
-         50,
-         9.9,
-         166,
-         1,
-         0,
-         0,
-         0,
-         1,
-         0,
-         0,
-         0,
-         1
-        ],
-        "Color": [
-         0.8784,
-         0.7922,
-         0.6353
+         1.0,
+         1.0,
+         1.0
         ],
         "Material": "SmoothPlastic",
         "TopSurface": "Smooth",
         "BottomSurface": "Smooth",
+        "Transparency": 1,
+        "CastShadow": false
+       }
+      },
+      "MarketPOS": {
+       "$className": "Part",
+       "$properties": {
+        "Anchored": true,
+        "Size": [
+         1,
+         1,
+         1
+        ],
+        "CFrame": [
+         50.11,
+         5.1,
+         161.96,
+         0.0,
+         -0.0,
+         1.0,
+         0.0,
+         1.0,
+         0,
+         -1.0,
+         0.0,
+         0.0
+        ],
+        "Color": [
+         0.8941,
+         0.7451,
+         0.7843
+        ],
+        "Material": "SmoothPlastic",
+        "TopSurface": "Smooth",
+        "BottomSurface": "Smooth",
+        "Transparency": 1,
+        "CastShadow": false,
         "CanCollide": false
        },
-       "Mesh": {
-        "$className": "SpecialMesh",
-        "$properties": {
-         "MeshType": "Sphere"
+       "$attributes": {
+        "Model": {
+         "String": "MarketPOS"
+        },
+        "ScaleX": {
+         "Float64": 1
+        },
+        "ScaleY": {
+         "Float64": 1
+        },
+        "ScaleZ": {
+         "Float64": 1
+        }
+       }
+      },
+      "MarketSamples": {
+       "$className": "Part",
+       "$properties": {
+        "Anchored": true,
+        "Size": [
+         1,
+         1,
+         1
+        ],
+        "CFrame": [
+         49.55,
+         5.1,
+         155.99,
+         0.0,
+         -0.0,
+         1.0,
+         0.0,
+         1.0,
+         0,
+         -1.0,
+         0.0,
+         0.0
+        ],
+        "Color": [
+         0.8941,
+         0.7451,
+         0.7843
+        ],
+        "Material": "SmoothPlastic",
+        "TopSurface": "Smooth",
+        "BottomSurface": "Smooth",
+        "Transparency": 1,
+        "CastShadow": false,
+        "CanCollide": false
+       },
+       "$attributes": {
+        "Model": {
+         "String": "MarketSamples"
+        },
+        "ScaleX": {
+         "Float64": 1
+        },
+        "ScaleY": {
+         "Float64": 1
+        },
+        "ScaleZ": {
+         "Float64": 1
+        }
+       }
+      },
+      "MarketKiosk": {
+       "$className": "Part",
+       "$properties": {
+        "Anchored": true,
+        "Size": [
+         3.6,
+         7.6,
+         2.4
+        ],
+        "CFrame": [
+         49.2,
+         3.8,
+         145,
+         0.0,
+         -0.0,
+         1.0,
+         0.0,
+         1.0,
+         0,
+         -1.0,
+         0.0,
+         0.0
+        ],
+        "Color": [
+         0.8941,
+         0.7451,
+         0.7843
+        ],
+        "Material": "SmoothPlastic",
+        "TopSurface": "Smooth",
+        "BottomSurface": "Smooth",
+        "Transparency": 1,
+        "CastShadow": false
+       },
+       "$attributes": {
+        "Model": {
+         "String": "MarketKiosk"
+        },
+        "ScaleX": {
+         "Float64": 1
+        },
+        "ScaleY": {
+         "Float64": 1
+        },
+        "ScaleZ": {
+         "Float64": 1
         }
        }
       }
@@ -75658,32 +74880,57 @@
        "$properties": {
         "Anchored": true,
         "Size": [
-         4,
-         4,
-         12
+         13,
+         4.6,
+         5
         ],
         "CFrame": [
          -50,
-         2,
+         2.3,
          237,
-         1,
+         0.0,
+         -0.0,
+         -1.0,
+         0.0,
+         1.0,
          0,
-         0,
-         0,
-         1,
-         0,
-         0,
-         0,
-         1
+         1.0,
+         -0.0,
+         0.0
         ],
         "Color": [
-         0.8706,
-         0.8078,
-         0.7373
+         0.8941,
+         0.7451,
+         0.7843
         ],
-        "Material": "WoodPlanks",
+        "Material": "SmoothPlastic",
         "TopSurface": "Smooth",
-        "BottomSurface": "Smooth"
+        "BottomSurface": "Smooth",
+        "Transparency": 1,
+        "CastShadow": false
+       },
+       "$attributes": {
+        "Model": {
+         "String": "MarketCloth"
+        },
+        "ScaleX": {
+         "Float64": 1
+        },
+        "ScaleY": {
+         "Float64": 1
+        },
+        "ScaleZ": {
+         "Float64": 1
+        },
+        "Label": {
+         "String": "상점"
+        },
+        "LabelHeight": {
+         "Float64": 11.5
+        },
+        "LabelSize": {
+         "Float64": 2.4
+        }
        },
        "OpenShop": {
         "$className": "ProximityPrompt",
@@ -75693,116 +74940,6 @@
          "RequiresLineOfSight": false,
          "MaxActivationDistance": 14
         }
-       },
-       "$attributes": {
-        "Label": {
-         "String": "상점"
-        },
-        "LabelHeight": {
-         "Float64": 7
-        },
-        "LabelSize": {
-         "Float64": 2.4
-        }
-       }
-      },
-      "ShopCounterTop": {
-       "$className": "Part",
-       "$properties": {
-        "Anchored": true,
-        "Size": [
-         5,
-         0.6,
-         13
-        ],
-        "CFrame": [
-         -50,
-         4.3,
-         237,
-         1,
-         0,
-         0,
-         0,
-         1,
-         0,
-         0,
-         0,
-         1
-        ],
-        "Color": [
-         0.9412,
-         0.9098,
-         0.8549
-        ],
-        "Material": "SmoothPlastic",
-        "TopSurface": "Smooth",
-        "BottomSurface": "Smooth"
-       }
-      },
-      "ShopRoof": {
-       "$className": "Part",
-       "$properties": {
-        "Anchored": true,
-        "Size": [
-         9,
-         1,
-         17
-        ],
-        "CFrame": [
-         -50,
-         9.4,
-         237,
-         0.99452,
-         0.10453,
-         0.0,
-         -0.10453,
-         0.99452,
-         0,
-         -0.0,
-         -0.0,
-         1.0
-        ],
-        "Color": [
-         0.7725,
-         0.7137,
-         0.8627
-        ],
-        "Material": "SmoothPlastic",
-        "TopSurface": "Smooth",
-        "BottomSurface": "Smooth"
-       }
-      },
-      "ShopRoofTrim": {
-       "$className": "Part",
-       "$properties": {
-        "Anchored": true,
-        "Size": [
-         9.4,
-         0.8,
-         17.4
-        ],
-        "CFrame": [
-         -50,
-         8.8,
-         237,
-         1,
-         0,
-         0,
-         0,
-         1,
-         0,
-         0,
-         0,
-         1
-        ],
-        "Color": [
-         0.9804,
-         0.9647,
-         0.9333
-        ],
-        "Material": "SmoothPlastic",
-        "TopSurface": "Smooth",
-        "BottomSurface": "Smooth"
        }
       },
       "ShopPole1": {
@@ -75810,14 +74947,14 @@
        "$properties": {
         "Anchored": true,
         "Size": [
-         1,
+         0.9,
          9,
-         1
+         0.9
         ],
         "CFrame": [
          -50,
          4.5,
-         230,
+         229.2,
          1,
          0,
          0,
@@ -75829,53 +74966,15 @@
          1
         ],
         "Color": [
-         0.6902,
-         0.5961,
-         0.502
-        ],
-        "Material": "Wood",
-        "TopSurface": "Smooth",
-        "BottomSurface": "Smooth"
-       }
-      },
-      "ShopBall1": {
-       "$className": "Part",
-       "$properties": {
-        "Anchored": true,
-        "Size": [
-         1.8,
-         1.8,
-         1.8
-        ],
-        "CFrame": [
-         -50,
-         9.9,
-         230,
-         1,
-         0,
-         0,
-         0,
-         1,
-         0,
-         0,
-         0,
-         1
-        ],
-        "Color": [
-         0.8157,
-         0.7529,
-         0.9098
+         1.0,
+         1.0,
+         1.0
         ],
         "Material": "SmoothPlastic",
         "TopSurface": "Smooth",
         "BottomSurface": "Smooth",
-        "CanCollide": false
-       },
-       "Mesh": {
-        "$className": "SpecialMesh",
-        "$properties": {
-         "MeshType": "Sphere"
-        }
+        "Transparency": 1,
+        "CastShadow": false
        }
       },
       "ShopPole2": {
@@ -75883,14 +74982,14 @@
        "$properties": {
         "Anchored": true,
         "Size": [
-         1,
+         0.9,
          9,
-         1
+         0.9
         ],
         "CFrame": [
          -50,
          4.5,
-         244,
+         244.8,
          1,
          0,
          0,
@@ -75902,52 +75001,163 @@
          1
         ],
         "Color": [
-         0.6902,
-         0.5961,
-         0.502
-        ],
-        "Material": "Wood",
-        "TopSurface": "Smooth",
-        "BottomSurface": "Smooth"
-       }
-      },
-      "ShopBall2": {
-       "$className": "Part",
-       "$properties": {
-        "Anchored": true,
-        "Size": [
-         1.8,
-         1.8,
-         1.8
-        ],
-        "CFrame": [
-         -50,
-         9.9,
-         244,
-         1,
-         0,
-         0,
-         0,
-         1,
-         0,
-         0,
-         0,
-         1
-        ],
-        "Color": [
-         0.8157,
-         0.7529,
-         0.9098
+         1.0,
+         1.0,
+         1.0
         ],
         "Material": "SmoothPlastic",
         "TopSurface": "Smooth",
         "BottomSurface": "Smooth",
+        "Transparency": 1,
+        "CastShadow": false
+       }
+      },
+      "MarketPOS": {
+       "$className": "Part",
+       "$properties": {
+        "Anchored": true,
+        "Size": [
+         1,
+         1,
+         1
+        ],
+        "CFrame": [
+         -50.11,
+         5.1,
+         234.04,
+         0.0,
+         -0.0,
+         -1.0,
+         0.0,
+         1.0,
+         0,
+         1.0,
+         -0.0,
+         0.0
+        ],
+        "Color": [
+         0.8941,
+         0.7451,
+         0.7843
+        ],
+        "Material": "SmoothPlastic",
+        "TopSurface": "Smooth",
+        "BottomSurface": "Smooth",
+        "Transparency": 1,
+        "CastShadow": false,
         "CanCollide": false
        },
-       "Mesh": {
-        "$className": "SpecialMesh",
-        "$properties": {
-         "MeshType": "Sphere"
+       "$attributes": {
+        "Model": {
+         "String": "MarketPOS"
+        },
+        "ScaleX": {
+         "Float64": 1
+        },
+        "ScaleY": {
+         "Float64": 1
+        },
+        "ScaleZ": {
+         "Float64": 1
+        }
+       }
+      },
+      "MarketSamples": {
+       "$className": "Part",
+       "$properties": {
+        "Anchored": true,
+        "Size": [
+         1,
+         1,
+         1
+        ],
+        "CFrame": [
+         -49.55,
+         5.1,
+         240.01,
+         0.0,
+         -0.0,
+         -1.0,
+         0.0,
+         1.0,
+         0,
+         1.0,
+         -0.0,
+         0.0
+        ],
+        "Color": [
+         0.8941,
+         0.7451,
+         0.7843
+        ],
+        "Material": "SmoothPlastic",
+        "TopSurface": "Smooth",
+        "BottomSurface": "Smooth",
+        "Transparency": 1,
+        "CastShadow": false,
+        "CanCollide": false
+       },
+       "$attributes": {
+        "Model": {
+         "String": "MarketSamples"
+        },
+        "ScaleX": {
+         "Float64": 1
+        },
+        "ScaleY": {
+         "Float64": 1
+        },
+        "ScaleZ": {
+         "Float64": 1
+        }
+       }
+      },
+      "MarketKiosk": {
+       "$className": "Part",
+       "$properties": {
+        "Anchored": true,
+        "Size": [
+         3.6,
+         7.6,
+         2.4
+        ],
+        "CFrame": [
+         -49.2,
+         3.8,
+         223,
+         0.0,
+         -0.0,
+         -1.0,
+         0.0,
+         1.0,
+         0,
+         1.0,
+         -0.0,
+         0.0
+        ],
+        "Color": [
+         0.8941,
+         0.7451,
+         0.7843
+        ],
+        "Material": "SmoothPlastic",
+        "TopSurface": "Smooth",
+        "BottomSurface": "Smooth",
+        "Transparency": 1,
+        "CastShadow": false
+       },
+       "$attributes": {
+        "Model": {
+         "String": "MarketKiosk"
+        },
+        "ScaleX": {
+         "Float64": 1
+        },
+        "ScaleY": {
+         "Float64": 1
+        },
+        "ScaleZ": {
+         "Float64": 1
         }
        }
       }
@@ -76808,32 +76018,57 @@
        "$properties": {
         "Anchored": true,
         "Size": [
-         4,
-         4,
-         12
+         13,
+         4.6,
+         5
         ],
         "CFrame": [
          50,
-         2,
+         2.3,
          237,
-         1,
+         0.0,
+         -0.0,
+         1.0,
+         0.0,
+         1.0,
          0,
-         0,
-         0,
-         1,
-         0,
-         0,
-         0,
-         1
+         -1.0,
+         0.0,
+         0.0
         ],
         "Color": [
-         0.8706,
-         0.8078,
-         0.7373
+         0.8941,
+         0.7451,
+         0.7843
         ],
-        "Material": "WoodPlanks",
+        "Material": "SmoothPlastic",
         "TopSurface": "Smooth",
-        "BottomSurface": "Smooth"
+        "BottomSurface": "Smooth",
+        "Transparency": 1,
+        "CastShadow": false
+       },
+       "$attributes": {
+        "Model": {
+         "String": "MarketCloth"
+        },
+        "ScaleX": {
+         "Float64": 1
+        },
+        "ScaleY": {
+         "Float64": 1
+        },
+        "ScaleZ": {
+         "Float64": 1
+        },
+        "Label": {
+         "String": "상점"
+        },
+        "LabelHeight": {
+         "Float64": 11.5
+        },
+        "LabelSize": {
+         "Float64": 2.4
+        }
        },
        "OpenShop": {
         "$className": "ProximityPrompt",
@@ -76843,116 +76078,6 @@
          "RequiresLineOfSight": false,
          "MaxActivationDistance": 14
         }
-       },
-       "$attributes": {
-        "Label": {
-         "String": "상점"
-        },
-        "LabelHeight": {
-         "Float64": 7
-        },
-        "LabelSize": {
-         "Float64": 2.4
-        }
-       }
-      },
-      "ShopCounterTop": {
-       "$className": "Part",
-       "$properties": {
-        "Anchored": true,
-        "Size": [
-         5,
-         0.6,
-         13
-        ],
-        "CFrame": [
-         50,
-         4.3,
-         237,
-         1,
-         0,
-         0,
-         0,
-         1,
-         0,
-         0,
-         0,
-         1
-        ],
-        "Color": [
-         0.9412,
-         0.9098,
-         0.8549
-        ],
-        "Material": "SmoothPlastic",
-        "TopSurface": "Smooth",
-        "BottomSurface": "Smooth"
-       }
-      },
-      "ShopRoof": {
-       "$className": "Part",
-       "$properties": {
-        "Anchored": true,
-        "Size": [
-         9,
-         1,
-         17
-        ],
-        "CFrame": [
-         50,
-         9.4,
-         237,
-         0.99452,
-         -0.10453,
-         0.0,
-         0.10453,
-         0.99452,
-         0,
-         -0.0,
-         0.0,
-         1.0
-        ],
-        "Color": [
-         0.6549,
-         0.8039,
-         0.7725
-        ],
-        "Material": "SmoothPlastic",
-        "TopSurface": "Smooth",
-        "BottomSurface": "Smooth"
-       }
-      },
-      "ShopRoofTrim": {
-       "$className": "Part",
-       "$properties": {
-        "Anchored": true,
-        "Size": [
-         9.4,
-         0.8,
-         17.4
-        ],
-        "CFrame": [
-         50,
-         8.8,
-         237,
-         1,
-         0,
-         0,
-         0,
-         1,
-         0,
-         0,
-         0,
-         1
-        ],
-        "Color": [
-         0.9804,
-         0.9647,
-         0.9333
-        ],
-        "Material": "SmoothPlastic",
-        "TopSurface": "Smooth",
-        "BottomSurface": "Smooth"
        }
       },
       "ShopPole1": {
@@ -76960,14 +76085,14 @@
        "$properties": {
         "Anchored": true,
         "Size": [
-         1,
+         0.9,
          9,
-         1
+         0.9
         ],
         "CFrame": [
          50,
          4.5,
-         230,
+         229.2,
          1,
          0,
          0,
@@ -76979,53 +76104,15 @@
          1
         ],
         "Color": [
-         0.6902,
-         0.5961,
-         0.502
-        ],
-        "Material": "Wood",
-        "TopSurface": "Smooth",
-        "BottomSurface": "Smooth"
-       }
-      },
-      "ShopBall1": {
-       "$className": "Part",
-       "$properties": {
-        "Anchored": true,
-        "Size": [
-         1.8,
-         1.8,
-         1.8
-        ],
-        "CFrame": [
-         50,
-         9.9,
-         230,
-         1,
-         0,
-         0,
-         0,
-         1,
-         0,
-         0,
-         0,
-         1
-        ],
-        "Color": [
-         0.6902,
-         0.8471,
-         0.8157
+         1.0,
+         1.0,
+         1.0
         ],
         "Material": "SmoothPlastic",
         "TopSurface": "Smooth",
         "BottomSurface": "Smooth",
-        "CanCollide": false
-       },
-       "Mesh": {
-        "$className": "SpecialMesh",
-        "$properties": {
-         "MeshType": "Sphere"
-        }
+        "Transparency": 1,
+        "CastShadow": false
        }
       },
       "ShopPole2": {
@@ -77033,14 +76120,14 @@
        "$properties": {
         "Anchored": true,
         "Size": [
-         1,
+         0.9,
          9,
-         1
+         0.9
         ],
         "CFrame": [
          50,
          4.5,
-         244,
+         244.8,
          1,
          0,
          0,
@@ -77052,52 +76139,163 @@
          1
         ],
         "Color": [
-         0.6902,
-         0.5961,
-         0.502
-        ],
-        "Material": "Wood",
-        "TopSurface": "Smooth",
-        "BottomSurface": "Smooth"
-       }
-      },
-      "ShopBall2": {
-       "$className": "Part",
-       "$properties": {
-        "Anchored": true,
-        "Size": [
-         1.8,
-         1.8,
-         1.8
-        ],
-        "CFrame": [
-         50,
-         9.9,
-         244,
-         1,
-         0,
-         0,
-         0,
-         1,
-         0,
-         0,
-         0,
-         1
-        ],
-        "Color": [
-         0.6902,
-         0.8471,
-         0.8157
+         1.0,
+         1.0,
+         1.0
         ],
         "Material": "SmoothPlastic",
         "TopSurface": "Smooth",
         "BottomSurface": "Smooth",
+        "Transparency": 1,
+        "CastShadow": false
+       }
+      },
+      "MarketPOS": {
+       "$className": "Part",
+       "$properties": {
+        "Anchored": true,
+        "Size": [
+         1,
+         1,
+         1
+        ],
+        "CFrame": [
+         50.11,
+         5.1,
+         239.96,
+         0.0,
+         -0.0,
+         1.0,
+         0.0,
+         1.0,
+         0,
+         -1.0,
+         0.0,
+         0.0
+        ],
+        "Color": [
+         0.8941,
+         0.7451,
+         0.7843
+        ],
+        "Material": "SmoothPlastic",
+        "TopSurface": "Smooth",
+        "BottomSurface": "Smooth",
+        "Transparency": 1,
+        "CastShadow": false,
         "CanCollide": false
        },
-       "Mesh": {
-        "$className": "SpecialMesh",
-        "$properties": {
-         "MeshType": "Sphere"
+       "$attributes": {
+        "Model": {
+         "String": "MarketPOS"
+        },
+        "ScaleX": {
+         "Float64": 1
+        },
+        "ScaleY": {
+         "Float64": 1
+        },
+        "ScaleZ": {
+         "Float64": 1
+        }
+       }
+      },
+      "MarketSamples": {
+       "$className": "Part",
+       "$properties": {
+        "Anchored": true,
+        "Size": [
+         1,
+         1,
+         1
+        ],
+        "CFrame": [
+         49.55,
+         5.1,
+         233.99,
+         0.0,
+         -0.0,
+         1.0,
+         0.0,
+         1.0,
+         0,
+         -1.0,
+         0.0,
+         0.0
+        ],
+        "Color": [
+         0.8941,
+         0.7451,
+         0.7843
+        ],
+        "Material": "SmoothPlastic",
+        "TopSurface": "Smooth",
+        "BottomSurface": "Smooth",
+        "Transparency": 1,
+        "CastShadow": false,
+        "CanCollide": false
+       },
+       "$attributes": {
+        "Model": {
+         "String": "MarketSamples"
+        },
+        "ScaleX": {
+         "Float64": 1
+        },
+        "ScaleY": {
+         "Float64": 1
+        },
+        "ScaleZ": {
+         "Float64": 1
+        }
+       }
+      },
+      "MarketKiosk": {
+       "$className": "Part",
+       "$properties": {
+        "Anchored": true,
+        "Size": [
+         3.6,
+         7.6,
+         2.4
+        ],
+        "CFrame": [
+         49.2,
+         3.8,
+         223,
+         0.0,
+         -0.0,
+         1.0,
+         0.0,
+         1.0,
+         0,
+         -1.0,
+         0.0,
+         0.0
+        ],
+        "Color": [
+         0.8941,
+         0.7451,
+         0.7843
+        ],
+        "Material": "SmoothPlastic",
+        "TopSurface": "Smooth",
+        "BottomSurface": "Smooth",
+        "Transparency": 1,
+        "CastShadow": false
+       },
+       "$attributes": {
+        "Model": {
+         "String": "MarketKiosk"
+        },
+        "ScaleX": {
+         "Float64": 1
+        },
+        "ScaleY": {
+         "Float64": 1
+        },
+        "ScaleZ": {
+         "Float64": 1
         }
        }
       }

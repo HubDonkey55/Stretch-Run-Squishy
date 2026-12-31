@@ -11,7 +11,12 @@ local function pairAt(text: string, index: number): number -- 두 글자로 적�
 	return (a - 35) * BASE + (b - 35)
 end
 -- 모델 데이터의 (255,0,255) 계열은 등급 색이 들어갈 자리입니다. kit.py의 tint, tint_dark, tint_light와 짝입니다.
-local function tinted(r: number, g: number, b: number, tint: Color3?): Color3
+-- 데이터에 recolor가 있으면 등급 자리만이 아니라 모든 색을 tint로 바꾸고 명암만 남깁니다(가판대 재질).
+local function tinted(r: number, g: number, b: number, tint: Color3?, recolor: number?): Color3
+	if tint and recolor then
+		local light = ((r - 35) * 0.3 + (g - 35) * 0.59 + (b - 35) * 0.11) / 91 / recolor
+		return if light < 1 then tint:Lerp(Color3.new(0, 0, 0), (1 - light) * 0.6) else tint:Lerp(Color3.new(1, 1, 1), math.min(1, light - 1) * 0.8)
+	end
 	if tint and g == 35 and r == b and r > 35 then
 		local level = r - 35
 		if level > 85 then return tint elseif level > 60 then return tint:Lerp(Color3.new(0, 0, 0), 0.18) else return tint:Lerp(Color3.new(1, 1, 1), 0.6) end
@@ -41,7 +46,7 @@ local function fill(mesh: EditableMesh, data: any, tint: Color3?): MeshPart
 	end
 	for i = 0, #data.colors // 3 - 1 do
 		local r, g, b = string.byte(data.colors, i * 3 + 1, i * 3 + 3)
-		colors[i] = mesh:AddColor(tinted(r, g, b, tint), 1)
+		colors[i] = mesh:AddColor(tinted(r, g, b, tint, data.recolor), 1)
 	end
 	for i = 0, #data.faceColors - 1 do
 		local at = i * 6

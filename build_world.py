@@ -253,8 +253,8 @@ deco["FenceBackTop"] = border([LOBBY_HALF * 2, 50, 3], [0, 37, LOBBY_LEN + 1.5])
 
 for name, x, z, color, label in (("TrainSign", -34, 18, (135, 195, 173), "훈련 구역\n양끝을 잡고 쭈욱!"),
                                  ("DailySign", 34, 18, (220, 196, 135), "일일 보상\n준비 중"),
-                                 ("RebirthSign", -34, 238, (196, 174, 231), "환생\n준비 중"),
-                                 ("IndexSign", 34, 238, (158, 196, 227), "말랑이 도감\n60종 수집")):
+                                 ("RebirthSign", -32.5, 238, (196, 174, 231), "환생\n준비 중"),
+                                 ("IndexSign", 32.5, 238, (158, 196, 227), "말랑이 도감\n60종 수집")):
     deco[name + "Pad"] = B([30, 0.5, 24], [x, 0.28, z + 6], shade(color, 1.12), CanCollide=False, CastShadow=False)
     deco[name + "Post"] = P([1.8, 8, 1.8], [x, 4, z], (132, 104, 88), "Wood")  # 판 아래에서 끝나야 글씨를 가리지 않습니다
     deco[name + "Frame"] = P([24.5, 10.5, 0.7], [x, 13, z - 0.35], shade(color, 0.78))
@@ -288,13 +288,8 @@ for s, n in ((-1, "L"), (1, "R")):  # 길 양옆 낮은 울타리(구간 끊어 
         for q in range(4):
             deco[f"Rail{n}{k}Post{q}"] = P([1.2, 4, 1.2], [x, 2, z0 + ln * q / 3], (150, 124, 100), "Wood", CanCollide=False)
 
-# 로비 베이커리 소품: 차양·진열대·오븐 (길 가운데는 비움)
-if USE_MODELS:  # 진열대는 차양 가운데로 옮겨 제대로 덮이게 합니다
-    for n, x in (("L", -52), ("R", 52)):
-        awning_model(deco, "BakeryAwning" + n, x, 52, 180, 34 / 30); model(deco, "BakeryCase" + n, "DisplayCase", x, 52, (19, 9.8, 8), 180)  # 앞면이 로비 안쪽을 봄
-    oven_model(deco, "BakeryOven", -58, 150); model(deco, "BakeryFlour", "FlourSacks", 54.5, 148, (11, 8, 6.5))
-    model(deco, "BakeryCake", "CakeStand", 58, 205, (3, 17, 3), 0, (1.15,) * 3); model(deco, "BakeryCakeSmall", "CakeStand", -58, 205, (3, 12, 3), 0, (0.85,) * 3)
-else:
+# 로비 베이커리 소품(차양, 진열대, 오븐, 밀가루, 케이크)은 가게를 가리고 새 가판대와 겹쳐 뺐습니다. 로비는 말랑이 가판대 느낌으로 꾸밉니다.
+if not USE_MODELS:
     awning(deco, "BakeryAwningL", -52, 52, 34)
     awning(deco, "BakeryAwningR", 52, 52, 34)
     display_case(deco, "BakeryCaseL", -52, 58)
@@ -490,16 +485,28 @@ for i in range(6):
         sx, sz = side * (64 + row_ * 13), z + (0, -1, 1, -2, 2)[colm] * 11.4
         p[f"Slot{k + 1}"] = P([7, h, 7], [sx, 1 + h / 2, sz], (186, 168, 148), "WoodPlanks")
         p[f"SlotTop{k + 1}"] = P([7.4, 0.35, 7.4], [sx, 1 + h + 0.18, sz], shade(pc[i], 1.04), CanCollide=False)
-    c = P([4, 4, 12], [side * 50, 2, z + 37], (222, 206, 188), "WoodPlanks")
+    face = 90 if side > 0 else -90  # 앞면이 가운데 길을 봅니다
+    if USE_MODELS:
+        # ChatGPT가 디자인한 원목 가판대. 나무 몸통은 재질이 바뀌므로 Stand.client.luau가 그리고, 천막과 간판은 여기서 놓습니다.
+        model(p, "ShopCounter", "MarketCloth", side * 50, z + 37, (13, 4.6, 5), face)
+        c = p["ShopCounter"]; label_height = 11.5
+        for q, dz in enumerate((-7.8, 7.8)): post(p, f"ShopPole{q + 1}", side * 50, z + 37 + dz, 0.9, 9)
+        turn = lambda bx, by: [side * (50 + by), z + 37 + side * bx]  # Blender 자리(x, y) -> 게임 자리(x, z)
+        for name, bx, by in (("MarketPOS", 2.96, 0.11), ("MarketSamples", -3.01, -0.45)):  # 계산대 위에 올림
+            spot(p, name, name, *turn(bx, by), face); p[name]["$properties"]["CFrame"][1] = 4.6 + 0.5
+        # 키오스크는 진열대 쪽(z가 작은 쪽)에 둡니다. 화면은 그림이고 눌리지 않습니다
+        model(p, "MarketKiosk", "MarketKiosk", side * 49.2, z + 23, (3.6, 7.6, 2.4), face)
+    else:
+        c = P([4, 4, 12], [side * 50, 2, z + 37], (222, 206, 188), "WoodPlanks"); label_height = 7
+        p["ShopCounter"] = c
+        p["ShopCounterTop"] = P([5, 0.6, 13], [side * 50, 4.3, z + 37], (240, 232, 218))
+        p["ShopRoof"] = R([9, 1, 17], [side * 50, 9.4, z + 37], shade(pc[i], 0.95), 0, side * 6)
+        p["ShopRoofTrim"] = P([9.4, 0.8, 17.4], [side * 50, 8.8, z + 37], (250, 246, 238))
+        for q, dz in enumerate((-7, 7)):
+            p[f"ShopPole{q + 1}"] = P([1, 9, 1], [side * 50, 4.5, z + 37 + dz], (176, 152, 128), "Wood")
+            p[f"ShopBall{q + 1}"] = B([1.8, 1.8, 1.8], [side * 50, 9.9, z + 37 + dz], pc[i], CanCollide=False)
     c["OpenShop"] = {"$className": "ProximityPrompt", "$properties": {"ActionText": "열기", "ObjectText": "상점", "RequiresLineOfSight": False, "MaxActivationDistance": 14}}
-    c["$attributes"] = {"Label": {"String": "상점"}, "LabelHeight": {"Float64": 7}, "LabelSize": {"Float64": 2.4}}
-    p["ShopCounter"] = c
-    p["ShopCounterTop"] = P([5, 0.6, 13], [side * 50, 4.3, z + 37], (240, 232, 218))
-    p["ShopRoof"] = R([9, 1, 17], [side * 50, 9.4, z + 37], shade(pc[i], 0.95), 0, side * 6)
-    p["ShopRoofTrim"] = P([9.4, 0.8, 17.4], [side * 50, 8.8, z + 37], (250, 246, 238))
-    for q, dz in enumerate((-7, 7)):
-        p[f"ShopPole{q + 1}"] = P([1, 9, 1], [side * 50, 4.5, z + 37 + dz], (176, 152, 128), "Wood")
-        p[f"ShopBall{q + 1}"] = B([1.8, 1.8, 1.8], [side * 50, 9.9, z + 37 + dz], pc[i], CanCollide=False)
+    c.setdefault("$attributes", {}).update({"Label": {"String": "상점"}, "LabelHeight": {"Float64": label_height}, "LabelSize": {"Float64": 2.4}})
     plots[f"Plot{i + 1}"] = p
 W["Plots"] = plots
 
