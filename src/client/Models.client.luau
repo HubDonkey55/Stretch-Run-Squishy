@@ -1,76 +1,40 @@
 --!strict
--- Blender로 만든 모델을 그립니다. src/models의 데이터를 EditableMesh로 바꿔 자리 표시 상자 위치에 놓습니다.
--- 정식으로 출시할 때는 게임 설정에서 Mesh / Image API를 켜거나, 업로드한 MeshPart로 바꿔야 합니다.
-local AssetService = game:GetService("AssetService")
+-- 월드의 자리 표시 상자마다 Blender 모델을 놓고, 가로등과 오븐의 불빛 세기를 맞춥니다.
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
-local models = ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Models")
+local ModelKit = require(script.Parent:WaitForChild("ModelKit")) :: any
+local config = ReplicatedStorage:WaitForChild("Shared"):WaitForChild("MallangiConfig")
 local world = workspace:WaitForChild("World")
-local BASE, TOP = 92, 92 * 92 - 1
+-- 그림자가 눈에 잘 띄지 않는 모델은 그림자를 꺼서 렉을 줄입니다
+local NO_SHADOW: { [string]: boolean } = { BakeryWall = true, BakeryPillar = true, BakeryNest = true, FlourSacks = true, BerryPlanter = true, MenuBoard = true }
 
-local function pairAt(text: string, index: number): number -- 두 글자로 적힌 수
-	local a, b = string.byte(text, index * 2 + 1, index * 2 + 2)
-	return (a - 35) * BASE + (b - 35)
-end
-local function build(data: any): MeshPart
-	local mesh = AssetService:CreateEditableMesh()
-	local size: Vector3 = data.size
-	local vertices: { number }, normals: { number }, colors: { number } = {}, {}, {}
-	for i = 0, #data.vertices // 6 - 1 do -- 모델의 한가운데를 원점으로
-		local x, y, z = pairAt(data.vertices, i * 3), pairAt(data.vertices, i * 3 + 1), pairAt(data.vertices, i * 3 + 2)
-		vertices[i] = mesh:AddVertex(Vector3.new((x / TOP - 0.5) * size.X, (y / TOP - 0.5) * size.Y, (z / TOP - 0.5) * size.Z))
+-- 불빛: 등마다 적힌 Lux 값 x MallangiConfig의 LampPower. 로블록스에는 실제 럭스 단위가 없어 400을 밝기 1로 봅니다.
+local function watchLight(light: Instance)
+	if not light:IsA("PointLight") or light:GetAttribute("Lux") == nil then return end
+	local function refresh()
+		light.Brightness = ((light:GetAttribute("Lux") or 0) :: number) / 400 * ((config:GetAttribute("LampPower") or 1) :: number)
 	end
-	for i = 0, #data.normals // 3 - 1 do
-		local x, y, z = string.byte(data.normals, i * 3 + 1, i * 3 + 3)
-		normals[i] = mesh:AddNormal(Vector3.new(x - 80, y - 80, z - 80).Unit)
-	end
-	for i = 0, #data.colors // 3 - 1 do
-		local r, g, b = string.byte(data.colors, i * 3 + 1, i * 3 + 3)
-		colors[i] = mesh:AddColor(Color3.new((r - 35) / 91, (g - 35) / 91, (b - 35) / 91), 1)
-	end
-	for i = 0, #data.faceColors - 1 do
-		local at = i * 6
-		local face = mesh:AddTriangle(vertices[pairAt(data.faces, at)], vertices[pairAt(data.faces, at + 1)], vertices[pairAt(data.faces, at + 2)])
-		mesh:SetFaceNormals(face, { normals[pairAt(data.faces, at + 3)], normals[pairAt(data.faces, at + 4)], normals[pairAt(data.faces, at + 5)] })
-		local color = colors[string.byte(data.faceColors, i + 1) - 35]
-		mesh:SetFaceColors(face, { color, color, color })
-	end
-	mesh:RemoveUnused()
-	-- 더 고치지 않을 모양이므로 가벼운 형태로 바꿔 메모리를 아낍니다. 안 되면 원래 것을 씁니다.
-	local content = Content.fromObject(mesh)
-	local ok, result, light = pcall(function() return AssetService:CreateDataModelContentAsync(content) end)
-	local converted = ok and result == Enum.CreateContentResult.Success and light ~= nil
-	if converted then content = light end
-	local part = AssetService:CreateMeshPartAsync(content, { CollisionFidelity = Enum.CollisionFidelity.Box })
-	if converted then mesh:Destroy() end
-	part.Size, part.Color, part.Material = size, Color3.new(1, 1, 1), Enum.Material.SmoothPlastic
-	part.Anchored, part.CanCollide, part.CanQuery, part.CanTouch = true, false, false, false
-	return part
+	refresh()
+	light:GetAttributeChangedSignal("Lux"):Connect(refresh)
+	config:GetAttributeChangedSignal("LampPower"):Connect(refresh)
 end
 
 local folder = Instance.new("Folder")
 folder.Name = "ModelVisuals"
 folder.Parent = workspace
-local templates: { [string]: MeshPart | false } = {}
 local function place(marker: BasePart)
 	local kind = marker:GetAttribute("Model")
 	if type(kind) ~= "string" then return end
-	local module = models:FindFirstChild(kind)
-	if templates[kind] == nil then
-		local ok, result = pcall(function() return build((require :: any)(module)) end)
-		if not ok then warn("[모델] " .. kind .. "을(를) 그리지 못했습니다: " .. tostring(result)) end
-		templates[kind] = if ok then result else false
-	end
-	local template = templates[kind]
-	if not template then
+	local copy = ModelKit.get(kind) :: MeshPart?
+	if not copy then
 		marker.Transparency = 0 -- 모델 대신 상자라도 보이게
 		return
 	end
-	local data = (require :: any)(module)
+	local data = ModelKit.data(kind)
 	local scale = Vector3.new((marker:GetAttribute("ScaleX") or 1) :: number, (marker:GetAttribute("ScaleY") or 1) :: number, (marker:GetAttribute("ScaleZ") or 1) :: number)
-	local copy = template:Clone()
 	copy.Name = marker.Name
 	copy.Size = data.size * scale
 	copy.CFrame = marker.CFrame * CFrame.new(0, -marker.Size.Y / 2, 0) * CFrame.new(data.center * scale)
+	copy.CastShadow = not NO_SHADOW[kind]
 	copy.Parent = folder
 end
 local placed = 0
@@ -79,6 +43,8 @@ for _, item in world:GetDescendants() do
 		place(item)
 		placed += 1
 		if placed % 4 == 0 then task.wait() end -- 한 번에 몰아 그려 화면이 멈추지 않게
+	else
+		watchLight(item)
 	end
 end
 print(string.format("[모델] %d개를 배치했습니다", #folder:GetChildren()))

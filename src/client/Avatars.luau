@@ -1,7 +1,7 @@
 --!strict
 -- 친구의 아바타를 불러와 AI 동료와 손님의 모습으로 씁니다. 이름은 표시하지 않습니다.
 local Players = game:GetService("Players")
-export type Body = { model: Model, lift: number, hop: boolean, walk: AnimationTrack?, idle: AnimationTrack?, moving: boolean }
+export type Body = { model: Model, lift: number, hop: boolean, walk: AnimationTrack?, idle: AnimationTrack?, moving: boolean, sway: number? }
 local Avatars = {}
 local templates: { [number]: Model } = {}
 local ANIMATIONS = {
@@ -75,6 +75,7 @@ function Avatars.move(body: Body, ground: Vector3, look: Vector3, walking: boole
 		if on then on:Play(0.2) end
 	end
 	local up = body.lift + (if body.hop and walking then math.abs(math.sin(bob)) * 0.6 else 0)
-	body.model:PivotTo(CFrame.lookAt(ground, ground + look) * CFrame.new(0, up, 0))
+	local tilt = if walking then math.sin(bob) * (body.sway or 0) else 0 -- 뒤뚱뒤뚱 걷기
+	body.model:PivotTo(CFrame.lookAt(ground, ground + look) * CFrame.Angles(0, 0, tilt) * CFrame.new(0, up, 0))
 end
 return Avatars

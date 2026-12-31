@@ -235,6 +235,29 @@ function Looks.pedestal(color: Color3, rarity: number): Model
 	m.PrimaryPart = base
 	return m
 end
+-- Blender로 만든 경비원 몬스터. eyes는 눈의 자리(x, 높이, 앞뒤, 폭, 키)로 assets/blender/make_bakery_set.py의 EYES와 같은 값입니다.
+Looks.GUARDS = {
+	guarddog = { kind = "MonsterDog", eyes = { 1.12, 6.2, -2.5, 0.62, 0.86 } },
+	mole = { kind = "MonsterMole", eyes = { 0.98, 4.98, -2.14, 0.62, 0.7 } },
+	cat = { kind = "MonsterCat", eyes = { 1.14, 5.5, -2.36, 0.6, 0.8 } },
+}
+function Looks.guard(guard: any, mesh: MeshPart, data: any): Model
+	local m = Instance.new("Model")
+	m.Name = "monster"
+	local root = Instance.new("Part")
+	root.Name, root.Size, root.Transparency, root.CFrame = "Root", Vector3.new(1, data.size.Y, 1), 1, CFrame.new(0, data.size.Y / 2, 0)
+	root.Anchored, root.CanCollide, root.CanQuery, root.CanTouch, root.CastShadow = true, false, false, false, false
+	root.Parent = m
+	mesh.Name, mesh.CFrame, mesh.Parent = "Body", CFrame.new(data.center), m
+	local x, y, z, w, h = table.unpack(guard.eyes :: { number })
+	for _, side in { -1, 1 } do
+		local eye = Looks.ball(m, "Eye", Vector3.new(w, h, 0.4), Looks.INK, CFrame.new(side * x, y, z))
+		eye:SetAttribute("Open", eye.Size) -- 잘 때 감았다가 되돌리는 크기
+		Looks.ball(m, "EyeShine", Vector3.new(w * 0.34, h * 0.3, 0.16), Color3.new(1, 1, 1), CFrame.new(side * x - w * 0.14, y + h * 0.18, z - 0.16))
+	end
+	m.PrimaryPart = root
+	return m
+end
 -- style: Catalog.characters 항목 또는 몬스터 정보(deco 포함). 없으면 기본 모습입니다.
 function Looks.actor(role: string, color: Color3, size: number, style: any?): Model
 	local m = Instance.new("Model")

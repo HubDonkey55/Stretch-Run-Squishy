@@ -42,6 +42,7 @@ def border(size, pos): return P(size, pos, (255, 255, 255), Transparency=1, Cast
 # 외부 텍스처 없이 타일 파트 그리드로 패턴을 만든다. 타일 사이 0.4 틈으로
 # 아래 줄눈(grout) 판이 비쳐 타일 경계가 읽히고, 체커가 전 구간에서
 # 같은 위상으로 이어져 이음새가 생기지 않는다. 타일 수는 구역당 60~120개.
+FLOOR_TEXTURE = 0  # 1구역 바닥 그림(assets/textures/world1_seamless_tile.png)을 로블록스에 올린 뒤 받은 번호. 0이면 지금의 단색 바닥
 FLOOR_GRID = False  # 바닥 격자(체커) 무늬. V4 요청으로 끔. True로 바꾸면 타일 바닥이 다시 나옵니다.
 def floor_tiles(f, prefix, cx, cz, w, l, tile, col_a, col_b, grout, top=0.0, mat="SmoothPlastic"):
     if not FLOOR_GRID:
@@ -106,6 +107,27 @@ def model(f, name, kind, x, z, box, face=0, scale=(1, 1, 1), color=(228, 190, 20
     """kind: assets/blender의 모델 이름, box: 부딪히는 상자 크기, face: 앞면이 보는 방향(0=바깥 -z, 180=집 쪽, -90=오른쪽, 90=왼쪽)"""
     f[name] = R(list(box), [x, box[1] / 2, z], color, face, 0, Transparency=1, CastShadow=False,
                 attrs={"Model": kind, "ScaleX": scale[0], "ScaleY": scale[1], "ScaleZ": scale[2]})
+
+def spot(f, name, kind, x, z, face=0, scale=(1, 1, 1)):  # 부딪히지 않는 모델 자리. 부딪힐 곳은 post로 따로 둡니다.
+    model(f, name, kind, x, z, (1, 1, 1), face, scale); f[name]["$properties"]["CanCollide"] = False
+def post(f, name, x, z, w, h):  # 보이지 않는 기둥(부딪히는 용도)
+    f[name] = P([w, h, w], [x, h / 2, z], (255, 255, 255), Transparency=1, CastShadow=False)
+def light(f, name, x, y, z, lux, reach, color=(255, 222, 170)):
+    # 불빛. 밝기는 Lux 속성으로 조절합니다(400 = 밝기 1). 전체 밝기는 MallangiConfig의 LampPower. 그림자는 렉 때문에 끕니다.
+    d = P([1, 1, 1], [x, y, z], color, Transparency=1, CastShadow=False, CanCollide=False, CanQuery=False, CanTouch=False)
+    d["Light"] = {"$className": "PointLight", "$properties": {"Color": [round(c / 255, 4) for c in color], "Brightness": lux / 400, "Range": reach, "Shadows": False},
+                  "$attributes": {"Lux": {"Float64": lux}}}
+    f[name] = d
+LAMP_LUX, OVEN_LUX = 140, 110
+def lamp(f, name, x, z, s=1.0):  # 사탕 가로등 + 등 안의 불빛
+    spot(f, name, "CandyLamp", x, z, 0, (s, s, s)); post(f, name + "Post", x, z, 1.6 * s, 16 * s); light(f, name + "Glow", x, 13 * s, z, LAMP_LUX, 30)
+def awning_model(f, name, x, z, face=0, s=1.0):  # 차양: 천은 통과되고 기둥 네 개만 부딪힙니다
+    spot(f, name, "BakeryAwning", x, z, face, (s, 1, 1)); a = math.radians(face)
+    for q, (px, pz) in enumerate(((-14.2, -4.2), (14.2, -4.2), (-14.2, 4.4), (14.2, 4.4))):
+        px *= s; post(f, f"{name}Pole{q}", round(x + px * math.cos(a) + pz * math.sin(a), 3), round(z - px * math.sin(a) + pz * math.cos(a), 3), 1, 14)
+def oven_model(f, name, x, z, face=0):  # 오븐 + 입구 앞의 은은한 불빛
+    model(f, name, "BakeryOven", x, z, (15, 12, 13), face); a = math.radians(face)
+    light(f, name + "Glow", round(x - 7.5 * math.sin(a), 3), 5, round(z - 7.5 * math.cos(a), 3), OVEN_LUX, 14, (255, 190, 130))
 
 # ── 베이커리 소품 (참고 릴스 결: 큰 간판·테마 구역·밝은 카툰) ──────────
 def awning(f, name, x, z, w, c1=(228, 161, 182), c2=(250, 243, 230)):
@@ -212,6 +234,8 @@ for name, x, z, color, label in (("TrainSign", -34, 18, (135, 195, 173), "훈련
     for q in range(5):
         deco[f"{name}Ball{q}"] = B([2.2, 2.2, 2.2], [x - 10 + q * 5, 19.8, z], shade(color, 1.08), CanCollide=False)
 for j, (x, z) in enumerate(((-26, 95), (26, 125), (-26, 160), (26, 195))):  # 캔디 가로등: 받침+기둥+등+갓
+    if USE_MODELS:
+        lamp(deco, f"CandyLamp{j}", x, z, 1.05); continue
     col = [(228, 161, 182), (135, 195, 173), (220, 196, 135), (158, 196, 227)][j]
     deco[f"CandyBase{j}"] = P([3, 1.5, 3], [x, 0.75, z], (150, 128, 108), "Ground")
     deco[f"CandyPole{j}"] = P([1.2, 13, 1.2], [x, 6.5, z], (240, 234, 222))
@@ -243,14 +267,20 @@ deco["BakerySign"] = P([60, 10.5, 1.6], [0, 26, 34.4], (250, 240, 226),
 for i in range(7):
     deco[f"BakerySignBall{i}"] = B([3, 3, 3], [-27 + i * 9, 33.2, 34.4],
                                    [(228, 161, 182), (240, 220, 170), (170, 210, 190)][i % 3], CanCollide=False)
-awning(deco, "BakeryAwningL", -52, 52, 34)
-awning(deco, "BakeryAwningR", 52, 52, 34)
-display_case(deco, "BakeryCaseL", -52, 58)
-display_case(deco, "BakeryCaseR", 52, 58)
-oven(deco, "BakeryOven", -58, 150)
-flour_sacks(deco, "BakeryFlour", 52, 148)
-cake_stand(deco, "BakeryCake", 58, 205, 1.15)
-cake_stand(deco, "BakeryCakeSmall", -58, 205, 0.85)
+if USE_MODELS:  # 진열대는 차양 가운데로 옮겨 제대로 덮이게 합니다
+    for n, x in (("L", -52), ("R", 52)):
+        awning_model(deco, "BakeryAwning" + n, x, 52, 180, 34 / 30); model(deco, "BakeryCase" + n, "DisplayCase", x, 52, (19, 9.8, 8), 180)  # 앞면이 로비 안쪽을 봄
+    oven_model(deco, "BakeryOven", -58, 150); model(deco, "BakeryFlour", "FlourSacks", 54.5, 148, (11, 8, 6.5))
+    model(deco, "BakeryCake", "CakeStand", 58, 205, (3, 17, 3), 0, (1.15,) * 3); model(deco, "BakeryCakeSmall", "CakeStand", -58, 205, (3, 12, 3), 0, (0.85,) * 3)
+else:
+    awning(deco, "BakeryAwningL", -52, 52, 34)
+    awning(deco, "BakeryAwningR", 52, 52, 34)
+    display_case(deco, "BakeryCaseL", -52, 58)
+    display_case(deco, "BakeryCaseR", 52, 58)
+    oven(deco, "BakeryOven", -58, 150)
+    flour_sacks(deco, "BakeryFlour", 52, 148)
+    cake_stand(deco, "BakeryCake", 58, 205, 1.15)
+    cake_stand(deco, "BakeryCakeSmall", -58, 205, 0.85)
 deco["BakeryMenu"] = P([13, 9, 1], [38, 8, 92], (150, 124, 110), attrs={"Label": "오늘의 말랑이\n모찌 · 찐빵 · 만두", "LabelHeight": 6, "LabelSize": 2.2})
 deco["BakeryMenuFrame"] = P([14.5, 10.5, 0.7], [38, 8, 92.6], (150, 124, 100), "Wood")
 deco["BakeryMenuPost"] = P([1.4, 8, 1.4], [38, 4, 92.6], (150, 124, 100), "Wood")
@@ -274,6 +304,8 @@ for i, (name, floor, road, wall, stripe, cap, rib, glass) in enumerate(Z):
     f["Ground"] = P([HALF * 2 + 12, 4, ZONE_LEN], [0, -2.3, mid], floor[2])
     floor_tiles(f, "Floor", 0, mid, HALF * 2 + 12, ZONE_LEN, 17, floor[0], floor[1], floor[2],
                 mat="Grass" if i == 1 else "SmoothPlastic")
+    if i == 0 and FLOOR_TEXTURE:
+        f["FloorFloor"]["Tile"] = {"$className": "Texture", "$properties": {"Texture": f"rbxassetid://{FLOOR_TEXTURE}", "Face": "Top", "StudsPerTileU": 32, "StudsPerTileV": 32}}
     road_strip(f, "Path", mid, ZONE_LEN, 26, road[0], road[1], road[2])
     bakery = USE_MODELS and i == 0
     for s, n in ((-1, "L"), (1, "R")):
@@ -310,15 +342,29 @@ for i, (name, floor, road, wall, stripe, cap, rib, glass) in enumerate(Z):
             f[f"WinArch{n}{k}"] = B([1, 6, 13.5], [ix, 23.5, zz], stripe, CanCollide=False)
             f[f"WinSill{n}{k}"] = P([1.8, 1.2, 14.5], [s * (HALF - 0.7), 8, zz], cap, CanCollide=False)
     f["Line"] = P([HALF * 2, 0.3, 3], [0, 0.15, z0 - 1.5], rib, "Wood" if i < 2 else "Basalt", CanCollide=False)
-    for q, dx in enumerate((-60, -30, 0, 30, 60)):  # 입구 경계 장식구
+    for q, dx in enumerate(() if bakery else (-60, -30, 0, 30, 60)):  # 입구 경계 장식구
         f[f"LineBall{q}"] = B([2.2, 2.2, 2.2], [dx, 1.4, z0 - 1.5], stripe, CanCollide=False)
-    f["SignPost"] = P([1.5, 8, 1.5], [-34, 4, z0 - 6], (110, 90, 72), "Wood")
-    f["SignFrame"] = P([15.5, 7.5, 0.7], [-34, 10, z0 - 6.35], shade(rib, 0.8), "Wood")
-    f["Sign"] = P([14, 6, 1], [-34, 10, z0 - 6], mix(cap, (255, 255, 255), 0.3), "Wood",
-                  attrs={"Label": f"{i + 1}구역 · {name}", "LabelHeight": 5, "LabelSize": 3})
+    if bakery:  # 길 위로 16스터드가 비는 입구 문. 글씨는 간판 앞(로비 쪽)에 띄웁니다
+        spot(f, "BakeryGate", "BakeryGate", 0, z0 - 3, 180)
+        for q, sx in enumerate((-20.5, 20.5)): post(f, f"BakeryGatePost{q}", sx, z0 - 3, 4.5, 20)
+        f["Sign"] = P([1, 1, 1], [0, 19.6, z0 - 0.8], (255, 255, 255), Transparency=1, CanCollide=False, CastShadow=False,
+                      attrs={"Label": f"{i + 1}구역 · {name}", "LabelHeight": 0, "LabelSize": 4.6})
+    else:
+        f["SignPost"] = P([1.5, 8, 1.5], [-34, 4, z0 - 6], (110, 90, 72), "Wood")
+        f["SignFrame"] = P([15.5, 7.5, 0.7], [-34, 10, z0 - 6.35], shade(rib, 0.8), "Wood")
+        f["Sign"] = P([14, 6, 1], [-34, 10, z0 - 6], mix(cap, (255, 255, 255), 0.3), "Wood",
+                      attrs={"Label": f"{i + 1}구역 · {name}", "LabelHeight": 5, "LabelSize": 3})
     # 몬스터 집은 지키는 둥지보다 안쪽(출구 반대편)에 둡니다. 출구 쪽에 두면 도망갈 길을 막습니다.
     # 몬스터 집: 바닥판 + 지붕 아치 + 입구 어둠판 (Den 이름 유지)
     for den, dx, dz, w, l in (("Den", 0, -238, 22, 18), ("Den2", 50, -186, 18, 16), ("Den3", -50, -136, 18, 16)):
+        if bakery:  # 집 모양은 Blender 모델. 옆벽·뒷벽·지붕은 부딪히고, 앞(출구 쪽)만 트여 있습니다
+            f[den] = R([w, 1, l], [dx, 0.5, z0 + dz], rib, 180, 0, Transparency=1, CastShadow=False,
+                       attrs={"Model": {"Den": "DenMole", "Den2": "DenCat", "Den3": "DenDog"}[den], "ScaleX": w / 18, "ScaleY": 1.2, "ScaleZ": l / 16})
+            cz, k, h = z0 + dz, w / 18, 1.2  # h: 머리가 지붕에 닿지 않게 높인 배율
+            for q, (size, pos) in enumerate((([1.8 * k, 9.5 * h, 12.6 * l / 16], [dx - 7.1 * k, 5.4 * h, cz - 0.4]), ([1.8 * k, 9.5 * h, 12.6 * l / 16], [dx + 7.1 * k, 5.4 * h, cz - 0.4]),
+                                             ([15.6 * k, 9.5 * h, 1.2], [dx, 5.4 * h, cz - 6.3 * l / 16]), ([15.6 * k, 1, 12.6 * l / 16], [dx, 10.4 * h, cz - 0.4]))):
+                f[f"House{den}Wall{q}"] = P([round(v, 3) for v in size], [round(v, 3) for v in pos], (255, 255, 255), Transparency=1, CastShadow=False)
+            continue
         f[den] = P([w, 1, l], [dx, 0.5, z0 + dz], rib, "Wood" if i < 2 else "Basalt")
         f["House" + den + "Mat"] = P([w - 4, 0.3, l - 4], [dx, 1.15, z0 + dz], stripe, CanCollide=False, CastShadow=False)
         for q, sx in enumerate((-1, 1)):
@@ -326,6 +372,10 @@ for i, (name, floor, road, wall, stripe, cap, rib, glass) in enumerate(Z):
         f["House" + den + "Roof"] = R([w + 3, 1.2, 7], [dx, 10.8, z0 + dz + l / 2 - 2.5], shade(stripe, 0.92), 0, 0)
         f["House" + den + "Sign"] = B([3, 3, 1], [dx, 8.6, z0 + dz + l / 2 + 0.6], stripe, CanCollide=False)
     for j, (nx, nz, luck) in enumerate(((-25, -105, 1), (25, -155, 1.6), (0, -205, 2.6))):
+        if bakery:
+            f[f"Nest{j + 1}"] = P([13, 1.4, 13], [nx, 0.7, z0 + nz], (196, 164, 132), Transparency=1, CastShadow=False,
+                                  attrs={"Luck": luck, "Model": "BakeryNest", "ScaleX": 1, "ScaleY": 1, "ScaleZ": 1})
+            continue
         f[f"Nest{j + 1}"] = B([13, 1.4, 13], [nx, 0.7, z0 + nz], (196, 164, 132), "Wood", attrs={"Luck": luck})
         f[f"CushionRim{j + 1}"] = B([14.5, 1.2, 14.5], [nx, 1.3, z0 + nz], stripe, CanCollide=False)
         f[f"Cushion{j + 1}"] = B([10.5, 1.6, 10.5], [nx, 1.8, z0 + nz], (250, 243, 230), CanCollide=False)
@@ -360,12 +410,17 @@ for i, (name, floor, road, wall, stripe, cap, rib, glass) in enumerate(Z):
             f[n + "ShroomCap"] = B([4, 2, 4], [dx - 5, 3.2, z0 + dz + 4], (196, 164, 220), CanCollide=False)
     # 구역 길가 화분·벤치(밀도 보강, 길은 비움)
     for j, (dx, dz) in enumerate(((-20, -35), (20, -85), (-20, -170), (20, -220))):
+        if bakery:
+            model(f, f"Pot{j}", "BerryPlanter", dx, z0 + dz, (4.6, 6, 4.6), j * 90); continue
         bush(f, f"Pot{j}", dx, z0 + dz, shade(stripe, 0.9) if i != 1 else (140, 186, 128), cap, 0.9)
 
     if bakery:  # 앞면이 가운데 길을 보게 놓음
         model(f, "BakeryCaseA", "DisplayCase", -56, z0 - 26, (19, 9.8, 8), -90)
         model(f, "BakeryCaseB", "DisplayCase", 56, z0 - 214, (19, 9.8, 8), 90)
-        model(f, "BakeryOvenA", "BakeryOven", 57, z0 - 40, (15, 12, 13), 90)
+        oven_model(f, "BakeryOvenA", 57, z0 - 40, 90)
+        awning_model(f, "BakeryAwningA", -56, z0 - 26, -90); awning_model(f, "BakeryAwningB", 56, z0 - 214, 90)
+        for j, (dx, dz) in enumerate(((20, -28), (-20, -70), (20, -118), (-20, -150), (20, -190), (-20, -215))):  # 길 양옆 가로등
+            lamp(f, f"CandyLamp{j}", dx, z0 + dz)
         model(f, "BakeryFlourA", "FlourSacks", -58, z0 - 205, (11, 8, 6.5), -90)
         model(f, "BakeryFlourB", "FlourSacks", 60, z0 - 56, (11, 8, 6.5), 90)
         model(f, "BakeryCakeA", "CakeStand", -56, z0 - 88, (3, 15, 3), 0)
@@ -382,9 +437,10 @@ for i, (name, floor, road, wall, stripe, cap, rib, glass) in enumerate(Z):
         f["BakeryMenuFrameA"] = P([14.5, 10.5, 0.7], [40, 8, z0 - 17.4], (150, 124, 100), "Wood")
     W[f"Zone{i + 1}"] = f
     if bakery:
-        f["BakeryMenuA"] = P([13, 9, 1], [40, 8, z0 - 18], (150, 124, 110),
-                             attrs={"Label": "경비견 주의!\n말랑이를 훔쳐라", "LabelHeight": 6, "LabelSize": 2.2})
-        f["BakeryMenuFrameA"] = P([14.5, 10.5, 0.7], [40, 8, z0 - 17.4], (150, 124, 100), "Wood")
+        spot(f, "BakeryMenuA", "MenuBoard", 40, z0 - 18, 180)
+        f["BakeryMenuPost"] = P([14, 12, 1.4], [40, 6, z0 - 18], (255, 255, 255), Transparency=1, CastShadow=False)
+        f["BakeryMenuText"] = P([1, 1, 1], [40, 7.6, z0 - 16.6], (255, 255, 255), Transparency=1, CanCollide=False, CastShadow=False,
+                                attrs={"Label": "경비견 주의!\n말랑이를 훔쳐라", "LabelHeight": 0, "LabelSize": 2.4})
 
 f = W["Zone4"]
 f["EndWallBase"] = P([HALF * 2 + 12, 5, 7], [0, 2.5, end - 3], (66, 58, 88), "Basalt")
@@ -429,7 +485,8 @@ cfg = {"RestLength": 8, "RestRadius": 2.6, "SlipGrace": 0.15, "BaseSpeed": 22, "
        "ClumpSpeed": 0.62, "TugForce": 55, "SnapKick": 32, "MonsterSpeed": 1, "MonsterWake": 0.8, "MonsterReach": 6,
        "MonsterCatchUp": 1.3, "MonsterCatchDistance": 45, "ScreenShake": 1, "SpeedLines": 1, "SpeedView": 1,
        "NestRegen": 600,  # 둥지의 박스가 새로 채워지는 간격(초). 시험할 때는 스튜디오에서 30처럼 줄여보세요.
-       "MonsterJoinGap": 28, "MonsterJoinSpeed": 0.85, "AiWait": 4, "ZoneHalfWidth": HALF}
+       "MonsterJoinGap": 28, "MonsterJoinSpeed": 0.85, "AiWait": 4, "ZoneHalfWidth": HALF,
+       "LampPower": 1}  # 가로등과 오븐 불빛 전체 세기. 0이면 꺼지고 2면 두 배
 DEV_SHOW_ALL = True  # 개발 중에는 도감에서 모든 말랑이를 볼 수 있습니다. 출시 전에 False로 바꾸세요.
 L = lambda f: {"$path": "src/" + f}
 SOUNDS = {"Click": (15675059323, 0.4, False), "Open": (15675028888, 0.35, False), "Grab": (15675055424, 0.6, False),
@@ -446,11 +503,15 @@ proj = {"name": "MallangiStage2", "tree": {"$className": "DataModel",
     "StarterPlayer": {"$className": "StarterPlayer", "$properties": {"CharacterWalkSpeed": 22},
         "StarterPlayerScripts": {"$className": "StarterPlayerScripts", "Visuals": L("client/Visuals.client.luau"),
             "Hud": L("client/Hud.client.luau"), "Avatars": L("client/Avatars.luau"), "Portrait": L("client/Portrait.luau"),
+            "ModelKit": L("client/ModelKit.luau"), "OpenEffect": L("client/OpenEffect.luau"),
             "Effects": L("client/Effects.client.luau"), "Models": L("client/Models.client.luau")}},
     "StarterGui": {"$className": "StarterGui", "MallangiUI": ui()},
+    # 늦은 오후 햇살: 해를 조금 낮춰 가로등 불빛이 보이게 함
     # 바닥이 하얗게 날아가지 않게 주변광·밝기를 한 단계 낮춤 (V7.1 파스텔 유지)
-    "Lighting": {"$className": "Lighting", "$properties": {"Ambient": [0.47, 0.45, 0.47], "OutdoorAmbient": [0.58, 0.56, 0.58],
-            "Brightness": 1.35, "ClockTime": 14.6, "ExposureCompensation": -0.08, "EnvironmentDiffuseScale": 0.5, "EnvironmentSpecularScale": 0.15},
+    "Lighting": {"$className": "Lighting", "$properties": {"Ambient": [0.48, 0.45, 0.45], "OutdoorAmbient": [0.57, 0.53, 0.53],
+            # 조명 방식을 적지 않으면 스튜디오가 열 때마다 옛 방식으로 읽고 밝기를 두 배로 바꿉니다
+            "Technology": "Voxel", "LightingStyle": "Soft",
+            "Brightness": 2.1, "ClockTime": 16.4, "ExposureCompensation": -0.08, "EnvironmentDiffuseScale": 0.5, "EnvironmentSpecularScale": 0.15},
         "Calm": {"$className": "ColorCorrectionEffect", "$properties": {"Saturation": -0.08, "Contrast": 0.04, "Brightness": -0.02}},
         "Haze": {"$className": "Atmosphere", "$properties": {"Density": 0.1, "Haze": 0.4, "Glare": 0, "Color": [0.7, 0.72, 0.74], "Decay": [0.5, 0.5, 0.54]}}},
     "SoundService": {"$className": "SoundService", "MallangiSounds": {"$className": "Folder",

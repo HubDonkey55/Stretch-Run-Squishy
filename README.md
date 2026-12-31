@@ -1,6 +1,6 @@
 # Stretch Run Squishy
 
-말랑이 협동 훔치기 게임 (UI·디자인 v11 베이커리)
+말랑이 협동 훔치기 게임 (v13 베이커리)
 
 둘이 양끝을 잡고 늘려서 옮기는 로블록스 게임입니다. 혼자면 AI 동료가 반대쪽을 잡습니다.
 
@@ -21,6 +21,8 @@
 - `src/server/Carry.luau`: 잡기, 놓치기, 배달 판정
 - `src/server/Monsters.luau`: 몬스터 추격
 - `src/server/Shop.luau`: 코인, 강화, 진열
+- `src/client/ModelKit.luau`: Blender 모델을 만들어 나눠 주기 / `Models.client.luau`: 모델 배치와 불빛 / `OpenEffect.luau`: 상자 여는 효과
+- `src/models/`: Blender 모델 데이터 (`assets/blender/export_to_game.py`가 만듦)
 - `src/client/Avatars.luau`: 친구 아바타 불러오기 (AI 동료, 손님)
 - `src/client/Portrait.luau`: 도감과 획득 화면의 말랑이 그림
 - `src/client/Effects.client.luau`: 화면 효과와 소리
@@ -35,6 +37,9 @@
 
 ## 화면 효과 세기
 `MallangiConfig`의 `ScreenShake`, `SpeedLines`, `SpeedView`를 바꿉니다. 0이면 꺼집니다.
+
+## 불빛 세기
+`MallangiConfig`의 `LampPower`를 바꿉니다. 0이면 꺼지고 2면 두 배입니다. 등 하나만 바꾸려면 그 등의 `Lux` 속성을 고칩니다.
 
 ## UI 꾸미기
 스튜디오의 `StarterGui > MallangiUI`에서 색, 크기, 위치, 글꼴을 바꿉니다. 코드가 이름으로 찾으므로 **이름(Name)은 바꾸지 마세요.**
@@ -58,4 +63,4 @@
     rojo build default.project.json -o MallangiStage2.rbxlx
 
 ## 아직 없는 것
-저장(나가면 코인과 수집이 사라짐), 추격 음악, 정식 3D 모델
+저장(나가면 코인과 수집이 사라짐), 추격 음악, 로비 일부와 2~4구역의 3D 모델

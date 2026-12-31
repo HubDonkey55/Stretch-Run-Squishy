@@ -8,6 +8,8 @@ local Catalog = require(Shared:WaitForChild("Catalog")) :: any
 local Rules = require(Shared:WaitForChild("Rules")) :: any
 local Looks = require(Shared:WaitForChild("Looks")) :: any
 local Avatars = require(script.Parent:WaitForChild("Avatars")) :: any
+local ModelKit = require(script.Parent:WaitForChild("ModelKit")) :: any
+local OpenEffect = require(script.Parent:WaitForChild("OpenEffect")) :: any
 local config = Shared:WaitForChild("MallangiConfig")
 local items = ReplicatedStorage:WaitForChild("Items")
 local actorFolder = ReplicatedStorage:WaitForChild("Actors")
@@ -41,9 +43,11 @@ local function tag(adornee: Instance, text: string, height: number, size: number
 end
 
 -- 배우(몬스터, AI 동료)
-type Actor = { folder: Instance, model: Model, body: any, pos: Vector3, look: Vector3, label: TextLabel?, bob: number, angry: boolean }
+type Actor = { folder: Instance, model: Model, body: any, pos: Vector3, look: Vector3, label: TextLabel?, bob: number, mode: any, guard: boolean }
 local actors: { [Instance]: Actor } = {}
+local DEN_TALL = 1.2 -- build_world.py에서 몬스터 집을 높인 배율
 local dressLater: (Instance) -> ()
+local dressGuard: (Instance) -> ()
 local function addActor(folder: Instance)
 	local pos = folder:GetAttribute("Pos") :: Vector3
 	local extra = folder:GetAttribute("Extra") :: number
@@ -60,7 +64,8 @@ local function addActor(folder: Instance)
 		model = Looks.actor("partner", skin.color, 0.9, skin)
 	end
 	model.Parent = visuals
-	actors[folder] = { folder = folder, model = model, body = Avatars.simple(model), pos = pos, look = Vector3.new(0, 0, 1), label = label, bob = 0, angry = false }
+	actors[folder] = { folder = folder, model = model, body = Avatars.simple(model), pos = pos, look = Vector3.new(0, 0, 1), label = label, bob = 0, mode = nil, guard = false }
+	if folder:GetAttribute("Role") == "monster" then task.spawn(dressGuard, folder) end
 	folder:GetAttributeChangedSignal("Avatar"):Connect(function() task.spawn(dressLater, folder) end)
 	task.spawn(dressLater, folder)
 end
@@ -76,6 +81,23 @@ local function dress(a: Actor)
 	end
 	a.model:Destroy()
 	a.model, a.body = body.model, body
+end
+-- 임시 몬스터를 Blender로 만든 경비원으로 바꿉니다. 못 만들면 임시 모습 그대로 둡니다.
+dressGuard = function(folder: Instance)
+	local extra = folder:GetAttribute("Extra") :: number
+	local info = Catalog.monstersByZone[extra // 10][extra % 10]
+	local guard = info and Looks.GUARDS[info.species]
+	if not guard then return end
+	local mesh = ModelKit.get(guard.kind)
+	local a = actors[folder]
+	if not mesh or not a then return end
+	local data = ModelKit.data(guard.kind)
+	local model = Looks.guard(guard, mesh, data)
+	a.model:Destroy()
+	model.Parent = visuals
+	a.model, a.body, a.mode, a.guard = model, Avatars.simple(model), nil, true
+	a.body.sway = 0.09
+	a.label = tag(model.PrimaryPart :: BasePart, info.name, data.size.Y / 2 + 2.2, 3.1)
 end
 dressLater = function(folder: Instance)
 	if actors[folder] then dress(actors[folder]) end
@@ -93,7 +115,11 @@ local function drawActors(dt: number)
 		if move.Magnitude > 40 then a.pos = goal else a.pos += move * math.min(1, dt * 14) end
 		local flat = Vector3.new(move.X, 0, move.Z)
 		local walking = flat.Magnitude > 0.15
-		if walking then a.look = a.look:Lerp(flat.Unit, math.min(1, dt * 10)) end
+		if walking then
+			a.look = a.look:Lerp(flat.Unit, math.min(1, dt * 10))
+		elseif folder:GetAttribute("Mode") == "sleep" then -- 집에 돌아오면 문 쪽을 보고 잡니다
+			a.look = a.look:Lerp(Vector3.new(0, 0, 1), math.min(1, dt * 5))
+		end
 		a.bob += dt * (if walking then 16 else 2)
 		local lookAt = if a.look.Magnitude > 0.05 then a.look else Vector3.new(0, 0, 1)
 		Avatars.move(a.body, a.pos, lookAt, walking, a.bob)
@@ -104,12 +130,26 @@ local function drawActors(dt: number)
 			a.label.Text = if mode == "alert" then "!" elseif mode == "chase" then "!" elseif mode == "sleep" then info.name .. " Zzz" else info.name
 			local angry = mode == "alert" or mode == "chase"
 			a.label.TextColor3 = if angry then Color3.fromRGB(216, 120, 125) else Color3.new(1, 1, 1)
-			if angry ~= a.angry then
-				a.angry = angry -- 화나면 눈이 빨갛게 빛납니다
+			if mode ~= a.mode then
+				if a.guard then -- 집에서 잘 때는 이름표를 지붕 위로 올립니다
+					local kind = Looks.GUARDS[info.species].kind
+					local tall = ModelKit.data(kind).size.Y / 2
+					local roof = ModelKit.data((string.gsub(kind, "Monster", "Den"))).size.Y * DEN_TALL
+					local gui = a.label.Parent :: BillboardGui
+					gui.StudsOffsetWorldSpace = Vector3.new(0, if mode == "sleep" then roof + 2.5 - tall else tall + 2.2, 0)
+				end
+				a.mode = mode -- 화나면 눈이 빨개지고, Blender 몬스터는 잘 때 눈을 감습니다
 				for _, part in a.model:GetChildren() do
-					if part.Name == "Eye" and part:IsA("BasePart") then
+					if part:IsA("BasePart") and part.Name == "Eye" then
+						local open = part:GetAttribute("Open") :: Vector3?
 						part.Color = if angry then Color3.fromRGB(211, 104, 104) else Looks.INK
-						part.Material = if angry then Enum.Material.Neon else Enum.Material.SmoothPlastic
+						if open then
+							part.Size = if mode == "sleep" then Vector3.new(open.X * 1.15, open.Y * 0.16, open.Z) else open
+						else
+							part.Material = if angry then Enum.Material.Neon else Enum.Material.SmoothPlastic
+						end
+					elseif part:IsA("BasePart") and part.Name == "EyeShine" and part.Parent and a.guard then
+						part.Transparency = if mode == "sleep" then 1 else 0
 					end
 				end
 			end
@@ -141,8 +181,72 @@ end
 
 -- 말랑이
 type Node = { pos: Vector3, vel: Vector3, part: Part }
-type Squish = { folder: Instance, model: Model, nodes: { Node }, eyes: { Part }, cheeks: { Part }, radius: number, kind: any, label: TextLabel, shown: boolean, box: Model?, boxLabel: TextLabel?, boxed: boolean, burst: number, topper: Model?, revealed: boolean, pedestal: Model? }
+type Squish = { folder: Instance, model: Model, nodes: { Node }, eyes: { Part }, cheeks: { Part }, radius: number, kind: any, label: TextLabel, shown: boolean, box: Model?, boxLabel: TextLabel?, lid: BasePart?, boxBody: BasePart?, boxed: boolean, burst: number, topper: Model?, revealed: boolean, pedestal: Model? }
 local squishes: { Squish } = {}
+local OPEN_TIME, BOX_Y = 0.75, -0.95 -- 상자가 열리는 시간, 말랑이 자리에서 상자 바닥까지
+-- 컵케이크 상자. Blender 모델이 준비되기 전에는 네모 상자를 보여줍니다. 둘 다 바닥이 기준입니다.
+local function makeBox(q: Squish, color: Color3): Model
+	local body, lid = ModelKit.peek("MallangiBox", color), ModelKit.peek("MallangiLid", color)
+	if not body or not lid then
+		local simple = Looks.box(color)
+		simple:SetAttribute("Lift", 2)
+		q.lid, q.boxBody = nil, nil
+		return simple
+	end
+	local m = Instance.new("Model")
+	m.Name = "Box"
+	local root = Instance.new("Part")
+	root.Name, root.Size, root.Transparency = "Root", Vector3.one, 1
+	root.Anchored, root.CanCollide, root.CanQuery, root.CanTouch, root.CastShadow = true, false, false, false, false
+	root.Parent = m
+	body.Parent, lid.Parent = m, m
+	m.PrimaryPart = root
+	q.lid, q.boxBody = lid, body
+	return m
+end
+-- open은 0(닫힘)~1(다 열림). 몸통은 납작해졌다 튀어 오르며 작아지고, 뚜껑은 돌면서 날아갑니다.
+local function poseBox(q: Squish, base: CFrame, open: number)
+	local box = q.box :: Model
+	box:PivotTo(base * CFrame.new(0, (box:GetAttribute("Lift") or 0) :: number, 0))
+	if not q.lid or not q.boxBody then return end
+	local b, l = ModelKit.data("MallangiBox"), ModelKit.data("MallangiLid")
+	local squash = math.sin(math.min(1, open / 0.35) * math.pi) * 0.3
+	local shrink = 1 - math.clamp((open - 0.45) / 0.55, 0, 1) ^ 2
+	local scale = Vector3.new((1 + squash * 0.6) * shrink, (1 - squash) * shrink, (1 + squash * 0.6) * shrink)
+	q.boxBody.Size = b.size * math.max(0.02, shrink) * Vector3.new(1 + squash * 0.6, 1 - squash, 1 + squash * 0.6)
+	q.boxBody.CFrame = base * CFrame.new(b.center * scale)
+	local fly = math.clamp((open - 0.12) / 0.88, 0, 1)
+	q.lid.Size = l.size * math.max(0.02, 1 - fly ^ 3)
+	q.lid.CFrame = base * CFrame.new(fly * 3, 3.35 * scale.Y + math.sin(fly * math.pi * 0.62) * 11, 0) * CFrame.Angles(fly * 5, fly * 7, 0) * CFrame.new(l.center)
+end
+local function setBox(q: Squish, rarity: any)
+	if q.box then q.box:Destroy() end
+	local box = makeBox(q, rarity.color)
+	local lift = (box:GetAttribute("Lift") or 0) :: number
+	local tagLabel = tag(box.PrimaryPart :: BasePart, rarity.name, 8.6 - lift, 2)
+	tagLabel.TextColor3 = rarity.color
+	if q.kind.rarity >= 4 then -- 전설과 신화는 멀리서도 빛기둥이 보입니다
+		local light = Instance.new("PointLight")
+		light.Color, light.Range, light.Brightness, light.Shadows = rarity.color, 26, 0.5, false
+		light.Parent = box.PrimaryPart
+		local beam = Looks.ball(box, "Pillar", Vector3.new(2.4, 60, 2.4), rarity.color, CFrame.new(0, 32, 0))
+		beam.Material, beam.Transparency, beam.CastShadow = Enum.Material.Neon, 0.72, false
+	end
+	q.box, q.boxLabel = box, tagLabel
+	-- 박스 아래 등급 받침
+	if q.pedestal then q.pedestal:Destroy() end
+	local ring = ModelKit.peek("NestRing", rarity.color)
+	if ring then
+		local m = Instance.new("Model")
+		m.Name = "Pedestal"
+		ring.CastShadow = false
+		ring.Parent = m
+		m.PrimaryPart = ring
+		q.pedestal = m
+	else
+		q.pedestal = Looks.pedestal(rarity.color, q.kind.rarity)
+	end
+end
 local function paint(q: Squish)
 	q.kind = Catalog.byId[q.folder:GetAttribute("Kind")]
 	local rarity = Catalog.rarity(q.kind)
@@ -154,21 +258,16 @@ local function paint(q: Squish)
 	end
 	q.label.Text = "???"
 	q.label.TextColor3 = rarity.color
-	-- 박스
-	if q.box then q.box:Destroy() end
-	local box = Looks.box(rarity.color)
-	local tagLabel = tag(box.PrimaryPart :: BasePart, rarity.name, 6.5, 2)
-	tagLabel.TextColor3 = rarity.color
-	if q.kind.rarity >= 4 then -- 전설과 신화는 멀리서도 빛기둥이 보입니다
-		local light = Instance.new("PointLight")
-		light.Color, light.Range, light.Brightness = rarity.color, 26, 1.6
-		light.Parent = box.PrimaryPart
-		local beam = Looks.ball(box, "Pillar", Vector3.new(2.4, 60, 2.4), rarity.color, CFrame.new(0, 32, 0))
-		beam.Material, beam.Transparency, beam.CastShadow = Enum.Material.Neon, 0.72, false
+	setBox(q, rarity)
+	if not q.lid then -- 모델이 다 만들어지면 네모 상자를 바꿉니다
+		task.spawn(function()
+			local ok = true
+			for _, kind in { "MallangiBox", "MallangiLid", "NestRing" } do
+				if not ModelKit.get(kind, rarity.color) then ok = false end
+			end
+			if ok and Catalog.rarity(q.kind) == rarity and not q.lid then setBox(q, rarity) end
+		end)
 	end
-	q.box, q.boxLabel = box, tagLabel
-	if q.pedestal then q.pedestal:Destroy() end
-	q.pedestal = Looks.pedestal(rarity.color, q.kind.rarity) -- 박스 아래 등급 받침 링
 	-- 도감과 같은 장식 모형. 박스가 터지면 몸 위에 붙어 늘어남을 따라갑니다.
 	if q.topper then q.topper:Destroy() end
 	q.topper, q.revealed = Looks.topper(q.kind), false
@@ -186,7 +285,7 @@ local function addSquish(folder: Instance)
 	end
 	local q: Squish = {
 		folder = folder, model = model, nodes = nodes, eyes = pair("Eye", Looks.INK), cheeks = pair("Cheek", Looks.CHEEK),
-		radius = cfg("RestRadius"), kind = Catalog.list[1], label = tag(nodes[(NODES + 1) // 2].part, "", 4.5, 1.6), shown = false, box = nil, boxLabel = nil, boxed = true, burst = 0, topper = nil, revealed = false, pedestal = nil,
+		radius = cfg("RestRadius"), kind = Catalog.list[1], label = tag(nodes[(NODES + 1) // 2].part, "", 4.5, 1.6), shown = false, box = nil, boxLabel = nil, lid = nil, boxBody = nil, boxed = true, burst = 0, topper = nil, revealed = false, pedestal = nil,
 	}
 	paint(q)
 	folder:GetAttributeChangedSignal("Kind"):Connect(function() paint(q) end)
@@ -225,21 +324,26 @@ local function drawSquish(q: Squish, dt: number, eye: Vector3)
 	local boxed = folder:GetAttribute("Boxed") == true
 	local box = q.box
 	if box then
-		if q.boxed and not boxed and phase == "held" then q.burst = 0.35 end
+		if q.boxed and not boxed and phase == "held" then
+			q.burst = OPEN_TIME
+			if (rest - eye).Magnitude < 260 then OpenEffect.play(visuals, rest + Vector3.new(0, 1.5, 0), Catalog.rarity(q.kind).color, q.kind.rarity) end
+		end
 		q.burst = math.max(0, q.burst - dt)
 		local far = 700 -- 박스와 빛기둥은 멀리서도 보입니다
 		local showBox = (boxed and phase ~= "gone" and (rest - eye).Magnitude < far) or q.burst > 0
 		box.Parent = if showBox then visuals else nil
 		if showBox then
 			local wiggle = if phase == "waiting" then math.sin(os.clock() * 40) * 0.12 else math.sin(os.clock() * 2 + rest.X) * 0.04
-			local lift = if q.burst > 0 then (0.35 - q.burst) * 40 else math.abs(math.sin(os.clock() * 2 + rest.Z)) * 0.4
-			box:PivotTo(CFrame.new(rest + Vector3.new(0, lift - 0.4, 0)) * CFrame.Angles(wiggle, os.clock() * (if q.burst > 0 then 14 else 0.5), wiggle))
+			local open = if q.burst > 0 then 1 - q.burst / OPEN_TIME else 0
+			local lift = if q.burst > 0 then (if q.lid then 0 else open * 14) else math.abs(math.sin(os.clock() * 2 + rest.Z)) * 0.4
+			poseBox(q, CFrame.new(rest + Vector3.new(0, lift + BOX_Y, 0)) * CFrame.Angles(wiggle, os.clock() * 0.5, wiggle), open)
+			if q.boxLabel then (q.boxLabel.Parent :: BillboardGui).Enabled = q.burst <= 0 end
 		end
 	end
 	if q.pedestal then
 		local showPedestal = boxed and phase ~= "gone" and (rest - eye).Magnitude < 700
 		q.pedestal.Parent = if showPedestal then visuals else nil
-		if showPedestal then q.pedestal:PivotTo(CFrame.new(rest + Vector3.new(0, -2.5, 0))) end
+		if showPedestal then q.pedestal:PivotTo(CFrame.new(rest + Vector3.new(0, if q.lid then -1.3 else -2.5, 0))) end
 	end
 	q.boxed = boxed
 	if boxed then visible = false end

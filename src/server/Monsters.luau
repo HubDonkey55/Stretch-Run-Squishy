@@ -8,7 +8,7 @@ local Catalog = require(Shared:WaitForChild("Catalog")) :: any
 local Rules = require(Shared:WaitForChild("Rules")) :: any
 local config = Shared:WaitForChild("MallangiConfig")
 local Carry = require(script.Parent:WaitForChild("Carry")) :: any
-type Monster = { zone: number, variant: number, home: Vector3, pos: Vector3, mode: string, timer: number, speed: number, pattern: string, reach: number, wake: number, age: number, guards: number }
+type Monster = { zone: number, variant: number, home: Vector3, pos: Vector3, mode: string, timer: number, speed: number, pattern: string, reach: number, wake: number, age: number, guards: number, door: Vector3?, out: boolean }
 local Monsters = { list = {} :: { Monster } }
 local SAFE_Z = -3 -- 이 선을 넘어 마을로는 들어오지 못합니다
 -- 월드 파일에 설정이 빠져도 퇴로를 막지 않도록 기본값을 코드에 둡니다
@@ -22,7 +22,9 @@ function Monsters.add(part: BasePart, zone: number, variant: number?)
 	local kinds = Catalog.monstersByZone[zone]
 	local v = ((variant or 1) - 1) % #kinds + 1
 	local info = kinds[v]
-	table.insert(Monsters.list, { zone = zone, variant = v, home = home, pos = home, mode = "sleep", timer = 0, speed = info.speed, pattern = info.pattern, reach = info.reach, wake = info.wake, age = 0, guards = (part:GetAttribute("Guards") or GUARDS[part.Name] or 0) :: number })
+	table.insert(Monsters.list, { zone = zone, variant = v, home = home, pos = home, mode = "sleep", timer = 0, speed = info.speed, pattern = info.pattern, reach = info.reach, wake = info.wake, age = 0, guards = (part:GetAttribute("Guards") or GUARDS[part.Name] or 0) :: number,
+		-- 벽이 있는 집은 문 앞까지 똑바로 나온 뒤에 쫓습니다(비스듬히 나오면 옆벽을 뚫고 지나감)
+		door = if part:GetAttribute("Model") then home + Vector3.new(0, 0, part.Size.Z / 2 + 3) else nil, out = false })
 end
 -- 돌려주는 값: 목표 위치, 말랑이, 지키는 주인인지
 local function quarry(m: Monster): (Vector3?, any, boolean)
@@ -61,7 +63,8 @@ function Monsters.update(dt: number)
 		if not target then
 			if m.mode ~= "sleep" then
 				m.mode = "return"
-				m.pos = Rules.step(m.pos, m.home, m.speed * dt)
+				m.pos = Rules.step(m.pos, if m.door and m.out then m.door else m.home, m.speed * dt)
+				if m.door and flat(m.pos, m.door) < 0.5 then m.out = false end
 				if flat(m.pos, m.home) < 0.5 then m.mode = "sleep" end
 			end
 			continue
@@ -83,6 +86,10 @@ function Monsters.update(dt: number)
 		elseif m.pattern == "zigzag" then
 			local away = Vector3.new(target.X - m.pos.X, 0, target.Z - m.pos.Z)
 			if away.Magnitude > 1 then aim = target + Vector3.new(-away.Z, 0, away.X).Unit * math.sin(m.age * 5) * 9 end
+		end
+		if m.door and not m.out then
+			aim, patternSpeed = m.door, 1
+			if flat(m.pos, m.door) < 1 then m.out = true end
 		end
 		local pos = Rules.step(m.pos, aim, m.speed * rush * patternSpeed * (if own then 1 else cfg("MonsterJoinSpeed")) * cfg("MonsterSpeed") * dt)
 		m.pos = Vector3.new(pos.X, pos.Y, math.min(pos.Z, SAFE_Z))
