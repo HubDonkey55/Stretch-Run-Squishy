@@ -1,4 +1,4 @@
-# 1구역 베이커리의 나머지 물체를 한꺼번에 만듭니다. (벽, 기둥, 나무, 받침대, 진열장, 오븐, 포대는 각자의 make_*.py)
+# 1구역 베이커리의 나머지 물체와 로비 입구 간판을 한꺼번에 만듭니다. (벽, 기둥, 나무, 받침대, 진열장, 오븐, 포대는 각자의 make_*.py)
 # 저장까지: blender -b -P assets/blender/make_bakery_set.py -- save [이름 ...]
 # Blender 안에서: 이 파일을 실행하면 BUILD의 함수를 하나씩 부를 수 있습니다. 예) build("CandyLamp", (0, 0, 0))
 import bpy, math, os, sys
@@ -103,6 +103,42 @@ def gate(m):
             m.plate(disc(1.9, x, 17.4, 12, 0.03, 6), y0, y1, c, rim="crust")
             for dx, dz in ((-0.85, 0.35), (0.35, 0.95), (0.05, -0.35), (0.95, -0.5), (-0.55, -1.0)): m.ball(x + dx, y0 if y0 < 0 else y1, 17.4 + dz, 0.3, 0.16, 0.3, "choco", 6, 4)
     m.lathe([(1.7, 23.9), (1.95, 24.2), (1.7, 24.6)], "pink", 12); m.strawberry(0, 0, 27.2, 1.45, rot=(180, 0, 0))
+
+# ── 로비 입구 간판: 눕힌 케이크 64 x 13, 기둥은 x ±30 ─────────────────────
+# 글씨는 모델에 새기지 않고 게임에서 판 위에 쓴다. 글씨 자리(가로 ±26, 높이 22.5~29.5)는 비워 둔다. 앞뒤 모양이 같다.
+def lobby_sign(m):
+    X, Z0, Z1, R = 32.0, 19.5, 32.5, 3.0; m.smooth = 52
+    def board(d, n=3):  # 모서리가 둥근 네모. d만큼 안쪽
+        out = []
+        for cx, cz, a0 in ((X - R, Z0 + R, -90), (X - R, Z1 - R, 0), (-X + R, Z1 - R, 90), (-X + R, Z0 + R, 180)):
+            out += [(cx + (R - d) * cos(rad(a0 + 90 * i / n)), cz + (R - d) * sin(rad(a0 + 90 * i / n))) for i in range(n + 1)]
+        return out
+    m.plate(board(0), -0.9, 0.9, "crust"); m.plate(board(0.7), -1.1, 1.1, "cream")
+    def side(profile, color, n, x, z, turn=0.0): m.stack([oval(r, r, h, n, turn=turn) for r, h in profile], color, move(x, 0, z, rx=90))  # 앞뒤로 누운 둥근 조각
+    beads = [(-25.2 + 50.4 * i / 12, Z0 + 0.4) for i in range(13)] + [(s * (X - 0.4), z) for s in (-1, 1) for z in (25.2, 28.9)]
+    for x, z in beads: side([(0.9, -1.95), (2.0, -1.2), (2.0, 1.2), (0.9, 1.95)], "frost", 8, x, z, math.pi / 8)  # 짜 올린 생크림 테두리
+    # 위를 덮고 흘러내린 초콜릿
+    N, H = 50, X - 1.0; xs = [-H + 2 * H * i / N for i in range(N + 1)]; edge = lambda x: max(0, abs(x) - 28.5) / 2.5
+    low = lambda x: 31.7 - 1.7 * (0.5 + 0.5 * cos(x * 0.84)) ** 1.4 * (0.72 + 0.28 * sin(x * 0.45 + 0.6)) - 0.8 * edge(x)
+    m.plate([(x, low(x)) for x in xs] + [(x, 33.1 - 1.5 * edge(x) ** 1.6) for x in (H, 30.2, 28.5, 0, -28.5, -30.2, -H)], -1.5, 1.5, "choco")
+    for s in (-1, 1):  # 초콜릿 롤케이크 기둥: 쿠키 받침, 분홍 리본, 앞뒤의 단면
+        x = s * 30.0
+        m.lathe([(2.9, 0), (2.9, 0.8), (1.7, 1.0), (1.7, 9.4), (1.92, 9.5), (1.92, 10.7), (1.7, 10.8), (1.7, 20.0)], ["cookie", "cookie", "milk_choco", "pink", "pink", "pink", "milk_choco"], 12, move(x))
+        side([(2.25, -2.0), (2.75, -1.75), (2.75, 1.75), (2.25, 2.0)], ["icing", "milk_choco", "icing"], 14, x, 21.2)
+        for f in (-1, 1):
+            for q in (-1, 1): m.stack([[(x + q * a, f * 1.95 - 0.28, 10.1 - h), (x + q * a, f * 1.95 + 0.28, 10.1 - h), (x + q * a, f * 1.95 + 0.28, 10.1 + h), (x + q * a, f * 1.95 - 0.28, 10.1 + h)] for a, h in ((0.2, 0.35), (1.75, 1.0))], "pink_deep")
+            m.box(x, f * 2.0, 9.65, 0.8, 0.8, 0.9, "pink")
+            m.tube([(x + (0.1 + 1.8 * i / 11) * cos(i * 1.05), f * 2.0, 21.2 + (0.1 + 1.8 * i / 11) * sin(i * 1.05)) for i in range(12)], 0.27, "milk_choco", 3)
+    for i, x in enumerate((-27, -18, -9, 9, 18, 27)):  # 생크림 봉우리
+        m.lathe([(1.75, 32.9), (2.1, 33.5), (1.25, 34.15), (1.4, 34.6), (0.7, 35.2)], "icing", 8, move(x))
+        if i in (1, 4): m.lathe([(1.2, 34.75), (1.5, 35.15), (1.3, 35.5), (1.3, 35.8), (1.5, 36.15), (1.1, 36.6)], ["mint", "mint", "icing", "mint", "mint"], 8, move(x))  # 마카롱
+        else: m.ball(x, 0, 35.7, 0.95, color="berry", n=8, m=5); m.tube([(x, 0, 36.5), (x + 0.3, 0, 37.3), (x + 0.9, 0, 37.9)], 0.13, "milk_choco", 3)
+    m.lathe([(2.9, 32.9), (3.4, 33.5), (2.4, 34.4)], "icing", 14)  # 가운데: 크림 위의 말랑이
+    m.ball(0, 0, 36.2, 2.8, 2.3, 2.2, "frost", 14, 8)
+    for f in (-1, 1):
+        for q in (-1, 1):
+            for dx, z, r, y0, y1, c in ((0.95, 36.5, 0.36, 1.7, 2.2, "ink"), (1.7, 35.75, 0.42, 1.4, 1.95, "pink_deep")): m.plate(disc(r, q * dx, z, 7), *sorted((f * y0, f * y1)), c)
+        m.tube([(-0.4, f * 2.24, 35.95), (0, f * 2.26, 35.72), (0.4, f * 2.24, 35.95)], 0.1, "ink", 3)
 
 # ── 메뉴판 14.5 x 12.5 ────────────────────────────────────────────────
 def menu_board(m):
@@ -263,7 +299,7 @@ def add_eyes(ob, collection=None):
     e = m.finish((0, 0, 0), collection); e.parent = ob; return e
 
 BUILD = {"BakeryAwning": awning, "BakeryNest": nest, "NestRing": nest_ring, "MallangiBox": gift_box, "MallangiLid": gift_lid, "CandyLamp": lamp,
-         "BerryPlanter": planter, "BakeryGate": gate, "MenuBoard": menu_board, "DenMole": den_mole, "DenCat": den_cat, "DenDog": den_dog,
+         "BerryPlanter": planter, "BakeryGate": gate, "MenuBoard": menu_board, "LobbySign": lobby_sign, "DenMole": den_mole, "DenCat": den_cat, "DenDog": den_dog,
          "MonsterDog": dog, "MonsterMole": mole, "MonsterCat": cat}
 
 def build(name, location=(0, 0, 0), collection=None):

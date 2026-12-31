@@ -142,14 +142,14 @@ class Model:
         t = at @ move(x, y, z, *(rot or (0, 0, 0)))
         self.lathe([(r * 0.2, 0), (r * 0.72, r * 0.5), (r, r * 1.3), (r * 0.8, r * 1.8), (r * 0.3, r * 2)], "berry", 8, t)
         self.stack([oval(r * 0.95, r * 0.95, r * 1.86, 10, wave=0.35, k=5), oval(r * 0.9, r * 0.9, r * 2.0, 10, wave=0.35, k=5), oval(r * 0.12, r * 0.12, r * 2.25, 10)], "leaf", t)
-    def finish(self, location=(0, 0, 0), collection=None):
+    def finish(self, location=(0, 0, 0), collection=None):  # self.smooth: 이 각도(도)보다 완만한 모서리는 부드럽게 보인다
         bm = self.bm; bm.normal_update(); bmesh.ops.triangulate(bm, faces=bm.faces[:]); bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
         self.open = sum(1 for e in bm.edges if len(e.link_faces) != 2)
         me = bpy.data.meshes.get(self.name)
         if me: bpy.data.meshes.remove(me)
         me = bpy.data.meshes.new(self.name); bm.to_mesh(me); bm.free()
         for p in me.polygons: p.use_smooth = True
-        me.set_sharp_from_angle(angle=math.radians(40))
+        me.set_sharp_from_angle(angle=math.radians(getattr(self, "smooth", 40)))
         ob = bpy.data.objects.new(self.name, me); (collection or bpy.context.scene.collection).objects.link(ob); ob.location = location
         me.materials.append(material())
         lo = [min(v.co[i] for v in me.vertices) for i in range(3)]; hi = [max(v.co[i] for v in me.vertices) for i in range(3)]
