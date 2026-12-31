@@ -31,6 +31,12 @@ def B(size, pos, color, mat="SmoothPlastic", **kw):  # 둥근 덩어리(잎·열
     d["Mesh"] = {"$className": "SpecialMesh", "$properties": {"MeshType": "Sphere"}}
     return d
 
+def board_text(part, text, size, face):  # 판 표면에 직접 쓰는 글씨. 공중에 띄운 이름표와 달리 지붕이나 장식에 가려지지 않습니다. face: Back=+z, Front=-z
+    part["Text" + face] = {"$className": "SurfaceGui", "$properties": {"Face": face, "SizingMode": "FixedSize",
+        "CanvasSize": [round(size[0] * 40), round(size[1] * 40)], "LightInfluence": 0, "MaxDistance": 260},
+        "Label": {"$className": "TextLabel", "$properties": {"Position": {"UDim2": [[0.05, 0], [0.1, 0]]}, "Size": {"UDim2": [[0.9, 0], [0.8, 0]]},
+            "BackgroundTransparency": 1, "Font": "GothamBold", "TextScaled": True, "TextColor3": [0.2078, 0.0902, 0.1765], "Text": text}}}
+
 def shade(c, f): return tuple(max(0, min(255, int(v * f))) for v in c)
 def mix(a, b, t): return tuple(int(a[i] + (b[i] - a[i]) * t) for i in range(3))
 
@@ -227,9 +233,10 @@ for name, x, z, color, label in (("TrainSign", -34, 18, (135, 195, 173), "훈련
                                  ("RebirthSign", -34, 238, (196, 174, 231), "환생\n준비 중"),
                                  ("IndexSign", 34, 238, (158, 196, 227), "말랑이 도감\n60종 수집")):
     deco[name + "Pad"] = B([30, 0.5, 24], [x, 0.28, z + 6], shade(color, 1.12), CanCollide=False, CastShadow=False)
-    deco[name + "Post"] = P([1.8, 11, 1.8], [x, 5.5, z], (132, 104, 88), "Wood")
+    deco[name + "Post"] = P([1.8, 8, 1.8], [x, 4, z], (132, 104, 88), "Wood")  # 판 아래에서 끝나야 글씨를 가리지 않습니다
     deco[name + "Frame"] = P([24.5, 10.5, 0.7], [x, 13, z - 0.35], shade(color, 0.78))
-    deco[name] = P([23, 9, 1], [x, 13, z], color, attrs={"Label": label, "LabelHeight": 6, "LabelSize": 3.2})
+    deco[name] = P([23, 9, 1], [x, 13, z], color)
+    board_text(deco[name], label, (23, 9), "Back"); board_text(deco[name + "Frame"], label, (24.5, 10.5), "Front")  # 앞뒤 어느 쪽에서 와도 읽힙니다
     deco[name + "Roof"] = R([25, 1.2, 5], [x, 18.6, z], shade(color, 0.85), 0, 0)
     for q in range(5):
         deco[f"{name}Ball{q}"] = B([2.2, 2.2, 2.2], [x - 10 + q * 5, 19.8, z], shade(color, 1.08), CanCollide=False)

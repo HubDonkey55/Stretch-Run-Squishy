@@ -18758,12 +18758,12 @@
        "Anchored": true,
        "Size": [
         1.8,
-        11,
+        8,
         1.8
        ],
        "CFrame": [
         -34,
-        5.5,
+        4,
         18,
         1,
         0,
@@ -18816,6 +18816,57 @@
        "Material": "SmoothPlastic",
        "TopSurface": "Smooth",
        "BottomSurface": "Smooth"
+      },
+      "TextFront": {
+       "$className": "SurfaceGui",
+       "$properties": {
+        "Face": "Front",
+        "SizingMode": "FixedSize",
+        "CanvasSize": [
+         980,
+         420
+        ],
+        "LightInfluence": 0,
+        "MaxDistance": 260
+       },
+       "Label": {
+        "$className": "TextLabel",
+        "$properties": {
+         "Position": {
+          "UDim2": [
+           [
+            0.05,
+            0
+           ],
+           [
+            0.1,
+            0
+           ]
+          ]
+         },
+         "Size": {
+          "UDim2": [
+           [
+            0.9,
+            0
+           ],
+           [
+            0.8,
+            0
+           ]
+          ]
+         },
+         "BackgroundTransparency": 1,
+         "Font": "GothamBold",
+         "TextScaled": true,
+         "TextColor3": [
+          0.2078,
+          0.0902,
+          0.1765
+         ],
+         "Text": "훈련 구역\n양끝을 잡고 쭈욱!"
+        }
+       }
       }
      },
      "TrainSign": {
@@ -18850,15 +18901,55 @@
        "TopSurface": "Smooth",
        "BottomSurface": "Smooth"
       },
-      "$attributes": {
+      "TextBack": {
+       "$className": "SurfaceGui",
+       "$properties": {
+        "Face": "Back",
+        "SizingMode": "FixedSize",
+        "CanvasSize": [
+         920,
+         360
+        ],
+        "LightInfluence": 0,
+        "MaxDistance": 260
+       },
        "Label": {
-        "String": "훈련 구역\n양끝을 잡고 쭈욱!"
-       },
-       "LabelHeight": {
-        "Float64": 6
-       },
-       "LabelSize": {
-        "Float64": 3.2
+        "$className": "TextLabel",
+        "$properties": {
+         "Position": {
+          "UDim2": [
+           [
+            0.05,
+            0
+           ],
+           [
+            0.1,
+            0
+           ]
+          ]
+         },
+         "Size": {
+          "UDim2": [
+           [
+            0.9,
+            0
+           ],
+           [
+            0.8,
+            0
+           ]
+          ]
+         },
+         "BackgroundTransparency": 1,
+         "Font": "GothamBold",
+         "TextScaled": true,
+         "TextColor3": [
+          0.2078,
+          0.0902,
+          0.1765
+         ],
+         "Text": "훈련 구역\n양끝을 잡고 쭈욱!"
+        }
        }
       }
      },
@@ -19142,12 +19233,12 @@
        "Anchored": true,
        "Size": [
         1.8,
-        11,
+        8,
         1.8
        ],
        "CFrame": [
         34,
-        5.5,
+        4,
         18,
         1,
         0,
@@ -19200,6 +19291,57 @@
        "Material": "SmoothPlastic",
        "TopSurface": "Smooth",
        "BottomSurface": "Smooth"
+      },
+      "TextFront": {
+       "$className": "SurfaceGui",
+       "$properties": {
+        "Face": "Front",
+        "SizingMode": "FixedSize",
+        "CanvasSize": [
+         980,
+         420
+        ],
+        "LightInfluence": 0,
+        "MaxDistance": 260
+       },
+       "Label": {
+        "$className": "TextLabel",
+        "$properties": {
+         "Position": {
+          "UDim2": [
+           [
+            0.05,
+            0
+           ],
+           [
+            0.1,
+            0
+           ]
+          ]
+         },
+         "Size": {
+          "UDim2": [
+           [
+            0.9,
+            0
+           ],
+           [
+            0.8,
+            0
+           ]
+          ]
+         },
+         "BackgroundTransparency": 1,
+         "Font": "GothamBold",
+         "TextScaled": true,
+         "TextColor3": [
+          0.2078,
+          0.0902,
+          0.1765
+         ],
+         "Text": "일일 보상\n준비 중"
+        }
+       }
       }
      },
      "DailySign": {
@@ -19234,15 +19376,55 @@
        "TopSurface": "Smooth",
        "BottomSurface": "Smooth"
       },
-      "$attributes": {
+      "TextBack": {
+       "$className": "SurfaceGui",
+       "$properties": {
+        "Face": "Back",
+        "SizingMode": "FixedSize",
+        "CanvasSize": [
+         920,
+         360
+        ],
+        "LightInfluence": 0,
+        "MaxDistance": 260
+       },
        "Label": {
-        "String": "일일 보상\n준비 중"
-       },
-       "LabelHeight": {
-        "Float64": 6
-       },
-       "LabelSize": {
-        "Float64": 3.2
+        "$className": "TextLabel",
+        "$properties": {
+         "Position": {
+          "UDim2": [
+           [
+            0.05,
+            0
+           ],
+           [
+            0.1,
+            0
+           ]
+          ]
+         },
+         "Size": {
+          "UDim2": [
+           [
+            0.9,
+            0
+           ],
+           [
+            0.8,
+            0
+           ]
+          ]
+         },
+         "BackgroundTransparency": 1,
+         "Font": "GothamBold",
+         "TextScaled": true,
+         "TextColor3": [
+          0.2078,
+          0.0902,
+          0.1765
+         ],
+         "Text": "일일 보상\n준비 중"
+        }
        }
       }
      },
@@ -19526,12 +19708,12 @@
        "Anchored": true,
        "Size": [
         1.8,
-        11,
+        8,
         1.8
        ],
        "CFrame": [
         -34,
-        5.5,
+        4,
         238,
         1,
         0,
@@ -19584,6 +19766,57 @@
        "Material": "SmoothPlastic",
        "TopSurface": "Smooth",
        "BottomSurface": "Smooth"
+      },
+      "TextFront": {
+       "$className": "SurfaceGui",
+       "$properties": {
+        "Face": "Front",
+        "SizingMode": "FixedSize",
+        "CanvasSize": [
+         980,
+         420
+        ],
+        "LightInfluence": 0,
+        "MaxDistance": 260
+       },
+       "Label": {
+        "$className": "TextLabel",
+        "$properties": {
+         "Position": {
+          "UDim2": [
+           [
+            0.05,
+            0
+           ],
+           [
+            0.1,
+            0
+           ]
+          ]
+         },
+         "Size": {
+          "UDim2": [
+           [
+            0.9,
+            0
+           ],
+           [
+            0.8,
+            0
+           ]
+          ]
+         },
+         "BackgroundTransparency": 1,
+         "Font": "GothamBold",
+         "TextScaled": true,
+         "TextColor3": [
+          0.2078,
+          0.0902,
+          0.1765
+         ],
+         "Text": "환생\n준비 중"
+        }
+       }
       }
      },
      "RebirthSign": {
@@ -19618,15 +19851,55 @@
        "TopSurface": "Smooth",
        "BottomSurface": "Smooth"
       },
-      "$attributes": {
+      "TextBack": {
+       "$className": "SurfaceGui",
+       "$properties": {
+        "Face": "Back",
+        "SizingMode": "FixedSize",
+        "CanvasSize": [
+         920,
+         360
+        ],
+        "LightInfluence": 0,
+        "MaxDistance": 260
+       },
        "Label": {
-        "String": "환생\n준비 중"
-       },
-       "LabelHeight": {
-        "Float64": 6
-       },
-       "LabelSize": {
-        "Float64": 3.2
+        "$className": "TextLabel",
+        "$properties": {
+         "Position": {
+          "UDim2": [
+           [
+            0.05,
+            0
+           ],
+           [
+            0.1,
+            0
+           ]
+          ]
+         },
+         "Size": {
+          "UDim2": [
+           [
+            0.9,
+            0
+           ],
+           [
+            0.8,
+            0
+           ]
+          ]
+         },
+         "BackgroundTransparency": 1,
+         "Font": "GothamBold",
+         "TextScaled": true,
+         "TextColor3": [
+          0.2078,
+          0.0902,
+          0.1765
+         ],
+         "Text": "환생\n준비 중"
+        }
        }
       }
      },
@@ -19910,12 +20183,12 @@
        "Anchored": true,
        "Size": [
         1.8,
-        11,
+        8,
         1.8
        ],
        "CFrame": [
         34,
-        5.5,
+        4,
         238,
         1,
         0,
@@ -19968,6 +20241,57 @@
        "Material": "SmoothPlastic",
        "TopSurface": "Smooth",
        "BottomSurface": "Smooth"
+      },
+      "TextFront": {
+       "$className": "SurfaceGui",
+       "$properties": {
+        "Face": "Front",
+        "SizingMode": "FixedSize",
+        "CanvasSize": [
+         980,
+         420
+        ],
+        "LightInfluence": 0,
+        "MaxDistance": 260
+       },
+       "Label": {
+        "$className": "TextLabel",
+        "$properties": {
+         "Position": {
+          "UDim2": [
+           [
+            0.05,
+            0
+           ],
+           [
+            0.1,
+            0
+           ]
+          ]
+         },
+         "Size": {
+          "UDim2": [
+           [
+            0.9,
+            0
+           ],
+           [
+            0.8,
+            0
+           ]
+          ]
+         },
+         "BackgroundTransparency": 1,
+         "Font": "GothamBold",
+         "TextScaled": true,
+         "TextColor3": [
+          0.2078,
+          0.0902,
+          0.1765
+         ],
+         "Text": "말랑이 도감\n60종 수집"
+        }
+       }
       }
      },
      "IndexSign": {
@@ -20002,15 +20326,55 @@
        "TopSurface": "Smooth",
        "BottomSurface": "Smooth"
       },
-      "$attributes": {
+      "TextBack": {
+       "$className": "SurfaceGui",
+       "$properties": {
+        "Face": "Back",
+        "SizingMode": "FixedSize",
+        "CanvasSize": [
+         920,
+         360
+        ],
+        "LightInfluence": 0,
+        "MaxDistance": 260
+       },
        "Label": {
-        "String": "말랑이 도감\n60종 수집"
-       },
-       "LabelHeight": {
-        "Float64": 6
-       },
-       "LabelSize": {
-        "Float64": 3.2
+        "$className": "TextLabel",
+        "$properties": {
+         "Position": {
+          "UDim2": [
+           [
+            0.05,
+            0
+           ],
+           [
+            0.1,
+            0
+           ]
+          ]
+         },
+         "Size": {
+          "UDim2": [
+           [
+            0.9,
+            0
+           ],
+           [
+            0.8,
+            0
+           ]
+          ]
+         },
+         "BackgroundTransparency": 1,
+         "Font": "GothamBold",
+         "TextScaled": true,
+         "TextColor3": [
+          0.2078,
+          0.0902,
+          0.1765
+         ],
+         "Text": "말랑이 도감\n60종 수집"
+        }
        }
       }
      },
@@ -67905,7 +68269,7 @@
        ],
        "CFrame": [
         25.455844122715714,
-        30.455844122715714,
+        30.45584412271571,
         -1019,
         -0.70711,
         -0.70711,
@@ -67939,7 +68303,7 @@
        ],
        "CFrame": [
         25.455844122715714,
-        30.455844122715714,
+        30.45584412271571,
         -1017.2,
         1,
         0,
