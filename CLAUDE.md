@@ -69,6 +69,7 @@
 - 게임 파일 만들기: `python build_world.py` 다음 화면에 나오는 `rojo build ... -o StretchRunSquishy_버전.rbxlx`
 - `default.project.json`과 `StretchRunSquishy_버전.rbxlx`는 만들어지는 파일이다. 직접 고치지 않는다.
 - UI 물체의 이름은 코드가 찾아 쓰므로 바꾸지 않는다.
+- HUD 그림은 로블록스에 올리지 않고 `src/hudart`의 데이터로 게임 안에서 그린다(EditableImage). 못 그리면 `build_ui.py`의 도형이 나오니 도형도 함께 유지한다. 배치는 레퍼런스를 따르고 색은 파스텔로 한다(사용자가 정함).
 
 ## 협업
 협업자(gogang04)도 `main`에 올린다.

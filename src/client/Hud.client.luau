@@ -71,7 +71,7 @@ local function refreshMoney()
 	find("Hud/Stats/Speed").Text = "속도 " .. speedAt(level)
 	find("Hud/Stats/LevelText").Text = level .. "/" .. top
 	local filled = math.clamp(level / math.max(top, 1), 0, 1)
-	find("Hud/Stats/LevelFill").Size = UDim2.new(filled, 50 * (1 - filled), 0, 46) -- 0단계에도 말랑이 얼굴은 보이게
+	find("Hud/Stats/LevelFill").Size = UDim2.new(filled, 54 * (1 - filled), 0, 50) -- 0단계에도 말랑이 얼굴은 보이게
 	find("Hud/Stats/Coins").Text = Rules.short(coins) .. ' <font size="22">' .. currency .. "</font>"
 	find("Hud/Stats/PerSecond").Text = "+" .. Rules.short((player:GetAttribute("Income") or 0) :: number) .. '<font size="17">/초</font>'
 	find("ShopPanel/Coins").Text = Rules.short(coins) .. " " .. currency

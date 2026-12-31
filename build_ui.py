@@ -464,20 +464,40 @@ def grad_many(colors, rot=0):  # 여러 색이 이어지는 그라데이션
     }
 
 
-CANDY_RAINBOW = ["#F2A9B8", "#F6C6A0", "#F5E2A0", "#B5DFB8", "#A9D3EC", "#C9B6E6"]  # 차분한 파스텔 무지개
-HUD_YELLOW = rgb("#FFE7A3")
-HUD_W, HUD_BTN, HUD_GAP = 560, 62, 13  # 하단 HUD 블록의 폭, 버튼 높이, 막대와 버튼 사이
+CANDY_RAINBOW = ["#F595AC", "#FAB987", "#F7DF86", "#9CDCA8", "#8FC8F0", "#C0A2EC"]  # 형광이 아닌 파스텔 무지개
+HUD_YELLOW = rgb("#FFE07A")
+FONT_FUN = {"Font": {"family": "rbxasset://fonts/families/FredokaOne.json", "weight": "Regular", "style": "Normal"}}  # 통통한 숫자와 영어. 한글은 로블록스 기본 글꼴로 나옵니다
+HUD_W, HUD_BTN, HUD_GAP = 560, 68, 12  # 하단 HUD 블록의 폭, 버튼 높이, 막대와 버튼 사이
 
 
-def menu_button(pos, phone_pos, shade, title, sub, icon, badge=False):  # HUD 블록 맨 아래의 큰 버튼
+def art(name, pos, size, z, replaces="", rad=0, trans=0.0):
+    """HudArt.client.luau가 src/hudart/<name>의 그림을 넣는 자리. 그림을 못 그리는 기기에서는 숨은 채로 있고 replaces의 조각이 그대로 보입니다."""
+    d = E("ImageLabel", pos, size, {"Corner": corner(rad)} if rad else None, BackgroundTransparency=1, ImageTransparency=trans, Visible=False, ZIndex=z, Active=False)
+    d["$attributes"] = {"Art": {"String": name}, "Replaces": {"String": replaces}}
+    return d
+
+
+def rim(rad, z=5):  # 안쪽의 옅은 흰 테두리
+    s = stroke(WHITE, 2)
+    s["$properties"]["Transparency"] = 0.45
+    return E("Frame", U(0, 2, 0, 2), U(1, -4, 1, -4), {"Corner": corner(rad - 2), "Line": s}, BackgroundTransparency=1, ZIndex=z, Active=False)
+
+
+def menu_button(pos, phone_pos, shade, title, sub, icon, art_icon, word, word_w, sub_art, sub_w, badge=False):  # HUD 블록 맨 아래의 큰 버튼
     kids = {
-        "Corner": corner(13),
-        "Outline": stroke(PLUM, 4),
+        "Corner": corner(11),
+        "Outline": stroke(PLUM, 3.5),
         "Shade": shade,
-        "Gloss": E("Frame", U(0, 5, 0, 4), U(1, -10, 0.36, 0), {"Corner": corner(9)}, BackgroundColor3=WHITE, BackgroundTransparency=0.72, ZIndex=4, Active=False),
+        "Facets": art("facets", U(0, 0, 0, 0), U(1, 0, 1, 0), 4, rad=11),
+        "Rim": rim(11),
+        "Lip": E("Frame", U(0, 0, 1, -7), U(1, 0, 0, 7), {"Corner": corner(7)}, BackgroundColor3=PLUM, BackgroundTransparency=0.8, ZIndex=4, Active=False),
         "Icon": bright(icon),
-        "Label": T("TextLabel", U(0, 74, 0, 0), U(1, -128, 1, -4), title, 33, {"Edge": text_stroke(PLUM, 3.5)}, TextColor3=WHITE, ZIndex=6),
-        "Sub": T("TextLabel", U(1, -98, 1, -25), U(0, 88, 0, 20), sub, 17, TextXAlignment="Right", TextColor3=PLUM, ZIndex=6),
+        "Label": T("TextLabel", U(0, 80, 0, 0), U(1, -128, 1, -4), title, 33, {"Edge": text_stroke(PLUM, 3.5)}, TextColor3=WHITE, ZIndex=6),
+        "Sub": T("TextLabel", U(1, -108, 1, -25), U(0, 98, 0, 20), sub, 17, TextXAlignment="Right", TextColor3=PLUM, ZIndex=6),
+        # 아이콘은 버튼 위로 살짝 튀어나옵니다
+        "IconArt": art(art_icon, U(0, 16, 0, -11), U(0, 82, 0, 82), 7, "Icon"),
+        "WordArt": art(word, U(0, 104, 0.5, -28), U(0, word_w, 0, 50), 7, "Label"),
+        "SubArt": art(sub_art, U(1, -sub_w - 5, 1, -29), U(0, sub_w, 0, 27), 7, "Sub"),
     }
     if badge:
         kids["Badge"] = T(
@@ -485,15 +505,16 @@ def menu_button(pos, phone_pos, shade, title, sub, icon, badge=False):  # HUD �
             U(1, -24, 0, -18),
             U(0, 40, 0, 40),
             "1",
-            21,
+            23,
             {"Corner": corner(999), "Outline": stroke(PLUM, 3.5), "Edge": text_stroke(PLUM, 2)},
             BackgroundTransparency=0,
             BackgroundColor3=RED,
             TextColor3=WHITE,
+            FontFace=FONT_FUN,
             Visible=False,
-            ZIndex=8,
+            ZIndex=9,
         )
-    b = T("TextButton", pos, U(0, HUD_W // 2 - 6, 0, HUD_BTN), "", 22, kids, AnchorPoint=[0, 1], BackgroundColor3=WHITE, ZIndex=3)
+    b = T("TextButton", pos, U(0, HUD_W // 2 - 5, 0, HUD_BTN), "", 22, kids, AnchorPoint=[0, 1], BackgroundColor3=WHITE, AutoButtonColor=False, ZIndex=3)
     return phone(b, phone_pos, scale=PHONE_HUD)
 
 
@@ -947,35 +968,38 @@ def ui():
     # 하단 중앙 HUD 블록: [코인 ........ 초당 수입] / [속도 강화 막대] / [상점][도감]
     # 버튼은 Hud.client.luau가 Hud 바로 아래에서 찾으므로 Stats와 따로 두고 자리만 맞춥니다. 휴대폰에서는 블록이 왼쪽 위로 갑니다.
     k = PHONE_HUD
-    btn_bottom = round(8 + (98 + HUD_GAP + HUD_BTN) * k)
+    btn_bottom = round(8 + (102 + HUD_GAP + HUD_BTN) * k)
     hud["ShopButton"] = menu_button(
-        U(0.5, -HUD_W // 2, 1, -12), U(0, 16, 0, btn_bottom), grad(rgb("#FBE8B4"), rgb("#EFC27C"), 90), "상점", "속도 강화", icon_shop_badge(U(0, 10, 0.5, -26), 52, 5),
+        U(0.5, -HUD_W // 2, 1, -12), U(0, 16, 0, btn_bottom), grad(rgb("#FFDF8C"), rgb("#F2AE58"), 90), "상점", "속도 강화", icon_shop_badge(U(0, 10, 0.5, -26), 52, 5), "shop", "word_shop", 80, "sub_shop", 82,
     )
     hud["IndexButton"] = menu_button(
-        U(0.5, 6, 1, -12), U(0, round(16 + (HUD_W // 2 + 6) * k), 0, btn_bottom), grad_many(CANDY_RAINBOW, 15), "도감", "60종", icon_squishy_badge(U(0, 10, 0.5, -26), 52, 5), badge=True,
+        U(0.5, 6, 1, -12), U(0, round(16 + (HUD_W // 2 + 6) * k), 0, btn_bottom), grad_many(CANDY_RAINBOW, 15), "도감", "사전", icon_squishy_badge(U(0, 10, 0.5, -26), 52, 5), "squishy", "word_index", 85, "sub_index", 46, badge=True,
     )
 
     def hud_text(pos, size, text, ts, color, side, z=7, edge=3):
-        return T("TextLabel", pos, size, text, ts, {"Edge": text_stroke(PLUM, edge)}, TextXAlignment=side, TextColor3=color, RichText=True, ZIndex=z)
+        return T("TextLabel", pos, size, text, ts, {"Edge": text_stroke(PLUM, edge)}, TextXAlignment=side, TextColor3=color, RichText=True, FontFace=FONT_FUN, ZIndex=z)
 
     hud["Stats"] = phone(
         E(
             "Frame",
             U(0.5, -HUD_W // 2, 1, -(12 + HUD_BTN + HUD_GAP)),
-            U(0, HUD_W, 0, 98),
+            U(0, HUD_W, 0, 102),
             {
-                "CoinIcon": bright(icon_coin(U(0, 2, 0, -4), 46, 5)),
-                "Coins": hud_text(U(0, 56, 0, 0), U(0, 320, 0, 44), "0", 35, HUD_YELLOW, "Left", edge=3.5),
-                "PerSecond": hud_text(U(1, -184, 0, 14), U(0, 180, 0, 28), "+0", 21, HUD_YELLOW, "Right"),
+                "CoinIcon": bright(icon_coin(U(0, 2, 0, -2), 46, 5)),
+                "CoinArt": art("coin", U(0, -4, 0, -8), U(0, 60, 0, 60), 6, "CoinIcon"),
+                "Coins": hud_text(U(0, 60, 0, 2), U(0, 320, 0, 44), "0", 37, HUD_YELLOW, "Left", edge=3.5),
+                "PerSecond": hud_text(U(1, -184, 0, 15), U(0, 180, 0, 30), "+0", 23, HUD_YELLOW, "Right"),
                 # 속도 강화 막대. LevelFill의 폭과 LevelText는 Hud.client.luau가 단계에 맞춰 바꿉니다
                 "LevelBar": E(
                     "Frame",
                     U(0, 0, 0, 52),
-                    U(1, 0, 0, 46),
+                    U(1, 0, 0, 50),
                     {
-                        "Corner": corner(13),
-                        "Outline": stroke(PLUM, 4),
-                        "Shade": grad(rgb("#9DB9E3"), rgb("#7C9CCF"), 90),
+                        "Corner": corner(11),
+                        "Outline": stroke(PLUM, 3.5),
+                        "Shade": grad(rgb("#7EA4E6"), rgb("#5C80CC"), 90),
+                        "Facets": art("facets", U(0, 0, 0, 0), U(1, 0, 1, 0), 3, rad=11),
+                        "Rim": rim(11),
                     },
                     BackgroundColor3=WHITE,
                     ZIndex=3,
@@ -984,10 +1008,12 @@ def ui():
                 "LevelFill": E(
                     "Frame",
                     U(0, 0, 0, 52),
-                    U(0, 50, 0, 46),
+                    U(0, 54, 0, 50),
                     {
-                        "Corner": corner(13),
+                        "Corner": corner(11),
                         "Shade": grad_many(CANDY_RAINBOW),
+                        "Rim": rim(11, 4),
+                        "FaceArt": art("squishy", U(1, -57, 0.5, -34), U(0, 62, 0, 62), 6, "Face"),
                         # 채워진 끝에 앉은 말랑이
                         "Face": E(
                             "Frame",
@@ -1010,15 +1036,18 @@ def ui():
                     ZIndex=4,
                     Active=False,
                 ),
-                "Speed": hud_text(U(0, 58, 0, 52), U(0, 200, 0, 46), "속도 22", 26, WHITE, "Left"),
-                "LevelText": hud_text(U(1, -262, 0, 52), U(0, 200, 0, 46), "0/25", 24, WHITE, "Right"),
+                "Speed": hud_text(U(0, 66, 0, 52), U(0, 200, 0, 50), "속도 22", 27, WHITE, "Left"),
+                # 그림을 쓸 수 있으면 "속도"는 주아 글씨 그림으로, 숫자는 SpeedNumber로 보여줍니다(HudArt.client.luau)
+                "SpeedArt": art("word_speed", U(0, 64, 0, 58), U(0, 61, 0, 40), 7, "Speed"),
+                "SpeedNumber": hud_text(U(0, 132, 0, 52), U(0, 120, 0, 50), "", 29, WHITE, "Left"),
+                "LevelText": hud_text(U(1, -268, 0, 52), U(0, 200, 0, 50), "0/25", 27, WHITE, "Right"),
             },
             AnchorPoint=[0, 1],
             BackgroundTransparency=1,
             ZIndex=2,
             Active=False,
         ),
-        U(0, 16, 0, round(8 + 98 * k)), scale=k,
+        U(0, 16, 0, round(8 + 102 * k)), scale=k,
     )
     for name in ("GameBadge", "KeyHints"):  # 휴대폰에서는 자리가 좁고 키보드 안내가 필요 없어 숨깁니다
         phone(hud[name], hidden=True)
@@ -1053,12 +1082,14 @@ def ui():
             "DisplayOrder": 10,
             "ZIndexBehavior": "Sibling",
         },
+        # 그림과 움직임을 맡는 스크립트. UI와 함께 다니므로 build_world.py에 따로 적지 않습니다
+        "HudArt": {"$path": "src/client/HudArt.client.luau", "Images": {"$path": "src/hudart"}},
         "Hud": E("Frame", U(0, 0, 0, 0), U(1, 0, 1, 0), hud, BackgroundTransparency=1),
         # 늘어남 막대: 들고 있을 때만 HUD 블록 바로 위에 같은 폭으로 나옵니다(휴대폰은 블록이 위에 있어 바로 아래).
         # 초록(좋음)과 빨강(위험) 구간의 글씨는 구간 안에 있어 구간이 움직이면 함께 움직입니다
         "StretchBar": phone(E(
             "Frame",
-            U(0.5, 0, 1, -236),
+            U(0.5, 0, 1, -246),
             U(0, HUD_W, 0, 34),
             {
                 "Corner": corner(11),
@@ -1084,7 +1115,7 @@ def ui():
         # 막대 바로 위(휴대폰은 바로 아래)의 안내. 길면 글씨가 줄어듭니다.
         "Status": phone(T(
             "TextLabel",
-            U(0.5, -330, 1, -282),
+            U(0.5, -330, 1, -292),
             U(0, 660, 0, 36),
             "",
             27,

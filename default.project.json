@@ -177,6 +177,12 @@
      "DisplayOrder": 10,
      "ZIndexBehavior": "Sibling"
     },
+    "HudArt": {
+     "$path": "src/client/HudArt.client.luau",
+     "Images": {
+      "$path": "src/hudart"
+     }
+    },
     "Hud": {
      "$className": "Frame",
      "$properties": {
@@ -718,11 +724,11 @@
         "UDim2": [
          [
           0,
-          274
+          275
          ],
          [
           0,
-          62
+          68
          ]
         ]
        },
@@ -746,7 +752,7 @@
         1,
         1
        ],
-       "AutoButtonColor": true,
+       "AutoButtonColor": false,
        "AnchorPoint": [
         0,
         1
@@ -759,7 +765,7 @@
         "CornerRadius": {
          "UDim": [
           0,
-          13
+          11
          ]
         }
        }
@@ -772,7 +778,7 @@
          0.0902,
          0.1765
         ],
-        "Thickness": 4,
+        "Thickness": 3.5,
         "ApplyStrokeMode": "Border",
         "LineJoinMode": "Round"
        }
@@ -786,17 +792,17 @@
            {
             "time": 0,
             "color": [
-             0.9843,
-             0.9098,
-             0.7059
+             1.0,
+             0.8745,
+             0.549
             ]
            },
            {
             "time": 1,
             "color": [
-             0.9373,
-             0.7608,
-             0.4863
+             0.949,
+             0.6824,
+             0.3451
             ]
            }
           ]
@@ -805,18 +811,18 @@
         "Rotation": 90
        }
       },
-      "Gloss": {
-       "$className": "Frame",
+      "Facets": {
+       "$className": "ImageLabel",
        "$properties": {
         "Position": {
          "UDim2": [
           [
            0,
-           5
+           0
           ],
           [
            0,
-           4
+           0
           ]
          ]
         },
@@ -824,21 +830,18 @@
          "UDim2": [
           [
            1,
-           -10
+           0
           ],
           [
-           0.36,
+           1,
            0
           ]
          ]
         },
         "BorderSizePixel": 0,
-        "BackgroundColor3": [
-         1,
-         1,
-         1
-        ],
-        "BackgroundTransparency": 0.72,
+        "BackgroundTransparency": 1,
+        "ImageTransparency": 0.0,
+        "Visible": false,
         "ZIndex": 4,
         "Active": false
        },
@@ -848,7 +851,122 @@
          "CornerRadius": {
           "UDim": [
            0,
+           11
+          ]
+         }
+        }
+       },
+       "$attributes": {
+        "Art": {
+         "String": "facets"
+        },
+        "Replaces": {
+         "String": ""
+        }
+       }
+      },
+      "Rim": {
+       "$className": "Frame",
+       "$properties": {
+        "Position": {
+         "UDim2": [
+          [
+           0,
+           2
+          ],
+          [
+           0,
+           2
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           1,
+           -4
+          ],
+          [
+           1,
+           -4
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "BackgroundTransparency": 1,
+        "ZIndex": 5,
+        "Active": false
+       },
+       "Corner": {
+        "$className": "UICorner",
+        "$properties": {
+         "CornerRadius": {
+          "UDim": [
+           0,
            9
+          ]
+         }
+        }
+       },
+       "Line": {
+        "$className": "UIStroke",
+        "$properties": {
+         "Color": [
+          1,
+          1,
+          1
+         ],
+         "Thickness": 2,
+         "ApplyStrokeMode": "Border",
+         "LineJoinMode": "Round",
+         "Transparency": 0.45
+        }
+       }
+      },
+      "Lip": {
+       "$className": "Frame",
+       "$properties": {
+        "Position": {
+         "UDim2": [
+          [
+           0,
+           0
+          ],
+          [
+           1,
+           -7
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           1,
+           0
+          ],
+          [
+           0,
+           7
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "BackgroundColor3": [
+         0.2078,
+         0.0902,
+         0.1765
+        ],
+        "BackgroundTransparency": 0.8,
+        "ZIndex": 4,
+        "Active": false
+       },
+       "Corner": {
+        "$className": "UICorner",
+        "$properties": {
+         "CornerRadius": {
+          "UDim": [
+           0,
+           7
           ]
          }
         }
@@ -1157,7 +1275,7 @@
          "UDim2": [
           [
            0,
-           74
+           80
           ],
           [
            0,
@@ -1216,7 +1334,7 @@
          "UDim2": [
           [
            1,
-           -98
+           -108
           ],
           [
            1,
@@ -1228,7 +1346,7 @@
          "UDim2": [
           [
            0,
-           88
+           98
           ],
           [
            0,
@@ -1256,6 +1374,135 @@
         "ZIndex": 6
        }
       },
+      "IconArt": {
+       "$className": "ImageLabel",
+       "$properties": {
+        "Position": {
+         "UDim2": [
+          [
+           0,
+           16
+          ],
+          [
+           0,
+           -11
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           0,
+           82
+          ],
+          [
+           0,
+           82
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "BackgroundTransparency": 1,
+        "ImageTransparency": 0.0,
+        "Visible": false,
+        "ZIndex": 7,
+        "Active": false
+       },
+       "$attributes": {
+        "Art": {
+         "String": "shop"
+        },
+        "Replaces": {
+         "String": "Icon"
+        }
+       }
+      },
+      "WordArt": {
+       "$className": "ImageLabel",
+       "$properties": {
+        "Position": {
+         "UDim2": [
+          [
+           0,
+           104
+          ],
+          [
+           0.5,
+           -28
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           0,
+           80
+          ],
+          [
+           0,
+           50
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "BackgroundTransparency": 1,
+        "ImageTransparency": 0.0,
+        "Visible": false,
+        "ZIndex": 7,
+        "Active": false
+       },
+       "$attributes": {
+        "Art": {
+         "String": "word_shop"
+        },
+        "Replaces": {
+         "String": "Label"
+        }
+       }
+      },
+      "SubArt": {
+       "$className": "ImageLabel",
+       "$properties": {
+        "Position": {
+         "UDim2": [
+          [
+           1,
+           -87
+          ],
+          [
+           1,
+           -29
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           0,
+           82
+          ],
+          [
+           0,
+           27
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "BackgroundTransparency": 1,
+        "ImageTransparency": 0.0,
+        "Visible": false,
+        "ZIndex": 7,
+        "Active": false
+       },
+       "$attributes": {
+        "Art": {
+         "String": "sub_shop"
+        },
+        "Replaces": {
+         "String": "Sub"
+        }
+       }
+      },
       "$attributes": {
        "PhonePosition": {
         "UDim2": [
@@ -1265,7 +1512,7 @@
          ],
          [
           0,
-          133
+          139
          ]
         ]
        },
@@ -1293,11 +1540,11 @@
         "UDim2": [
          [
           0,
-          274
+          275
          ],
          [
           0,
-          62
+          68
          ]
         ]
        },
@@ -1321,7 +1568,7 @@
         1,
         1
        ],
-       "AutoButtonColor": true,
+       "AutoButtonColor": false,
        "AnchorPoint": [
         0,
         1
@@ -1334,7 +1581,7 @@
         "CornerRadius": {
          "UDim": [
           0,
-          13
+          11
          ]
         }
        }
@@ -1347,7 +1594,7 @@
          0.0902,
          0.1765
         ],
-        "Thickness": 4,
+        "Thickness": 3.5,
         "ApplyStrokeMode": "Border",
         "LineJoinMode": "Round"
        }
@@ -1361,49 +1608,49 @@
            {
             "time": 0.0,
             "color": [
-             0.949,
-             0.6627,
-             0.7216
+             0.9608,
+             0.5843,
+             0.6745
             ]
            },
            {
             "time": 0.2,
             "color": [
-             0.9647,
-             0.7765,
-             0.6275
+             0.9804,
+             0.7255,
+             0.5294
             ]
            },
            {
             "time": 0.4,
             "color": [
-             0.9608,
-             0.8863,
-             0.6275
+             0.9686,
+             0.8745,
+             0.5255
             ]
            },
            {
             "time": 0.6,
             "color": [
-             0.7098,
-             0.8745,
-             0.7216
+             0.6118,
+             0.8627,
+             0.6588
             ]
            },
            {
             "time": 0.8,
             "color": [
-             0.6627,
-             0.8275,
-             0.9255
+             0.5608,
+             0.7843,
+             0.9412
             ]
            },
            {
             "time": 1.0,
             "color": [
-             0.7882,
-             0.7137,
-             0.902
+             0.7529,
+             0.6353,
+             0.9255
             ]
            }
           ]
@@ -1412,18 +1659,18 @@
         "Rotation": 15
        }
       },
-      "Gloss": {
-       "$className": "Frame",
+      "Facets": {
+       "$className": "ImageLabel",
        "$properties": {
         "Position": {
          "UDim2": [
           [
            0,
-           5
+           0
           ],
           [
            0,
-           4
+           0
           ]
          ]
         },
@@ -1431,21 +1678,18 @@
          "UDim2": [
           [
            1,
-           -10
+           0
           ],
           [
-           0.36,
+           1,
            0
           ]
          ]
         },
         "BorderSizePixel": 0,
-        "BackgroundColor3": [
-         1,
-         1,
-         1
-        ],
-        "BackgroundTransparency": 0.72,
+        "BackgroundTransparency": 1,
+        "ImageTransparency": 0.0,
+        "Visible": false,
         "ZIndex": 4,
         "Active": false
        },
@@ -1455,7 +1699,122 @@
          "CornerRadius": {
           "UDim": [
            0,
+           11
+          ]
+         }
+        }
+       },
+       "$attributes": {
+        "Art": {
+         "String": "facets"
+        },
+        "Replaces": {
+         "String": ""
+        }
+       }
+      },
+      "Rim": {
+       "$className": "Frame",
+       "$properties": {
+        "Position": {
+         "UDim2": [
+          [
+           0,
+           2
+          ],
+          [
+           0,
+           2
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           1,
+           -4
+          ],
+          [
+           1,
+           -4
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "BackgroundTransparency": 1,
+        "ZIndex": 5,
+        "Active": false
+       },
+       "Corner": {
+        "$className": "UICorner",
+        "$properties": {
+         "CornerRadius": {
+          "UDim": [
+           0,
            9
+          ]
+         }
+        }
+       },
+       "Line": {
+        "$className": "UIStroke",
+        "$properties": {
+         "Color": [
+          1,
+          1,
+          1
+         ],
+         "Thickness": 2,
+         "ApplyStrokeMode": "Border",
+         "LineJoinMode": "Round",
+         "Transparency": 0.45
+        }
+       }
+      },
+      "Lip": {
+       "$className": "Frame",
+       "$properties": {
+        "Position": {
+         "UDim2": [
+          [
+           0,
+           0
+          ],
+          [
+           1,
+           -7
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           1,
+           0
+          ],
+          [
+           0,
+           7
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "BackgroundColor3": [
+         0.2078,
+         0.0902,
+         0.1765
+        ],
+        "BackgroundTransparency": 0.8,
+        "ZIndex": 4,
+        "Active": false
+       },
+       "Corner": {
+        "$className": "UICorner",
+        "$properties": {
+         "CornerRadius": {
+          "UDim": [
+           0,
+           7
           ]
          }
         }
@@ -1838,7 +2197,7 @@
          "UDim2": [
           [
            0,
-           74
+           80
           ],
           [
            0,
@@ -1897,7 +2256,7 @@
          "UDim2": [
           [
            1,
-           -98
+           -108
           ],
           [
            1,
@@ -1909,7 +2268,7 @@
          "UDim2": [
           [
            0,
-           88
+           98
           ],
           [
            0,
@@ -1918,7 +2277,7 @@
          ]
         },
         "BorderSizePixel": 0,
-        "Text": "60종",
+        "Text": "사전",
         "TextSize": 17,
         "TextColor3": [
          0.2078,
@@ -1935,6 +2294,135 @@
         "BackgroundTransparency": 1,
         "TextXAlignment": "Right",
         "ZIndex": 6
+       }
+      },
+      "IconArt": {
+       "$className": "ImageLabel",
+       "$properties": {
+        "Position": {
+         "UDim2": [
+          [
+           0,
+           16
+          ],
+          [
+           0,
+           -11
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           0,
+           82
+          ],
+          [
+           0,
+           82
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "BackgroundTransparency": 1,
+        "ImageTransparency": 0.0,
+        "Visible": false,
+        "ZIndex": 7,
+        "Active": false
+       },
+       "$attributes": {
+        "Art": {
+         "String": "squishy"
+        },
+        "Replaces": {
+         "String": "Icon"
+        }
+       }
+      },
+      "WordArt": {
+       "$className": "ImageLabel",
+       "$properties": {
+        "Position": {
+         "UDim2": [
+          [
+           0,
+           104
+          ],
+          [
+           0.5,
+           -28
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           0,
+           85
+          ],
+          [
+           0,
+           50
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "BackgroundTransparency": 1,
+        "ImageTransparency": 0.0,
+        "Visible": false,
+        "ZIndex": 7,
+        "Active": false
+       },
+       "$attributes": {
+        "Art": {
+         "String": "word_index"
+        },
+        "Replaces": {
+         "String": "Label"
+        }
+       }
+      },
+      "SubArt": {
+       "$className": "ImageLabel",
+       "$properties": {
+        "Position": {
+         "UDim2": [
+          [
+           1,
+           -51
+          ],
+          [
+           1,
+           -29
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           0,
+           46
+          ],
+          [
+           0,
+           27
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "BackgroundTransparency": 1,
+        "ImageTransparency": 0.0,
+        "Visible": false,
+        "ZIndex": 7,
+        "Active": false
+       },
+       "$attributes": {
+        "Art": {
+         "String": "sub_index"
+        },
+        "Replaces": {
+         "String": "Sub"
+        }
        }
       },
       "Badge": {
@@ -1966,7 +2454,7 @@
         },
         "BorderSizePixel": 0,
         "Text": "1",
-        "TextSize": 21,
+        "TextSize": 23,
         "TextColor3": [
          1,
          1,
@@ -1974,8 +2462,8 @@
         ],
         "FontFace": {
          "Font": {
-          "family": "rbxasset://fonts/families/GothamSSm.json",
-          "weight": "Bold",
+          "family": "rbxasset://fonts/families/FredokaOne.json",
+          "weight": "Regular",
           "style": "Normal"
          }
         },
@@ -1986,7 +2474,7 @@
          0.3686
         ],
         "Visible": false,
-        "ZIndex": 8
+        "ZIndex": 9
        },
        "Corner": {
         "$className": "UICorner",
@@ -2035,7 +2523,7 @@
          ],
          [
           0,
-          133
+          139
          ]
         ]
        },
@@ -2055,7 +2543,7 @@
          ],
          [
           1,
-          -87
+          -92
          ]
         ]
        },
@@ -2067,7 +2555,7 @@
          ],
          [
           0,
-          98
+          102
          ]
         ]
        },
@@ -2091,7 +2579,7 @@
           ],
           [
            0,
-           -4
+           -2
           ]
          ]
         },
@@ -2279,6 +2767,49 @@
         }
        }
       },
+      "CoinArt": {
+       "$className": "ImageLabel",
+       "$properties": {
+        "Position": {
+         "UDim2": [
+          [
+           0,
+           -4
+          ],
+          [
+           0,
+           -8
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           0,
+           60
+          ],
+          [
+           0,
+           60
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "BackgroundTransparency": 1,
+        "ImageTransparency": 0.0,
+        "Visible": false,
+        "ZIndex": 6,
+        "Active": false
+       },
+       "$attributes": {
+        "Art": {
+         "String": "coin"
+        },
+        "Replaces": {
+         "String": "CoinIcon"
+        }
+       }
+      },
       "Coins": {
        "$className": "TextLabel",
        "$properties": {
@@ -2286,11 +2817,11 @@
          "UDim2": [
           [
            0,
-           56
+           60
           ],
           [
            0,
-           0
+           2
           ]
          ]
         },
@@ -2308,16 +2839,16 @@
         },
         "BorderSizePixel": 0,
         "Text": "0",
-        "TextSize": 35,
+        "TextSize": 37,
         "TextColor3": [
          1.0,
-         0.9059,
-         0.6392
+         0.8784,
+         0.4784
         ],
         "FontFace": {
          "Font": {
-          "family": "rbxasset://fonts/families/GothamSSm.json",
-          "weight": "Bold",
+          "family": "rbxasset://fonts/families/FredokaOne.json",
+          "weight": "Regular",
           "style": "Normal"
          }
         },
@@ -2351,7 +2882,7 @@
           ],
           [
            0,
-           14
+           15
           ]
          ]
         },
@@ -2363,22 +2894,22 @@
           ],
           [
            0,
-           28
+           30
           ]
          ]
         },
         "BorderSizePixel": 0,
         "Text": "+0",
-        "TextSize": 21,
+        "TextSize": 23,
         "TextColor3": [
          1.0,
-         0.9059,
-         0.6392
+         0.8784,
+         0.4784
         ],
         "FontFace": {
          "Font": {
-          "family": "rbxasset://fonts/families/GothamSSm.json",
-          "weight": "Bold",
+          "family": "rbxasset://fonts/families/FredokaOne.json",
+          "weight": "Regular",
           "style": "Normal"
          }
         },
@@ -2424,7 +2955,7 @@
           ],
           [
            0,
-           46
+           50
           ]
          ]
         },
@@ -2443,7 +2974,7 @@
          "CornerRadius": {
           "UDim": [
            0,
-           13
+           11
           ]
          }
         }
@@ -2456,7 +2987,7 @@
           0.0902,
           0.1765
          ],
-         "Thickness": 4,
+         "Thickness": 3.5,
          "ApplyStrokeMode": "Border",
          "LineJoinMode": "Round"
         }
@@ -2470,23 +3001,135 @@
             {
              "time": 0,
              "color": [
-              0.6157,
-              0.7255,
-              0.8902
+              0.4941,
+              0.6431,
+              0.902
              ]
             },
             {
              "time": 1,
              "color": [
-              0.4863,
-              0.6118,
-              0.8118
+              0.3608,
+              0.502,
+              0.8
              ]
             }
            ]
           }
          },
          "Rotation": 90
+        }
+       },
+       "Facets": {
+        "$className": "ImageLabel",
+        "$properties": {
+         "Position": {
+          "UDim2": [
+           [
+            0,
+            0
+           ],
+           [
+            0,
+            0
+           ]
+          ]
+         },
+         "Size": {
+          "UDim2": [
+           [
+            1,
+            0
+           ],
+           [
+            1,
+            0
+           ]
+          ]
+         },
+         "BorderSizePixel": 0,
+         "BackgroundTransparency": 1,
+         "ImageTransparency": 0.0,
+         "Visible": false,
+         "ZIndex": 3,
+         "Active": false
+        },
+        "Corner": {
+         "$className": "UICorner",
+         "$properties": {
+          "CornerRadius": {
+           "UDim": [
+            0,
+            11
+           ]
+          }
+         }
+        },
+        "$attributes": {
+         "Art": {
+          "String": "facets"
+         },
+         "Replaces": {
+          "String": ""
+         }
+        }
+       },
+       "Rim": {
+        "$className": "Frame",
+        "$properties": {
+         "Position": {
+          "UDim2": [
+           [
+            0,
+            2
+           ],
+           [
+            0,
+            2
+           ]
+          ]
+         },
+         "Size": {
+          "UDim2": [
+           [
+            1,
+            -4
+           ],
+           [
+            1,
+            -4
+           ]
+          ]
+         },
+         "BorderSizePixel": 0,
+         "BackgroundTransparency": 1,
+         "ZIndex": 5,
+         "Active": false
+        },
+        "Corner": {
+         "$className": "UICorner",
+         "$properties": {
+          "CornerRadius": {
+           "UDim": [
+            0,
+            9
+           ]
+          }
+         }
+        },
+        "Line": {
+         "$className": "UIStroke",
+         "$properties": {
+          "Color": [
+           1,
+           1,
+           1
+          ],
+          "Thickness": 2,
+          "ApplyStrokeMode": "Border",
+          "LineJoinMode": "Round",
+          "Transparency": 0.45
+         }
         }
        }
       },
@@ -2509,11 +3152,11 @@
          "UDim2": [
           [
            0,
-           50
+           54
           ],
           [
            0,
-           46
+           50
           ]
          ]
         },
@@ -2532,7 +3175,7 @@
          "CornerRadius": {
           "UDim": [
            0,
-           13
+           11
           ]
          }
         }
@@ -2546,55 +3189,156 @@
             {
              "time": 0.0,
              "color": [
-              0.949,
-              0.6627,
-              0.7216
+              0.9608,
+              0.5843,
+              0.6745
              ]
             },
             {
              "time": 0.2,
              "color": [
-              0.9647,
-              0.7765,
-              0.6275
+              0.9804,
+              0.7255,
+              0.5294
              ]
             },
             {
              "time": 0.4,
              "color": [
-              0.9608,
-              0.8863,
-              0.6275
+              0.9686,
+              0.8745,
+              0.5255
              ]
             },
             {
              "time": 0.6,
              "color": [
-              0.7098,
-              0.8745,
-              0.7216
+              0.6118,
+              0.8627,
+              0.6588
              ]
             },
             {
              "time": 0.8,
              "color": [
-              0.6627,
-              0.8275,
-              0.9255
+              0.5608,
+              0.7843,
+              0.9412
              ]
             },
             {
              "time": 1.0,
              "color": [
-              0.7882,
-              0.7137,
-              0.902
+              0.7529,
+              0.6353,
+              0.9255
              ]
             }
            ]
           }
          },
          "Rotation": 0
+        }
+       },
+       "Rim": {
+        "$className": "Frame",
+        "$properties": {
+         "Position": {
+          "UDim2": [
+           [
+            0,
+            2
+           ],
+           [
+            0,
+            2
+           ]
+          ]
+         },
+         "Size": {
+          "UDim2": [
+           [
+            1,
+            -4
+           ],
+           [
+            1,
+            -4
+           ]
+          ]
+         },
+         "BorderSizePixel": 0,
+         "BackgroundTransparency": 1,
+         "ZIndex": 4,
+         "Active": false
+        },
+        "Corner": {
+         "$className": "UICorner",
+         "$properties": {
+          "CornerRadius": {
+           "UDim": [
+            0,
+            9
+           ]
+          }
+         }
+        },
+        "Line": {
+         "$className": "UIStroke",
+         "$properties": {
+          "Color": [
+           1,
+           1,
+           1
+          ],
+          "Thickness": 2,
+          "ApplyStrokeMode": "Border",
+          "LineJoinMode": "Round",
+          "Transparency": 0.45
+         }
+        }
+       },
+       "FaceArt": {
+        "$className": "ImageLabel",
+        "$properties": {
+         "Position": {
+          "UDim2": [
+           [
+            1,
+            -57
+           ],
+           [
+            0.5,
+            -34
+           ]
+          ]
+         },
+         "Size": {
+          "UDim2": [
+           [
+            0,
+            62
+           ],
+           [
+            0,
+            62
+           ]
+          ]
+         },
+         "BorderSizePixel": 0,
+         "BackgroundTransparency": 1,
+         "ImageTransparency": 0.0,
+         "Visible": false,
+         "ZIndex": 6,
+         "Active": false
+        },
+        "$attributes": {
+         "Art": {
+          "String": "squishy"
+         },
+         "Replaces": {
+          "String": "Face"
+         }
         }
        },
        "Face": {
@@ -2854,7 +3598,7 @@
          "UDim2": [
           [
            0,
-           58
+           66
           ],
           [
            0,
@@ -2870,13 +3614,13 @@
           ],
           [
            0,
-           46
+           50
           ]
          ]
         },
         "BorderSizePixel": 0,
         "Text": "속도 22",
-        "TextSize": 26,
+        "TextSize": 27,
         "TextColor3": [
          1,
          1,
@@ -2884,8 +3628,112 @@
         ],
         "FontFace": {
          "Font": {
-          "family": "rbxasset://fonts/families/GothamSSm.json",
-          "weight": "Bold",
+          "family": "rbxasset://fonts/families/FredokaOne.json",
+          "weight": "Regular",
+          "style": "Normal"
+         }
+        },
+        "BackgroundTransparency": 1,
+        "TextXAlignment": "Left",
+        "RichText": true,
+        "ZIndex": 7
+       },
+       "Edge": {
+        "$className": "UIStroke",
+        "$properties": {
+         "Color": [
+          0.2078,
+          0.0902,
+          0.1765
+         ],
+         "Thickness": 3,
+         "ApplyStrokeMode": "Contextual",
+         "LineJoinMode": "Round"
+        }
+       }
+      },
+      "SpeedArt": {
+       "$className": "ImageLabel",
+       "$properties": {
+        "Position": {
+         "UDim2": [
+          [
+           0,
+           64
+          ],
+          [
+           0,
+           58
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           0,
+           61
+          ],
+          [
+           0,
+           40
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "BackgroundTransparency": 1,
+        "ImageTransparency": 0.0,
+        "Visible": false,
+        "ZIndex": 7,
+        "Active": false
+       },
+       "$attributes": {
+        "Art": {
+         "String": "word_speed"
+        },
+        "Replaces": {
+         "String": "Speed"
+        }
+       }
+      },
+      "SpeedNumber": {
+       "$className": "TextLabel",
+       "$properties": {
+        "Position": {
+         "UDim2": [
+          [
+           0,
+           132
+          ],
+          [
+           0,
+           52
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           0,
+           120
+          ],
+          [
+           0,
+           50
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "Text": "",
+        "TextSize": 29,
+        "TextColor3": [
+         1,
+         1,
+         1
+        ],
+        "FontFace": {
+         "Font": {
+          "family": "rbxasset://fonts/families/FredokaOne.json",
+          "weight": "Regular",
           "style": "Normal"
          }
         },
@@ -2915,7 +3763,7 @@
          "UDim2": [
           [
            1,
-           -262
+           -268
           ],
           [
            0,
@@ -2931,13 +3779,13 @@
           ],
           [
            0,
-           46
+           50
           ]
          ]
         },
         "BorderSizePixel": 0,
         "Text": "0/25",
-        "TextSize": 24,
+        "TextSize": 27,
         "TextColor3": [
          1,
          1,
@@ -2945,8 +3793,8 @@
         ],
         "FontFace": {
          "Font": {
-          "family": "rbxasset://fonts/families/GothamSSm.json",
-          "weight": "Bold",
+          "family": "rbxasset://fonts/families/FredokaOne.json",
+          "weight": "Regular",
           "style": "Normal"
          }
         },
@@ -2978,7 +3826,7 @@
          ],
          [
           0,
-          79
+          81
          ]
         ]
        },
@@ -2999,7 +3847,7 @@
         ],
         [
          1,
-         -236
+         -246
         ]
        ]
       },
@@ -3373,7 +4221,7 @@
         ],
         [
          0,
-         147
+         153
         ]
        ]
       },
@@ -3402,7 +4250,7 @@
         ],
         [
          1,
-         -282
+         -292
         ]
        ]
       },
@@ -3423,8 +4271,8 @@
       "TextSize": 27,
       "TextColor3": [
        1.0,
-       0.9059,
-       0.6392
+       0.8784,
+       0.4784
       ],
       "FontFace": {
        "Font": {
@@ -3466,7 +4314,7 @@
         ],
         [
          0,
-         183
+         189
         ]
        ]
       },
@@ -3516,8 +4364,8 @@
       "TextSize": 32,
       "TextColor3": [
        1.0,
-       0.9059,
-       0.6392
+       0.8784,
+       0.4784
       ],
       "FontFace": {
        "Font": {
@@ -3559,7 +4407,7 @@
         ],
         [
          0,
-         147
+         153
         ]
        ]
       },
