@@ -1,5 +1,6 @@
 import json, math
 from build_ui import ui
+from version import VERSION, GAME_FILE
 
 # ── 디자인 규칙 (깨짐 방지) ─────────────────────────────────────────────
 # 1) 스냅: 모든 위치·크기는 0.5 스터드 배수로 맞춘다. 임의 소수 금지.
@@ -507,7 +508,7 @@ SOUNDS = {"Click": (15675059323, 0.4, False), "Open": (15675028888, 0.35, False)
           "Heartbeat": (12221944, 0.6, False), "Wind": (15675021174, 0.5, True), "Deliver": (12222253, 0.5, False),
           "Coin": (127645268874265, 0.4, False), "Buy": (10066947742, 0.5, False), "LobbyMusic": (15675069601, 0.25, True),
           "ChaseMusic": (0, 0.5, True), "Death": (0, 0.6, False)}
-proj = {"name": "MallangiStage2", "tree": {"$className": "DataModel",
+proj = {"name": f"Stretch Run Squishy {VERSION}", "tree": {"$className": "DataModel",
     "ReplicatedStorage": {"$className": "ReplicatedStorage", "Shared": {"$className": "Folder", "Catalog": L("shared/Catalog.luau"),
         "Rules": L("shared/Rules.luau"), "Looks": L("shared/Looks.luau"), "Models": {"$path": "src/models"},
         "MallangiConfig": {"$className": "Configuration", "$attributes": {**{k: F(v) for k, v in cfg.items()}, "CurrencyName": {"String": "코인"}, "DevShowAll": {"Bool": DEV_SHOW_ALL}}}}},
@@ -531,3 +532,4 @@ proj = {"name": "MallangiStage2", "tree": {"$className": "DataModel",
         **{n: {"$className": "Sound", "$properties": {"SoundId": f"rbxassetid://{i}" if i else "", "Volume": v, "Looped": l}} for n, (i, v, l) in SOUNDS.items()}}},
     "Workspace": {"$className": "Workspace", "$properties": {"StreamingEnabled": False}, "World": W}}}
 json.dump(proj, open("default.project.json", "w"), ensure_ascii=False, indent=1)
+print(f"버전 {VERSION}. 다음 명령으로 게임 파일을 만드세요:\nrojo build default.project.json -o {GAME_FILE}")

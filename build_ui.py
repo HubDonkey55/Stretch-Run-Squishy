@@ -2,7 +2,9 @@
 # 밝은 카툰 로블록스 결: 큰 둥근 버튼, 젤리 광택, 테마 구역 탭, 도감/사전 카드. 이름(Name)은 유지.
 # - 외부 이미지 업로드(rbxassetid) 없이도 F5 즉시 100% 선명하게 보이는 순수 로블록스 벡터 캔디 UI
 # - 친구 스크립트(src/client/Hud.client.luau)가 이름으로 찾는 모든 경로/Name 100% 유지
-# - 수정 후: python3 build_world.py && rojo build default.project.json -o MallangiStage2.rbxlx
+# - 수정 후: python3 build_world.py && 마지막에 나오는 rojo 명령 실행
+
+from version import VERSION
 
 
 def U(sx, ox, sy, oy):
@@ -1144,7 +1146,7 @@ def ui():
             "TextLabel",
             U(1, -116, 1, -30),
             U(0, 102, 0, 22),
-            "v13 · Bakery",
+            f"{VERSION} · Bakery",
             12,
             {"Corner": corner(999), "Outline": stroke(PLUM, 2)},
             BackgroundTransparency=0.25,
