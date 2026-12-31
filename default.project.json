@@ -25543,253 +25543,69 @@
        "CanCollide": false
       }
      },
-     "BakerySignPostL": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        2,
-        24,
-        2
-       ],
-       "CFrame": [
-        -30,
-        12,
-        34,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.5882,
-        0.4863,
-        0.3922
-       ],
-       "Material": "Wood",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth"
-      }
-     },
-     "BakerySignPostR": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        2,
-        24,
-        2
-       ],
-       "CFrame": [
-        30,
-        12,
-        34,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.5882,
-        0.4863,
-        0.3922
-       ],
-       "Material": "Wood",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth"
-      }
-     },
-     "BakerySignFrame": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        64,
-        13,
-        1.2
-       ],
-       "CFrame": [
-        0,
-        26,
-        33.6,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.7686,
-        0.5882,
-        0.549
-       ],
-       "Material": "Wood",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth"
-      },
-      "TextFront": {
-       "$className": "SurfaceGui",
-       "$properties": {
-        "Face": "Front",
-        "SizingMode": "FixedSize",
-        "CanvasSize": [
-         1024,
-         208
-        ],
-        "LightInfluence": 0,
-        "MaxDistance": 260
-       },
-       "Label": {
-        "$className": "TextLabel",
-        "$properties": {
-         "Position": {
-          "UDim2": [
-           [
-            0.05,
-            0
-           ],
-           [
-            0.1,
-            0
-           ]
-          ]
-         },
-         "Size": {
-          "UDim2": [
-           [
-            0.9,
-            0
-           ],
-           [
-            0.8,
-            0
-           ]
-          ]
-         },
-         "BackgroundTransparency": 1,
-         "Font": "GothamBold",
-         "TextScaled": true,
-         "TextColor3": [
-          0.2078,
-          0.0902,
-          0.1765
-         ],
-         "Text": "말랑이 베이커리"
-        }
-       }
-      }
-     },
      "BakerySign": {
       "$className": "Part",
       "$properties": {
        "Anchored": true,
        "Size": [
-        60,
-        10.5,
-        1.6
+        1,
+        1,
+        1
        ],
        "CFrame": [
         0,
-        26,
-        34.4,
-        1,
+        0.5,
+        34,
+        -1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
         0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
+        -0.0,
+        0.0,
+        -1.0
        ],
        "Color": [
-        0.9804,
-        0.9412,
-        0.8863
+        0.8941,
+        0.7451,
+        0.7843
        ],
        "Material": "SmoothPlastic",
        "TopSurface": "Smooth",
-       "BottomSurface": "Smooth"
+       "BottomSurface": "Smooth",
+       "Transparency": 1,
+       "CastShadow": false,
+       "CanCollide": false
       },
-      "TextBack": {
-       "$className": "SurfaceGui",
-       "$properties": {
-        "Face": "Back",
-        "SizingMode": "FixedSize",
-        "CanvasSize": [
-         960,
-         168
-        ],
-        "LightInfluence": 0,
-        "MaxDistance": 260
+      "$attributes": {
+       "Model": {
+        "String": "LobbySign"
        },
-       "Label": {
-        "$className": "TextLabel",
-        "$properties": {
-         "Position": {
-          "UDim2": [
-           [
-            0.05,
-            0
-           ],
-           [
-            0.1,
-            0
-           ]
-          ]
-         },
-         "Size": {
-          "UDim2": [
-           [
-            0.9,
-            0
-           ],
-           [
-            0.8,
-            0
-           ]
-          ]
-         },
-         "BackgroundTransparency": 1,
-         "Font": "GothamBold",
-         "TextScaled": true,
-         "TextColor3": [
-          0.2078,
-          0.0902,
-          0.1765
-         ],
-         "Text": "말랑이 베이커리"
-        }
+       "ScaleX": {
+        "Float64": 1
+       },
+       "ScaleY": {
+        "Float64": 1
+       },
+       "ScaleZ": {
+        "Float64": 1
        }
       }
      },
-     "BakerySignBall0": {
+     "BakerySignPost0": {
       "$className": "Part",
       "$properties": {
        "Anchored": true,
        "Size": [
-        3,
-        3,
-        3
+        3.4,
+        20,
+        3.4
        ],
        "CFrame": [
-        -27,
-        33.2,
-        34.4,
+        -30,
+        10.0,
+        34,
         1,
         0,
         0,
@@ -25799,261 +25615,151 @@
         0,
         0,
         1
+       ],
+       "Color": [
+        1.0,
+        1.0,
+        1.0
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "Transparency": 1,
+       "CastShadow": false
+      }
+     },
+     "BakerySignPost1": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        3.4,
+        20,
+        3.4
+       ],
+       "CFrame": [
+        30,
+        10.0,
+        34,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        1.0,
+        1.0,
+        1.0
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "Transparency": 1,
+       "CastShadow": false
+      }
+     },
+     "BakerySignTextFront": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1,
+        1,
+        1
+       ],
+       "CFrame": [
+        0,
+        23.0,
+        35.05,
+        -1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0,
+        -0.0,
+        0.0,
+        -1.0
        ],
        "Color": [
         0.8941,
-        0.6314,
-        0.7137
+        0.7451,
+        0.7843
        ],
        "Material": "SmoothPlastic",
        "TopSurface": "Smooth",
        "BottomSurface": "Smooth",
+       "Transparency": 1,
+       "CastShadow": false,
        "CanCollide": false
       },
-      "Mesh": {
-       "$className": "SpecialMesh",
-       "$properties": {
-        "MeshType": "Sphere"
+      "$attributes": {
+       "Model": {
+        "String": "LobbySignText"
+       },
+       "ScaleX": {
+        "Float64": 1
+       },
+       "ScaleY": {
+        "Float64": 1
+       },
+       "ScaleZ": {
+        "Float64": 1
        }
       }
      },
-     "BakerySignBall1": {
+     "BakerySignTextBack": {
       "$className": "Part",
       "$properties": {
        "Anchored": true,
        "Size": [
-        3,
-        3,
-        3
-       ],
-       "CFrame": [
-        -18,
-        33.2,
-        34.4,
         1,
-        0,
-        0,
-        0,
         1,
-        0,
-        0,
-        0,
         1
-       ],
-       "Color": [
-        0.9412,
-        0.8627,
-        0.6667
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      },
-      "Mesh": {
-       "$className": "SpecialMesh",
-       "$properties": {
-        "MeshType": "Sphere"
-       }
-      }
-     },
-     "BakerySignBall2": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        3,
-        3,
-        3
-       ],
-       "CFrame": [
-        -9,
-        33.2,
-        34.4,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.6667,
-        0.8235,
-        0.7451
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      },
-      "Mesh": {
-       "$className": "SpecialMesh",
-       "$properties": {
-        "MeshType": "Sphere"
-       }
-      }
-     },
-     "BakerySignBall3": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        3,
-        3,
-        3
        ],
        "CFrame": [
         0,
-        33.2,
-        34.4,
-        1,
+        23.0,
+        32.95,
+        1.0,
+        -0.0,
+        0.0,
+        0.0,
+        1.0,
         0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
+        -0.0,
+        0.0,
+        1.0
        ],
        "Color": [
         0.8941,
-        0.6314,
-        0.7137
+        0.7451,
+        0.7843
        ],
        "Material": "SmoothPlastic",
        "TopSurface": "Smooth",
        "BottomSurface": "Smooth",
+       "Transparency": 1,
+       "CastShadow": false,
        "CanCollide": false
       },
-      "Mesh": {
-       "$className": "SpecialMesh",
-       "$properties": {
-        "MeshType": "Sphere"
-       }
-      }
-     },
-     "BakerySignBall4": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        3,
-        3,
-        3
-       ],
-       "CFrame": [
-        9,
-        33.2,
-        34.4,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.9412,
-        0.8627,
-        0.6667
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      },
-      "Mesh": {
-       "$className": "SpecialMesh",
-       "$properties": {
-        "MeshType": "Sphere"
-       }
-      }
-     },
-     "BakerySignBall5": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        3,
-        3,
-        3
-       ],
-       "CFrame": [
-        18,
-        33.2,
-        34.4,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.6667,
-        0.8235,
-        0.7451
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      },
-      "Mesh": {
-       "$className": "SpecialMesh",
-       "$properties": {
-        "MeshType": "Sphere"
-       }
-      }
-     },
-     "BakerySignBall6": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        3,
-        3,
-        3
-       ],
-       "CFrame": [
-        27,
-        33.2,
-        34.4,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        0.8941,
-        0.6314,
-        0.7137
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "CanCollide": false
-      },
-      "Mesh": {
-       "$className": "SpecialMesh",
-       "$properties": {
-        "MeshType": "Sphere"
+      "$attributes": {
+       "Model": {
+        "String": "LobbySignText"
+       },
+       "ScaleX": {
+        "Float64": 1
+       },
+       "ScaleY": {
+        "Float64": 1
+       },
+       "ScaleZ": {
+        "Float64": 1
        }
       }
      },

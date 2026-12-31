@@ -266,14 +266,20 @@ for s, n in ((-1, "L"), (1, "R")):  # 길 양옆 낮은 울타리(구간 끊어 
             deco[f"Rail{n}{k}Post{q}"] = P([1.2, 4, 1.2], [x, 2, z0 + ln * q / 3], (150, 124, 100), "Wood", CanCollide=False)
 
 # 로비 베이커리 무대: 큰 간판·차양·진열대·오븐 (길 가운데는 비움)
-deco["BakerySignPostL"] = P([2, 24, 2], [-30, 12, 34], (150, 124, 100), "Wood")
-deco["BakerySignPostR"] = P([2, 24, 2], [30, 12, 34], (150, 124, 100), "Wood")
-deco["BakerySignFrame"] = P([64, 13, 1.2], [0, 26, 33.6], (196, 150, 140), "Wood")
-deco["BakerySign"] = P([60, 10.5, 1.6], [0, 26, 34.4], (250, 240, 226))
-board_text(deco["BakerySign"], "말랑이 베이커리", (60, 10.5), "Back", 16); board_text(deco["BakerySignFrame"], "말랑이 베이커리", (64, 13), "Front", 16)
-for i in range(7):
-    deco[f"BakerySignBall{i}"] = B([3, 3, 3], [-27 + i * 9, 33.2, 34.4],
-                                   [(228, 161, 182), (240, 220, 170), (170, 210, 190)][i % 3], CanCollide=False)
+if USE_MODELS:  # 큰 간판: 케이크 판과 입체 글씨(앞뒤). 기둥 두 개만 부딪힙니다
+    spot(deco, "BakerySign", "LobbySign", 0, 34, 180)
+    for q, x in enumerate((-30, 30)): post(deco, f"BakerySignPost{q}", x, 34, 3.4, 20)
+    for n, z, face in (("Front", 35.05, 180), ("Back", 32.95, 0)):  # 글씨는 바닥에서 22.5 위, 판에 살짝 파묻어 붙임
+        spot(deco, "BakerySignText" + n, "LobbySignText", 0, z, face); deco["BakerySignText" + n]["$properties"]["CFrame"][1] += 22.5
+else:
+    deco["BakerySignPostL"] = P([2, 24, 2], [-30, 12, 34], (150, 124, 100), "Wood")
+    deco["BakerySignPostR"] = P([2, 24, 2], [30, 12, 34], (150, 124, 100), "Wood")
+    deco["BakerySignFrame"] = P([64, 13, 1.2], [0, 26, 33.6], (196, 150, 140), "Wood")
+    deco["BakerySign"] = P([60, 10.5, 1.6], [0, 26, 34.4], (250, 240, 226))
+    board_text(deco["BakerySign"], "말랑이 베이커리", (60, 10.5), "Back", 16); board_text(deco["BakerySignFrame"], "말랑이 베이커리", (64, 13), "Front", 16)
+    for i in range(7):
+        deco[f"BakerySignBall{i}"] = B([3, 3, 3], [-27 + i * 9, 33.2, 34.4],
+                                       [(228, 161, 182), (240, 220, 170), (170, 210, 190)][i % 3], CanCollide=False)
 if USE_MODELS:  # 진열대는 차양 가운데로 옮겨 제대로 덮이게 합니다
     for n, x in (("L", -52), ("R", 52)):
         awning_model(deco, "BakeryAwning" + n, x, 52, 180, 34 / 30); model(deco, "BakeryCase" + n, "DisplayCase", x, 52, (19, 9.8, 8), 180)  # 앞면이 로비 안쪽을 봄
