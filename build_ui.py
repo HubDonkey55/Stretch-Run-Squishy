@@ -470,7 +470,7 @@ HUD_INK = rgb("#221C32")
 FONT_FUN = {"Font": {"family": "rbxasset://fonts/families/FredokaOne.json", "weight": "Regular", "style": "Normal"}}  # 통통한 숫자와 영어. 한글은 로블록스 기본 글꼴로 나옵니다
 # PC에서는 가운데를 기준으로 좌우 버튼을 맞추고, 작은 화면에서는 최소 폭을 확보합니다.
 HUD_BTN, HUD_GAP, HUD_BOTTOM = 60, 9, 12
-STATS_H = 96
+STATS_H = 50
 STATS_Y = HUD_BOTTOM + HUD_BTN + HUD_GAP
 STRETCH_Y = STATS_Y + STATS_H + 14 + 28
 PHONE_HUD, PHONE_W = 0.75, 408
@@ -974,7 +974,7 @@ def ui():
         "IndexButton": None,
         "Stats": None,
     }
-    # 휴대폰 상단은 알림, 수입, 진행바, 버튼, 운반 안내 순서입니다.
+    # 휴대폰 상단은 알림, 진행바, 버튼, 운반 안내 순서입니다.
     k = PHONE_HUD
     phone_stats = 28 + round(STATS_H * k)
     btn_bottom = phone_stats + round((HUD_GAP + HUD_BTN) * k)
@@ -991,14 +991,29 @@ def ui():
             U(0.5, 0, 0, STATS_H),
             {
                 "Bounds": hud_bounds(),
-                "CoinIcon": bright(icon_coin(U(0, 5, 0, 2), 39, 5)),
-                "CoinArt": art("coin", U(0, 0, 0, -3), U(0, 50, 0, 50), 6, "CoinIcon"),
-                "Coins": hud_text(U(0, 53, 0, 1), U(0.64, -56, 0, 41), "0", 32, HUD_YELLOW, "Left"),
-                "PerSecond": hud_text(U(0.64, 4, 0, 8), U(0.36, -14, 0, 31), "+0", 23, HUD_YELLOW, "Right", edge=2.5),
+                # 기존 숫자와 아이콘 경로는 유지합니다. 버튼과 함께 화면 왼쪽 아래에 배치합니다.
+                "CoinButton": T(
+                    "TextButton", U(0, 0, 0, 0), U(0, 192, 0, 64), "", 16,
+                    {
+                        "Corner": corner(18),
+                        "Outline": stroke(rgb("#493644"), 2),
+                        "Arrow": T("TextLabel", U(1, -26, 0, 0), U(0, 22, 1, 0), "›", 28,
+                                   TextColor3=rgb("#A96731"), Active=False, ZIndex=5),
+                    },
+                    BackgroundColor3=rgb("#FFF1D0"), AutoButtonColor=True, ZIndex=4,
+                ),
+                "CoinIcon": bright(icon_coin(U(0, 9, 0, 12), 40, 5)),
+                "CoinArt": art("coin", U(0, 4, 0, 7), U(0, 50, 0, 50), 6, "CoinIcon"),
+                "Coins": T("TextLabel", U(0, 55, 0, 4), U(0, 112, 0, 32), "0", 25,
+                           {"Fit": text_limit(25), "Edge": text_stroke(rgb("#402B39"), 0.6)}, TextScaled=True, TextXAlignment="Left",
+                           TextColor3=rgb("#402B39"), RichText=True, FontFace=FONT_FUN, Active=False, ZIndex=7),
+                "PerSecond": T("TextLabel", U(0, 56, 0, 35), U(0, 110, 0, 24), "+0", 18,
+                               {"Fit": text_limit(18), "Edge": text_stroke(rgb("#366856"), 0.4)}, TextScaled=True, TextXAlignment="Left",
+                               TextColor3=rgb("#366856"), RichText=True, FontFace=FONT_FUN, Active=False, ZIndex=7),
                 # 속도 강화 막대. LevelFill의 폭과 LevelText는 Hud.client.luau가 단계에 맞춰 바꿉니다
                 "LevelBar": E(
                     "Frame",
-                    U(0, 0, 0, 46),
+                    U(0, 0, 0, 0),
                     U(1, 0, 0, 50),
                     {
                         "Corner": corner(11),
@@ -1013,7 +1028,7 @@ def ui():
                 ),
                 "LevelFill": E(
                     "Frame",
-                    U(0, 0, 0, 46),
+                    U(0, 0, 0, 0),
                     U(0, 54, 0, 50),
                     {
                         "Corner": corner(11),
@@ -1042,11 +1057,11 @@ def ui():
                     ZIndex=4,
                     Active=False,
                 ),
-                "Speed": hud_text(U(0, 66, 0, 46), U(0, 200, 0, 50), "속도 22", 27, WHITE, "Left"),
+                "Speed": hud_text(U(0, 66, 0, 0), U(0, 200, 0, 50), "속도 22", 27, WHITE, "Left"),
                 # 그림을 쓸 수 있으면 "속도"는 주아 글씨 그림으로, 숫자는 SpeedNumber로 보여줍니다(HudArt.client.luau)
-                "SpeedArt": art("word_speed", U(0, 64, 0, 51), U(0, 61, 0, 40), 7, "Speed"),
-                "SpeedNumber": hud_text(U(0, 132, 0, 46), U(0, 120, 0, 50), "", 29, WHITE, "Left"),
-                "LevelText": hud_text(U(1, -268, 0, 46), U(0, 200, 0, 50), "0/25", 27, WHITE, "Right"),
+                "SpeedArt": art("word_speed", U(0, 64, 0, 5), U(0, 61, 0, 40), 7, "Speed"),
+                "SpeedNumber": hud_text(U(0, 132, 0, 0), U(0, 120, 0, 50), "", 29, WHITE, "Left"),
+                "LevelText": hud_text(U(1, -268, 0, 0), U(0, 200, 0, 50), "0/25", 27, WHITE, "Right"),
             },
             AnchorPoint=[0.5, 1],
             BackgroundTransparency=1,

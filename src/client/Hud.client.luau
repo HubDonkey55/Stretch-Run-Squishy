@@ -53,6 +53,54 @@ end
 find("ShopPanel/Close").Activated:Connect(function() open(nil) end)
 find("IndexPanel/Close").Activated:Connect(function() open(nil) end)
 find("Hud/ShopButton").Activated:Connect(function() open(shopPanel) end)
+-- 코인 잔액과 초당 수입은 한 버튼입니다. 기존 Stats 경로와 코인 애니메이션을 유지합니다.
+do
+	local hud = find("Hud") :: Frame
+	local stats = find("Hud/Stats") :: Frame
+	local wallet = find("Hud/Stats/CoinButton") :: TextButton
+	local parts: {[GuiObject]: UDim2} = {}
+	for _, name in {"CoinButton", "CoinIcon", "CoinArt", "Coins", "PerSecond"} do
+		local item = stats:WaitForChild(name) :: GuiObject
+		parts[item] = item.Position
+	end
+	local stretch = find("StretchBar") :: Frame
+	local message = find("Status") :: TextLabel
+	local barHome, messageHome = stretch.Position, message.Position
+	local function arrange()
+		local screen = hud.AbsoluteSize
+		local fit = stats:FindFirstChildOfClass("UIScale")
+		local scale = if fit then fit.Scale else 1
+		if scale <= 0 then return end
+		local width, height = wallet.Size.X.Offset * scale, wallet.Size.Y.Offset * scale
+		local x, bottom = 14, 12
+		local lift = 0
+		if UserInputService.TouchEnabled then
+			-- 세로 화면은 이동 스틱 위, 가로 화면은 스틱 오른쪽에 둡니다.
+			if screen.Y >= 420 or screen.X < 480 then
+				bottom = math.min(158, math.max(12, screen.Y - 248))
+			else
+				x = 124
+			end
+		elseif (screen.X - stats.AbsoluteSize.X) / 2 < width + 24 then
+			-- 좁은 PC 창에서는 메뉴와 겹치지 않게 진행바 위로 한 줄 올립니다.
+			bottom = 144
+			lift = math.ceil(height + 12)
+		end
+		local origin = hud.AbsolutePosition + Vector2.new(x, screen.Y - bottom - height)
+		local delta = (origin - stats.AbsolutePosition) / scale
+		local offset = UDim2.fromOffset(math.round(delta.X), math.round(delta.Y))
+		for item, home in parts do item.Position = home + offset end
+		stretch.Position = barHome - UDim2.fromOffset(0, lift)
+		message.Position = messageHome - UDim2.fromOffset(0, lift)
+	end
+	hud:GetPropertyChangedSignal("AbsoluteSize"):Connect(arrange)
+	stats:GetPropertyChangedSignal("AbsolutePosition"):Connect(arrange)
+	stats:GetPropertyChangedSignal("AbsoluteSize"):Connect(arrange)
+	arrange()
+	wallet.Activated:Connect(function()
+		if not shopPanel.Visible then open(shopPanel) end
+	end)
+end
 -- 진열대 옆 상점 가판대
 for _, plot in workspace:WaitForChild("World"):WaitForChild("Plots"):GetChildren() do
 	local prompt = plot:WaitForChild("ShopCounter"):WaitForChild("OpenShop") :: ProximityPrompt
