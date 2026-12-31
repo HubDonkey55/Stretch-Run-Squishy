@@ -162,10 +162,11 @@ def letters(m, polys, y0, y1, color, bevel=0.0):
         for cap, flip in ((v[0], False), (v[-1], True)):
             flat = [q for ring in cap for q in ring]
             for t in tri: m.face([flat[i] for i in (t[::-1] if flip else t)], color)
-def lobby_sign_text(m):
+def sign_text(m):  # 모델 이름과 같은 이름의 글씨를 만든다
     import json; m.smooth = 50
-    d = json.load(open(os.path.join(HERE, "sign_text.json"), encoding="utf-8"))["LobbySignText"]; lift = lambda ps: [[[(x, z + 0.45) for x, z in r] for r in p] for p in ps]
-    letters(m, lift(d["back"]), 0.0, -0.7, "choco"); letters(m, lift(d["face"]), -0.6, -1.5, "frost", 0.2)
+    d = json.load(open(os.path.join(HERE, "sign_text.json"), encoding="utf-8"))[m.name]; lift = lambda ps: [[[(x, z + 0.45) for x, z in r] for r in p] for p in ps]
+    letters(m, lift(d["back"]), 0.0, -0.7, "choco")
+    for p, b in zip(lift(d["face"]), d.get("bevel") or [0.2] * len(d["face"])): letters(m, [p], -0.6, -1.5, "frost", b)
 
 # ── 메뉴판 14.5 x 12.5 ────────────────────────────────────────────────
 def menu_board(m):
@@ -326,7 +327,7 @@ def add_eyes(ob, collection=None):
     e = m.finish((0, 0, 0), collection); e.parent = ob; return e
 
 BUILD = {"BakeryAwning": awning, "BakeryNest": nest, "NestRing": nest_ring, "MallangiBox": gift_box, "MallangiLid": gift_lid, "CandyLamp": lamp,
-         "BerryPlanter": planter, "BakeryGate": gate, "MenuBoard": menu_board, "LobbySign": lobby_sign, "LobbySignText": lobby_sign_text, "DenMole": den_mole, "DenCat": den_cat, "DenDog": den_dog,
+         "BerryPlanter": planter, "BakeryGate": gate, "MenuBoard": menu_board, "LobbySign": lobby_sign, "LobbySignText": sign_text, "World1SignText": sign_text, "DenMole": den_mole, "DenCat": den_cat, "DenDog": den_dog,
          "MonsterDog": dog, "MonsterMole": mole, "MonsterCat": cat}
 
 def build(name, location=(0, 0, 0), collection=None):
