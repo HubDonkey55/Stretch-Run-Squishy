@@ -37,14 +37,33 @@ local function place(marker: BasePart)
 	copy.CastShadow = not NO_SHADOW[kind]
 	copy.Parent = folder
 end
-local placed = 0
-for _, item in world:GetDescendants() do
-	if item:IsA("BasePart") and item:GetAttribute("Model") then
+-- 로딩창(Loading.client.luau)에 진행률을 알립니다: 만들 모델 종류 수와 만든 수
+local player = game:GetService("Players").LocalPlayer
+local kinds: { [string]: boolean } = {}
+local total, done, placed = 0, 0, 0
+local items = world:GetDescendants()
+for _, item in items do
+	local kind = item:GetAttribute("Model")
+	if type(kind) == "string" and not kinds[kind] then
+		kinds[kind] = true
+		total += 1
+	end
+end
+player:SetAttribute("LoadTotal", total)
+for _, item in items do
+	local kind = item:GetAttribute("Model")
+	if item:IsA("BasePart") and type(kind) == "string" then
 		place(item)
+		if kinds[kind] then
+			kinds[kind] = nil
+			done += 1
+			player:SetAttribute("LoadDone", done)
+		end
 		placed += 1
 		if placed % 4 == 0 then task.wait() end -- 한 번에 몰아 그려 화면이 멈추지 않게
 	else
 		watchLight(item)
 	end
 end
+player:SetAttribute("LoadReady", true)
 print(string.format("[모델] %d개를 배치했습니다", #folder:GetChildren()))

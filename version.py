@@ -3,5 +3,5 @@
 #   X  : D = 개발 중, B = 베타(로블록스에 올려 테스트), A = 정식
 #   0  : 큰 업데이트마다 1씩 늘림
 #   00 : 핫픽스와 작은 업데이트마다 1씩 늘림
-VERSION = "B.0.15"
+VERSION = "B.0.16"
 GAME_FILE = f"StretchRunSquishy_{VERSION}.rbxlx"

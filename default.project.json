@@ -1,5 +1,5 @@
 {
- "name": "Stretch Run Squishy B.0.15",
+ "name": "Stretch Run Squishy B.0.16",
  "tree": {
   "$className": "DataModel",
   "ReplicatedStorage": {
@@ -98,6 +98,12 @@
       }
      }
     }
+   }
+  },
+  "ReplicatedFirst": {
+   "$className": "ReplicatedFirst",
+   "Loading": {
+    "$path": "src/client/Loading.client.luau"
    }
   },
   "ServerScriptService": {
@@ -3877,7 +3883,7 @@
        ]
       },
       "BorderSizePixel": 0,
-      "Text": "B.0.15 · Bakery",
+      "Text": "B.0.16 · Bakery",
       "TextSize": 12,
       "TextColor3": [
        1.0,
