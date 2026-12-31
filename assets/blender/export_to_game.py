@@ -15,8 +15,9 @@ def two(n):
 # 가판대는 재질을 바꾸는 나무 몸통(MarketBody)과 그대로 두는 천막·간판(MarketCloth)으로 나눠 내보냅니다. 팔레트 색으로 나눕니다.
 WOOD = {(206, 156, 100), (193, 134, 84), (146, 108, 78), (225, 173, 116), (230, 202, 150), (190, 150, 114)}
 SPLIT = {"MarketStand": (("MarketBody", True), ("MarketCloth", False))}
-FILES = sorted(glob.glob(os.path.join(HERE, "*.fbx")) + glob.glob(os.path.join(HERE, "SquishyMarket", "*.fbx")))
-ONLY = {a for a in sys.argv[1:] if os.path.exists(os.path.join(HERE, a + ".fbx")) or os.path.exists(os.path.join(HERE, "SquishyMarket", a + ".fbx"))}
+FOLDERS = ("", "SquishyMarket", os.path.join("Festival", "Berry"), os.path.join("Festival", "Lobby"))  # 게임에 넣는 모델이 있는 폴더
+FILES = sorted(p for d in FOLDERS for p in glob.glob(os.path.join(HERE, d, "*.fbx")))
+ONLY = set(sys.argv[1:]) & {os.path.splitext(os.path.basename(p))[0] for p in FILES}
 JOBS = [(path, name, wood) for path in FILES for base in [os.path.splitext(os.path.basename(path))[0]] if not ONLY or base in ONLY
         for name, wood in SPLIT.get(base, ((base, None),))]
 for path, name, wood in JOBS:

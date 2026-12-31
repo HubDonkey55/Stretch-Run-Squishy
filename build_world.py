@@ -187,15 +187,25 @@ def cake_stand(f, name, x, z, scale=1.0):
 
 W = {"$className": "Folder"}
 # ── 로비 ────────────────────────────────────────────────────────────────
-# 크림 체커(명도 낮춤) + 분홍 젤리 길. 하얗게 날아가지 않는 명도대.
-W["Lobby"] = P([LOBBY_HALF * 2, 4, LOBBY_LEN], [0, -2.3, LOBBY_LEN / 2], (214, 192, 168))
+# 축제 마을(ChatGPT 구상, Codex 배치 시안: codex/festival-layout). 풀밭 위에 가운데 길, 양옆 상점가, 뒤쪽 산책로.
+# Blender 시안의 (x, y, z)는 게임의 (x, z, -y)입니다. 단순한 도형은 여기서 바로 놓고, 깃발 줄과 화분만 모델입니다.
+def hexc(h): return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
+GRASS, WOOD_F, CREAM_F, MINT_F = hexc("ABD299"), hexc("CB9063"), hexc("FFF2CD"), hexc("65BFAA")
+W["Lobby"] = P([LOBBY_HALF * 2, 4, LOBBY_LEN], [0, -2.3, LOBBY_LEN / 2], shade(GRASS, 0.92), "Grass")
 lobby_floor = {"$className": "Folder"}
-floor_tiles(lobby_floor, "Lobby", 0, LOBBY_LEN / 2, LOBBY_HALF * 2, LOBBY_LEN, 15,
-            (233, 213, 188), (216, 192, 166), (178, 152, 128))
-road_strip(lobby_floor, "Road", LOBBY_LEN / 2, LOBBY_LEN, 44, (228, 170, 186), (216, 152, 172), (196, 128, 150))
+def mat_floor(name, x, z, w, l, top, color):  # 얇은 바닥. 부딪히지 않고 풀밭 위에 색만 칠합니다
+    lobby_floor[name] = P([w, 0.2, l], [x, round(top - 0.1, 3), z], color, CanCollide=False, CastShadow=False)
+lobby_floor["LobbyFloor"] = P([LOBBY_HALF * 2, 0.5, LOBBY_LEN], [0, -0.25, LOBBY_LEN / 2], GRASS, CastShadow=False)
+mat_floor("Lane", 0, LOBBY_LEN / 2, 44, LOBBY_LEN, 0.1, hexc("ECB4B1"))
+for s, n in ((-1, "L"), (1, "R")):
+    mat_floor("Shoulder" + n, s * 17.5, LOBBY_LEN / 2, 9, LOBBY_LEN, 0.13, hexc("F4CBB1"))
+    mat_floor("Promenade" + n, s * 39, 129, 34, 250, 0.08, hexc("F2DDB8"))
+    for k in range(3): mat_floor(f"Delivery{n}{k}", s * 35, 44 + 78 * k, 26, 20, 0.11, hexc("F8E7C7"))
+mat_floor("Boardwalk", 0, 242, 244, 19, 0.17, hexc("E8C79D"))
+for s, n in ((-1, "L"), (1, "R")): mat_floor("Access" + n, s * 40, 247, 54, 8, 0.2, CREAM_F)
 W["LobbyFloor"] = lobby_floor
-W["Spawn"] = P([16, 1, 16], [0, 0.62, 60], (222, 152, 174), cls="SpawnLocation", Neutral=True, Duration=0)
-W["SpawnRing"] = B([20, 0.5, 20], [0, 0.18, 60], (244, 232, 214), CanCollide=False, CastShadow=False)
+W["Spawn"] = P([16, 1, 16], [0, 0.62, 60], (244, 214, 214), cls="SpawnLocation", Neutral=True, Duration=0)
+W["SpawnRing"] = B([20, 0.5, 20], [0, 0.18, 60], CREAM_F, CanCollide=False, CastShadow=False)
 
 # 마을 게시판(임시 모양). 스폰 오른쪽 길가에서 길을 바라봅니다. 소식은 src/shared/News.luau, 창은 News.client.luau.
 # 모델로 바꿀 때도 Panel(ReadNews 버튼)과 Headline(최신 소식 제목) 이름은 유지하세요.
@@ -244,8 +254,6 @@ for s, n in ((-1, "L"), (1, "R")):
         deco[f"FrontWinBar{n}{k}"] = P([0.8, 13, 0.5], [wx, 15, 0.95], (240, 232, 218), CanCollide=False)
         deco[f"FrontWinSill{n}{k}"] = P([13, 1.2, 1.6], [wx, 8, 0.6], (240, 232, 218), CanCollide=False)
         deco[f"FrontWinArch{n}{k}"] = B([12, 5, 1], [wx, 22, 0.4], (228, 170, 186), CanCollide=False)
-    for j, z in enumerate((12, 85, 155, 225)):
-        tree(deco, f"Tree{n}{j}", s * (LOBBY_HALF - 12), z, (126, 168, 118), (226, 150, 166), 1.0)
 deco["FenceBackBase"] = P([LOBBY_HALF * 2, 3, 4], [0, 1.5, LOBBY_LEN + 1.5], (128, 104, 84), "WoodPlanks")
 deco["FenceBack"] = P([LOBBY_HALF * 2, 9, 3], [0, 7.5, LOBBY_LEN + 1.5], (150, 124, 100), "WoodPlanks")
 deco["FenceBackRail"] = P([LOBBY_HALF * 2, 1.5, 4.5], [0, 12.75, LOBBY_LEN + 1.5], (172, 144, 116), "Wood")
@@ -263,30 +271,32 @@ for name, x, z, color, label in (("TrainSign", -34, 18, (135, 195, 173), "훈련
     deco[name + "Roof"] = R([25, 1.2, 5], [x, 18.6, z], shade(color, 0.85), 0, 0)
     for q in range(5):
         deco[f"{name}Ball{q}"] = B([2.2, 2.2, 2.2], [x - 10 + q * 5, 19.8, z], shade(color, 1.08), CanCollide=False)
-for j, (x, z) in enumerate(((-26, 95), (26, 125), (-26, 160), (26, 195))):  # 캔디 가로등: 받침+기둥+등+갓
-    if USE_MODELS:
-        lamp(deco, f"CandyLamp{j}", x, z, 1.05); continue
-    col = [(228, 161, 182), (135, 195, 173), (220, 196, 135), (158, 196, 227)][j]
-    deco[f"CandyBase{j}"] = P([3, 1.5, 3], [x, 0.75, z], (150, 128, 108), "Ground")
-    deco[f"CandyPole{j}"] = P([1.2, 13, 1.2], [x, 6.5, z], (240, 234, 222))
-    deco[f"CandyStripe{j}"] = P([1.7, 2, 1.7], [x, 8, z], col, CanCollide=False)
-    deco[f"CandyTop{j}"] = B([5, 5, 5], [x, 15, z], col, CanCollide=False)
-    deco[f"CandyCap{j}"] = B([6, 2, 6], [x, 17.8, z], shade(col, 0.82), CanCollide=False)
-# 로비 소품: 벤치·화분·울타리(길 양옆, 가게 앞은 비움)
-for j, (x, z) in enumerate(((-32, 70), (32, 105), (-32, 140), (32, 175), (-32, 210))):
-    deco[f"Bench{j}Seat"] = P([10, 0.8, 3.5], [x, 2.2, z], (176, 142, 112), "WoodPlanks")
-    deco[f"Bench{j}Back"] = P([10, 3, 0.8], [x + (2 if x < 0 else -2), 4.2, z], (176, 142, 112), "WoodPlanks")
-    for q, dz in enumerate((-4, 4)):
-        deco[f"Bench{j}Leg{q}"] = P([3, 2, 1], [x, 1, z + dz], (120, 98, 80), "Wood")
-for j, (x, z) in enumerate(((-28, 45), (28, 45), (-28, 225), (28, 225), (-40, 120), (40, 155))):
-    bush(deco, f"Planter{j}", x, z, (132, 172, 122), [(226, 150, 166), (240, 210, 150), (190, 170, 226)][j % 3])
-for s, n in ((-1, "L"), (1, "R")):  # 길 양옆 낮은 울타리(구간 끊어 가게 동선 확보)
-    for k, (z0, z1) in enumerate(((8, 36), (76, 112), (152, 188), (220, 248))):
-        x = s * 25.5; mid, ln = (z0 + z1) / 2, z1 - z0
-        deco[f"Rail{n}{k}Top"] = P([0.8, 0.8, ln], [x, 3.4, mid], (196, 164, 132), "Wood", CanCollide=False)
-        deco[f"Rail{n}{k}Low"] = P([0.8, 0.8, ln], [x, 1.6, mid], (196, 164, 132), "Wood", CanCollide=False)
-        for q in range(4):
-            deco[f"Rail{n}{k}Post{q}"] = P([1.2, 4, 1.2], [x, 2, z0 + ln * q / 3], (150, 124, 100), "Wood", CanCollide=False)
+# 축제 마을 장식. 나무 기둥과 화분만 부딪히고, 잎과 깃발은 통과합니다.
+def pole(name, x, z, w, h, y=0, collide=True):  # 세운 원기둥
+    deco[name] = R([h, w, w], [x, y + h / 2, z], WOOD_F, 0, 90, "Wood", Shape="Cylinder", CanCollide=collide)
+for s, n in ((-1, "L"), (1, "R")):
+    for j in range(13):  # 울타리 앞의 큰 나무
+        z = 10 + 17 * j; tall = (11.8, 15, 14.1, 10.1, 16.1, 16.7, 10.4, 13.2, 17, 12.6, 10.8, 16.2, 15.5)[j]
+        pole(f"FestTree{n}{j}", s * 136, z, 2, 8)
+        deco[f"FestCrown{n}{j}"] = B([13, tall, 13], [s * 136, 3 + tall / 2, z], hexc(("65B193", "83B977", "B7D78C")[j % 3]), CanCollide=False)
+    for k in range(3):  # 가게 뒤쪽 과일나무. 가운데는 가게 이름표가 보이게 비웁니다
+        for j, (x, dz, c) in enumerate(((97, -21, "87BD86"), (104, -11, "FFBCAB"), (104, 9, "87BD86"), (97, 19, "FFBCAB"))):
+            z = 44 + 78 * k + dz
+            pole(f"FestFruitTree{n}{k}{j}", s * x, z, 1.5, 6); deco[f"FestFruit{n}{k}{j}"] = B([10, 12, 10], [s * x, 8.6, z], hexc(c), CanCollide=False)
+        if USE_MODELS: spot(deco, f"FestBunting{n}{k}", "FestBunting", s * 98.5, 69 + 78 * k if k < 2 else 173)
+        pole(f"FestFlagPost{n}{k}", s * 48, 27 + 78 * k, 0.6, 12)
+        deco[f"FestFlag{n}{k}"] = P([0.3, 3, 4], [s * 48, 10.5, 29 + 78 * k], hexc(("EB8081", "F6BE62", "7DABCF")[k]), CanCollide=False)
+        if USE_MODELS:
+            for j, (x, dz) in enumerate(((54, 43), (54, 34), (52, -29), (62, -33), (34, 43), (34, -35))):
+                if j == 5 and k: continue  # 앞 부지의 화분과 같은 자리
+                spot(deco, f"FestPot{n}{k}{j}", "FestPot", s * x, 44 + 78 * k + dz); post(deco, f"FestPotBox{n}{k}{j}", s * x, 44 + 78 * k + dz, 2.6, 2)
+    for j, z in enumerate((12, 91, 169, 225)):  # 가로등
+        pole(f"FestLamp{n}{j}", s * 27, z, 0.7, 8)
+        deco[f"FestLampGlass{n}{j}"] = B([2.6, 3.2, 2.6], [s * 27, 8.3, z], CREAM_F, CanCollide=False)
+        deco[f"FestLampCap{n}{j}"] = R([0.6, 2, 2], [s * 27, 10, z], MINT_F, 0, 90, Shape="Cylinder", CanCollide=False)
+        light(deco, f"FestLampGlow{n}{j}", s * 27, 8.3, z, LAMP_LUX, 26)
+    for j in range(7): deco[f"FestHedge{n}{j}"] = B([4.7, 4.5, 3.4], [s * (17 + 4.4 * j), 2, 252.4], hexc("83B977"), CanCollide=False)
+if USE_MODELS: spot(deco, "FestParty", "FestParty", 0, 253.6)
 
 # 로비 베이커리 소품(차양, 진열대, 오븐, 밀가루, 케이크)은 가게를 가리고 새 가판대와 겹쳐 뺐습니다. 로비는 말랑이 가판대 느낌으로 꾸밉니다.
 if not USE_MODELS:
@@ -298,9 +308,24 @@ if not USE_MODELS:
     flour_sacks(deco, "BakeryFlour", 52, 148)
     cake_stand(deco, "BakeryCake", 58, 205, 1.15)
     cake_stand(deco, "BakeryCakeSmall", -58, 205, 0.85)
-deco["BakeryMenu"] = P([13, 9, 1], [38, 8, 92], (150, 124, 110), attrs={"Label": "오늘의 말랑이\n모찌 · 찐빵 · 만두", "LabelHeight": 6, "LabelSize": 2.2})
-deco["BakeryMenuFrame"] = P([14.5, 10.5, 0.7], [38, 8, 92.6], (150, 124, 100), "Wood")
-deco["BakeryMenuPost"] = P([1.4, 8, 1.4], [38, 4, 92.6], (150, 124, 100), "Wood")
+
+# 딸기 열기구와 승강장(Codex 모델, assets/blender/Festival/Berry). 로비 뒤쪽 오른편에서 가게 쪽을 봅니다.
+# 아직 타고 날 수는 없습니다. 모델은 부딪히지 않고, 걸어 다니는 발판과 벽은 아래의 보이지 않는 상자로 만듭니다.
+if USE_MODELS:
+    dx, dz = 91, 241.39  # 승강장 가운데
+    spot(deco, "BerryDock", "BerryDock", dx, dz)
+    for name, up in (("BerryBasket", 2.825), ("BerryEnvelope", 15.22)):
+        spot(deco, name, name, dx, 244.5); deco[name]["$properties"]["CFrame"][1] = up + 0.5
+    def block(name, x0, x1, y0, y1, low, high, cls="Part"):  # 승강장 도면(x 왼쪽-오른쪽, y 앞-뒤) 그대로 적습니다
+        deco["Berry" + name] = P([x1 - x0, high - low, y1 - y0], [round(dx - (x0 + x1) / 2, 3), round((low + high) / 2, 3), round(dz + (y0 + y1) / 2, 3)],
+                                 (255, 255, 255), Transparency=1, CastShadow=False, cls=cls)
+    block("Deck", -21, 20.9, -2.5, 9.1, 0, 3.27)
+    block("Ramp", -4, 4, -9.1, -2.5, 0, 3.27, "WedgePart"); block("Stairs", 11.5, 19, -8.9, -2.5, 0, 3.27, "WedgePart")
+    block("Rail", -20.4, 20.4, 8.5, 9.1, 3.27, 6); block("Bench", -19, -8, 5.1, 7.1, 3.27, 4.6)
+    for n, x in (("L", -19.3), ("R", -8.2)):
+        for m, y in (("F", 2.9), ("B", 8.4)): block("Canopy" + n + m, x - 0.35, x + 0.35, y - 0.35, y + 0.35, 3.27, 11)
+    block("BasketL", -5.6, -5, -0.7, 6.9, 3.27, 6); block("BasketR", 5, 5.6, -0.7, 6.9, 3.27, 6); block("BasketB", -5.6, 5.6, 6.4, 6.9, 3.27, 6)
+    block("BasketFL", -5.6, -2.2, -0.8, -0.3, 3.27, 6); block("BasketFR", 2.2, 5.6, -0.8, -0.3, 3.27, 6)  # 앞은 가운데가 문
 W["LobbyDeco"] = deco
 
 # ── 구역 ────────────────────────────────────────────────────────────────
@@ -475,16 +500,19 @@ pc = [(228, 182, 196), (170, 198, 226), (182, 214, 186), (224, 202, 162), (208, 
 for i in range(6):
     side = -1 if i % 2 == 0 else 1; z = 44 + 78 * (i // 2); cx = side * 91
     p = {"$className": "Folder", "$attributes": {"Owner": {"Float64": 0}, "OwnerName": {"String": ""}, "Income": {"Float64": 0}}}
-    p["Base"] = P([70, 1, 62], [cx, 0.5, z], shade(pc[i], 0.92))
-    floor_tiles(p, "Plot", cx, z, 70, 62, 14, pc[i], shade(pc[i], 0.9), shade(pc[i], 0.72), top=1.06)
+    p["Base"] = P([70, 1, 62], [cx, 0.5, z], hexc("CB9264"))
+    p["PlotFloor"] = P([70.1, 0.5, 62.1], [cx, 0.81, z], hexc("FFF1CD"), CastShadow=False)
+    p["Trim"] = P([0.2, 0.4, 61.5], [side * 55.95, 0.6, z], hexc("77C9AB"), CanCollide=False, CastShadow=False)
+    for q in range(3):  # 키오스크 줄 서는 자리 표시
+        p[f"Queue{q}"] = P([3.6, 0.2, 3.6], [side * (44.5 - q * 5), 0.05, z + 23], hexc("77C9AB"), CanCollide=False, CastShadow=False)
     p["SignPost"] = P([1.2, 12, 1.2], [side * 127, 6, z], (150, 124, 100), "Wood")
     p["Sign"] = P([1, 3, 20], [side * 127, 11, z], (196, 178, 156), "WoodPlanks")
     p["Front"] = P([1, 0.2, 20], [side * 49, 0.2, z], pc[i], Transparency=1, CanCollide=False)
     for k in range(10):  # 5칸씩 2줄. 1번이 앞줄 가운데(가장 많이 버는 말랑이 자리)이고 번호가 커질수록 바깥쪽
         row_, colm = divmod(k, 5); h = 1.6 + row_ * 2.4
         sx, sz = side * (64 + row_ * 13), z + (0, -1, 1, -2, 2)[colm] * 11.4
-        p[f"Slot{k + 1}"] = P([7, h, 7], [sx, 1 + h / 2, sz], (186, 168, 148), "WoodPlanks")
-        p[f"SlotTop{k + 1}"] = P([7.4, 0.35, 7.4], [sx, 1 + h + 0.18, sz], shade(pc[i], 1.04), CanCollide=False)
+        p[f"Slot{k + 1}"] = P([7, h, 7], [sx, 1 + h / 2, sz], hexc("CB9264"), "WoodPlanks")
+        p[f"SlotTop{k + 1}"] = P([7.4, 0.35, 7.4], [sx, 1 + h + 0.18, sz], hexc("77C9AB"), CanCollide=False)
     face = 90 if side > 0 else -90  # 앞면이 가운데 길을 봅니다
     if USE_MODELS:
         # ChatGPT가 디자인한 원목 가판대. 나무 몸통은 재질이 바뀌므로 Stand.client.luau가 그리고, 천막과 간판은 여기서 놓습니다.
