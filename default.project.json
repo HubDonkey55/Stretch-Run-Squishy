@@ -1,5 +1,5 @@
 {
- "name": "Stretch Run Squishy B.0.20",
+ "name": "Stretch Run Squishy B.0.21",
  "tree": {
   "$className": "DataModel",
   "ReplicatedStorage": {
@@ -14,6 +14,9 @@
     },
     "Goals": {
      "$path": "src/shared/Goals.luau"
+    },
+    "News": {
+     "$path": "src/shared/News.luau"
     },
     "Looks": {
      "$path": "src/shared/Looks.luau"
@@ -142,6 +145,9 @@
     },
     "Goals": {
      "$path": "src/server/Goals.luau"
+    },
+    "News": {
+     "$path": "src/server/News.luau"
     }
    }
   },
@@ -181,6 +187,9 @@
     },
     "Goals": {
      "$path": "src/client/Goals.client.luau"
+    },
+    "News": {
+     "$path": "src/client/News.client.luau"
     },
     "Stand": {
      "$path": "src/client/Stand.client.luau"
@@ -4832,7 +4841,7 @@
        ]
       },
       "BorderSizePixel": 0,
-      "Text": "B.0.20 · Bakery",
+      "Text": "B.0.21 · Bakery",
       "TextSize": 12,
       "TextColor3": [
        1.0,
@@ -11445,6 +11454,813 @@
       "$className": "SpecialMesh",
       "$properties": {
        "MeshType": "Sphere"
+      }
+     }
+    },
+    "NoticeBoard": {
+     "$className": "Folder",
+     "Post1": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1,
+        9,
+        1
+       ],
+       "CFrame": [
+        31,
+        4.5,
+        63.4,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.651,
+        0.5098,
+        0.3922
+       ],
+       "Material": "Wood",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth"
+      }
+     },
+     "PostBall1": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1.5,
+        1.5,
+        1.5
+       ],
+       "CFrame": [
+        31,
+        9.4,
+        63.4,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.8941,
+        0.7137,
+        0.7686
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "Post2": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1,
+        9,
+        1
+       ],
+       "CFrame": [
+        31,
+        4.5,
+        72.6,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.651,
+        0.5098,
+        0.3922
+       ],
+       "Material": "Wood",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth"
+      }
+     },
+     "PostBall2": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1.5,
+        1.5,
+        1.5
+       ],
+       "CFrame": [
+        31,
+        9.4,
+        72.6,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.8941,
+        0.7137,
+        0.7686
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "Frame": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        0.8,
+        6.4,
+        9.2
+       ],
+       "CFrame": [
+        31.1,
+        5.1,
+        68,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.651,
+        0.5098,
+        0.3922
+       ],
+       "Material": "Wood",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth"
+      }
+     },
+     "Panel": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        0.8,
+        5.6,
+        8.4
+       ],
+       "CFrame": [
+        30.9,
+        5.1,
+        68,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.8706,
+        0.7686,
+        0.6275
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth"
+      },
+      "ReadNews": {
+       "$className": "ProximityPrompt",
+       "$properties": {
+        "ActionText": "소식 보기",
+        "ObjectText": "마을 게시판",
+        "RequiresLineOfSight": false,
+        "MaxActivationDistance": 12
+       }
+      }
+     },
+     "Roof1": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        2.6,
+        0.5,
+        11.4
+       ],
+       "CFrame": [
+        29.95,
+        8.95,
+        68,
+        0.91355,
+        -0.40674,
+        0.0,
+        0.40674,
+        0.91355,
+        0,
+        -0.0,
+        0.0,
+        1.0
+       ],
+       "Color": [
+        0.6667,
+        0.8157,
+        0.7451
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      }
+     },
+     "Roof2": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        2.6,
+        0.5,
+        11.4
+       ],
+       "CFrame": [
+        32.05,
+        8.95,
+        68,
+        0.91355,
+        0.40674,
+        0.0,
+        -0.40674,
+        0.91355,
+        0,
+        -0.0,
+        -0.0,
+        1.0
+       ],
+       "Color": [
+        0.6667,
+        0.8157,
+        0.7451
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      }
+     },
+     "Sign": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        0.4,
+        1.3,
+        5.4
+       ],
+       "CFrame": [
+        30.4,
+        7.3,
+        68,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.9804,
+        0.9451,
+        0.902
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "TextLeft": {
+       "$className": "SurfaceGui",
+       "$properties": {
+        "Face": "Left",
+        "SizingMode": "FixedSize",
+        "CanvasSize": [
+         324,
+         78
+        ],
+        "LightInfluence": 0,
+        "MaxDistance": 260
+       },
+       "Label": {
+        "$className": "TextLabel",
+        "$properties": {
+         "Position": {
+          "UDim2": [
+           [
+            0.05,
+            0
+           ],
+           [
+            0.1,
+            0
+           ]
+          ]
+         },
+         "Size": {
+          "UDim2": [
+           [
+            0.9,
+            0
+           ],
+           [
+            0.8,
+            0
+           ]
+          ]
+         },
+         "BackgroundTransparency": 1,
+         "Font": "GothamBold",
+         "TextScaled": true,
+         "TextColor3": [
+          0.2078,
+          0.0902,
+          0.1765
+         ],
+         "Text": "마을 소식"
+        }
+       }
+      }
+     },
+     "Headline": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        0.14,
+        2.7,
+        4.4
+       ],
+       "CFrame": [
+        30.44,
+        4.6,
+        68,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        1.0,
+        0.9725,
+        0.9098
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false
+      },
+      "TextLeft": {
+       "$className": "SurfaceGui",
+       "$properties": {
+        "Face": "Left",
+        "SizingMode": "FixedSize",
+        "CanvasSize": [
+         264,
+         162
+        ],
+        "LightInfluence": 0,
+        "MaxDistance": 260
+       },
+       "Label": {
+        "$className": "TextLabel",
+        "$properties": {
+         "Position": {
+          "UDim2": [
+           [
+            0.05,
+            0
+           ],
+           [
+            0.1,
+            0
+           ]
+          ]
+         },
+         "Size": {
+          "UDim2": [
+           [
+            0.9,
+            0
+           ],
+           [
+            0.8,
+            0
+           ]
+          ]
+         },
+         "BackgroundTransparency": 1,
+         "Font": "GothamBold",
+         "TextScaled": true,
+         "TextColor3": [
+          0.2078,
+          0.0902,
+          0.1765
+         ],
+         "Text": ""
+        }
+       }
+      }
+     },
+     "Paper1": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        0.12,
+        1.9,
+        1.5
+       ],
+       "CFrame": [
+        30.45,
+        5.449999999999999,
+        64.8,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.9804,
+        0.8863,
+        0.9176
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false,
+       "CastShadow": false
+      }
+     },
+     "Pin1": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        0.28,
+        0.28,
+        0.28
+       ],
+       "CFrame": [
+        30.35,
+        6.18,
+        64.8,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.8078,
+        0.4078,
+        0.5412
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false,
+       "CastShadow": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "Paper2": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        0.12,
+        1.3,
+        1.6
+       ],
+       "CFrame": [
+        30.45,
+        3.6499999999999995,
+        64.9,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.8863,
+        0.9412,
+        0.8941
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false,
+       "CastShadow": false
+      }
+     },
+     "Pin2": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        0.28,
+        0.28,
+        0.28
+       ],
+       "CFrame": [
+        30.35,
+        4.08,
+        64.9,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.8078,
+        0.4078,
+        0.5412
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false,
+       "CastShadow": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "Paper3": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        0.12,
+        1.6,
+        1.6
+       ],
+       "CFrame": [
+        30.45,
+        5.3,
+        71.2,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.8863,
+        0.9255,
+        0.9725
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false,
+       "CastShadow": false
+      }
+     },
+     "Pin3": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        0.28,
+        0.28,
+        0.28
+       ],
+       "CFrame": [
+        30.35,
+        5.88,
+        71.2,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.8078,
+        0.4078,
+        0.5412
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false,
+       "CastShadow": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "Paper4": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        0.12,
+        1.5,
+        1.4
+       ],
+       "CFrame": [
+        30.45,
+        3.5999999999999996,
+        71.1,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.9882,
+        0.9333,
+        0.8
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false,
+       "CastShadow": false
+      }
+     },
+     "Pin4": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        0.28,
+        0.28,
+        0.28
+       ],
+       "CFrame": [
+        30.35,
+        4.13,
+        71.1,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.8078,
+        0.4078,
+        0.5412
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false,
+       "CastShadow": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
+      }
+     },
+     "PinMain": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        0.32,
+        0.32,
+        0.32
+       ],
+       "CFrame": [
+        30.32,
+        5.72,
+        68,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        0.8078,
+        0.4078,
+        0.5412
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "CanCollide": false,
+       "CastShadow": false
+      },
+      "Mesh": {
+       "$className": "SpecialMesh",
+       "$properties": {
+        "MeshType": "Sphere"
+       }
       }
      }
     },

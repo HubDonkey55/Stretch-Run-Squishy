@@ -9,6 +9,7 @@ local Shop = require(script.Parent:WaitForChild("Shop")) :: any
 local Save = require(script.Parent:WaitForChild("Save")) :: any
 local Tutorial = require(script.Parent:WaitForChild("Tutorial")) :: any
 local Goals = require(script.Parent:WaitForChild("Goals")) :: any
+local News = require(script.Parent:WaitForChild("News")) :: any
 local world = workspace:WaitForChild("World")
 Players.RespawnTime = 3
 
@@ -22,10 +23,10 @@ Carry.speedOf = function(userId: number): number
 	local player = Players:GetPlayerByUserId(userId)
 	return if player then Shop.speed(player) * Tutorial.speed(userId) else 16
 end
--- 저장할 값: 가게와 오늘의 목표
+-- 저장할 값: 가게, 오늘의 목표, 본 소식
 local function snapshot(player: Player): any
 	local data = Shop.snapshot(player)
-	if data then data.goals = Goals.snapshot(player) end
+	if data then data.goals, data.news = Goals.snapshot(player), News.snapshot(player) end
 	return data
 end
 Carry.onDelivered = function(humans: { number }, kind: any, how: any)
@@ -88,12 +89,13 @@ local function chooseFriend(player: Player)
 	if #list > 0 and player.Parent then avatarOf[player.UserId] = list[math.random(1, #list)].Id end
 end
 
+local function readNews(player: Player) if News.read(player) then saveNow(player) end end
 local lastAction: { [Player]: number } = {}
 remote.OnServerEvent:Connect(function(player: Player, action: unknown)
 	local now = os.clock()
 	if now - (lastAction[player] or 0) < 0.08 then return end
 	lastAction[player] = now
-	if action == "upgrade" then Shop.upgrade(player, 1) elseif action == "stand" then Shop.upgradeStand(player) elseif action == "upgradeMax" then Shop.upgrade(player, math.huge) else Carry.input(player, action) end
+	if action == "upgrade" then Shop.upgrade(player, 1) elseif action == "stand" then Shop.upgradeStand(player) elseif action == "news" then readNews(player) elseif action == "upgradeMax" then Shop.upgrade(player, math.huge) else Carry.input(player, action) end
 end)
 remote.Parent = ReplicatedStorage
 local function join(player: Player)
@@ -109,6 +111,8 @@ local function join(player: Player)
 		-- 튜토리얼은 끝낸 적이 없는 사람에게만. 저장을 못 읽었으면 끝냈는지 알 수 없어 건너뜁니다(스튜디오에서는 시험하게 보여줌)
 		local profile = Shop.get(player)
 		if profile and not profile.tutorial and (ok or RunService:IsStudio()) then Tutorial.begin(player) end
+		-- 저장을 못 읽었으면 봤는지 알 수 없어 띄우지 않습니다(스튜디오에서는 시험하게 보여줌)
+		News.restore(player, if ok or not RunService:IsStudio() then data else {})
 	end)
 end
 Players.PlayerAdded:Connect(join)
@@ -127,6 +131,7 @@ Players.PlayerRemoving:Connect(function(player: Player)
 	local data = snapshot(player)
 	Shop.leave(player)
 	Goals.leave(player)
+	News.leave(player)
 	if data and Save.active(player.UserId) then task.spawn(Save.leave, player.UserId, data) end
 	lastAction[player] = nil
 	avatarOf[player.UserId] = nil

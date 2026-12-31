@@ -1,6 +1,6 @@
 # Astra 인수인계: Stretch Run Squishy
 
-기준: 2026-12-31, 브랜치 `main-wwaih2`, 버전 B.0.20
+기준: 2026-12-31, 브랜치 `main-wwaih2`, 버전 B.0.21
 
 둘이 말랑이를 늘려 들고 몬스터를 피해 집까지 옮기는 로블록스 협동 게임입니다.
 **`CLAUDE.md`가 규칙의 원본입니다.** 이 문서와 다르면 `CLAUDE.md`를 따르고, 사용자의 새 지시가 있으면 그것이 먼저입니다.
@@ -27,7 +27,7 @@
 ### 빌드 확인
 - [ ] 게임 파일을 만들었다
   `python3 build_world.py`
-  `rojo build default.project.json -o StretchRunSquishy_B.0.20.rbxlx`
+  `rojo build default.project.json -o StretchRunSquishy_B.0.21.rbxlx`
 - [ ] 아무것도 고치지 않았다면 `git status --short`에 아무것도 안 나온다 (저장소의 파일과 똑같이 만들어짐)
 
 ### 스튜디오 확인 (할 수 있을 때)

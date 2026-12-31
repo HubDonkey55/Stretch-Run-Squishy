@@ -197,6 +197,28 @@ W["LobbyFloor"] = lobby_floor
 W["Spawn"] = P([16, 1, 16], [0, 0.62, 60], (222, 152, 174), cls="SpawnLocation", Neutral=True, Duration=0)
 W["SpawnRing"] = B([20, 0.5, 20], [0, 0.18, 60], (244, 232, 214), CanCollide=False, CastShadow=False)
 
+# 마을 게시판(임시 모양). 스폰 오른쪽 길가에서 길을 바라봅니다. 소식은 src/shared/News.luau, 창은 News.client.luau.
+# 모델로 바꿀 때도 Panel(ReadNews 버튼)과 Headline(최신 소식 제목) 이름은 유지하세요.
+bx, bz = 31, 68
+nb = {"$className": "Folder"}
+for q, dz in enumerate((-4.6, 4.6)):
+    nb[f"Post{q + 1}"] = P([1, 9, 1], [bx, 4.5, bz + dz], (166, 130, 100), "Wood")
+    nb[f"PostBall{q + 1}"] = B([1.5, 1.5, 1.5], [bx, 9.4, bz + dz], (228, 182, 196), CanCollide=False)
+nb["Frame"] = P([0.8, 6.4, 9.2], [bx + 0.1, 5.1, bz], (166, 130, 100), "Wood")
+nb["Panel"] = P([0.8, 5.6, 8.4], [bx - 0.1, 5.1, bz], (222, 196, 160))
+nb["Panel"]["ReadNews"] = {"$className": "ProximityPrompt", "$properties": {"ActionText": "소식 보기", "ObjectText": "마을 게시판", "RequiresLineOfSight": False, "MaxActivationDistance": 12}}
+for q, (dx, tilt) in enumerate(((-1.05, 24), (1.05, -24))):
+    nb[f"Roof{q + 1}"] = R([2.6, 0.5, 11.4], [bx + dx, 8.95, bz], (170, 208, 190), 0, tilt, CanCollide=False)
+nb["Sign"] = P([0.4, 1.3, 5.4], [bx - 0.6, 7.3, bz], (250, 241, 230), CanCollide=False)
+board_text(nb["Sign"], "마을 소식", (5.4, 1.3), "Left", 60)
+nb["Headline"] = P([0.14, 2.7, 4.4], [bx - 0.56, 4.6, bz], (255, 248, 232), CanCollide=False)
+board_text(nb["Headline"], "", (4.4, 2.7), "Left", 60)
+for q, (dy, dz, h, w, color) in enumerate(((0.35, -3.2, 1.9, 1.5, (250, 226, 234)), (-1.45, -3.1, 1.3, 1.6, (226, 240, 228)), (0.2, 3.2, 1.6, 1.6, (226, 236, 248)), (-1.5, 3.1, 1.5, 1.4, (252, 238, 204)))):
+    nb[f"Paper{q + 1}"] = P([0.12, h, w], [bx - 0.55, 5.1 + dy, bz + dz], color, CanCollide=False, CastShadow=False)
+    nb[f"Pin{q + 1}"] = B([0.28, 0.28, 0.28], [bx - 0.65, 5.1 + dy + h / 2 - 0.22, bz + dz], (206, 104, 138), CanCollide=False, CastShadow=False)
+nb["PinMain"] = B([0.32, 0.32, 0.32], [bx - 0.68, 5.72, bz], (206, 104, 138), CanCollide=False, CastShadow=False)
+W["NoticeBoard"] = nb
+
 deco = {"$className": "Folder"}
 for s, n in ((-1, "L"), (1, "R")):
     # 로비 옆 담: 굽도리 + 본체 + 상단 띠 + 기둥 캡
@@ -499,16 +521,16 @@ SOUNDS = {"Click": (15675059323, 0.4, False), "Open": (15675028888, 0.35, False)
           "ChaseMusic": (0, 0.5, True), "Death": (0, 0.6, False)}
 proj = {"name": f"Stretch Run Squishy {VERSION}", "tree": {"$className": "DataModel",
     "ReplicatedStorage": {"$className": "ReplicatedStorage", "Shared": {"$className": "Folder", "Catalog": L("shared/Catalog.luau"),
-        "Rules": L("shared/Rules.luau"), "Goals": L("shared/Goals.luau"), "Looks": L("shared/Looks.luau"), "Models": {"$path": "src/models"},
+        "Rules": L("shared/Rules.luau"), "Goals": L("shared/Goals.luau"), "News": L("shared/News.luau"), "Looks": L("shared/Looks.luau"), "Models": {"$path": "src/models"},
         "MallangiConfig": {"$className": "Configuration", "$attributes": {**{k: F(v) for k, v in cfg.items()}, "CurrencyName": {"String": "코인"}, "DevShowAll": {"Bool": DEV_SHOW_ALL}}}}},
     "ReplicatedFirst": {"$className": "ReplicatedFirst", "Loading": {**L("loading/Loading.client.luau"), "Toy3D": L("loading/Toy3D.luau"), "Toy2D": L("loading/Toy2D.luau")}},  # 로딩창
     "ServerScriptService": {"$className": "ServerScriptService", "Mallangi": {"$className": "Folder", "Main": L("server/Main.server.luau"),
-        "Carry": L("server/Carry.luau"), "Monsters": L("server/Monsters.luau"), "Shop": L("server/Shop.luau"), "Save": L("server/Save.luau"), "Tutorial": L("server/Tutorial.luau"), "Goals": L("server/Goals.luau")}},
+        "Carry": L("server/Carry.luau"), "Monsters": L("server/Monsters.luau"), "Shop": L("server/Shop.luau"), "Save": L("server/Save.luau"), "Tutorial": L("server/Tutorial.luau"), "Goals": L("server/Goals.luau"), "News": L("server/News.luau")}},
     "StarterPlayer": {"$className": "StarterPlayer", "$properties": {"CharacterWalkSpeed": 22},
         "StarterPlayerScripts": {"$className": "StarterPlayerScripts", "Visuals": L("client/Visuals.client.luau"),
             "Hud": L("client/Hud.client.luau"), "Avatars": L("client/Avatars.luau"), "Portrait": L("client/Portrait.luau"),
             "ModelKit": L("client/ModelKit.luau"), "OpenEffect": L("client/OpenEffect.luau"), "SoftBody": L("client/SoftBody.luau"),
-            "Jelly": L("client/Jelly.luau"), "Tutorial": L("client/Tutorial.client.luau"), "Goals": L("client/Goals.client.luau"), "Stand": L("client/Stand.client.luau"), "SquishView": L("client/SquishView.client.luau"),
+            "Jelly": L("client/Jelly.luau"), "Tutorial": L("client/Tutorial.client.luau"), "Goals": L("client/Goals.client.luau"), "News": L("client/News.client.luau"), "Stand": L("client/Stand.client.luau"), "SquishView": L("client/SquishView.client.luau"),
             "Effects": L("client/Effects.client.luau"), "Models": L("client/Models.client.luau")}},
     "StarterGui": {"$className": "StarterGui", "MallangiUI": ui()},
     # 늦은 오후 햇살: 해를 조금 낮춰 가로등 불빛이 보이게 함

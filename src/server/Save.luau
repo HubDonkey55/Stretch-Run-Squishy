@@ -10,7 +10,7 @@ local STORE = "Save_v1" -- 바꾸면 모두 처음부터 시작합니다
 local AUTOSAVE = 60 -- 저절로 저장하는 간격(초)
 local LOCK_OLD = 180 -- 이만큼 갱신되지 않은 잠금은 꺼진 서버의 것으로 봅니다
 local LOCK_TRIES, LOCK_WAIT = 8, 5 -- 다른 서버가 저장을 마치기를 기다리는 횟수와 간격(초)
-export type Data = { coins: number, level: number, stand: number, tutorial: boolean, stars: { [string]: number }, goals: any }
+export type Data = { coins: number, level: number, stand: number, tutorial: boolean, stars: { [string]: number }, goals: any, news: number? }
 
 local Save = {}
 local me = HttpService:GenerateGUID(false) -- 이 서버의 이름표
@@ -48,7 +48,7 @@ local function clean(raw: any): Data
 			if type(id) == "string" then goals.done[id] = math.floor(number(count, 0, 1000)) end
 		end
 	end
-	return { coins = number(raw.coins, 0, 1e15), level = math.floor(number(raw.level, 0, 1000)), stand = math.floor(number(raw.stand, 1, 100)), tutorial = raw.tutorial == true, stars = stars, goals = goals }
+	return { coins = number(raw.coins, 0, 1e15), level = math.floor(number(raw.level, 0, 1000)), stand = math.floor(number(raw.stand, 1, 100)), tutorial = raw.tutorial == true, stars = stars, goals = goals, news = math.floor(number(raw.news, 0, 1e6)) }
 end
 
 -- 불러오면서 이 서버의 것으로 잠급니다. 성공하면 (true, 데이터), 처음 온 사람은 (true, nil), 실패하면 (false, nil)
@@ -114,7 +114,7 @@ local function write(id: number, data: Data?, release: boolean): boolean
 					lost = true
 					return nil -- 다른 서버가 이어받았으면 덮어쓰지 않습니다
 				end
-				if data then old.tutorial, old.goals = data.tutorial, data.goals end
+				if data then old.tutorial, old.goals, old.news = data.tutorial, data.goals, data.news end
 				if data then old.coins, old.level, old.stand, old.stars, old.savedAt = data.coins, data.level, data.stand, data.stars, os.time() end
 				old.lock = if release then nil else { id = me, time = os.time() }
 				return old

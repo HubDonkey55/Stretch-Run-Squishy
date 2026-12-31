@@ -1,0 +1,31 @@
+--!strict
+-- 마을 소식 목록. 맨 위가 가장 새 소식입니다. 게시판에는 모두 나옵니다.
+-- 새 소식 쓰는 법: 맨 위에 한 덩어리를 추가하고 id를 1 늘립니다. 이미 게시한 id는 바꾸지 않습니다(본 사람을 기억하는 번호).
+-- popup = true면 업데이트 뒤 처음 들어온 사람에게 한 번 뜹니다. 작은 수정은 false로 두어 게시판에만 적습니다.
+-- 한 줄은 짧게, 한 소식은 3~5줄로 씁니다.
+local News = {}
+export type Entry = { id: number, version: string, date: string, title: string, popup: boolean, lines: { string } }
+News.LIST = {
+	{
+		id = 2, version = "B.0.21", date = "2026.12.31", title = "마을이 북적북적해졌어요!", popup = true,
+		lines = {
+			"나갔다 와도 코인과 말랑이가 그대로 있어요",
+			"가판대를 돌부터 얼음까지 바꿔 보세요",
+			"매일 새로운 목표 3개를 채우고 코인을 받아요",
+			"도감에서 모은 말랑이를 꾹꾹 만질 수 있어요",
+			"마을 소식은 이 게시판에서 다시 볼 수 있어요",
+		},
+	},
+	{
+		id = 1, version = "B.0.15", date = "2026.12.31", title = "베이커리 마을이 문을 열었어요", popup = false,
+		lines = { "둘이서 말랑이를 쭈욱 늘려 집까지 옮겨요", "경비원에게 잡히지 않게 조심하세요!" },
+	},
+} :: { Entry }
+function News.latest(): number return News.LIST[1].id end
+-- 아직 못 본 소식 중 띄울 것들
+function News.unseen(seen: number): { Entry }
+	local list = {}
+	for _, entry in News.LIST do if entry.popup and entry.id > seen then table.insert(list, entry) end end
+	return list
+end
+return News
