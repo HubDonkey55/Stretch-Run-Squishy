@@ -152,7 +152,7 @@ refreshMoney()
 local grid, template, badge = find("IndexPanel/List"), find("IndexPanel/Template"), find("Hud/IndexButton/Badge")
 template.Visible = false
 local fresh, known = 0, {} :: { [string]: boolean }
--- 모으지 않은 말랑이도 보여줄 사람인지. 서버가 정합니다(Main.server.luau의 unlockIndex): 지금은 게임 소유자만.
+-- 모으지 않은 말랑이도 보여줄 사람인지. 서버가 정합니다(Main.server.luau의 welcome): 지금은 게임 소유자만.
 local function showAll(): boolean return player:GetAttribute("IndexUnlocked") == true end
 local zoneShown = 0 -- 0이면 전체
 local function refreshTitle()

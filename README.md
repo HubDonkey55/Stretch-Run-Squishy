@@ -41,6 +41,7 @@
 - `src/server/Tutorial.luau`, `src/client/Tutorial.client.luau`: 첫 접속 컷신과 3단계 튜토리얼(단계 판정 / 화면). 스튜디오에서는 저장이 꺼져 있으면 F5마다 나옴
 - `src/shared/Goals.luau`, `src/server/Goals.luau`, `src/client/Goals.client.luau`: 오늘의 목표(목록 / 판정과 보상 / 화면)
 - `src/shared/News.luau`, `src/server/News.luau`, `src/client/News.client.luau`: 마을 소식(내용 / 어디까지 봤는지 / 창). 게시판 물체는 `build_world.py`의 `NoticeBoard`
+- `src/shared/Ranks.luau`, `src/client/Nametag.client.luau`: 칭호와 머리 위 이름표
 - `src/client/Stand.client.luau`: 가판대 재질 모습과 바꾸기 버튼. 가격과 보너스는 `src/shared/Rules.luau`의 `STANDS`
 - `src/client/SquishView.client.luau`, `Jelly.luau`: 도감에서 모은 말랑이를 크게 띄워 만지기
 - `src/client/`: 화면과 조작

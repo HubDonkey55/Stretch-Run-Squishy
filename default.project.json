@@ -18,6 +18,9 @@
     "News": {
      "$path": "src/shared/News.luau"
     },
+    "Ranks": {
+     "$path": "src/shared/Ranks.luau"
+    },
     "Looks": {
      "$path": "src/shared/Looks.luau"
     },
@@ -193,6 +196,9 @@
     },
     "News": {
      "$path": "src/client/News.client.luau"
+    },
+    "Nametag": {
+     "$path": "src/client/Nametag.client.luau"
     },
     "Stand": {
      "$path": "src/client/Stand.client.luau"

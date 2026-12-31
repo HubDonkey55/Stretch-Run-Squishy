@@ -106,13 +106,17 @@ local function isOwner(player: Player): boolean
 	local ok, rank = pcall(function() return player:GetRankInGroup(game.CreatorId) end)
 	return ok and rank == 255
 end
--- 도감을 모두 열어 볼 사람을 정합니다. 보기와 만져보기만 열리고, 코인이나 모은 기록은 그대로입니다.
-local function unlockIndex(player: Player)
+-- 이름표에 붙일 칭호(Shared/Ranks.luau의 이름). 없으면 nil
+local function rankOf(owner: boolean): string? return if owner then "admin" else nil end
+-- 칭호를 붙이고, 도감을 모두 열어 볼 사람을 정합니다. 보기와 만져보기만 열리고, 코인이나 모은 기록은 그대로입니다.
+local function welcome(player: Player)
+	local owner = isOwner(player)
+	player:SetAttribute("Rank", rankOf(owner))
 	local everyone = config:GetAttribute("DevShowAll") == true
-	player:SetAttribute("IndexUnlocked", everyone or (config:GetAttribute("OwnerShowAll") == true and isOwner(player)))
+	player:SetAttribute("IndexUnlocked", everyone or (config:GetAttribute("OwnerShowAll") == true and owner))
 end
 local function join(player: Player)
-	task.spawn(unlockIndex, player)
+	task.spawn(welcome, player)
 	Shop.join(player)
 	Goals.join(player)
 	task.spawn(chooseFriend, player)
