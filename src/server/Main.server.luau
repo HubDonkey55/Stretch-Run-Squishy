@@ -6,6 +6,7 @@ local RunService = game:GetService("RunService")
 local Carry = require(script.Parent:WaitForChild("Carry")) :: any
 local Monsters = require(script.Parent:WaitForChild("Monsters")) :: any
 local Shop = require(script.Parent:WaitForChild("Shop")) :: any
+local Save = require(script.Parent:WaitForChild("Save")) :: any
 local world = workspace:WaitForChild("World")
 Players.RespawnTime = 3
 
@@ -82,12 +83,28 @@ remote.Parent = ReplicatedStorage
 local function join(player: Player)
 	Shop.join(player)
 	task.spawn(chooseFriend, player)
+	task.spawn(function()
+		local ok, data = Save.load(player)
+		if not player.Parent then return end
+		Shop.restore(player, data)
+		player:SetAttribute("SaveState", if ok then "on" else "off") -- off면 화면에 알립니다(Hud.client.luau)
+	end)
 end
 Players.PlayerAdded:Connect(join)
 for _, player in Players:GetPlayers() do join(player) end
+Save.start(function()
+	local ids = {}
+	for _, player in Players:GetPlayers() do table.insert(ids, player.UserId) end
+	return ids
+end, function(id: number)
+	local player = Players:GetPlayerByUserId(id)
+	return if player then Shop.snapshot(player) else nil
+end)
 Players.PlayerRemoving:Connect(function(player: Player)
 	Carry.leave(player.UserId)
+	local data = Shop.snapshot(player)
 	Shop.leave(player)
+	if data and Save.active(player.UserId) then task.spawn(Save.leave, player.UserId, data) end
 	lastAction[player] = nil
 	avatarOf[player.UserId] = nil
 	local f = actors:FindFirstChild("Partner" .. player.UserId)

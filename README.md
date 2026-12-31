@@ -37,6 +37,7 @@
 - `src/loading/`: 로딩창. `Toy3D.luau`는 만지면 움푹 들어가는 3D 말랑이(느낌은 맨 위 `FEEL` 값), `Toy2D.luau`는 3D를 못 쓸 때 나오는 2D 말랑이. 진행률은 `Models.client.luau`가 알려 줍니다
 - `src/client/HudArt.client.luau`, `src/hudart/`: HUD의 입체 아이콘, 주아 글씨, 움직임. 그림은 `assets/ui/render_icons.py`와 `pack_images.py`로 만듭니다
 - `src/client/SoftBody.luau`: 들고 달리는 말랑이의 이어진 피부. 느낌은 맨 위 `FEEL` 값으로 바꿉니다
+- `src/server/Save.luau`: 코인, 속도 단계, 모은 말랑이 저장. 스튜디오에서는 게시된 게임을 열고 게임 설정 > 보안의 API 서비스 접근을 켜야 저장됨(실제 게임과 같은 데이터를 쓰니 주의)
 - `src/client/SquishView.client.luau`, `Jelly.luau`: 도감에서 모은 말랑이를 크게 띄워 만지기
 - `src/client/`: 화면과 조작
 - `build_ui.py`: 캔디·베이커리 테마 UI v7.6 (gogang04 제작)
@@ -77,4 +78,4 @@
 버전이 들어간 정확한 둘째 명령은 첫 명령을 실행하면 화면에 나옵니다.
 
 ## 아직 없는 것
-저장(나가면 코인과 수집이 사라짐), 추격 음악, 로비 일부와 2~4구역의 3D 모델
+추격 음악, 로비 일부와 2~4구역의 3D 모델

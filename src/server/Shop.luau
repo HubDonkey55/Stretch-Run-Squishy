@@ -6,7 +6,7 @@ local Catalog = require(Shared:WaitForChild("Catalog")) :: any
 local Rules = require(Shared:WaitForChild("Rules")) :: any
 local Looks = require(Shared:WaitForChild("Looks")) :: any
 local config = Shared:WaitForChild("MallangiConfig")
-type Profile = { coins: number, level: number, stars: { [string]: number }, plot: Instance?, income: number, shelf: { [string]: Model } }
+type Profile = { coins: number, level: number, stars: { [string]: number }, plot: Instance?, income: number, shelf: { [string]: Model }, ready: boolean, unknown: { [string]: number } }
 local Shop = {}
 local profiles: { [Player]: Profile } = {}
 local plots = workspace:WaitForChild("World"):WaitForChild("Plots")
@@ -23,7 +23,7 @@ local function publish(player: Player, p: Profile)
 end
 function Shop.join(player: Player)
 	if profiles[player] then return end
-	local p: Profile = { coins = 0, level = 0, stars = {}, plot = nil, income = 0, shelf = {} }
+	local p: Profile = { coins = 0, level = 0, stars = {}, plot = nil, income = 0, shelf = {}, ready = false, unknown = {} }
 	profiles[player] = p
 	for i = 1, #plots:GetChildren() do
 		local plot = plots:FindFirstChild("Plot" .. i)
@@ -58,7 +58,7 @@ function Shop.speed(player: Player): number
 end
 function Shop.upgrade(player: Player, most: number): boolean
 	local p = profiles[player]
-	if not p then return false end
+	if not p or not p.ready then return false end -- 불러오기 전에는 강화 값을 알 수 없습니다
 	local count = Rules.affordable(p.level, p.coins, cfg("MaxLevel"))
 	count = math.min(count, most)
 	for _ = 1, count do
@@ -68,14 +68,9 @@ function Shop.upgrade(player: Player, most: number): boolean
 	if count > 0 then publish(player, p) end
 	return count > 0
 end
--- 처음 가져오면 진열되고, 다시 가져오면 별이 올라 수입이 늘어납니다.
-function Shop.collect(player: Player, kind: any, together: boolean): (number, number)
-	local p = profiles[player]
-	if not p then return 0, 0 end
-	local stars = math.min((p.stars[kind.id] or 0) + 1, Rules.MAX_STARS)
+-- 별 수를 정하고 진열대와 이름표, 도감, 수입을 맞춥니다
+local function setStars(player: Player, p: Profile, kind: any, stars: number)
 	p.stars[kind.id] = stars
-	local reward = Rules.reward(kind.income, together)
-	p.coins += reward
 	p.income = 0
 	for id, count in p.stars do p.income += Rules.income(Catalog.byId[id].income, count) end
 	if p.plot and not p.shelf[kind.id] then
@@ -98,8 +93,44 @@ function Shop.collect(player: Player, kind: any, together: boolean): (number, nu
 		p.shelf[kind.id]:SetAttribute("Label", string.format('<font color="%s">%s</font>\n%s %s\n<font color="#A5E5AE">+%s/초</font>', rarity.hex, rarity.name, kind.name, string.rep("★", stars), Rules.short(per)))
 	end
 	player:SetAttribute("Star_" .. kind.id, stars)
+end
+-- 처음 가져오면 진열되고, 다시 가져오면 별이 올라 수입이 늘어납니다.
+function Shop.collect(player: Player, kind: any, together: boolean): (number, number)
+	local p = profiles[player]
+	if not p then return 0, 0 end
+	local stars = math.min((p.stars[kind.id] or 0) + 1, Rules.MAX_STARS)
+	setStars(player, p, kind, stars)
+	local reward = Rules.reward(kind.income, together)
+	p.coins += reward
 	publish(player, p)
 	return stars, reward
+end
+-- 저장된 것을 되돌려 놓습니다. 불러오는 동안 벌거나 모은 것은 더합니다. data가 nil이면 처음 온 사람입니다.
+function Shop.restore(player: Player, data: any)
+	local p = profiles[player]
+	if not p or p.ready then return end
+	p.ready = true
+	if data then
+		p.coins += data.coins
+		p.level = math.min(data.level, cfg("MaxLevel"))
+		for id, count in data.stars do
+			local kind = Catalog.byId[id]
+			if kind then
+				setStars(player, p, kind, math.min((p.stars[id] or 0) + count, Rules.MAX_STARS))
+			else
+				p.unknown[id] = count -- 지금 도감에 없는 말랑이도 버리지 않고 그대로 저장해 둡니다
+			end
+		end
+	end
+	publish(player, p)
+end
+-- 저장할 값. 아직 불러오지 못했으면 nil(저장하지 않음)
+function Shop.snapshot(player: Player): any
+	local p = profiles[player]
+	if not p or not p.ready then return nil end
+	local stars = table.clone(p.unknown)
+	for id, count in p.stars do stars[id] = count end
+	return { coins = p.coins, level = p.level, stars = stars }
 end
 local timer = 0
 function Shop.update(dt: number)

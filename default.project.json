@@ -130,6 +130,9 @@
     },
     "Shop": {
      "$path": "src/server/Shop.luau"
+    },
+    "Save": {
+     "$path": "src/server/Save.luau"
     }
    }
   },

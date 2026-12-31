@@ -180,7 +180,6 @@ for i, kind in Catalog.list do
 			detail.Text = string.format("%s +%s/초\n%s\n%s", string.rep("★", stars), Rules.short(Rules.income(kind.income, stars)), kind.desc, kind.study)
 			if not known[kind.id] then
 				known[kind.id] = true
-				fresh += 1
 			end
 		elseif showAll then
 			Portrait.fill(picture, kind)
@@ -266,7 +265,16 @@ end
 notice.OnClientEvent:Connect(function(id: string, stars: number, reward: number, together: boolean)
 	local kind = Catalog.byId[id]
 	showReward(kind, stars, reward, together)
+	if stars == 1 then -- 새로 모은 것만 셉니다. 저장에서 불러온 말랑이는 새 것이 아닙니다
+		fresh += 1
+		refreshTitle()
+	end
 end)
+local function checkSave()
+	if player:GetAttribute("SaveState") == "off" then say("저장 서버에 연결하지 못했어요. 이번에 모은 것은 저장되지 않아요.", 8) end
+end
+player:GetAttributeChangedSignal("SaveState"):Connect(checkSave)
+checkSave()
 
 local function rootOf(userId: number): BasePart?
 	local other = Players:GetPlayerByUserId(userId)
