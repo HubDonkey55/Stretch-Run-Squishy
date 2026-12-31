@@ -5,7 +5,7 @@ local ModelKit = require(script.Parent:WaitForChild("ModelKit")) :: any
 local config = ReplicatedStorage:WaitForChild("Shared"):WaitForChild("MallangiConfig")
 local world = workspace:WaitForChild("World")
 -- 그림자가 눈에 잘 띄지 않는 모델은 그림자를 꺼서 렉을 줄입니다
-local NO_SHADOW: { [string]: boolean } = { BakeryWall = true, BakeryPillar = true, BakeryNest = true, FlourSacks = true, BerryPlanter = true, MenuBoard = true, LobbySignText = true }
+local NO_SHADOW: { [string]: boolean } = { BakeryWall = true, BakeryPillar = true, BakeryNest = true, FlourSacks = true, BerryPlanter = true, MenuBoard = true, World1SignText = true }
 
 -- 불빛: 등마다 적힌 Lux 값 x MallangiConfig의 LampPower. 로블록스에는 실제 럭스 단위가 없어 400을 밝기 1로 봅니다.
 local function watchLight(light: Instance)

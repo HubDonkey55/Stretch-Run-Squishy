@@ -266,21 +266,7 @@ for s, n in ((-1, "L"), (1, "R")):  # 길 양옆 낮은 울타리(구간 끊어 
         for q in range(4):
             deco[f"Rail{n}{k}Post{q}"] = P([1.2, 4, 1.2], [x, 2, z0 + ln * q / 3], (150, 124, 100), "Wood", CanCollide=False)
 
-# 로비 베이커리 무대: 큰 간판·차양·진열대·오븐 (길 가운데는 비움)
-if USE_MODELS:  # 큰 간판: 케이크 판과 입체 글씨(앞뒤). 기둥 두 개만 부딪힙니다
-    spot(deco, "BakerySign", "LobbySign", 0, 34, 180)
-    for q, x in enumerate((-30, 30)): post(deco, f"BakerySignPost{q}", x, 34, 3.4, 20)
-    for n, z, face in (("Front", 35.05, 180), ("Back", 32.95, 0)):  # 글씨는 바닥에서 22.5 위, 판에 살짝 파묻어 붙임
-        spot(deco, "BakerySignText" + n, "LobbySignText", 0, z, face); deco["BakerySignText" + n]["$properties"]["CFrame"][1] += 22.5
-else:
-    deco["BakerySignPostL"] = P([2, 24, 2], [-30, 12, 34], (150, 124, 100), "Wood")
-    deco["BakerySignPostR"] = P([2, 24, 2], [30, 12, 34], (150, 124, 100), "Wood")
-    deco["BakerySignFrame"] = P([64, 13, 1.2], [0, 26, 33.6], (196, 150, 140), "Wood")
-    deco["BakerySign"] = P([60, 10.5, 1.6], [0, 26, 34.4], (250, 240, 226))
-    board_text(deco["BakerySign"], "말랑이 베이커리", (60, 10.5), "Back", 16); board_text(deco["BakerySignFrame"], "말랑이 베이커리", (64, 13), "Front", 16)
-    for i in range(7):
-        deco[f"BakerySignBall{i}"] = B([3, 3, 3], [-27 + i * 9, 33.2, 34.4],
-                                       [(228, 161, 182), (240, 220, 170), (170, 210, 190)][i % 3], CanCollide=False)
+# 로비 베이커리 소품: 차양·진열대·오븐 (길 가운데는 비움)
 if USE_MODELS:  # 진열대는 차양 가운데로 옮겨 제대로 덮이게 합니다
     for n, x in (("L", -52), ("R", 52)):
         awning_model(deco, "BakeryAwning" + n, x, 52, 180, 34 / 30); model(deco, "BakeryCase" + n, "DisplayCase", x, 52, (19, 9.8, 8), 180)  # 앞면이 로비 안쪽을 봄
@@ -358,11 +344,11 @@ for i, (name, floor, road, wall, stripe, cap, rib, glass) in enumerate(Z):
     f["Line"] = P([HALF * 2, 0.3, 3], [0, 0.15, z0 - 1.5], rib, "Wood" if i < 2 else "Basalt", CanCollide=False)
     for q, dx in enumerate(() if bakery else (-60, -30, 0, 30, 60)):  # 입구 경계 장식구
         f[f"LineBall{q}"] = B([2.2, 2.2, 2.2], [dx, 1.4, z0 - 1.5], stripe, CanCollide=False)
-    if bakery:  # 길 위로 16스터드가 비는 입구 문. 글씨는 간판 앞(로비 쪽)에 띄웁니다
-        spot(f, "BakeryGate", "BakeryGate", 0, z0 - 3, 180)
-        for q, sx in enumerate((-20.5, 20.5)): post(f, f"BakeryGatePost{q}", sx, z0 - 3, 4.5, 20)
-        f["Sign"] = P([1, 1, 1], [0, 19.6, z0 - 0.8], (255, 255, 255), Transparency=1, CanCollide=False, CastShadow=False,
-                      attrs={"Label": f"{i + 1}구역 · {name}", "LabelHeight": 0, "LabelSize": 4.6})
+    if bakery:  # 입구 간판: 케이크 판과 두 줄 입체 글씨(앞뒤). 밑으로 18스터드가 비고 기둥 두 개만 부딪힙니다
+        spot(f, "Gate", "LobbySign", 0, z0 - 3, 180)
+        for q, sx in enumerate((-30, 30)): post(f, f"GatePost{q}", sx, z0 - 3, 3.4, 20)
+        for n, dz, face in (("Front", -1.95, 180), ("Back", -4.05, 0)):  # 글씨는 바닥에서 22.15 위, 판에 살짝 파묻어 붙임
+            spot(f, "GateText" + n, "World1SignText", 0, z0 + dz, face); f["GateText" + n]["$properties"]["CFrame"][1] += 22.15
     else:
         f["SignPost"] = P([1.5, 8, 1.5], [-34, 4, z0 - 6], (110, 90, 72), "Wood")
         f["SignFrame"] = P([15.5, 7.5, 0.7], [-34, 10, z0 - 6.35], shade(rib, 0.8), "Wood")

@@ -1,5 +1,5 @@
 {
- "name": "Stretch Run Squishy D.0.14",
+ "name": "Stretch Run Squishy D.0.15",
  "tree": {
   "$className": "DataModel",
   "ReplicatedStorage": {
@@ -3877,7 +3877,7 @@
        ]
       },
       "BorderSizePixel": 0,
-      "Text": "D.0.14 · Bakery",
+      "Text": "D.0.15 · Bakery",
       "TextSize": 12,
       "TextColor3": [
        1.0,
@@ -25543,226 +25543,6 @@
        "CanCollide": false
       }
      },
-     "BakerySign": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        1,
-        1,
-        1
-       ],
-       "CFrame": [
-        0,
-        0.5,
-        34,
-        -1.0,
-        0.0,
-        0.0,
-        0.0,
-        1.0,
-        0,
-        -0.0,
-        0.0,
-        -1.0
-       ],
-       "Color": [
-        0.8941,
-        0.7451,
-        0.7843
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "Transparency": 1,
-       "CastShadow": false,
-       "CanCollide": false
-      },
-      "$attributes": {
-       "Model": {
-        "String": "LobbySign"
-       },
-       "ScaleX": {
-        "Float64": 1
-       },
-       "ScaleY": {
-        "Float64": 1
-       },
-       "ScaleZ": {
-        "Float64": 1
-       }
-      }
-     },
-     "BakerySignPost0": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        3.4,
-        20,
-        3.4
-       ],
-       "CFrame": [
-        -30,
-        10.0,
-        34,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        1.0,
-        1.0,
-        1.0
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "Transparency": 1,
-       "CastShadow": false
-      }
-     },
-     "BakerySignPost1": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        3.4,
-        20,
-        3.4
-       ],
-       "CFrame": [
-        30,
-        10.0,
-        34,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
-       ],
-       "Color": [
-        1.0,
-        1.0,
-        1.0
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "Transparency": 1,
-       "CastShadow": false
-      }
-     },
-     "BakerySignTextFront": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        1,
-        1,
-        1
-       ],
-       "CFrame": [
-        0,
-        23.0,
-        35.05,
-        -1.0,
-        0.0,
-        0.0,
-        0.0,
-        1.0,
-        0,
-        -0.0,
-        0.0,
-        -1.0
-       ],
-       "Color": [
-        0.8941,
-        0.7451,
-        0.7843
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "Transparency": 1,
-       "CastShadow": false,
-       "CanCollide": false
-      },
-      "$attributes": {
-       "Model": {
-        "String": "LobbySignText"
-       },
-       "ScaleX": {
-        "Float64": 1
-       },
-       "ScaleY": {
-        "Float64": 1
-       },
-       "ScaleZ": {
-        "Float64": 1
-       }
-      }
-     },
-     "BakerySignTextBack": {
-      "$className": "Part",
-      "$properties": {
-       "Anchored": true,
-       "Size": [
-        1,
-        1,
-        1
-       ],
-       "CFrame": [
-        0,
-        23.0,
-        32.95,
-        1.0,
-        -0.0,
-        0.0,
-        0.0,
-        1.0,
-        0,
-        -0.0,
-        0.0,
-        1.0
-       ],
-       "Color": [
-        0.8941,
-        0.7451,
-        0.7843
-       ],
-       "Material": "SmoothPlastic",
-       "TopSurface": "Smooth",
-       "BottomSurface": "Smooth",
-       "Transparency": 1,
-       "CastShadow": false,
-       "CanCollide": false
-      },
-      "$attributes": {
-       "Model": {
-        "String": "LobbySignText"
-       },
-       "ScaleX": {
-        "Float64": 1
-       },
-       "ScaleY": {
-        "Float64": 1
-       },
-       "ScaleZ": {
-        "Float64": 1
-       }
-      }
-     },
      "BakeryAwningL": {
       "$className": "Part",
       "$properties": {
@@ -28828,7 +28608,7 @@
        "CanCollide": false
       }
      },
-     "BakeryGate": {
+     "Gate": {
       "$className": "Part",
       "$properties": {
        "Anchored": true,
@@ -28865,7 +28645,7 @@
       },
       "$attributes": {
        "Model": {
-        "String": "BakeryGate"
+        "String": "LobbySign"
        },
        "ScaleX": {
         "Float64": 1
@@ -28878,17 +28658,17 @@
        }
       }
      },
-     "BakeryGatePost0": {
+     "GatePost0": {
       "$className": "Part",
       "$properties": {
        "Anchored": true,
        "Size": [
-        4.5,
+        3.4,
         20,
-        4.5
+        3.4
        ],
        "CFrame": [
-        -20.5,
+        -30,
         10.0,
         -3,
         1,
@@ -28913,17 +28693,17 @@
        "CastShadow": false
       }
      },
-     "BakeryGatePost1": {
+     "GatePost1": {
       "$className": "Part",
       "$properties": {
        "Anchored": true,
        "Size": [
-        4.5,
+        3.4,
         20,
-        4.5
+        3.4
        ],
        "CFrame": [
-        20.5,
+        30,
         10.0,
         -3,
         1,
@@ -28948,7 +28728,7 @@
        "CastShadow": false
       }
      },
-     "Sign": {
+     "GateTextFront": {
       "$className": "Part",
       "$properties": {
        "Anchored": true,
@@ -28959,39 +28739,92 @@
        ],
        "CFrame": [
         0,
-        19.6,
-        -0.8,
-        1,
+        22.65,
+        -1.95,
+        -1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
         0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1
+        -0.0,
+        0.0,
+        -1.0
        ],
        "Color": [
-        1.0,
-        1.0,
-        1.0
+        0.8941,
+        0.7451,
+        0.7843
        ],
        "Material": "SmoothPlastic",
        "TopSurface": "Smooth",
        "BottomSurface": "Smooth",
        "Transparency": 1,
-       "CanCollide": false,
-       "CastShadow": false
+       "CastShadow": false,
+       "CanCollide": false
       },
       "$attributes": {
-       "Label": {
-        "String": "1구역 · 베이커리 마을"
+       "Model": {
+        "String": "World1SignText"
        },
-       "LabelHeight": {
-        "Float64": 0
+       "ScaleX": {
+        "Float64": 1
        },
-       "LabelSize": {
-        "Float64": 4.6
+       "ScaleY": {
+        "Float64": 1
+       },
+       "ScaleZ": {
+        "Float64": 1
+       }
+      }
+     },
+     "GateTextBack": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1,
+        1,
+        1
+       ],
+       "CFrame": [
+        0,
+        22.65,
+        -4.05,
+        1.0,
+        -0.0,
+        0.0,
+        0.0,
+        1.0,
+        0,
+        -0.0,
+        0.0,
+        1.0
+       ],
+       "Color": [
+        0.8941,
+        0.7451,
+        0.7843
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "Transparency": 1,
+       "CastShadow": false,
+       "CanCollide": false
+      },
+      "$attributes": {
+       "Model": {
+        "String": "World1SignText"
+       },
+       "ScaleX": {
+        "Float64": 1
+       },
+       "ScaleY": {
+        "Float64": 1
+       },
+       "ScaleZ": {
+        "Float64": 1
        }
       }
      },
