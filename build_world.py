@@ -463,10 +463,11 @@ for i in range(6):
     p["SignPost"] = P([1.2, 12, 1.2], [side * 127, 6, z], (150, 124, 100), "Wood")
     p["Sign"] = P([1, 3, 20], [side * 127, 11, z], (196, 178, 156), "WoodPlanks")
     p["Front"] = P([1, 0.2, 20], [side * 49, 0.2, z], pc[i], Transparency=1, CanCollide=False)
-    for k in range(60):  # 한 줄에 10칸씩 6줄
-        row_, colm = divmod(k, 10); h = 1 + row_ * 1.4
-        p[f"Slot{k + 1}"] = P([6, h, 5.2], [side * (63 + row_ * 11), 1 + h / 2, z - 26.1 + colm * 5.8], (186, 168, 148), "WoodPlanks")
-        p[f"SlotTop{k + 1}"] = P([6.4, 0.35, 5.6], [side * (63 + row_ * 11), 1 + h + 0.18, z - 26.1 + colm * 5.8], shade(pc[i], 1.04), CanCollide=False)
+    for k in range(10):  # 5칸씩 2줄. 1번이 앞줄 가운데(가장 많이 버는 말랑이 자리)이고 번호가 커질수록 바깥쪽
+        row_, colm = divmod(k, 5); h = 1.6 + row_ * 2.4
+        sx, sz = side * (64 + row_ * 13), z + (0, -1, 1, -2, 2)[colm] * 11.4
+        p[f"Slot{k + 1}"] = P([7, h, 7], [sx, 1 + h / 2, sz], (186, 168, 148), "WoodPlanks")
+        p[f"SlotTop{k + 1}"] = P([7.4, 0.35, 7.4], [sx, 1 + h + 0.18, sz], shade(pc[i], 1.04), CanCollide=False)
     c = P([4, 4, 12], [side * 50, 2, z + 37], (222, 206, 188), "WoodPlanks")
     c["OpenShop"] = {"$className": "ProximityPrompt", "$properties": {"ActionText": "열기", "ObjectText": "상점", "RequiresLineOfSight": False, "MaxActivationDistance": 14}}
     c["$attributes"] = {"Label": {"String": "상점"}, "LabelHeight": {"Float64": 7}, "LabelSize": {"Float64": 2.4}}

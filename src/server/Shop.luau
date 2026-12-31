@@ -90,6 +90,42 @@ local function label(p: Profile, kind: any, stars: number)
 	model:SetAttribute("LabelDistance", 45)
 	model:SetAttribute("Label", string.format('<font color="%s">%s</font>\n%s %s\n<font color="#A5E5AE">+%s/초</font>', rarity.hex, rarity.name, kind.name, string.rep("★", stars), Rules.short(per)))
 end
+-- 수입이 높은 순서로 진열대(Slot1~10)에 놓습니다. 자리가 모자라면 약한 말랑이부터 빠집니다.
+-- 빠진 말랑이도 도감에 남고 수입(countIncome)에 그대로 들어갑니다.
+local function arrange(p: Profile)
+	local plot = p.plot
+	if not plot then return end
+	local ranks = {}
+	for id, count in p.stars do
+		local kind = Catalog.byId[id]
+		table.insert(ranks, { kind = kind, stars = count, income = Rules.income(kind.income, count), order = table.find(Catalog.list, kind) or 0 })
+	end
+	table.sort(ranks, function(a, b) return if a.income ~= b.income then a.income > b.income else a.order < b.order end)
+	local shown: { [string]: boolean } = {}
+	for i, rank in ranks do
+		local slot = plot:FindFirstChild("Slot" .. i)
+		if not slot or not slot:IsA("BasePart") then break end
+		local id = rank.kind.id
+		shown[id] = true
+		local model = p.shelf[id]
+		local fresh = model == nil
+		if fresh then
+			model = Looks.display(rank.kind)
+			p.shelf[id] = model
+		end
+		model:PivotTo(slot.CFrame * CFrame.new(0, slot.Size.Y / 2 + model.PrimaryPart.Size.Y / 2, 0) * CFrame.Angles(0, if slot.Position.X < 0 then -math.pi / 2 else math.pi / 2, 0))
+		if fresh then
+			label(p, rank.kind, rank.stars)
+			model.Parent = plot
+		end
+	end
+	for id, model in table.clone(p.shelf) do
+		if not shown[id] then
+			model:Destroy()
+			p.shelf[id] = nil
+		end
+	end
+end
 local function setStand(p: Profile, tier: number)
 	p.stand = tier
 	countIncome(p)
@@ -109,16 +145,7 @@ end
 local function setStars(player: Player, p: Profile, kind: any, stars: number)
 	p.stars[kind.id] = stars
 	countIncome(p)
-	if p.plot and not p.shelf[kind.id] then
-		local index = table.find(Catalog.list, kind) or 1
-		local slot = p.plot:FindFirstChild("Slot" .. index)
-		if slot and slot:IsA("BasePart") then
-			local model = Looks.display(kind)
-			model:PivotTo(slot.CFrame * CFrame.new(0, slot.Size.Y / 2 + model.PrimaryPart.Size.Y / 2, 0) * CFrame.Angles(0, if slot.Position.X < 0 then -math.pi / 2 else math.pi / 2, 0))
-			model.Parent = p.plot
-			p.shelf[kind.id] = model
-		end
-	end
+	arrange(p)
 	label(p, kind, stars)
 	player:SetAttribute("Star_" .. kind.id, stars)
 end

@@ -1,5 +1,5 @@
 --!strict
--- 말랑이 목록. 줄을 추가하면 새 말랑이가 생깁니다. (진열대 자리는 순서대로, 지금은 60칸)
+-- 말랑이 목록. 줄을 추가하면 새 말랑이가 생깁니다. (가게에는 수입이 높은 10개만 진열됩니다: Shop.luau의 arrange)
 -- income: 초당 수입, rarity: 등급(1~5), slipAt: 놓치는 배율
 export type Kind = {
 	id: string, name: string, zone: number, rarity: number, income: number,
