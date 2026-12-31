@@ -1,5 +1,5 @@
 # main에 새 게임 파일이 올라가면 로블록스 비공개 베타에 자동으로 게시합니다.
-# main에 합치기 전에 베타에서 시험하려면, 작업 브랜치에서 커밋 메시지에 [게시]를 적습니다.
+# main에 합치기 전에 베타에서 시험하려면, 작업 브랜치에서 커밋 메시지에 [게시]를 적거나 이 작업을 그 브랜치로 직접 실행합니다(Run workflow).
 # 준비: Settings > Secrets and variables > Actions > Secrets에 ROBLOX_API_KEY를 넣습니다(universe의 publish 권한)
 name: 로블록스에 게시
 on:
@@ -14,7 +14,7 @@ concurrency:
 jobs:
   publish:
     # 백업 저장소에서는 게시하지 않습니다
-    if: github.repository == 'HubDonkey55/Stretch-Run-Squishy' && (github.ref == 'refs/heads/main' || contains(github.event.head_commit.message, '[게시]'))
+    if: github.repository == 'HubDonkey55/Stretch-Run-Squishy' && (github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[게시]'))
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
