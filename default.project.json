@@ -164,8 +164,8 @@
     "Jelly": {
      "$path": "src/client/Jelly.luau"
     },
-    "Poke": {
-     "$path": "src/client/Poke.client.luau"
+    "SquishView": {
+     "$path": "src/client/SquishView.client.luau"
     },
     "Effects": {
      "$path": "src/client/Effects.client.luau"

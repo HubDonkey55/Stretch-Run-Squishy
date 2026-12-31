@@ -1,5 +1,5 @@
 --!strict
--- 가게에 진열된 말랑이를 만질 때 쓰는 말랑한 몸. 누르면 들어가고, 당기면 늘어났다가 출렁이며 돌아옵니다.
+-- 도감에서 말랑이를 만질 때 쓰는 말랑한 몸(SquishView.client.luau가 씁니다). 누르면 들어가고, 당기면 늘어났다가 출렁이며 돌아옵니다.
 -- 로딩창의 Toy3D와 같은 계산과 같은 느낌 값입니다(Toy3D는 다른 스크립트보다 먼저 실행돼야 해서 따로 둡니다).
 -- 자리와 크기는 몸을 반지름 1인 공으로 보고 계산한 뒤, 말랑이마다 다른 반지름(radii)을 곱합니다.
 local AssetService = game:GetService("AssetService")
@@ -9,7 +9,7 @@ local FEEL = {
 }
 local SLOW_PART = 0.7 -- 자국 중 천천히 차오르는 몫
 local DETAIL = 8 -- 점 개수 = 10 x DETAIL^2 + 2 (642개)
-local BOUND = 3.6 -- 메시를 처음 만들 때의 반지름(스터드). 진열 말랑이보다 조금 크게
+local BOUND = 3.6 -- 메시를 처음 만들 때의 반지름(스터드). 도감에 띄운 말랑이보다 조금 크게
 
 -- 고르게 나눈 공
 local function sphere(): ({ Vector3 }, { { number } })
@@ -203,7 +203,7 @@ function Jelly.new(parent: Instance): any
 		for i = 1, n do
 			local p = rest[i] * (1 + slow[i] + fast[i] + puff)
 			for _, pull in pulls do p += pull.offset * pull.grip[i] end
-			local high = math.max(0, p.Y + radii.Y) -- 진열대에 닿은 밑은 그대로 붙어 있습니다
+			local high = math.max(0, p.Y + radii.Y) -- 바닥에 닿은 밑은 그대로 붙어 있습니다
 			local tilt = high / (radii.Y * 2) * size
 			pos[i] = Vector3.new(p.X * side + lean.X * tilt, high * up - radii.Y, p.Z * side + lean.Z * tilt)
 		end

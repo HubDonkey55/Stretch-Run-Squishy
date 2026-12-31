@@ -1,0 +1,211 @@
+--!strict
+-- 도감에서 모은 말랑이를 누르면 크게 띄워 만집니다. 한 번 누르면 들어가고, 톡톡 두 번 누른 채 끌면 당겨집니다(로딩창과 같음).
+-- 내 화면에서만 움직이고 코인이나 수입에는 영향이 없습니다. 도감 UI(build_ui.py)는 고치지 않고, 카드 위에 버튼만 얹습니다.
+local ContextActionService = game:GetService("ContextActionService")
+local GuiService = game:GetService("GuiService")
+local Lighting = game:GetService("Lighting")
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+local UserInputService = game:GetService("UserInputService")
+local Shared = ReplicatedStorage:WaitForChild("Shared")
+local Catalog = require(Shared:WaitForChild("Catalog")) :: any
+local Looks = require(Shared:WaitForChild("Looks")) :: any
+local Jelly = require(script.Parent:WaitForChild("Jelly")) :: any
+local player = Players.LocalPlayer
+local playerGui = player:WaitForChild("PlayerGui")
+local mainGui = playerGui:WaitForChild("MallangiUI") :: any
+local items = ReplicatedStorage:WaitForChild("Items")
+local HOME = Vector3.new(0, 7000, 0) -- 아무것도 없는 높은 곳에 작은 무대를 만듭니다
+local FOV = 40
+local DOUBLE, NEAR = 0.38, 0.09 -- 두 번 누르기로 보는 시간(초)과 거리(화면 높이 비율)
+local HINT = "꾹 누르면 쏙! 톡톡 두 번 눌러 끌면 쭈욱!"
+local INK, CREAM, PINK, WHITE = Color3.fromRGB(53, 23, 45), Color3.fromRGB(250, 241, 230), Color3.fromRGB(240, 200, 212), Color3.fromRGB(255, 252, 246)
+
+local function make(class: string, props: { [string]: any }, parent: Instance?): any
+	local item = Instance.new(class) :: any
+	for key, value in props do item[key] = value end
+	if parent then item.Parent = parent end
+	return item
+end
+local function click()
+	local sounds = game:GetService("SoundService"):FindFirstChild("MallangiSounds")
+	local sound = sounds and sounds:FindFirstChild("Click") :: any
+	if sound and sound.SoundId ~= "" then sound:Play() end
+end
+
+-- 화면: 이름, 안내, 돌아가기
+local gui = make("ScreenGui", { Name = "SquishView", IgnoreGuiInset = true, ResetOnSpawn = false, DisplayOrder = 500, Enabled = false })
+local pad = make("Frame", { Name = "Pad", Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, Active = true }, gui)
+local function label(name: string, y: number, height: number, color: Color3): any
+	local text = make("TextLabel", { Name = name, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, y), Size = UDim2.fromScale(0.8, height), BackgroundTransparency = 1, Font = Enum.Font.GothamBold, TextScaled = true, TextColor3 = color, Text = "" }, pad)
+	return text
+end
+local title, hint = label("Title", 0.13, 0.08, INK), label("Hint", 0.21, 0.042, Color3.fromRGB(92, 66, 58))
+local back = make("TextButton", { Name = "Back", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.9), Size = UDim2.new(0.24, 40, 0.06, 20), BackgroundColor3 = Color3.fromRGB(206, 104, 138), BorderSizePixel = 0, Font = Enum.Font.GothamBold, TextScaled = true, TextColor3 = WHITE, Text = "도감으로 돌아가기", ZIndex = 5 }, pad)
+make("UICorner", { CornerRadius = UDim.new(1, 0) }, back)
+make("UIStroke", { Color = WHITE, Thickness = 3, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, back)
+make("UIPadding", { PaddingTop = UDim.new(0.24, 0), PaddingBottom = UDim.new(0.24, 0), PaddingLeft = UDim.new(0.1, 0), PaddingRight = UDim.new(0.1, 0) }, back)
+gui.Parent = playerGui
+
+type Follow = { part: BasePart, from: CFrame, at: number }
+type View = { stage: Folder, model: Model, at: CFrame, follows: { Follow }, eye: Vector3, look: Vector3, soft: boolean }
+local jelly: any = nil
+local broken = false
+local view: View? = nil
+local holding: any = nil -- 지금 누르고 있는 손가락(마우스는 "mouse")
+local oldFov = 70
+
+local function radiiOf(kind: any, body: BasePart): (Vector3, boolean)
+	-- 고리 모양은 가운데 몸이 작아(Looks.display의 0.34, 0.34, 0.4) 전체 크기로 되돌립니다
+	if kind.shape == "ring" then return Vector3.new(body.Size.X / 0.34, body.Size.Y / 0.34, body.Size.Z / 0.4) / 2, true end
+	return body.Size / 2, false
+end
+local function close()
+	local now = view
+	if not now then return end
+	view, holding = nil, nil
+	if jelly then jelly.hide() end
+	now.stage:Destroy()
+	RunService:UnbindFromRenderStep("SquishView")
+	ContextActionService:UnbindAction("SquishViewFreeze")
+	local camera = workspace.CurrentCamera :: Camera
+	camera.CameraType, camera.FieldOfView = Enum.CameraType.Custom, oldFov
+	gui.Enabled, mainGui.Enabled = false, true
+end
+local function busy(): boolean -- 말랑이를 들고 있을 때는 열지 않습니다(동료와 함께 끌려가지 않게)
+	for _, f in items:GetChildren() do
+		local phase = f:GetAttribute("Phase")
+		if (phase == "held" or phase == "waiting") and (f:GetAttribute("A") == player.UserId or f:GetAttribute("B") == player.UserId) then return true end
+	end
+	return false
+end
+local function open(kind: any)
+	if view or type(player:GetAttribute("Star_" .. kind.id)) ~= "number" or busy() then return end
+	if not jelly and not broken then
+		local ok, made = pcall(Jelly.new, workspace)
+		if ok and made then jelly = made else
+			broken = true
+			warn("[말랑이] 이 기기에서는 말랑이를 만질 수 없어 보여주기만 합니다: " .. tostring(if ok then "메모리 부족" else made))
+		end
+	end
+	if view then return end -- 만드는 동안 두 번 눌린 경우
+	-- 해가 말랑이의 왼쪽 앞을 비추도록 무대를 돌립니다. 앞은 -Z
+	local sun = Lighting:GetSunDirection()
+	local base = CFrame.new(HOME) * CFrame.Angles(0, math.atan2(sun.X, sun.Z) - math.atan2(0.6, -1), 0)
+	local stage = Instance.new("Folder")
+	stage.Name = "SquishStage"
+	local model = Looks.display(kind) :: Model
+	local body = model.PrimaryPart :: BasePart
+	local radii, ring = radiiOf(kind, body)
+	local tall = radii.Y * 2
+	model:PivotTo(base * CFrame.new(0, radii.Y, 0))
+	local at = body.CFrame
+	local function block(size: Vector3, where: Vector3, color: Color3): any
+		return make("Part", { Size = size, CFrame = base * CFrame.new(where), Color = color, Material = Enum.Material.SmoothPlastic, Anchored = true, CanCollide = false, CanQuery = false, CanTouch = false, CastShadow = false }, stage)
+	end
+	block(Vector3.new(400, 1, 90), Vector3.new(0, -0.5, 30), PINK)
+	block(Vector3.new(400, 200, 1), Vector3.new(0, 0, 45), CREAM)
+	local lamp = block(Vector3.one, Vector3.new(5, 8, -10), WHITE)
+	lamp.Transparency = 1
+	make("PointLight", { Color = Color3.fromRGB(255, 244, 236), Brightness = 0.9, Range = 40, Shadows = false }, lamp)
+	model.Parent = stage
+	local follows: { Follow } = {}
+	if jelly then
+		jelly.attach(at, radii, body.Color, Enum.Material.SmoothPlastic, not ring) -- 빛나는 말랑이도 크게 볼 때는 눈이 편한 재질로
+		for _, part in model:GetDescendants() do
+			if not part:IsA("BasePart") then continue end
+			if part == body and not ring then
+				part.Transparency = 1
+			else
+				local from = at:ToObjectSpace(part.CFrame)
+				table.insert(follows, { part = part, from = from, at = jelly.nearest(from.Position) })
+			end
+		end
+	end
+	stage.Parent = workspace
+	local camera = workspace.CurrentCamera :: Camera
+	oldFov = camera.FieldOfView
+	local wide = camera.ViewportSize.X / math.max(camera.ViewportSize.Y, 1)
+	local far = math.max(tall, radii.X * 2) * 2.35 * math.max(1, 0.9 / math.max(wide, 0.1)) -- 세로로 긴 화면에서는 뒤로 물러납니다
+	local eye, look = (base * CFrame.new(0, tall * 0.5 + far * 0.13, -far)).Position, (base * CFrame.new(0, tall * 0.5 + far * 0.015, 0)).Position
+	view = { stage = stage, model = model, at = at, follows = follows, eye = eye, look = look, soft = jelly ~= nil }
+	title.Text, hint.Text = kind.name, if jelly then HINT else "이 기기에서는 구경만 할 수 있어요"
+	mainGui.Enabled, gui.Enabled = false, true
+	click()
+	ContextActionService:BindActionAtPriority("SquishViewFreeze", function() return Enum.ContextActionResult.Sink end, false, 3000,
+		Enum.PlayerActions.CharacterForward, Enum.PlayerActions.CharacterBackward, Enum.PlayerActions.CharacterLeft, Enum.PlayerActions.CharacterRight, Enum.PlayerActions.CharacterJump)
+	RunService:BindToRenderStep("SquishView", Enum.RenderPriority.Last.Value, function()
+		local now = view
+		if not now then return end
+		camera.CameraType, camera.FieldOfView, camera.CFrame = Enum.CameraType.Scriptable, FOV, CFrame.lookAt(now.eye, now.look)
+		UserInputService.MouseBehavior = Enum.MouseBehavior.Default
+	end)
+end
+back.Activated:Connect(function()
+	click()
+	close()
+end)
+-- 구경하다 쓰러지면 바로 닫아 상황을 알 수 있게 합니다
+local function watch(character: Model)
+	close()
+	local humanoid = character:WaitForChild("Humanoid", 10) :: Humanoid?
+	if humanoid then humanoid.Died:Connect(close) end
+end
+if player.Character then task.spawn(watch, player.Character) end
+player.CharacterAdded:Connect(watch)
+
+-- 누르기와 끌기
+local function aim(input: InputObject): (Vector3, Vector3, Vector3)
+	local now, camera = view :: View, workspace.CurrentCamera :: Camera
+	local inset = GuiService:GetGuiInset()
+	local ray = camera:ViewportPointToRay(input.Position.X + inset.X, input.Position.Y + inset.Y)
+	return now.at:PointToObjectSpace(ray.Origin), now.at:VectorToObjectSpace(ray.Direction), now.at:VectorToObjectSpace(camera.CFrame.LookVector)
+end
+local lastAt, lastX, lastY = -10, 0, 0
+pad.InputBegan:Connect(function(input: InputObject)
+	local touch = input.UserInputType == Enum.UserInputType.Touch
+	if not view or not view.soft or holding ~= nil or not (touch or input.UserInputType == Enum.UserInputType.MouseButton1) then return end
+	local x, y, now = input.Position.X, input.Position.Y, os.clock()
+	local double = now - lastAt < DOUBLE and math.sqrt((x - lastX) ^ 2 + (y - lastY) ^ 2) < NEAR * math.max(pad.AbsoluteSize.Y, 1)
+	lastAt, lastX, lastY = if double then -10 else now, x, y
+	holding = if touch then input else "mouse"
+	local from, way, look = aim(input)
+	jelly.press(holding, from, way, look, double)
+end)
+UserInputService.InputChanged:Connect(function(input: InputObject)
+	if holding == nil or not view then return end
+	if input == holding or (holding == "mouse" and input.UserInputType == Enum.UserInputType.MouseMovement) then
+		local from, way, look = aim(input)
+		jelly.move(holding, from, way, look)
+	end
+end)
+UserInputService.InputEnded:Connect(function(input: InputObject)
+	if holding == nil then return end
+	if input == holding or (holding == "mouse" and input.UserInputType == Enum.UserInputType.MouseButton1) then
+		jelly.lift(holding)
+		holding = nil
+	end
+end)
+RunService.RenderStepped:Connect(function(dt: number)
+	local now = view
+	if not now or not now.soft then return end
+	jelly.step(dt)
+	for _, f in now.follows do f.part.CFrame = now.at * (CFrame.new(jelly.moved(f.at)) * f.from) end
+end)
+
+-- 도감 카드: 모은 말랑이에만 버튼과 "만지기" 표시를 얹습니다
+local list = mainGui:WaitForChild("IndexPanel"):WaitForChild("List")
+local function dress(cell: Instance)
+	local kind = Catalog.byId[cell.Name]
+	if not kind or cell:FindFirstChild("Touch") then return end
+	local button = make("TextButton", { Name = "Touch", Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, Text = "", AutoButtonColor = false, ZIndex = 50 }, cell)
+	local mark = make("TextLabel", { Name = "Mark", AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -5, 0, 6), Size = UDim2.fromOffset(43, 20), BackgroundColor3 = Color3.fromRGB(206, 104, 138), BorderSizePixel = 0, Font = Enum.Font.GothamBold, TextSize = 12, TextColor3 = WHITE, Text = "만지기", ZIndex = 51 }, button)
+	make("UICorner", { CornerRadius = UDim.new(1, 0) }, mark)
+	local function refresh() button.Visible = type(player:GetAttribute("Star_" .. kind.id)) == "number" end
+	refresh()
+	player:GetAttributeChangedSignal("Star_" .. kind.id):Connect(refresh)
+	button.Activated:Connect(function() open(kind) end)
+end
+for _, cell in list:GetChildren() do dress(cell) end
+list.ChildAdded:Connect(dress)
