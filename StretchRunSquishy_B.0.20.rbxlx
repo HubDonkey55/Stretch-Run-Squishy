@@ -11764,7 +11764,7 @@ return { w = 82, h = 54, colors = "35172d001d0014ff26061dff262626062a0b22ff33162
             <YS>0</YS>
             <YO>22</YO>
           </UDim2>
-          <string name="Text">B.0.19 · Bakery</string>
+          <string name="Text">B.0.20 · Bakery</string>
           <Color3 name="TextColor3">
             <R>1</R>
             <G>0.9647</G>

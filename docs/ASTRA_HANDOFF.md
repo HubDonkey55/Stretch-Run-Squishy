@@ -1,6 +1,6 @@
 # Astra 인수인계: Stretch Run Squishy
 
-기준: 2026-12-31, 브랜치 `main-wwaih2`, 버전 B.0.19
+기준: 2026-12-31, 브랜치 `main-wwaih2`, 버전 B.0.20
 
 둘이 말랑이를 늘려 들고 몬스터를 피해 집까지 옮기는 로블록스 협동 게임입니다.
 **`CLAUDE.md`가 규칙의 원본입니다.** 이 문서와 다르면 `CLAUDE.md`를 따르고, 사용자의 새 지시가 있으면 그것이 먼저입니다.
@@ -16,7 +16,7 @@
   `git fetch origin && git status -sb && git log --oneline HEAD..origin/main`
   맞는 결과: 마지막 명령에 아무것도 안 나옴. 나오면 다른 사람이나 AI의 새 작업이니 먼저 알리기
 - [ ] 쓰기 권한이 있는지 확인했다 (없으면 사용자에게 요청)
-- [ ] `main`에는 B.0.15까지만 있고, 그 뒤 작업은 모두 `main-wwaih2`에 있다는 것을 이해했다
+- [ ] `main`에는 B.0.20까지 있고, 새 작업은 `main-wwaih2`에서 한 뒤 사용자가 확인하면 합친다는 것을 이해했다
 
 ### 도구
 - [ ] Python 3 (`python3 --version`). 게임 파일을 만드는 데 다른 패키지는 필요 없음
@@ -27,7 +27,7 @@
 ### 빌드 확인
 - [ ] 게임 파일을 만들었다
   `python3 build_world.py`
-  `rojo build default.project.json -o StretchRunSquishy_B.0.19.rbxlx`
+  `rojo build default.project.json -o StretchRunSquishy_B.0.20.rbxlx`
 - [ ] 아무것도 고치지 않았다면 `git status --short`에 아무것도 안 나온다 (저장소의 파일과 똑같이 만들어짐)
 
 ### 스튜디오 확인 (할 수 있을 때)
