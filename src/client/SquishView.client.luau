@@ -49,9 +49,10 @@ make("UIPadding", { PaddingTop = UDim.new(0.24, 0), PaddingBottom = UDim.new(0.2
 gui.Parent = playerGui
 
 type Follow = { part: BasePart, from: CFrame, at: number }
-type View = { stage: Folder, model: Model, at: CFrame, follows: { Follow }, eye: Vector3, look: Vector3, soft: boolean }
-local jelly: any = nil
-local broken = false
+type View = { stage: Folder, model: Model, at: CFrame, follows: { Follow }, eye: Vector3, look: Vector3 }
+local jelly: any = nil -- 지금 만지는 몸(soft나 plain)
+local soft: any, plain: any = nil, nil -- 메시로 만든 몸 / 메시 없이 만든 대신할 몸
+local opening = false
 local view: View? = nil
 local holding: any = nil -- 지금 누르고 있는 손가락(마우스는 "mouse")
 local oldFov = 70
@@ -80,16 +81,30 @@ local function busy(): boolean -- 말랑이를 들고 있을 때는 열지 않�
 	end
 	return false
 end
+-- 모은 말랑이만 만질 수 있습니다. 게임 소유자는 시험하기 위해 모두 만질 수 있습니다
+local function canTouch(kind: any): boolean
+	return type(player:GetAttribute("Star_" .. kind.id)) == "number" or player:GetAttribute("IndexUnlocked") == true
+end
 local function open(kind: any)
-	if view or type(player:GetAttribute("Star_" .. kind.id)) ~= "number" or busy() then return end
-	if not jelly and not broken then
+	if view or opening or not canTouch(kind) or busy() then return end
+	opening = true
+	-- 메시로 만든 몸을 먼저 씁니다. 메모리가 잠깐 모자랄 수 있어 몇 번 시도하고, 그래도 안 되면 메시 없는 몸으로 만집니다.
+	-- 다음에 열 때 다시 시도하므로, 한 번 실패했다고 그 판 내내 못 쓰게 되지 않습니다.
+	for try = 1, 3 do
+		if soft then break end
 		local ok, made = pcall(Jelly.new, workspace)
-		if ok and made then jelly = made else
-			broken = true
-			warn("[말랑이] 이 기기에서는 말랑이를 만질 수 없어 보여주기만 합니다: " .. tostring(if ok then "메모리 부족" else made))
+		if ok and made then
+			soft = made
+		elseif try == 3 then
+			warn("[말랑이] 메시 없는 몸으로 만집니다: " .. tostring(if ok then "메모리 부족" else made))
+		else
+			task.wait(0.12)
 		end
 	end
-	if view then return end -- 만드는 동안 두 번 눌린 경우
+	if not soft and not plain then plain = Jelly.new(workspace, true) end
+	jelly = soft or plain
+	opening = false
+	if view or busy() then return end -- 만드는 동안 상황이 바뀐 경우
 	-- 해가 말랑이의 왼쪽 앞을 비추도록 무대를 돌립니다. 앞은 -Z
 	local sun = Lighting:GetSunDirection()
 	local base = CFrame.new(HOME) * CFrame.Angles(0, math.atan2(sun.X, sun.Z) - math.atan2(0.6, -1), 0)
@@ -111,7 +126,7 @@ local function open(kind: any)
 	make("PointLight", { Color = Color3.fromRGB(255, 244, 236), Brightness = 0.9, Range = 40, Shadows = false }, lamp)
 	model.Parent = stage
 	local follows: { Follow } = {}
-	if jelly then
+	do
 		jelly.attach(at, radii, body.Color, Enum.Material.SmoothPlastic, not ring) -- 빛나는 말랑이도 크게 볼 때는 눈이 편한 재질로
 		for _, part in model:GetDescendants() do
 			if not part:IsA("BasePart") then continue end
@@ -129,8 +144,8 @@ local function open(kind: any)
 	local wide = camera.ViewportSize.X / math.max(camera.ViewportSize.Y, 1)
 	local far = math.max(tall, radii.X * 2) * 2.35 * math.max(1, 0.9 / math.max(wide, 0.1)) -- 세로로 긴 화면에서는 뒤로 물러납니다
 	local eye, look = (base * CFrame.new(0, tall * 0.5 + far * 0.13, -far)).Position, (base * CFrame.new(0, tall * 0.5 + far * 0.015, 0)).Position
-	view = { stage = stage, model = model, at = at, follows = follows, eye = eye, look = look, soft = jelly ~= nil }
-	title.Text, hint.Text = kind.name, if jelly then HINT else "이 기기에서는 구경만 할 수 있어요"
+	view = { stage = stage, model = model, at = at, follows = follows, eye = eye, look = look }
+	title.Text, hint.Text = kind.name, HINT
 	mainGui.Enabled, gui.Enabled = false, true
 	click()
 	ContextActionService:BindActionAtPriority("SquishViewFreeze", function() return Enum.ContextActionResult.Sink end, false, 3000,
@@ -165,7 +180,7 @@ end
 local lastAt, lastX, lastY = -10, 0, 0
 pad.InputBegan:Connect(function(input: InputObject)
 	local touch = input.UserInputType == Enum.UserInputType.Touch
-	if not view or not view.soft or holding ~= nil or not (touch or input.UserInputType == Enum.UserInputType.MouseButton1) then return end
+	if not view or holding ~= nil or not (touch or input.UserInputType == Enum.UserInputType.MouseButton1) then return end
 	local x, y, now = input.Position.X, input.Position.Y, os.clock()
 	local double = now - lastAt < DOUBLE and math.sqrt((x - lastX) ^ 2 + (y - lastY) ^ 2) < NEAR * math.max(pad.AbsoluteSize.Y, 1)
 	lastAt, lastX, lastY = if double then -10 else now, x, y
@@ -189,23 +204,47 @@ UserInputService.InputEnded:Connect(function(input: InputObject)
 end)
 RunService.RenderStepped:Connect(function(dt: number)
 	local now = view
-	if not now or not now.soft then return end
+	if not now then return end
 	jelly.step(dt)
 	for _, f in now.follows do f.part.CFrame = now.at * (CFrame.new(jelly.moved(f.at)) * f.from) end
 end)
 
--- 도감 카드: 모은 말랑이에만 버튼과 "만지기" 표시를 얹습니다
-local list = mainGui:WaitForChild("IndexPanel"):WaitForChild("List")
+-- 도감 카드: 모은 말랑이는 앞으로 모으고 "만지기" 표시를 얹습니다. 아직 못 모은 것을 누르면 이유를 알려줍니다(모은 것만 만질 수 있음).
+local indexPanel = mainGui:WaitForChild("IndexPanel")
+local list = indexPanel:WaitForChild("List")
+local note = make("TextLabel", { Name = "TouchNote", AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0.5, 0, 1, -16), Size = UDim2.fromOffset(330, 40), BackgroundColor3 = INK, BackgroundTransparency = 0.1, BorderSizePixel = 0, Font = Enum.Font.GothamBold, TextSize = 16, TextColor3 = WHITE, Text = "", Visible = false, ZIndex = 80 }, indexPanel)
+make("UICorner", { CornerRadius = UDim.new(1, 0) }, note)
+local noteId = 0
+local function tell(message: string)
+	noteId += 1
+	local mine = noteId
+	note.Text, note.Visible = message, true
+	task.delay(2.2, function() if noteId == mine then note.Visible = false end end)
+end
 local function dress(cell: Instance)
 	local kind = Catalog.byId[cell.Name]
 	if not kind or cell:FindFirstChild("Touch") then return end
+	local order = (cell :: any).LayoutOrder
 	local button = make("TextButton", { Name = "Touch", Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, Text = "", AutoButtonColor = false, ZIndex = 50 }, cell)
-	local mark = make("TextLabel", { Name = "Mark", AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -5, 0, 6), Size = UDim2.fromOffset(43, 20), BackgroundColor3 = Color3.fromRGB(206, 104, 138), BorderSizePixel = 0, Font = Enum.Font.GothamBold, TextSize = 12, TextColor3 = WHITE, Text = "만지기", ZIndex = 51 }, button)
+	local mark = make("TextLabel", { Name = "Mark", AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0.5, 0, 0, 71), Size = UDim2.fromOffset(84, 24), BackgroundColor3 = Color3.fromRGB(206, 104, 138), BorderSizePixel = 0, Font = Enum.Font.GothamBold, TextSize = 14, TextColor3 = WHITE, Text = "만져보기", ZIndex = 51 }, button)
 	make("UICorner", { CornerRadius = UDim.new(1, 0) }, mark)
-	local function refresh() button.Visible = type(player:GetAttribute("Star_" .. kind.id)) == "number" end
+	local function mineNow(): boolean return canTouch(kind) end
+	local function refresh()
+		mark.Visible = mineNow();
+		(cell :: any).LayoutOrder = if type(player:GetAttribute("Star_" .. kind.id)) == "number" then order - 1000 else order
+	end
 	refresh()
 	player:GetAttributeChangedSignal("Star_" .. kind.id):Connect(refresh)
-	button.Activated:Connect(function() open(kind) end)
+	player:GetAttributeChangedSignal("IndexUnlocked"):Connect(refresh)
+	button.Activated:Connect(function()
+		if not mineNow() then
+			tell("집으로 데려오면 만질 수 있어요!")
+		elseif busy() then
+			tell("들고 있는 말랑이를 먼저 옮겨 주세요")
+		else
+			open(kind)
+		end
+	end)
 end
 for _, cell in list:GetChildren() do dress(cell) end
 list.ChildAdded:Connect(dress)

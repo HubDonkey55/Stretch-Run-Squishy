@@ -518,7 +518,8 @@ cfg = {"RestLength": 8, "RestRadius": 2.6, "SlipGrace": 0.15, "BaseSpeed": 22, "
        "NestRegen": 600,  # 아무도 집지 않은 박스가 다른 박스로 바뀌기까지(초). 시험할 때는 스튜디오에서 30처럼 줄여보세요.
        "MonsterJoinGap": 28, "MonsterJoinSpeed": 0.85, "AiWait": 4, "ZoneHalfWidth": HALF,
        "LampPower": 1}  # 가로등과 오븐 불빛 전체 세기. 0이면 꺼지고 2면 두 배
-DEV_SHOW_ALL = True  # 개발 중에는 도감에서 모든 말랑이를 볼 수 있습니다. 출시 전에 False로 바꾸세요.
+DEV_SHOW_ALL = False  # True면 모든 사람이 도감에서 모든 말랑이를 봅니다
+OWNER_SHOW_ALL = True  # 게임 소유자에게만 도감을 모두 열어 줍니다(시험용). 다른 사람에게는 모은 것만 보입니다
 L = lambda f: {"$path": "src/" + f}
 SOUNDS = {"Click": (15675059323, 0.4, False), "Open": (15675028888, 0.35, False), "Grab": (15675055424, 0.6, False),
           "Stretch": (12222106, 0.5, False), "Slip": (12222103, 0.7, False), "MonsterWake": (9120031442, 0.7, False),
@@ -529,7 +530,7 @@ SOUNDS = {"Click": (15675059323, 0.4, False), "Open": (15675028888, 0.35, False)
 proj = {"name": f"Stretch Run Squishy {VERSION}", "tree": {"$className": "DataModel",
     "ReplicatedStorage": {"$className": "ReplicatedStorage", "Shared": {"$className": "Folder", "Catalog": L("shared/Catalog.luau"),
         "Rules": L("shared/Rules.luau"), "Goals": L("shared/Goals.luau"), "News": L("shared/News.luau"), "Looks": L("shared/Looks.luau"), "Models": {"$path": "src/models"},
-        "MallangiConfig": {"$className": "Configuration", "$attributes": {**{k: F(v) for k, v in cfg.items()}, "CurrencyName": {"String": "코인"}, "DevShowAll": {"Bool": DEV_SHOW_ALL}}}}},
+        "MallangiConfig": {"$className": "Configuration", "$attributes": {**{k: F(v) for k, v in cfg.items()}, "CurrencyName": {"String": "코인"}, "DevShowAll": {"Bool": DEV_SHOW_ALL}, "OwnerShowAll": {"Bool": OWNER_SHOW_ALL}}}}},
     "ReplicatedFirst": {"$className": "ReplicatedFirst", "Loading": {**L("loading/Loading.client.luau"), "Toy3D": L("loading/Toy3D.luau"), "Toy2D": L("loading/Toy2D.luau")}},  # 로딩창
     "ServerScriptService": {"$className": "ServerScriptService", "Mallangi": {"$className": "Folder", "Main": L("server/Main.server.luau"),
         "Carry": L("server/Carry.luau"), "Monsters": L("server/Monsters.luau"), "Shop": L("server/Shop.luau"), "Save": L("server/Save.luau"), "Tutorial": L("server/Tutorial.luau"), "Goals": L("server/Goals.luau"), "News": L("server/News.luau")}},

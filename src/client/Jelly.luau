@@ -59,28 +59,81 @@ function Jelly.aim(from: Vector3, way: Vector3, radii: Vector3, margin: number):
 	local hit = along - math.sqrt(1 - miss * miss)
 	return (o + d * hit).Unit, hit / long
 end
-function Jelly.new(parent: Instance): any
-	local mesh = AssetService:CreateEditableMesh() :: any
-	if not mesh then return nil end
+-- 메시를 못 만드는 기기에서 쓰는 몸: 납작해지고 늘어나는 공 하나와, 당길 때 이어지는 작은 공들입니다. 움푹한 자국은 없지만 누르고 당기는 느낌은 같습니다.
+local LINKS = 6
+local function plainBody(parent: Instance): any
+	local folder = Instance.new("Folder")
+	folder.Name = "Jelly"
+	local function ball(): Part
+		local p = Instance.new("Part")
+		p.Name, p.Size, p.Material = "Ball", Vector3.one, Enum.Material.SmoothPlastic
+		p.Anchored, p.CanCollide, p.CanQuery, p.CanTouch = true, false, false, false
+		local round = Instance.new("SpecialMesh")
+		round.MeshType = Enum.MeshType.Sphere
+		round.Parent = p
+		p.Parent = folder
+		return p
+	end
+	local main, links = ball(), {} :: { Part }
+	for i = 1, LINKS do links[i] = ball() end
+	local plain = {}
+	function plain.show(color: Color3, material: Enum.Material, visible: boolean)
+		for _, p in folder:GetChildren() do
+			(p :: Part).Color, (p :: Part).Material = color, material
+		end
+		folder.Parent = if visible then parent else nil
+	end
+	function plain.hide() folder.Parent = nil end
+	-- low, high: 몸의 끝점. dent: 누른 깊이(0~1)와 방향. from, offset: 당기는 자리와 늘어난 거리
+	function plain.draw(at: CFrame, low: Vector3, high: Vector3, dent: Vector3, from: Vector3?, offset: Vector3, size: number): (Vector3, Vector3) -- 몸의 크기와 가운데를 돌려줍니다
+		local shrink = Vector3.new(1 - math.abs(dent.X) * 0.55, 1 - math.abs(dent.Y) * 0.55, 1 - math.abs(dent.Z) * 0.55)
+		local grow = 1 / (shrink.X * shrink.Y * shrink.Z) ^ (1 / 3) -- 눌린 만큼 다른 쪽이 부풉니다
+		local full = (high - low) * shrink * grow
+		local middle = (low + high) / 2
+		main.Size = full
+		middle = Vector3.new(middle.X, low.Y + full.Y / 2, middle.Z)
+		main.CFrame = at * CFrame.new(middle)
+		for i, p in links do
+			local t = i / LINKS
+			local pulled = from ~= nil and offset.Magnitude > size * 0.08
+			p.Transparency = if pulled then 0 else 1
+			if pulled then
+				p.Size = Vector3.one * size * (0.95 - 0.55 * t)
+				p.CFrame = at * CFrame.new((from :: Vector3) * 0.72 + offset * t)
+			end
+		end
+		return full, middle
+	end
+	return plain
+end
+-- plain이면 메시 없이 만듭니다(항상 성공). 아니면 메시를 만들고, 메모리가 모자라면 nil을 돌려줍니다.
+function Jelly.new(parent: Instance, plain: boolean?): any
+	local mesh = if plain then nil else AssetService:CreateEditableMesh() :: any
+	if not mesh and not plain then return nil end
 	local dirs, faces = sphere()
 	local n = #dirs
+	local simple = if plain then plainBody(parent) else nil
 	local ids, normalIds, colorIds = table.create(n), table.create(n), table.create(n)
 	local low, high = dirs[1] * BOUND, dirs[1] * BOUND
 	for _, d in dirs do low, high = low:Min(d * BOUND), high:Max(d * BOUND) end
-	for i, d in dirs do ids[i], normalIds[i], colorIds[i] = mesh:AddVertex(d * BOUND), mesh:AddNormal(d), mesh:AddColor(Color3.new(1, 1, 1), 1) end
-	for _, f in faces do
-		local id = mesh:AddTriangle(ids[f[1]], ids[f[2]], ids[f[3]])
-		mesh:SetFaceNormals(id, { normalIds[f[1]], normalIds[f[2]], normalIds[f[3]] })
-		mesh:SetFaceColors(id, { colorIds[f[1]], colorIds[f[2]], colorIds[f[3]] })
+	local part: any = nil
+	if mesh then
+		for i, d in dirs do ids[i], normalIds[i], colorIds[i] = mesh:AddVertex(d * BOUND), mesh:AddNormal(d), mesh:AddColor(Color3.new(1, 1, 1), 1) end
+		for _, f in faces do
+			local id = mesh:AddTriangle(ids[f[1]], ids[f[2]], ids[f[3]])
+			mesh:SetFaceNormals(id, { normalIds[f[1]], normalIds[f[2]], normalIds[f[3]] })
+			mesh:SetFaceColors(id, { colorIds[f[1]], colorIds[f[2]], colorIds[f[3]] })
+		end
+		local ok, made = pcall(function() return AssetService:CreateMeshPartAsync(Content.fromObject(mesh), { CollisionFidelity = Enum.CollisionFidelity.Box }) end)
+		if not ok or not made then
+			mesh:Destroy()
+			return nil
+		end
+		part = made :: any
+		part.Name, part.Size, part.Color, part.Material = "Jelly", high - low, Color3.new(1, 1, 1), Enum.Material.SmoothPlastic
+		part.Anchored, part.CanCollide, part.CanQuery, part.CanTouch = true, false, false, false
 	end
-	local ok, made = pcall(function() return AssetService:CreateMeshPartAsync(Content.fromObject(mesh), { CollisionFidelity = Enum.CollisionFidelity.Box }) end)
-	if not ok or not made then
-		mesh:Destroy()
-		return nil
-	end
-	local part = made :: any
-	part.Name, part.Size, part.Color, part.Material = "Jelly", high - low, Color3.new(1, 1, 1), Enum.Material.SmoothPlastic
-	part.Anchored, part.CanCollide, part.CanQuery, part.CanTouch = true, false, false, false
+	local home = CFrame.new()
 
 	local radii, size = Vector3.one, 1
 	local rest: { Vector3 }, pos: { Vector3 }, normal: { Vector3 } = table.create(n, Vector3.zero), table.create(n, Vector3.zero), table.create(n, Vector3.zero)
@@ -88,6 +141,7 @@ function Jelly.new(parent: Instance): any
 	local touches: { [any]: Touch } = {}
 	local pulls: { [any]: Pull } = {}
 	local lean, leanSpeed, squash, squashSpeed, quiet = Vector3.zero, Vector3.zero, 0, 0, 0
+	local sink, full, middle = Vector3.zero, Vector3.one, Vector3.zero -- 메시 없는 몸에서만 씁니다
 	local jelly = {}
 	-- 몸의 자리(at), 반지름, 색을 정하고 보이게 합니다. visible이 false면 모양 계산만 합니다(고리 모양 말랑이)
 	function jelly.attach(at: CFrame, newRadii: Vector3, color: Color3, material: Enum.Material, visible: boolean)
@@ -95,15 +149,22 @@ function Jelly.new(parent: Instance): any
 		for i, d in dirs do
 			rest[i] = d * radii
 			pos[i], slow[i], fast[i], speed[i] = rest[i], 0, 0, 0
-			mesh:SetPosition(ids[i], rest[i])
-			mesh:SetColor(colorIds[i], color)
+			if mesh then
+				mesh:SetPosition(ids[i], rest[i])
+				mesh:SetColor(colorIds[i], color)
+			end
 		end
 		touches, pulls = {}, {}
 		lean, leanSpeed, squash, squashSpeed, quiet = Vector3.zero, Vector3.zero, 0, 0, 0
+		home, sink, full, middle = at, Vector3.zero, radii * 2, Vector3.zero
+		if simple then
+			simple.show(color, material, visible)
+			return
+		end
 		part.CFrame, part.Material = at, material
 		part.Parent = if visible then parent else nil
 	end
-	function jelly.hide() part.Parent = nil end
+	function jelly.hide() if simple then simple.hide() else part.Parent = nil end end
 	-- from, way는 말랑이 기준의 광선, look은 말랑이 기준으로 카메라가 보는 방향입니다
 	function jelly.press(key: any, from: Vector3, way: Vector3, look: Vector3, pulling: boolean)
 		local dir = Jelly.aim(from, way, radii, 1.25)
@@ -221,6 +282,18 @@ function Jelly.new(parent: Instance): any
 			normal[i] = Vector3.zero
 		end
 		quiet = if next(touches) == nil and next(pulls) == nil and most < 0.02 * size then quiet + dt else 0
+		if simple then
+			local low, high = pos[1], pos[1]
+			for i = 2, n do low, high = low:Min(pos[i]), high:Max(pos[i]) end
+			local dent, from, offset = Vector3.zero, nil :: Vector3?, Vector3.zero
+			for _, touch in touches do dent += touch.dir * touch.depth end
+			sink = sink:Lerp(dent, math.min(1, dt * 14)) -- 놓으면 부드럽게 돌아옵니다
+			for _, pull in pulls do from, offset = pull.dir * radii, pull.offset end
+			-- 당긴 자리까지 몸통이 커지지 않게, 늘어난 쪽은 작은 공들이 맡습니다
+			if from then low, high = low:Max(-radii * 1.15), high:Min(radii * 1.15) end
+			full, middle = simple.draw(home, low, high, sink, from, offset, size)
+			return
+		end
 		for _, f in faces do
 			local a, b, c = f[1], f[2], f[3]
 			local face = (pos[b] - pos[a]):Cross(pos[c] - pos[a])
@@ -244,7 +317,12 @@ function Jelly.new(parent: Instance): any
 		end
 		return best
 	end
-	function jelly.moved(i: number): Vector3 return pos[i] - rest[i] end
+	function jelly.moved(i: number): Vector3
+		if not simple then return pos[i] - rest[i] end
+		local out = middle + dirs[i] * full / 2 - rest[i] -- 납작해진 공의 겉면을 따라갑니다
+		for _, pull in pulls do out += pull.offset * pull.grip[i] end
+		return out
+	end
 	function jelly.isQuiet(): boolean return quiet > 0.4 end
 	return jelly
 end

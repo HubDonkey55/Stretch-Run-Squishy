@@ -199,7 +199,7 @@ end
 type Slot = { body: Body, user: any, mine: boolean }
 function SoftBody.pool(parent: Instance, limit: number): any
 	local slots: { Slot } = {}
-	local making, broken = false, false
+	local making, retryAt, fails = false, 0, 0
 	local pool = {}
 	function pool.get(user: any): Body?
 		for _, slot in slots do if slot.user == user then return slot.body end end
@@ -217,15 +217,16 @@ function SoftBody.pool(parent: Instance, limit: number): any
 	function pool.take(user: any, mine: boolean, color: Color3, tip: Color3): Body?
 		local found: Slot? = nil
 		for _, slot in slots do if slot.user == nil then found = slot end end
-		if not found and #slots < limit and not making and not broken then
+		if not found and #slots < limit and not making and os.clock() >= retryAt then
 			making = true
 			task.spawn(function()
 				local ok, body = pcall(SoftBody.new, parent)
 				if ok and body then
 					table.insert(slots, { body = body, user = nil, mine = false })
 				else
-					broken = true -- 못 만드는 기기에서는 더 시도하지 않습니다
-					warn("[말랑이] 이어진 피부 대신 예전 모습으로 보여줍니다: " .. tostring(if ok then "메모리 부족" else body))
+					fails += 1
+					retryAt = os.clock() + math.min(60, 5 * fails) -- 메모리가 잠깐 모자랐을 수 있어 조금 뒤 다시 시도합니다
+					if fails == 1 then warn("[말랑이] 이어진 피부 대신 예전 모습으로 보여줍니다: " .. tostring(if ok then "메모리 부족" else body)) end
 				end
 				making = false
 			end)

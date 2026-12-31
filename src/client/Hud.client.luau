@@ -144,9 +144,8 @@ refreshMoney()
 local grid, template, badge = find("IndexPanel/List"), find("IndexPanel/Template"), find("Hud/IndexButton/Badge")
 template.Visible = false
 local fresh, known = 0, {} :: { [string]: boolean }
--- 개발용: 모으지 않은 말랑이도 도감에 보여줍니다. 설정이 빠져 있어도 켜진 것으로 봅니다.
--- 출시할 때는 MallangiConfig의 DevShowAll을 false로 두세요. (지우면 다시 켜집니다)
-local showAll = config:GetAttribute("DevShowAll") ~= false
+-- 모으지 않은 말랑이도 보여줄 사람인지. 서버가 정합니다(Main.server.luau의 unlockIndex): 지금은 게임 소유자만.
+local function showAll(): boolean return player:GetAttribute("IndexUnlocked") == true end
 local zoneShown = 0 -- 0이면 전체
 local function refreshTitle()
 	local count, total = 0, 0
@@ -173,7 +172,7 @@ for i, kind in Catalog.list do
 		local bright = rarity.color.R * 0.3 + rarity.color.G * 0.59 + rarity.color.B * 0.11 > 0.55
 		rarityText.TextColor3 = if bright then Color3.fromRGB(42, 23, 38) else Color3.new(1, 1, 1)
 		picture.BackgroundColor3 = rarity.color:Lerp(Color3.new(1, 1, 1), 0.55) -- 파스텔 배경, 본체가 묻히지 않게
-		picture:WaitForChild("Mark").Visible = type(stars) ~= "number" and not showAll
+		picture:WaitForChild("Mark").Visible = type(stars) ~= "number" and not showAll()
 		if type(stars) == "number" then
 			if not known[kind.id] then Portrait.fill(picture, kind) end
 			title.Text = kind.name
@@ -181,7 +180,7 @@ for i, kind in Catalog.list do
 			if not known[kind.id] then
 				known[kind.id] = true
 			end
-		elseif showAll then
+		elseif showAll() then
 			Portrait.fill(picture, kind)
 			title.Text = kind.name
 			detail.Text = string.format("미수집 +%s/초\n%s\n%s", Rules.short(kind.income), kind.desc, kind.study)
@@ -192,6 +191,7 @@ for i, kind in Catalog.list do
 		refreshTitle()
 	end
 	refresh()
+	player:GetAttributeChangedSignal("IndexUnlocked"):Connect(refresh)
 	player:GetAttributeChangedSignal("Star_" .. kind.id):Connect(refresh)
 	player:GetAttributeChangedSignal("StandTier"):Connect(function() if type(player:GetAttribute("Star_" .. kind.id)) == "number" then refresh() end end)
 end

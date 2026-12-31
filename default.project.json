@@ -103,6 +103,9 @@
        "String": "코인"
       },
       "DevShowAll": {
+       "Bool": false
+      },
+      "OwnerShowAll": {
        "Bool": true
       }
      }

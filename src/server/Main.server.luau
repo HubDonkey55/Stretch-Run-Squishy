@@ -10,6 +10,7 @@ local Save = require(script.Parent:WaitForChild("Save")) :: any
 local Tutorial = require(script.Parent:WaitForChild("Tutorial")) :: any
 local Goals = require(script.Parent:WaitForChild("Goals")) :: any
 local News = require(script.Parent:WaitForChild("News")) :: any
+local config = ReplicatedStorage:WaitForChild("Shared"):WaitForChild("MallangiConfig")
 local world = workspace:WaitForChild("World")
 Players.RespawnTime = 3
 
@@ -98,7 +99,20 @@ remote.OnServerEvent:Connect(function(player: Player, action: unknown)
 	if action == "upgrade" then Shop.upgrade(player, 1) elseif action == "stand" then Shop.upgradeStand(player) elseif action == "news" then readNews(player) elseif action == "upgradeMax" then Shop.upgrade(player, math.huge) else Carry.input(player, action) end
 end)
 remote.Parent = ReplicatedStorage
+-- 게임 소유자(개인 계정이면 그 사람, 그룹이면 그룹 소유자)인지. 스튜디오에서 시험할 때도 소유자로 봅니다.
+local function isOwner(player: Player): boolean
+	if RunService:IsStudio() then return true end
+	if game.CreatorType == Enum.CreatorType.User then return player.UserId == game.CreatorId end
+	local ok, rank = pcall(function() return player:GetRankInGroup(game.CreatorId) end)
+	return ok and rank == 255
+end
+-- 도감을 모두 열어 볼 사람을 정합니다. 보기와 만져보기만 열리고, 코인이나 모은 기록은 그대로입니다.
+local function unlockIndex(player: Player)
+	local everyone = config:GetAttribute("DevShowAll") == true
+	player:SetAttribute("IndexUnlocked", everyone or (config:GetAttribute("OwnerShowAll") == true and isOwner(player)))
+end
 local function join(player: Player)
+	task.spawn(unlockIndex, player)
 	Shop.join(player)
 	Goals.join(player)
 	task.spawn(chooseFriend, player)

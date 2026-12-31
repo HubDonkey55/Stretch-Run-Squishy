@@ -1701,7 +1701,7 @@ return Looks
       <Item class="Configuration" referent="12">
         <Properties>
           <string name="Name">MallangiConfig</string>
-          <BinaryString name="AttributesSerialize">GgAAAAYAAABBaVdhaXQGAAAAAAAAEEAJAAAAQmFzZVNwZWVkBgAAAAAAADZACgAAAENsdW1wU3BlZWQG16NwPQrX4z8MAAAAQ3VycmVuY3lOYW1lAgYAAADsvZTsnbgKAAAARGV2U2hvd0FsbAMBCQAAAExhbXBQb3dlcgYAAAAAAADwPwgAAABNYXhMZXZlbAYAAAAAAAA5QBQAAABNb25zdGVyQ2F0Y2hEaXN0YW5jZQYAAAAAAIBGQA4AAABNb25zdGVyQ2F0Y2hVcAbNzMzMzMz0Pw4AAABNb25zdGVySm9pbkdhcAYAAAAAAAA8QBAAAABNb25zdGVySm9pblNwZWVkBjMzMzMzM+s/DAAAAE1vbnN0ZXJSZWFjaAYAAAAAAAAYQAwAAABNb25zdGVyU3BlZWQGAAAAAAAA8D8LAAAATW9uc3Rlcldha2UGmpmZmZmZ6T8JAAAATmVzdFJlZ2VuBgAAAAAAwIJACwAAAE5lc3RSZXNwYXduBgAAAAAAABhACgAAAFJlc3RMZW5ndGgGAAAAAAAAIEAKAAAAUmVzdFJhZGl1cwbNzMzMzMwEQAsAAABTY3JlZW5TaGFrZQYAAAAAAADwPwkAAABTbGlwR3JhY2UGMzMzMzMzwz8IAAAAU25hcEtpY2sGAAAAAAAAQEAKAAAAU3BlZWRMaW5lcwYAAAAAAADwPw0AAABTcGVlZFBlckxldmVsBjMzMzMzM/M/CQAAAFNwZWVkVmlldwYAAAAAAADwPwgAAABUdWdGb3JjZQYAAAAAAIBLQA0AAABab25lSGFsZldpZHRoBgAAAAAAwFJA</BinaryString>
+          <BinaryString name="AttributesSerialize">GwAAAAYAAABBaVdhaXQGAAAAAAAAEEAJAAAAQmFzZVNwZWVkBgAAAAAAADZACgAAAENsdW1wU3BlZWQG16NwPQrX4z8MAAAAQ3VycmVuY3lOYW1lAgYAAADsvZTsnbgKAAAARGV2U2hvd0FsbAMACQAAAExhbXBQb3dlcgYAAAAAAADwPwgAAABNYXhMZXZlbAYAAAAAAAA5QBQAAABNb25zdGVyQ2F0Y2hEaXN0YW5jZQYAAAAAAIBGQA4AAABNb25zdGVyQ2F0Y2hVcAbNzMzMzMz0Pw4AAABNb25zdGVySm9pbkdhcAYAAAAAAAA8QBAAAABNb25zdGVySm9pblNwZWVkBjMzMzMzM+s/DAAAAE1vbnN0ZXJSZWFjaAYAAAAAAAAYQAwAAABNb25zdGVyU3BlZWQGAAAAAAAA8D8LAAAATW9uc3Rlcldha2UGmpmZmZmZ6T8JAAAATmVzdFJlZ2VuBgAAAAAAwIJACwAAAE5lc3RSZXNwYXduBgAAAAAAABhADAAAAE93bmVyU2hvd0FsbAMBCgAAAFJlc3RMZW5ndGgGAAAAAAAAIEAKAAAAUmVzdFJhZGl1cwbNzMzMzMwEQAsAAABTY3JlZW5TaGFrZQYAAAAAAADwPwkAAABTbGlwR3JhY2UGMzMzMzMzwz8IAAAAU25hcEtpY2sGAAAAAAAAQEAKAAAAU3BlZWRMaW5lcwYAAAAAAADwPw0AAABTcGVlZFBlckxldmVsBjMzMzMzM/M/CQAAAFNwZWVkVmlldwYAAAAAAADwPwgAAABUdWdGb3JjZQYAAAAAAIBLQA0AAABab25lSGFsZldpZHRoBgAAAAAAwFJA</BinaryString>
         </Properties>
       </Item>
       <Item class="Folder" referent="13">
@@ -2740,6 +2740,7 @@ local Save = require(script.Parent:WaitForChild("Save")) :: any
 local Tutorial = require(script.Parent:WaitForChild("Tutorial")) :: any
 local Goals = require(script.Parent:WaitForChild("Goals")) :: any
 local News = require(script.Parent:WaitForChild("News")) :: any
+local config = ReplicatedStorage:WaitForChild("Shared"):WaitForChild("MallangiConfig")
 local world = workspace:WaitForChild("World")
 Players.RespawnTime = 3
 
@@ -2828,7 +2829,20 @@ remote.OnServerEvent:Connect(function(player: Player, action: unknown)
 	if action == "upgrade" then Shop.upgrade(player, 1) elseif action == "stand" then Shop.upgradeStand(player) elseif action == "news" then readNews(player) elseif action == "upgradeMax" then Shop.upgrade(player, math.huge) else Carry.input(player, action) end
 end)
 remote.Parent = ReplicatedStorage
+-- 게임 소유자(개인 계정이면 그 사람, 그룹이면 그룹 소유자)인지. 스튜디오에서 시험할 때도 소유자로 봅니다.
+local function isOwner(player: Player): boolean
+	if RunService:IsStudio() then return true end
+	if game.CreatorType == Enum.CreatorType.User then return player.UserId == game.CreatorId end
+	local ok, rank = pcall(function() return player:GetRankInGroup(game.CreatorId) end)
+	return ok and rank == 255
+end
+-- 도감을 모두 열어 볼 사람을 정합니다. 보기와 만져보기만 열리고, 코인이나 모은 기록은 그대로입니다.
+local function unlockIndex(player: Player)
+	local everyone = config:GetAttribute("DevShowAll") == true
+	player:SetAttribute("IndexUnlocked", everyone or (config:GetAttribute("OwnerShowAll") == true and isOwner(player)))
+end
 local function join(player: Player)
+	task.spawn(unlockIndex, player)
 	Shop.join(player)
 	Goals.join(player)
 	task.spawn(chooseFriend, player)
@@ -12717,9 +12731,8 @@ refreshMoney()
 local grid, template, badge = find("IndexPanel/List"), find("IndexPanel/Template"), find("Hud/IndexButton/Badge")
 template.Visible = false
 local fresh, known = 0, {} :: { [string]: boolean }
--- 개발용: 모으지 않은 말랑이도 도감에 보여줍니다. 설정이 빠져 있어도 켜진 것으로 봅니다.
--- 출시할 때는 MallangiConfig의 DevShowAll을 false로 두세요. (지우면 다시 켜집니다)
-local showAll = config:GetAttribute("DevShowAll") ~= false
+-- 모으지 않은 말랑이도 보여줄 사람인지. 서버가 정합니다(Main.server.luau의 unlockIndex): 지금은 게임 소유자만.
+local function showAll(): boolean return player:GetAttribute("IndexUnlocked") == true end
 local zoneShown = 0 -- 0이면 전체
 local function refreshTitle()
 	local count, total = 0, 0
@@ -12746,7 +12759,7 @@ for i, kind in Catalog.list do
 		local bright = rarity.color.R * 0.3 + rarity.color.G * 0.59 + rarity.color.B * 0.11 > 0.55
 		rarityText.TextColor3 = if bright then Color3.fromRGB(42, 23, 38) else Color3.new(1, 1, 1)
 		picture.BackgroundColor3 = rarity.color:Lerp(Color3.new(1, 1, 1), 0.55) -- 파스텔 배경, 본체가 묻히지 않게
-		picture:WaitForChild("Mark").Visible = type(stars) ~= "number" and not showAll
+		picture:WaitForChild("Mark").Visible = type(stars) ~= "number" and not showAll()
 		if type(stars) == "number" then
 			if not known[kind.id] then Portrait.fill(picture, kind) end
 			title.Text = kind.name
@@ -12754,7 +12767,7 @@ for i, kind in Catalog.list do
 			if not known[kind.id] then
 				known[kind.id] = true
 			end
-		elseif showAll then
+		elseif showAll() then
 			Portrait.fill(picture, kind)
 			title.Text = kind.name
 			detail.Text = string.format("미수집 +%s/초\n%s\n%s", Rules.short(kind.income), kind.desc, kind.study)
@@ -12765,6 +12778,7 @@ for i, kind in Catalog.list do
 		refreshTitle()
 	end
 	refresh()
+	player:GetAttributeChangedSignal("IndexUnlocked"):Connect(refresh)
 	player:GetAttributeChangedSignal("Star_" .. kind.id):Connect(refresh)
 	player:GetAttributeChangedSignal("StandTier"):Connect(function() if type(player:GetAttribute("Star_" .. kind.id)) == "number" then refresh() end end)
 end
@@ -13029,28 +13043,81 @@ function Jelly.aim(from: Vector3, way: Vector3, radii: Vector3, margin: number):
 	local hit = along - math.sqrt(1 - miss * miss)
 	return (o + d * hit).Unit, hit / long
 end
-function Jelly.new(parent: Instance): any
-	local mesh = AssetService:CreateEditableMesh() :: any
-	if not mesh then return nil end
+-- 메시를 못 만드는 기기에서 쓰는 몸: 납작해지고 늘어나는 공 하나와, 당길 때 이어지는 작은 공들입니다. 움푹한 자국은 없지만 누르고 당기는 느낌은 같습니다.
+local LINKS = 6
+local function plainBody(parent: Instance): any
+	local folder = Instance.new("Folder")
+	folder.Name = "Jelly"
+	local function ball(): Part
+		local p = Instance.new("Part")
+		p.Name, p.Size, p.Material = "Ball", Vector3.one, Enum.Material.SmoothPlastic
+		p.Anchored, p.CanCollide, p.CanQuery, p.CanTouch = true, false, false, false
+		local round = Instance.new("SpecialMesh")
+		round.MeshType = Enum.MeshType.Sphere
+		round.Parent = p
+		p.Parent = folder
+		return p
+	end
+	local main, links = ball(), {} :: { Part }
+	for i = 1, LINKS do links[i] = ball() end
+	local plain = {}
+	function plain.show(color: Color3, material: Enum.Material, visible: boolean)
+		for _, p in folder:GetChildren() do
+			(p :: Part).Color, (p :: Part).Material = color, material
+		end
+		folder.Parent = if visible then parent else nil
+	end
+	function plain.hide() folder.Parent = nil end
+	-- low, high: 몸의 끝점. dent: 누른 깊이(0~1)와 방향. from, offset: 당기는 자리와 늘어난 거리
+	function plain.draw(at: CFrame, low: Vector3, high: Vector3, dent: Vector3, from: Vector3?, offset: Vector3, size: number): (Vector3, Vector3) -- 몸의 크기와 가운데를 돌려줍니다
+		local shrink = Vector3.new(1 - math.abs(dent.X) * 0.55, 1 - math.abs(dent.Y) * 0.55, 1 - math.abs(dent.Z) * 0.55)
+		local grow = 1 / (shrink.X * shrink.Y * shrink.Z) ^ (1 / 3) -- 눌린 만큼 다른 쪽이 부풉니다
+		local full = (high - low) * shrink * grow
+		local middle = (low + high) / 2
+		main.Size = full
+		middle = Vector3.new(middle.X, low.Y + full.Y / 2, middle.Z)
+		main.CFrame = at * CFrame.new(middle)
+		for i, p in links do
+			local t = i / LINKS
+			local pulled = from ~= nil and offset.Magnitude > size * 0.08
+			p.Transparency = if pulled then 0 else 1
+			if pulled then
+				p.Size = Vector3.one * size * (0.95 - 0.55 * t)
+				p.CFrame = at * CFrame.new((from :: Vector3) * 0.72 + offset * t)
+			end
+		end
+		return full, middle
+	end
+	return plain
+end
+-- plain이면 메시 없이 만듭니다(항상 성공). 아니면 메시를 만들고, 메모리가 모자라면 nil을 돌려줍니다.
+function Jelly.new(parent: Instance, plain: boolean?): any
+	local mesh = if plain then nil else AssetService:CreateEditableMesh() :: any
+	if not mesh and not plain then return nil end
 	local dirs, faces = sphere()
 	local n = #dirs
+	local simple = if plain then plainBody(parent) else nil
 	local ids, normalIds, colorIds = table.create(n), table.create(n), table.create(n)
 	local low, high = dirs[1] * BOUND, dirs[1] * BOUND
 	for _, d in dirs do low, high = low:Min(d * BOUND), high:Max(d * BOUND) end
-	for i, d in dirs do ids[i], normalIds[i], colorIds[i] = mesh:AddVertex(d * BOUND), mesh:AddNormal(d), mesh:AddColor(Color3.new(1, 1, 1), 1) end
-	for _, f in faces do
-		local id = mesh:AddTriangle(ids[f[1]], ids[f[2]], ids[f[3]])
-		mesh:SetFaceNormals(id, { normalIds[f[1]], normalIds[f[2]], normalIds[f[3]] })
-		mesh:SetFaceColors(id, { colorIds[f[1]], colorIds[f[2]], colorIds[f[3]] })
+	local part: any = nil
+	if mesh then
+		for i, d in dirs do ids[i], normalIds[i], colorIds[i] = mesh:AddVertex(d * BOUND), mesh:AddNormal(d), mesh:AddColor(Color3.new(1, 1, 1), 1) end
+		for _, f in faces do
+			local id = mesh:AddTriangle(ids[f[1]], ids[f[2]], ids[f[3]])
+			mesh:SetFaceNormals(id, { normalIds[f[1]], normalIds[f[2]], normalIds[f[3]] })
+			mesh:SetFaceColors(id, { colorIds[f[1]], colorIds[f[2]], colorIds[f[3]] })
+		end
+		local ok, made = pcall(function() return AssetService:CreateMeshPartAsync(Content.fromObject(mesh), { CollisionFidelity = Enum.CollisionFidelity.Box }) end)
+		if not ok or not made then
+			mesh:Destroy()
+			return nil
+		end
+		part = made :: any
+		part.Name, part.Size, part.Color, part.Material = "Jelly", high - low, Color3.new(1, 1, 1), Enum.Material.SmoothPlastic
+		part.Anchored, part.CanCollide, part.CanQuery, part.CanTouch = true, false, false, false
 	end
-	local ok, made = pcall(function() return AssetService:CreateMeshPartAsync(Content.fromObject(mesh), { CollisionFidelity = Enum.CollisionFidelity.Box }) end)
-	if not ok or not made then
-		mesh:Destroy()
-		return nil
-	end
-	local part = made :: any
-	part.Name, part.Size, part.Color, part.Material = "Jelly", high - low, Color3.new(1, 1, 1), Enum.Material.SmoothPlastic
-	part.Anchored, part.CanCollide, part.CanQuery, part.CanTouch = true, false, false, false
+	local home = CFrame.new()
 
 	local radii, size = Vector3.one, 1
 	local rest: { Vector3 }, pos: { Vector3 }, normal: { Vector3 } = table.create(n, Vector3.zero), table.create(n, Vector3.zero), table.create(n, Vector3.zero)
@@ -13058,6 +13125,7 @@ function Jelly.new(parent: Instance): any
 	local touches: { [any]: Touch } = {}
 	local pulls: { [any]: Pull } = {}
 	local lean, leanSpeed, squash, squashSpeed, quiet = Vector3.zero, Vector3.zero, 0, 0, 0
+	local sink, full, middle = Vector3.zero, Vector3.one, Vector3.zero -- 메시 없는 몸에서만 씁니다
 	local jelly = {}
 	-- 몸의 자리(at), 반지름, 색을 정하고 보이게 합니다. visible이 false면 모양 계산만 합니다(고리 모양 말랑이)
 	function jelly.attach(at: CFrame, newRadii: Vector3, color: Color3, material: Enum.Material, visible: boolean)
@@ -13065,15 +13133,22 @@ function Jelly.new(parent: Instance): any
 		for i, d in dirs do
 			rest[i] = d * radii
 			pos[i], slow[i], fast[i], speed[i] = rest[i], 0, 0, 0
-			mesh:SetPosition(ids[i], rest[i])
-			mesh:SetColor(colorIds[i], color)
+			if mesh then
+				mesh:SetPosition(ids[i], rest[i])
+				mesh:SetColor(colorIds[i], color)
+			end
 		end
 		touches, pulls = {}, {}
 		lean, leanSpeed, squash, squashSpeed, quiet = Vector3.zero, Vector3.zero, 0, 0, 0
+		home, sink, full, middle = at, Vector3.zero, radii * 2, Vector3.zero
+		if simple then
+			simple.show(color, material, visible)
+			return
+		end
 		part.CFrame, part.Material = at, material
 		part.Parent = if visible then parent else nil
 	end
-	function jelly.hide() part.Parent = nil end
+	function jelly.hide() if simple then simple.hide() else part.Parent = nil end end
 	-- from, way는 말랑이 기준의 광선, look은 말랑이 기준으로 카메라가 보는 방향입니다
 	function jelly.press(key: any, from: Vector3, way: Vector3, look: Vector3, pulling: boolean)
 		local dir = Jelly.aim(from, way, radii, 1.25)
@@ -13191,6 +13266,18 @@ function Jelly.new(parent: Instance): any
 			normal[i] = Vector3.zero
 		end
 		quiet = if next(touches) == nil and next(pulls) == nil and most < 0.02 * size then quiet + dt else 0
+		if simple then
+			local low, high = pos[1], pos[1]
+			for i = 2, n do low, high = low:Min(pos[i]), high:Max(pos[i]) end
+			local dent, from, offset = Vector3.zero, nil :: Vector3?, Vector3.zero
+			for _, touch in touches do dent += touch.dir * touch.depth end
+			sink = sink:Lerp(dent, math.min(1, dt * 14)) -- 놓으면 부드럽게 돌아옵니다
+			for _, pull in pulls do from, offset = pull.dir * radii, pull.offset end
+			-- 당긴 자리까지 몸통이 커지지 않게, 늘어난 쪽은 작은 공들이 맡습니다
+			if from then low, high = low:Max(-radii * 1.15), high:Min(radii * 1.15) end
+			full, middle = simple.draw(home, low, high, sink, from, offset, size)
+			return
+		end
 		for _, f in faces do
 			local a, b, c = f[1], f[2], f[3]
 			local face = (pos[b] - pos[a]):Cross(pos[c] - pos[a])
@@ -13214,7 +13301,12 @@ function Jelly.new(parent: Instance): any
 		end
 		return best
 	end
-	function jelly.moved(i: number): Vector3 return pos[i] - rest[i] end
+	function jelly.moved(i: number): Vector3
+		if not simple then return pos[i] - rest[i] end
+		local out = middle + dirs[i] * full / 2 - rest[i] -- 납작해진 공의 겉면을 따라갑니다
+		for _, pull in pulls do out += pull.offset * pull.grip[i] end
+		return out
+	end
 	function jelly.isQuiet(): boolean return quiet > 0.4 end
 	return jelly
 end
@@ -13840,7 +13932,7 @@ end
 type Slot = { body: Body, user: any, mine: boolean }
 function SoftBody.pool(parent: Instance, limit: number): any
 	local slots: { Slot } = {}
-	local making, broken = false, false
+	local making, retryAt, fails = false, 0, 0
 	local pool = {}
 	function pool.get(user: any): Body?
 		for _, slot in slots do if slot.user == user then return slot.body end end
@@ -13858,15 +13950,16 @@ function SoftBody.pool(parent: Instance, limit: number): any
 	function pool.take(user: any, mine: boolean, color: Color3, tip: Color3): Body?
 		local found: Slot? = nil
 		for _, slot in slots do if slot.user == nil then found = slot end end
-		if not found and #slots < limit and not making and not broken then
+		if not found and #slots < limit and not making and os.clock() >= retryAt then
 			making = true
 			task.spawn(function()
 				local ok, body = pcall(SoftBody.new, parent)
 				if ok and body then
 					table.insert(slots, { body = body, user = nil, mine = false })
 				else
-					broken = true -- 못 만드는 기기에서는 더 시도하지 않습니다
-					warn("[말랑이] 이어진 피부 대신 예전 모습으로 보여줍니다: " .. tostring(if ok then "메모리 부족" else body))
+					fails += 1
+					retryAt = os.clock() + math.min(60, 5 * fails) -- 메모리가 잠깐 모자랐을 수 있어 조금 뒤 다시 시도합니다
+					if fails == 1 then warn("[말랑이] 이어진 피부 대신 예전 모습으로 보여줍니다: " .. tostring(if ok then "메모리 부족" else body)) end
 				end
 				making = false
 			end)
@@ -13939,9 +14032,10 @@ make("UIPadding", { PaddingTop = UDim.new(0.24, 0), PaddingBottom = UDim.new(0.2
 gui.Parent = playerGui
 
 type Follow = { part: BasePart, from: CFrame, at: number }
-type View = { stage: Folder, model: Model, at: CFrame, follows: { Follow }, eye: Vector3, look: Vector3, soft: boolean }
-local jelly: any = nil
-local broken = false
+type View = { stage: Folder, model: Model, at: CFrame, follows: { Follow }, eye: Vector3, look: Vector3 }
+local jelly: any = nil -- 지금 만지는 몸(soft나 plain)
+local soft: any, plain: any = nil, nil -- 메시로 만든 몸 / 메시 없이 만든 대신할 몸
+local opening = false
 local view: View? = nil
 local holding: any = nil -- 지금 누르고 있는 손가락(마우스는 "mouse")
 local oldFov = 70
@@ -13970,16 +14064,30 @@ local function busy(): boolean -- 말랑이를 들고 있을 때는 열지 않�
 	end
 	return false
 end
+-- 모은 말랑이만 만질 수 있습니다. 게임 소유자는 시험하기 위해 모두 만질 수 있습니다
+local function canTouch(kind: any): boolean
+	return type(player:GetAttribute("Star_" .. kind.id)) == "number" or player:GetAttribute("IndexUnlocked") == true
+end
 local function open(kind: any)
-	if view or type(player:GetAttribute("Star_" .. kind.id)) ~= "number" or busy() then return end
-	if not jelly and not broken then
+	if view or opening or not canTouch(kind) or busy() then return end
+	opening = true
+	-- 메시로 만든 몸을 먼저 씁니다. 메모리가 잠깐 모자랄 수 있어 몇 번 시도하고, 그래도 안 되면 메시 없는 몸으로 만집니다.
+	-- 다음에 열 때 다시 시도하므로, 한 번 실패했다고 그 판 내내 못 쓰게 되지 않습니다.
+	for try = 1, 3 do
+		if soft then break end
 		local ok, made = pcall(Jelly.new, workspace)
-		if ok and made then jelly = made else
-			broken = true
-			warn("[말랑이] 이 기기에서는 말랑이를 만질 수 없어 보여주기만 합니다: " .. tostring(if ok then "메모리 부족" else made))
+		if ok and made then
+			soft = made
+		elseif try == 3 then
+			warn("[말랑이] 메시 없는 몸으로 만집니다: " .. tostring(if ok then "메모리 부족" else made))
+		else
+			task.wait(0.12)
 		end
 	end
-	if view then return end -- 만드는 동안 두 번 눌린 경우
+	if not soft and not plain then plain = Jelly.new(workspace, true) end
+	jelly = soft or plain
+	opening = false
+	if view or busy() then return end -- 만드는 동안 상황이 바뀐 경우
 	-- 해가 말랑이의 왼쪽 앞을 비추도록 무대를 돌립니다. 앞은 -Z
 	local sun = Lighting:GetSunDirection()
 	local base = CFrame.new(HOME) * CFrame.Angles(0, math.atan2(sun.X, sun.Z) - math.atan2(0.6, -1), 0)
@@ -14001,7 +14109,7 @@ local function open(kind: any)
 	make("PointLight", { Color = Color3.fromRGB(255, 244, 236), Brightness = 0.9, Range = 40, Shadows = false }, lamp)
 	model.Parent = stage
 	local follows: { Follow } = {}
-	if jelly then
+	do
 		jelly.attach(at, radii, body.Color, Enum.Material.SmoothPlastic, not ring) -- 빛나는 말랑이도 크게 볼 때는 눈이 편한 재질로
 		for _, part in model:GetDescendants() do
 			if not part:IsA("BasePart") then continue end
@@ -14019,8 +14127,8 @@ local function open(kind: any)
 	local wide = camera.ViewportSize.X / math.max(camera.ViewportSize.Y, 1)
 	local far = math.max(tall, radii.X * 2) * 2.35 * math.max(1, 0.9 / math.max(wide, 0.1)) -- 세로로 긴 화면에서는 뒤로 물러납니다
 	local eye, look = (base * CFrame.new(0, tall * 0.5 + far * 0.13, -far)).Position, (base * CFrame.new(0, tall * 0.5 + far * 0.015, 0)).Position
-	view = { stage = stage, model = model, at = at, follows = follows, eye = eye, look = look, soft = jelly ~= nil }
-	title.Text, hint.Text = kind.name, if jelly then HINT else "이 기기에서는 구경만 할 수 있어요"
+	view = { stage = stage, model = model, at = at, follows = follows, eye = eye, look = look }
+	title.Text, hint.Text = kind.name, HINT
 	mainGui.Enabled, gui.Enabled = false, true
 	click()
 	ContextActionService:BindActionAtPriority("SquishViewFreeze", function() return Enum.ContextActionResult.Sink end, false, 3000,
@@ -14055,7 +14163,7 @@ end
 local lastAt, lastX, lastY = -10, 0, 0
 pad.InputBegan:Connect(function(input: InputObject)
 	local touch = input.UserInputType == Enum.UserInputType.Touch
-	if not view or not view.soft or holding ~= nil or not (touch or input.UserInputType == Enum.UserInputType.MouseButton1) then return end
+	if not view or holding ~= nil or not (touch or input.UserInputType == Enum.UserInputType.MouseButton1) then return end
 	local x, y, now = input.Position.X, input.Position.Y, os.clock()
 	local double = now - lastAt < DOUBLE and math.sqrt((x - lastX) ^ 2 + (y - lastY) ^ 2) < NEAR * math.max(pad.AbsoluteSize.Y, 1)
 	lastAt, lastX, lastY = if double then -10 else now, x, y
@@ -14079,23 +14187,47 @@ UserInputService.InputEnded:Connect(function(input: InputObject)
 end)
 RunService.RenderStepped:Connect(function(dt: number)
 	local now = view
-	if not now or not now.soft then return end
+	if not now then return end
 	jelly.step(dt)
 	for _, f in now.follows do f.part.CFrame = now.at * (CFrame.new(jelly.moved(f.at)) * f.from) end
 end)
 
--- 도감 카드: 모은 말랑이에만 버튼과 "만지기" 표시를 얹습니다
-local list = mainGui:WaitForChild("IndexPanel"):WaitForChild("List")
+-- 도감 카드: 모은 말랑이는 앞으로 모으고 "만지기" 표시를 얹습니다. 아직 못 모은 것을 누르면 이유를 알려줍니다(모은 것만 만질 수 있음).
+local indexPanel = mainGui:WaitForChild("IndexPanel")
+local list = indexPanel:WaitForChild("List")
+local note = make("TextLabel", { Name = "TouchNote", AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0.5, 0, 1, -16), Size = UDim2.fromOffset(330, 40), BackgroundColor3 = INK, BackgroundTransparency = 0.1, BorderSizePixel = 0, Font = Enum.Font.GothamBold, TextSize = 16, TextColor3 = WHITE, Text = "", Visible = false, ZIndex = 80 }, indexPanel)
+make("UICorner", { CornerRadius = UDim.new(1, 0) }, note)
+local noteId = 0
+local function tell(message: string)
+	noteId += 1
+	local mine = noteId
+	note.Text, note.Visible = message, true
+	task.delay(2.2, function() if noteId == mine then note.Visible = false end end)
+end
 local function dress(cell: Instance)
 	local kind = Catalog.byId[cell.Name]
 	if not kind or cell:FindFirstChild("Touch") then return end
+	local order = (cell :: any).LayoutOrder
 	local button = make("TextButton", { Name = "Touch", Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, Text = "", AutoButtonColor = false, ZIndex = 50 }, cell)
-	local mark = make("TextLabel", { Name = "Mark", AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -5, 0, 6), Size = UDim2.fromOffset(43, 20), BackgroundColor3 = Color3.fromRGB(206, 104, 138), BorderSizePixel = 0, Font = Enum.Font.GothamBold, TextSize = 12, TextColor3 = WHITE, Text = "만지기", ZIndex = 51 }, button)
+	local mark = make("TextLabel", { Name = "Mark", AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0.5, 0, 0, 71), Size = UDim2.fromOffset(84, 24), BackgroundColor3 = Color3.fromRGB(206, 104, 138), BorderSizePixel = 0, Font = Enum.Font.GothamBold, TextSize = 14, TextColor3 = WHITE, Text = "만져보기", ZIndex = 51 }, button)
 	make("UICorner", { CornerRadius = UDim.new(1, 0) }, mark)
-	local function refresh() button.Visible = type(player:GetAttribute("Star_" .. kind.id)) == "number" end
+	local function mineNow(): boolean return canTouch(kind) end
+	local function refresh()
+		mark.Visible = mineNow();
+		(cell :: any).LayoutOrder = if type(player:GetAttribute("Star_" .. kind.id)) == "number" then order - 1000 else order
+	end
 	refresh()
 	player:GetAttributeChangedSignal("Star_" .. kind.id):Connect(refresh)
-	button.Activated:Connect(function() open(kind) end)
+	player:GetAttributeChangedSignal("IndexUnlocked"):Connect(refresh)
+	button.Activated:Connect(function()
+		if not mineNow() then
+			tell("집으로 데려오면 만질 수 있어요!")
+		elseif busy() then
+			tell("들고 있는 말랑이를 먼저 옮겨 주세요")
+		else
+			open(kind)
+		end
+	end)
 end
 for _, cell in list:GetChildren() do dress(cell) end
 list.ChildAdded:Connect(dress)
