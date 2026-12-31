@@ -10,6 +10,7 @@ local Save = require(script.Parent:WaitForChild("Save")) :: any
 local Tutorial = require(script.Parent:WaitForChild("Tutorial")) :: any
 local Goals = require(script.Parent:WaitForChild("Goals")) :: any
 local News = require(script.Parent:WaitForChild("News")) :: any
+local Daily = require(script.Parent:WaitForChild("Daily")) :: any
 local Night = require(script.Parent:WaitForChild("Night")) :: any
 local Update = require(script.Parent:WaitForChild("Update")) :: any
 Update.start()
@@ -30,7 +31,7 @@ end
 -- 저장할 값: 가게, 오늘의 목표, 본 소식
 local function snapshot(player: Player): any
 	local data = Shop.snapshot(player)
-	if data then data.goals, data.news = Goals.snapshot(player), News.snapshot(player) end
+	if data then data.goals, data.news, data.daily = Goals.snapshot(player), News.snapshot(player), Daily.snapshot(player) end
 	return data
 end
 Carry.onDelivered = function(humans: { number }, kind: any, how: any)
@@ -53,6 +54,7 @@ local function saveNow(player: Player) -- 튜토리얼이나 목표를 끝낸 �
 	if data and Save.active(player.UserId) then task.spawn(Save.write, player.UserId, data) end
 end
 Tutorial.onSaved, Goals.onSaved = saveNow, saveNow
+Daily.onGift = function(player: Player, kind: any, stars: number, coins: number, first: boolean) notice:FireClient(player, kind.id, stars, coins, false, first) end
 -- 둥지·몬스터 집은 정확한 이름으로만 찾습니다.
 -- 접두사로 찾으면 DenMat/DenRoof/NestRim 같은 장식까지 몬스터·둥지로 세어져
 -- 종류 번호(variant)가 밀리고 경비견 같은 3번 몬스터가 화면에 안 나옵니다.
@@ -124,6 +126,7 @@ local ACTIONS: { [string]: (Player, unknown) -> () } = {
 	news = readNews,
 	sell = function(player, id) Shop.sell(player, id) end,
 	home = goHome,
+	daily = function(player) if Daily.claim(player) then saveNow(player) end end,
 	rebirth = function(player) if Shop.rebirth(player) then saveNow(player) end end,
 }
 remote.OnServerEvent:Connect(function(player: Player, action: unknown, detail: unknown)
@@ -163,6 +166,7 @@ local function join(player: Player)
 		if not player.Parent then return end
 		Shop.restore(player, data)
 		Goals.restore(player, data and data.goals)
+		if ok or RunService:IsStudio() then Daily.restore(player, data and data.daily) end
 		player:SetAttribute("SaveState", if ok then "on" else "off") -- off면 화면에 알립니다(Hud.client.luau)
 		-- 튜토리얼은 끝낸 적이 없는 사람에게만. 저장을 못 읽었으면 끝냈는지 알 수 없어 건너뜁니다(스튜디오에서는 시험하게 보여줌)
 		local profile = Shop.get(player)
@@ -189,6 +193,7 @@ Players.PlayerRemoving:Connect(function(player: Player)
 	Shop.leave(player)
 	Goals.leave(player)
 	News.leave(player)
+	Daily.leave(player)
 	if data and Save.active(player.UserId) then task.spawn(Save.leave, player.UserId, data) end
 	lastAction[player], lastHome[player] = nil, nil
 	avatarOf[player.UserId] = nil
@@ -202,6 +207,7 @@ RunService.Heartbeat:Connect(function(dt: number)
 	Carry.update(dt)
 	Tutorial.update(dt)
 	Goals.update(dt)
+	Daily.update(dt)
 	Night.update(dt)
 	Monsters.update(dt)
 	Shop.update(dt)

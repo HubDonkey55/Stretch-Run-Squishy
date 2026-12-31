@@ -21,6 +21,9 @@
     "Ranks": {
      "$path": "src/shared/Ranks.luau"
     },
+    "Daily": {
+     "$path": "src/shared/Daily.luau"
+    },
     "Looks": {
      "$path": "src/shared/Looks.luau"
     },
@@ -178,6 +181,9 @@
     },
     "Night": {
      "$path": "src/server/Night.luau"
+    },
+    "Daily": {
+     "$path": "src/server/Daily.luau"
     }
    }
   },
@@ -265,6 +271,9 @@
     },
     "MoonBox": {
      "$path": "src/client/MoonBox.client.luau"
+    },
+    "Daily": {
+     "$path": "src/client/Daily.client.luau"
     }
    }
   },
@@ -7298,9 +7307,9 @@
         },
         "BorderSizePixel": 0,
         "BackgroundColor3": [
-         0.9451,
-         0.9294,
-         0.9529
+         0.9176,
+         0.9608,
+         0.9373
         ],
         "LayoutOrder": 2,
         "ZIndex": 6
@@ -7338,17 +7347,17 @@
             {
              "time": 0,
              "color": [
-              0.9451,
-              0.9294,
-              0.9529
+              0.9373,
+              0.9804,
+              0.9569
              ]
             },
             {
              "time": 1,
              "color": [
-              0.898,
-              0.8745,
-              0.9098
+              0.8902,
+              0.9451,
+              0.9137
              ]
             }
            ]
@@ -7385,12 +7394,12 @@
           ]
          },
          "BorderSizePixel": 0,
-         "Text": "일일 보상 (준비 중)",
+         "Text": "일일 보상",
          "TextSize": 20,
          "TextColor3": [
-          0.4784,
-          0.3804,
-          0.4784
+          0.2078,
+          0.0902,
+          0.1765
          ],
          "FontFace": {
           "Font": {
@@ -7435,9 +7444,9 @@
          "Text": "매일 접속하면 코인과 말랑이를 줘요",
          "TextSize": 14,
          "TextColor3": [
-          0.4784,
-          0.3804,
-          0.4784
+          0.2745,
+          0.1804,
+          0.2431
          ],
          "FontFace": {
           "Font": {
@@ -7509,6 +7518,213 @@
           "Thickness": 2,
           "ApplyStrokeMode": "Border",
           "LineJoinMode": "Round"
+         }
+        }
+       },
+       "BuyOne": {
+        "$className": "TextButton",
+        "$properties": {
+         "Position": {
+          "UDim2": [
+           [
+            1,
+            -186
+           ],
+           [
+            0.5,
+            -28
+           ]
+          ]
+         },
+         "Size": {
+          "UDim2": [
+           [
+            0,
+            176
+           ],
+           [
+            0,
+            56
+           ]
+          ]
+         },
+         "BorderSizePixel": 0,
+         "Text": "+1",
+         "TextSize": 16,
+         "TextColor3": [
+          1,
+          1,
+          1
+         ],
+         "FontFace": {
+          "Font": {
+           "family": "rbxasset://fonts/families/GothamSSm.json",
+           "weight": "Bold",
+           "style": "Normal"
+          }
+         },
+         "BackgroundColor3": [
+          0.3765,
+          0.6275,
+          0.498
+         ],
+         "AutoButtonColor": true,
+         "ZIndex": 7,
+         "TextStrokeColor3": [
+          0.2078,
+          0.0902,
+          0.1765
+         ],
+         "TextStrokeTransparency": 0
+        },
+        "Corner": {
+         "$className": "UICorner",
+         "$properties": {
+          "CornerRadius": {
+           "UDim": [
+            0,
+            14
+           ]
+          }
+         }
+        },
+        "Outline": {
+         "$className": "UIStroke",
+         "$properties": {
+          "Color": [
+           0.2078,
+           0.0902,
+           0.1765
+          ],
+          "Thickness": 3.5,
+          "ApplyStrokeMode": "Border",
+          "LineJoinMode": "Round"
+         }
+        },
+        "Shade": {
+         "$className": "UIGradient",
+         "$properties": {
+          "Color": {
+           "ColorSequence": {
+            "keypoints": [
+             {
+              "time": 0,
+              "color": [
+               0.6824,
+               0.8706,
+               0.7647
+              ]
+             },
+             {
+              "time": 1,
+              "color": [
+               0.3765,
+               0.6275,
+               0.498
+              ]
+             }
+            ]
+           }
+          },
+          "Rotation": 90
+         }
+        },
+        "Gloss": {
+         "$className": "Frame",
+         "$properties": {
+          "Position": {
+           "UDim2": [
+            [
+             0.06,
+             0
+            ],
+            [
+             0,
+             4
+            ]
+           ]
+          },
+          "Size": {
+           "UDim2": [
+            [
+             0.88,
+             0
+            ],
+            [
+             0.28,
+             0
+            ]
+           ]
+          },
+          "BorderSizePixel": 0,
+          "BackgroundColor3": [
+           1,
+           1,
+           1
+          ],
+          "BackgroundTransparency": 0.62,
+          "ZIndex": 8,
+          "Active": false
+         },
+         "Corner": {
+          "$className": "UICorner",
+          "$properties": {
+           "CornerRadius": {
+            "UDim": [
+             0,
+             999
+            ]
+           }
+          }
+         }
+        },
+        "Bevel": {
+         "$className": "Frame",
+         "$properties": {
+          "Position": {
+           "UDim2": [
+            [
+             0,
+             0
+            ],
+            [
+             1,
+             -6
+            ]
+           ]
+          },
+          "Size": {
+           "UDim2": [
+            [
+             1,
+             0
+            ],
+            [
+             0,
+             6
+            ]
+           ]
+          },
+          "BorderSizePixel": 0,
+          "BackgroundColor3": [
+           0.2,
+           0.3647,
+           0.2824
+          ],
+          "BackgroundTransparency": 0.35,
+          "ZIndex": 7,
+          "Active": false
+         },
+         "Corner": {
+          "$className": "UICorner",
+          "$properties": {
+           "CornerRadius": {
+            "UDim": [
+             0,
+             14
+            ]
+           }
+          }
          }
         }
        }
@@ -15557,7 +15773,7 @@
           0.0902,
           0.1765
          ],
-         "Text": "일일 보상\n준비 중"
+         "Text": "일일 보상\n상점에서 받아요"
         }
        }
       }
@@ -15641,7 +15857,7 @@
           0.0902,
           0.1765
          ],
-         "Text": "일일 보상\n준비 중"
+         "Text": "일일 보상\n상점에서 받아요"
         }
        }
       }

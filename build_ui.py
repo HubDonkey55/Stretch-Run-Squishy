@@ -621,9 +621,9 @@ def ui():
     speed = row(1, "속도 올리기", "달리기 속도가 빨라져요", True, icon_speed(U(0, 14, 0.5, -22), 44, 7))
     slot2 = row(
         2,
-        "일일 보상 (준비 중)",
+        "일일 보상",
         "매일 접속하면 코인과 말랑이를 줘요",
-        False,
+        True,
         E(
             "Frame",
             U(0, 14, 0.5, -22),
@@ -647,6 +647,8 @@ def ui():
             ZIndex=7,
         ),
     )
+    del slot2["BuyMax"]  # 일일 보상도 버튼 하나. src/client/Daily.client.luau
+    slot2["BuyOne"]["$properties"]["Size"] = U(0, 176, 0, 56)
     del slot3["BuyMax"]  # 환생은 버튼 하나. 글과 동작은 src/client/Rebirth.client.luau
     slot3["BuyOne"]["$properties"]["Size"] = U(0, 176, 0, 56)
     shop = {

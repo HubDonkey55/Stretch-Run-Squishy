@@ -10,7 +10,7 @@ local STORE = "Save_v1" -- 바꾸면 모두 처음부터 시작합니다
 local AUTOSAVE = 60 -- 저절로 저장하는 간격(초)
 local LOCK_OLD = 180 -- 이만큼 갱신되지 않은 잠금은 꺼진 서버의 것으로 봅니다
 local LOCK_TRIES, LOCK_WAIT = 8, 5 -- 다른 서버가 저장을 마치기를 기다리는 횟수와 간격(초)
-export type Data = { coins: number, level: number, stand: number, rebirth: number, tutorial: boolean, stars: { [string]: number }, goals: any, news: number? }
+export type Data = { coins: number, level: number, stand: number, rebirth: number, tutorial: boolean, stars: { [string]: number }, goals: any, news: number?, daily: any }
 
 local Save = {}
 local me = HttpService:GenerateGUID(false) -- 이 서버의 이름표
@@ -48,7 +48,9 @@ local function clean(raw: any): Data
 			if type(id) == "string" then goals.done[id] = math.floor(number(count, 0, 1000)) end
 		end
 	end
-	return { coins = number(raw.coins, 0, 1e15), level = math.floor(number(raw.level, 0, 1000)), stand = math.floor(number(raw.stand, 1, 100)), rebirth = math.floor(number(raw.rebirth, 0, 1000)), tutorial = raw.tutorial == true, stars = stars, goals = goals, news = math.floor(number(raw.news, 0, 1e6)) }
+	local daily = nil -- 일일 보상: 마지막으로 받은 날과 이번 바퀴에서 받은 횟수
+	if type(raw.daily) == "table" then daily = { day = math.floor(number(raw.daily.day, 0, 1e9)), step = math.floor(number(raw.daily.step, 0, 6)) } end
+	return { coins = number(raw.coins, 0, 1e15), level = math.floor(number(raw.level, 0, 1000)), stand = math.floor(number(raw.stand, 1, 100)), rebirth = math.floor(number(raw.rebirth, 0, 1000)), tutorial = raw.tutorial == true, stars = stars, goals = goals, news = math.floor(number(raw.news, 0, 1e6)), daily = daily }
 end
 
 -- 불러오면서 이 서버의 것으로 잠급니다. 성공하면 (true, 데이터), 처음 온 사람은 (true, nil), 실패하면 (false, nil)
@@ -115,6 +117,7 @@ local function write(id: number, data: Data?, release: boolean): boolean
 					return nil -- 다른 서버가 이어받았으면 덮어쓰지 않습니다
 				end
 				if data then old.tutorial, old.goals, old.news, old.rebirth = data.tutorial, data.goals, data.news, data.rebirth end
+				if data then old.daily = data.daily or old.daily end
 				if data then old.coins, old.level, old.stand, old.stars, old.savedAt = data.coins, data.level, data.stand, data.stars, os.time() end
 				old.lock = if release then nil else { id = me, time = os.time() }
 				return old

@@ -260,7 +260,7 @@ deco["FenceBackRail"] = P([LOBBY_HALF * 2, 1.5, 4.5], [0, 12.75, LOBBY_LEN + 1.5
 deco["FenceBackTop"] = border([LOBBY_HALF * 2, 50, 3], [0, 37, LOBBY_LEN + 1.5])
 
 for name, x, z, color, label in (("TrainSign", -34, 18, (135, 195, 173), "훈련 구역\n양끝을 잡고 쭈욱!"),
-                                 ("DailySign", 34, 18, (220, 196, 135), "일일 보상\n준비 중"),
+                                 ("DailySign", 34, 18, (220, 196, 135), "일일 보상\n상점에서 받아요"),
                                  ("RebirthSign", -32.5, 238, (196, 174, 231), "환생\n상점에서 할 수 있어요"),
                                  ("IndexSign", 32.5, 238, (158, 196, 227), "말랑이 도감\n60종 수집")):
     deco[name + "Pad"] = B([30, 0.5, 24], [x, 0.28, z + 6], shade(color, 1.12), CanCollide=False, CastShadow=False)
@@ -562,17 +562,17 @@ SOUNDS = {"Click": (15675059323, 0.4, False), "Open": (15675028888, 0.35, False)
           "ChaseMusic": (0, 0.5, True), "Death": (0, 0.6, False)}
 proj = {"name": f"Stretch Run Squishy {VERSION}", "tree": {"$className": "DataModel",
     "ReplicatedStorage": {"$className": "ReplicatedStorage", "Shared": {"$className": "Folder", "Catalog": L("shared/Catalog.luau"),
-        "Rules": L("shared/Rules.luau"), "Goals": L("shared/Goals.luau"), "News": L("shared/News.luau"), "Ranks": L("shared/Ranks.luau"), "Looks": L("shared/Looks.luau"), "Models": {"$path": "src/models"},
+        "Rules": L("shared/Rules.luau"), "Goals": L("shared/Goals.luau"), "News": L("shared/News.luau"), "Ranks": L("shared/Ranks.luau"), "Daily": L("shared/Daily.luau"), "Looks": L("shared/Looks.luau"), "Models": {"$path": "src/models"},
         "MallangiConfig": {"$className": "Configuration", "$attributes": {**{k: F(v) for k, v in cfg.items()}, "CurrencyName": {"String": "코인"}, "DevShowAll": {"Bool": DEV_SHOW_ALL}, "OwnerShowAll": {"Bool": OWNER_SHOW_ALL}, "OwnerFreeCoins": {"Bool": OWNER_FREE_COINS}}}}},
     "ReplicatedFirst": {"$className": "ReplicatedFirst", "Loading": {**L("loading/Loading.client.luau"), "Toy3D": L("loading/Toy3D.luau"), "Toy2D": L("loading/Toy2D.luau")}},  # 로딩창
     "ServerScriptService": {"$className": "ServerScriptService", "Mallangi": {"$className": "Folder", "Main": L("server/Main.server.luau"),
-        "Carry": L("server/Carry.luau"), "Monsters": L("server/Monsters.luau"), "Shop": L("server/Shop.luau"), "Save": L("server/Save.luau"), "Tutorial": L("server/Tutorial.luau"), "Goals": L("server/Goals.luau"), "News": L("server/News.luau"), "Update": L("server/Update.luau"), "Night": L("server/Night.luau")}},
+        "Carry": L("server/Carry.luau"), "Monsters": L("server/Monsters.luau"), "Shop": L("server/Shop.luau"), "Save": L("server/Save.luau"), "Tutorial": L("server/Tutorial.luau"), "Goals": L("server/Goals.luau"), "News": L("server/News.luau"), "Update": L("server/Update.luau"), "Night": L("server/Night.luau"), "Daily": L("server/Daily.luau")}},
     "StarterPlayer": {"$className": "StarterPlayer", "$properties": {"CharacterWalkSpeed": 22},
         "StarterPlayerScripts": {"$className": "StarterPlayerScripts", "Visuals": L("client/Visuals.client.luau"),
             "Hud": L("client/Hud.client.luau"), "Avatars": L("client/Avatars.luau"), "Portrait": L("client/Portrait.luau"),
             "ModelKit": L("client/ModelKit.luau"), "OpenEffect": L("client/OpenEffect.luau"), "SoftBody": L("client/SoftBody.luau"),
             "Jelly": L("client/Jelly.luau"), "Tutorial": L("client/Tutorial.client.luau"), "Goals": L("client/Goals.client.luau"), "News": L("client/News.client.luau"), "Nametag": L("client/Nametag.client.luau"), "Stand": L("client/Stand.client.luau"), "SquishView": L("client/SquishView.client.luau"),
-            "Effects": L("client/Effects.client.luau"), "Models": L("client/Models.client.luau"), "Sunlight": L("client/Sunlight.client.luau"), "DayNight": L("client/DayNight.luau"), "HomeIcon": L("client/HomeIcon.luau"), "Home": L("client/Home.client.luau"), "Bag": L("client/Bag.client.luau"), "Rebirth": L("client/Rebirth.client.luau"), "MonsterView": L("client/MonsterView.luau"), "UpdateNotice": L("client/UpdateNotice.client.luau"), "ChatTag": L("client/ChatTag.client.luau"), "MoonBox": L("client/MoonBox.client.luau")}},
+            "Effects": L("client/Effects.client.luau"), "Models": L("client/Models.client.luau"), "Sunlight": L("client/Sunlight.client.luau"), "DayNight": L("client/DayNight.luau"), "HomeIcon": L("client/HomeIcon.luau"), "Home": L("client/Home.client.luau"), "Bag": L("client/Bag.client.luau"), "Rebirth": L("client/Rebirth.client.luau"), "MonsterView": L("client/MonsterView.luau"), "UpdateNotice": L("client/UpdateNotice.client.luau"), "ChatTag": L("client/ChatTag.client.luau"), "MoonBox": L("client/MoonBox.client.luau"), "Daily": L("client/Daily.client.luau")}},
     "StarterGui": {"$className": "StarterGui", "MallangiUI": ui()},
     # 오후 햇살: 그림자가 키의 1.3배쯤 되게 함
     # 바닥이 하얗게 날아가지 않게 주변광·밝기를 한 단계 낮춤 (V7.1 파스텔 유지)

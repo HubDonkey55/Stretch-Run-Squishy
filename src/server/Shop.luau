@@ -169,6 +169,16 @@ function Shop.collect(player: Player, kind: any, together: boolean): (number, nu
 	publish(player, p)
 	return stars, reward, first
 end
+-- 선물로 받은 말랑이. 배달 보상 없이 별만 오릅니다
+function Shop.gift(player: Player, kind: any): (number, boolean)
+	local p = profiles[player]
+	if not p then return 0, false end
+	local first = p.stars[kind.id] == nil
+	local stars = math.min((p.stars[kind.id] or 0) + 1, Rules.MAX_STARS)
+	setStars(player, p, kind, stars)
+	publish(player, p)
+	return stars, first
+end
 -- 별 하나(한 마리)를 팝니다. 다 팔아도 0으로 남겨 도감 기록은 사라지지 않습니다.
 function Shop.sell(player: Player, id: unknown): boolean
 	local p = profiles[player]
