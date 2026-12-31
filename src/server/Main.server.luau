@@ -8,6 +8,7 @@ local Monsters = require(script.Parent:WaitForChild("Monsters")) :: any
 local Shop = require(script.Parent:WaitForChild("Shop")) :: any
 local Save = require(script.Parent:WaitForChild("Save")) :: any
 local Tutorial = require(script.Parent:WaitForChild("Tutorial")) :: any
+local Goals = require(script.Parent:WaitForChild("Goals")) :: any
 local world = workspace:WaitForChild("World")
 Players.RespawnTime = 3
 
@@ -21,21 +22,29 @@ Carry.speedOf = function(userId: number): number
 	local player = Players:GetPlayerByUserId(userId)
 	return if player then Shop.speed(player) * Tutorial.speed(userId) else 16
 end
-Carry.onDelivered = function(humans: { number }, kind: any)
+-- 저장할 값: 가게와 오늘의 목표
+local function snapshot(player: Player): any
+	local data = Shop.snapshot(player)
+	if data then data.goals = Goals.snapshot(player) end
+	return data
+end
+Carry.onDelivered = function(humans: { number }, kind: any, how: any)
 	for _, id in humans do
 		local player = Players:GetPlayerByUserId(id)
 		if player then
 			local stars, reward = Shop.collect(player, kind, #humans > 1)
 			notice:FireClient(player, kind.id, stars, reward, #humans > 1)
 			Tutorial.delivered(id)
+			if not how.lesson then Goals.delivered(player, how) end
 		end
 	end
 end
 Carry.onLessonGrab = Tutorial.grabbed
-Tutorial.onSaved = function(player: Player) -- 끝낸 것을 바로 저장해, 다시 들어왔을 때 또 나오지 않게 합니다
-	local data = Shop.snapshot(player)
+local function saveNow(player: Player) -- 튜토리얼이나 목표를 끝낸 것은 바로 저장합니다
+	local data = snapshot(player)
 	if data and Save.active(player.UserId) then task.spawn(Save.write, player.UserId, data) end
 end
+Tutorial.onSaved, Goals.onSaved = saveNow, saveNow
 -- 둥지·몬스터 집은 정확한 이름으로만 찾습니다.
 -- 접두사로 찾으면 DenMat/DenRoof/NestRim 같은 장식까지 몬스터·둥지로 세어져
 -- 종류 번호(variant)가 밀리고 경비견 같은 3번 몬스터가 화면에 안 나옵니다.
@@ -89,11 +98,13 @@ end)
 remote.Parent = ReplicatedStorage
 local function join(player: Player)
 	Shop.join(player)
+	Goals.join(player)
 	task.spawn(chooseFriend, player)
 	task.spawn(function()
 		local ok, data = Save.load(player)
 		if not player.Parent then return end
 		Shop.restore(player, data)
+		Goals.restore(player, data and data.goals)
 		player:SetAttribute("SaveState", if ok then "on" else "off") -- off면 화면에 알립니다(Hud.client.luau)
 		-- 튜토리얼은 끝낸 적이 없는 사람에게만. 저장을 못 읽었으면 끝냈는지 알 수 없어 건너뜁니다(스튜디오에서는 시험하게 보여줌)
 		local profile = Shop.get(player)
@@ -108,13 +119,14 @@ Save.start(function()
 	return ids
 end, function(id: number)
 	local player = Players:GetPlayerByUserId(id)
-	return if player then Shop.snapshot(player) else nil
+	return if player then snapshot(player) else nil
 end)
 Players.PlayerRemoving:Connect(function(player: Player)
 	Carry.leave(player.UserId)
 	Tutorial.leave(player.UserId)
-	local data = Shop.snapshot(player)
+	local data = snapshot(player)
 	Shop.leave(player)
+	Goals.leave(player)
 	if data and Save.active(player.UserId) then task.spawn(Save.leave, player.UserId, data) end
 	lastAction[player] = nil
 	avatarOf[player.UserId] = nil
@@ -127,6 +139,7 @@ RunService.Heartbeat:Connect(function(dt: number)
 	dt = math.min(dt, 0.1)
 	Carry.update(dt)
 	Tutorial.update(dt)
+	Goals.update(dt)
 	Monsters.update(dt)
 	Shop.update(dt)
 	for _, player in Players:GetPlayers() do

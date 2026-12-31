@@ -12,6 +12,9 @@
     "Rules": {
      "$path": "src/shared/Rules.luau"
     },
+    "Goals": {
+     "$path": "src/shared/Goals.luau"
+    },
     "Looks": {
      "$path": "src/shared/Looks.luau"
     },
@@ -136,6 +139,9 @@
     },
     "Tutorial": {
      "$path": "src/server/Tutorial.luau"
+    },
+    "Goals": {
+     "$path": "src/server/Goals.luau"
     }
    }
   },
@@ -172,6 +178,9 @@
     },
     "Tutorial": {
      "$path": "src/client/Tutorial.client.luau"
+    },
+    "Goals": {
+     "$path": "src/client/Goals.client.luau"
     },
     "Stand": {
      "$path": "src/client/Stand.client.luau"

@@ -8,7 +8,7 @@ local Rules = require(Shared:WaitForChild("Rules")) :: any
 local config = Shared:WaitForChild("MallangiConfig")
 export type Item = {
 	folder: Folder, grab: Part, kind: any, zone: number, nest: Vector3, phase: string, a: number, b: number, ai: boolean,
-	stretching: boolean, pos: Vector3, wait: number, slip: number, free: number, stolen: boolean, boxed: boolean, luck: number, place: number,
+	stretching: boolean, pos: Vector3, wait: number, slip: number, free: number, stolen: boolean, missed: boolean, age: number, boxed: boolean, luck: number, place: number,
 	owner: number, goal: Vector3?, -- 튜토리얼 말랑이만 씁니다: 잡을 수 있는 사람(0이면 누구나)과 도착점(없으면 마을)
 }
 local Carry = { items = {} :: { Item }, partners = {} :: { [number]: Vector3 }, lesson = {} :: { [number]: number } } -- lesson: 튜토리얼 중인 사람의 단계
@@ -47,6 +47,7 @@ end
 local function clear(item: Item, phase: string, pos: Vector3)
 	item.phase, item.pos, item.a, item.b, item.ai, item.stretching = phase, pos, 0, 0, false, false
 	item.wait, item.slip, item.free = 0, 0, 0
+	if phase == "nest" or phase == "gone" then item.missed, item.age = false, 0 end -- 놓친 적과 걸린 시간은 둥지로 돌아갈 때만 지웁니다
 	item.boxed = item.owner == 0 and (phase == "nest" or phase == "gone") -- 둥지로 돌아가면 다시 박스에 숨습니다
 	publish(item)
 end
@@ -83,6 +84,7 @@ function Carry.drop(item: Item, slipped: boolean)
 		clear(item, "nest", item.nest)
 		return
 	end
+	if slipped then item.missed = true end
 	if slipped then item.folder:SetAttribute("Slips", ((item.folder:GetAttribute("Slips") or 0) :: number) + 1) end
 	clear(item, "free", Vector3.new(math.clamp(pos.X, -cfg("ZoneHalfWidth") + 6, cfg("ZoneHalfWidth") - 6), item.nest.Y, pos.Z))
 end
@@ -137,7 +139,7 @@ function Carry.addNest(part: BasePart, zone: number)
 	nests += 1
 	build("Item" .. nests, {
 		folder = Instance.new("Folder"), grab = Instance.new("Part"), kind = Catalog.pick(zone, math.random(), luck), zone = zone, nest = nest, phase = "nest", a = 0, b = 0,
-		ai = false, stretching = false, pos = nest, wait = 0, slip = 0, free = 0, stolen = false, boxed = true, luck = luck, place = tonumber(string.match(part.Name, "%d+")) or 1,
+		ai = false, stretching = false, pos = nest, wait = 0, slip = 0, free = 0, stolen = false, missed = false, age = 0, boxed = true, luck = luck, place = tonumber(string.match(part.Name, "%d+")) or 1,
 		owner = 0, goal = nil,
 	})
 end
@@ -145,7 +147,7 @@ end
 function Carry.addLesson(owner: number, kind: any, pos: Vector3, goal: Vector3): Item
 	local item: Item = {
 		folder = Instance.new("Folder"), grab = Instance.new("Part"), kind = kind, zone = 0, nest = pos, phase = "nest", a = 0, b = 0,
-		ai = false, stretching = false, pos = pos, wait = 0, slip = 0, free = 0, stolen = false, boxed = false, luck = 1, place = 0,
+		ai = false, stretching = false, pos = pos, wait = 0, slip = 0, free = 0, stolen = false, missed = false, age = 0, boxed = false, luck = 1, place = 0,
 		owner = owner, goal = goal,
 	}
 	build("Lesson" .. owner, item)
@@ -204,6 +206,7 @@ function Carry.update(dt: number)
 		end
 	end
 	for _, item in Carry.items do
+		if item.stolen then item.age += dt end
 		if item.phase == "gone" then
 			-- 가져간 둥지는 몇 초 뒤에 새 박스가 놓입니다
 			item.wait += dt
@@ -248,9 +251,10 @@ function Carry.update(dt: number)
 				Carry.drop(item, true)
 			elseif if item.goal then flat(pa, item.goal) < GOAL_RANGE else pa.Z > HOME_Z and pb.Z > HOME_Z then
 				local humans, kind = Carry.humans(item), item.kind
+				local how = { together = #humans > 1, clean = not item.missed, seconds = item.age, rarity = kind.rarity, lesson = item.owner ~= 0 }
 				clear(item, "gone", item.nest)
 				item.stolen = false
-				Carry.onDelivered(humans, kind)
+				Carry.onDelivered(humans, kind, how)
 			end
 		end
 	end

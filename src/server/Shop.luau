@@ -207,5 +207,11 @@ function Shop.finishTutorial(player: Player, bonus: number)
 	p.coins += bonus
 	publish(player, p)
 end
+function Shop.grant(player: Player, coins: number)
+	local p = profiles[player]
+	if not p then return end
+	p.coins += coins
+	publish(player, p)
+end
 function Shop.get(player: Player): Profile? return profiles[player] end
 return Shop
