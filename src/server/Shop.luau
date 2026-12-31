@@ -6,14 +6,19 @@ local Catalog = require(Shared:WaitForChild("Catalog")) :: any
 local Rules = require(Shared:WaitForChild("Rules")) :: any
 local Looks = require(Shared:WaitForChild("Looks")) :: any
 local config = Shared:WaitForChild("MallangiConfig")
-type Profile = { coins: number, level: number, stars: { [string]: number }, plot: Instance?, income: number, shelf: { [string]: Model }, ready: boolean, stand: number, tutorial: boolean, unknown: { [string]: number } }
+type Profile = { coins: number, level: number, stars: { [string]: number }, plot: Instance?, income: number, shelf: { [string]: Model }, ready: boolean, stand: number, rebirth: number, free: boolean, tutorial: boolean, unknown: { [string]: number } }
 local Shop = {}
 local profiles: { [Player]: Profile } = {}
 local plots = workspace:WaitForChild("World"):WaitForChild("Plots")
 
 local function cfg(name: string): number return config:GetAttribute(name) :: number end
+local PLENTY = 1e15 -- 무한 코인인 사람에게 보여주는 값. 저장되는 코인(p.coins)은 그대로 둡니다
+local function wallet(p: Profile): number return if p.free then PLENTY else p.coins end
+local function pay(p: Profile, cost: number) if not p.free then p.coins -= cost end end
 local function publish(player: Player, p: Profile)
-	player:SetAttribute("Coins", math.floor(p.coins))
+	player:SetAttribute("Coins", math.floor(wallet(p)))
+	player:SetAttribute("FreeCoins", p.free)
+	player:SetAttribute("Rebirth", p.rebirth)
 	player:SetAttribute("SpeedLevel", p.level)
 	player:SetAttribute("Income", p.income)
 	player:SetAttribute("StandTier", p.stand)
@@ -27,7 +32,7 @@ local function publish(player: Player, p: Profile)
 end
 function Shop.join(player: Player)
 	if profiles[player] then return end
-	local p: Profile = { coins = 0, level = 0, stars = {}, plot = nil, income = 0, shelf = {}, ready = false, stand = 1, tutorial = false, unknown = {} }
+	local p: Profile = { coins = 0, level = 0, stars = {}, plot = nil, income = 0, shelf = {}, ready = false, stand = 1, rebirth = 0, free = false, tutorial = false, unknown = {} }
 	profiles[player] = p
 	for i = 1, #plots:GetChildren() do
 		local plot = plots:FindFirstChild("Plot" .. i)
@@ -64,26 +69,27 @@ end
 function Shop.upgrade(player: Player, most: number): boolean
 	local p = profiles[player]
 	if not p or not p.ready then return false end -- 불러오기 전에는 강화 값을 알 수 없습니다
-	local count = Rules.affordable(p.level, p.coins, cfg("MaxLevel"))
+	local count = if p.free then cfg("MaxLevel") - p.level else (Rules.affordable(p.level, p.coins, cfg("MaxLevel")))
 	count = math.min(count, most)
 	for _ = 1, count do
-		p.coins -= Rules.upgradeCost(p.level)
+		pay(p, Rules.upgradeCost(p.level))
 		p.level += 1
 	end
 	if count > 0 then publish(player, p) end
 	return count > 0
 end
--- 모은 말랑이의 초당 수입 합 x 가판대 보너스
+local function bonus(p: Profile): number return Rules.standBonus(p.stand) * Rules.rebirthBonus(p.rebirth) end
+-- 모은 말랑이의 초당 수입 합 x 가판대 보너스 x 환생 보너스
 local function countIncome(p: Profile)
 	local sum = 0
 	for id, count in p.stars do sum += Rules.income(Catalog.byId[id].income, count) end
-	p.income = sum * Rules.standBonus(p.stand)
+	p.income = sum * bonus(p)
 end
 local function label(p: Profile, kind: any, stars: number)
 	local model = p.shelf[kind.id]
 	if not model then return end
 	local rarity = Catalog.rarity(kind)
-	local per = Rules.income(kind.income, stars) * Rules.standBonus(p.stand)
+	local per = Rules.income(kind.income, stars) * bonus(p)
 	model:SetAttribute("PerSecond", per)
 	model:SetAttribute("LabelHeight", 4)
 	model:SetAttribute("LabelSize", 1.5)
@@ -97,6 +103,7 @@ local function arrange(p: Profile)
 	if not plot then return end
 	local ranks = {}
 	for id, count in p.stars do
+		if count <= 0 then continue end -- 다 판 말랑이. 도감에만 남습니다
 		local kind = Catalog.byId[id]
 		table.insert(ranks, { kind = kind, stars = count, income = Rules.income(kind.income, count), order = table.find(Catalog.list, kind) or 0 })
 	end
@@ -135,8 +142,8 @@ end
 function Shop.upgradeStand(player: Player): boolean
 	local p = profiles[player]
 	local nextStand = p and Rules.STANDS[p.stand + 1]
-	if not p or not p.ready or not nextStand or p.coins < nextStand.cost then return false end
-	p.coins -= nextStand.cost
+	if not p or not p.ready or not nextStand or wallet(p) < nextStand.cost then return false end
+	pay(p, nextStand.cost)
 	setStand(p, p.stand + 1)
 	publish(player, p)
 	return true
@@ -150,15 +157,47 @@ local function setStars(player: Player, p: Profile, kind: any, stars: number)
 	player:SetAttribute("Star_" .. kind.id, stars)
 end
 -- 처음 가져오면 진열되고, 다시 가져오면 별이 올라 수입이 늘어납니다.
-function Shop.collect(player: Player, kind: any, together: boolean): (number, number)
+-- 마지막 값은 도감에 처음 오른 말랑이인지입니다(팔았다가 다시 데려온 것은 아님).
+function Shop.collect(player: Player, kind: any, together: boolean): (number, number, boolean)
 	local p = profiles[player]
-	if not p then return 0, 0 end
+	if not p then return 0, 0, false end
+	local first = p.stars[kind.id] == nil
 	local stars = math.min((p.stars[kind.id] or 0) + 1, Rules.MAX_STARS)
 	setStars(player, p, kind, stars)
 	local reward = Rules.reward(kind.income, together)
 	p.coins += reward
 	publish(player, p)
-	return stars, reward
+	return stars, reward, first
+end
+-- 별 하나(한 마리)를 팝니다. 다 팔아도 0으로 남겨 도감 기록은 사라지지 않습니다.
+function Shop.sell(player: Player, id: unknown): boolean
+	local p = profiles[player]
+	local kind = if type(id) == "string" then Catalog.byId[id] else nil
+	if not p or not p.ready or not kind then return false end
+	local stars = p.stars[kind.id] or 0
+	if stars <= 0 then return false end
+	p.coins += Rules.sellPrice(kind.income)
+	setStars(player, p, kind, stars - 1)
+	publish(player, p)
+	return true
+end
+function Shop.rebirth(player: Player): boolean
+	local p = profiles[player]
+	local step = p and Rules.REBIRTHS[p.rebirth + 1]
+	if not p or not p.ready or not step or wallet(p) < step.cost then return false end
+	p.rebirth += 1
+	p.coins, p.level = 0, 0
+	countIncome(p)
+	for id, count in p.stars do label(p, Catalog.byId[id], count) end
+	publish(player, p)
+	return true
+end
+-- 게임 소유자의 무한 코인(Main.server.luau의 welcome). 저장된 코인은 바꾸지 않습니다.
+function Shop.setFree(player: Player, on: boolean)
+	local p = profiles[player]
+	if not p then return end
+	p.free = on
+	publish(player, p)
 end
 -- 저장된 것을 되돌려 놓습니다. 불러오는 동안 벌거나 모은 것은 더합니다. data가 nil이면 처음 온 사람입니다.
 function Shop.restore(player: Player, data: any)
@@ -169,6 +208,7 @@ function Shop.restore(player: Player, data: any)
 		p.coins += data.coins
 		p.tutorial = data.tutorial == true
 		p.level = math.min(data.level, cfg("MaxLevel"))
+		p.rebirth = math.clamp(data.rebirth or 0, 0, #Rules.REBIRTHS)
 		setStand(p, math.clamp(data.stand or 1, 1, #Rules.STANDS))
 		for id, count in data.stars do
 			local kind = Catalog.byId[id]
@@ -187,7 +227,7 @@ function Shop.snapshot(player: Player): any
 	if not p or not p.ready then return nil end
 	local stars = table.clone(p.unknown)
 	for id, count in p.stars do stars[id] = count end
-	return { coins = p.coins, level = p.level, stand = p.stand, tutorial = p.tutorial, stars = stars }
+	return { coins = p.coins, level = p.level, stand = p.stand, rebirth = p.rebirth, tutorial = p.tutorial, stars = stars }
 end
 local timer = 0
 function Shop.update(dt: number)

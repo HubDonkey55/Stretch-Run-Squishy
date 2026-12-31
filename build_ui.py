@@ -635,9 +635,9 @@ def ui():
     )
     slot3 = row(
         3,
-        "환생 (준비 중)",
+        "환생",
         "처음부터 다시 시작하고 영구 보너스를 받아요",
-        False,
+        True,
         E(
             "Frame",
             U(0, 14, 0.5, -22),
@@ -647,6 +647,8 @@ def ui():
             ZIndex=7,
         ),
     )
+    del slot3["BuyMax"]  # 환생은 버튼 하나. 글과 동작은 src/client/Rebirth.client.luau
+    slot3["BuyOne"]["$properties"]["Size"] = U(0, 176, 0, 56)
     shop = {
         "SizeLimit": limit(620, 460),
         "Corner": corner(28),

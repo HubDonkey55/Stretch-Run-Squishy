@@ -128,9 +128,10 @@ local function refreshMoney()
 	find("Hud/Stats/LevelText").Text = level .. "/" .. top
 	local filled = math.clamp(level / math.max(top, 1), 0, 1)
 	find("Hud/Stats/LevelFill").Size = UDim2.new(filled, 54 * (1 - filled), 0, 50) -- 0단계에도 말랑이 얼굴은 보이게
-	find("Hud/Stats/Coins").Text = Rules.short(coins) .. ' <font size="22">' .. currency .. "</font>"
+	local purse = if player:GetAttribute("FreeCoins") then "무한" else Rules.short(coins) -- 게임 소유자는 무한 코인
+	find("Hud/Stats/Coins").Text = purse .. ' <font size="22">' .. currency .. "</font>"
 	find("Hud/Stats/PerSecond").Text = "+" .. Rules.short((player:GetAttribute("Income") or 0) :: number) .. '<font size="17">/초</font>'
-	find("ShopPanel/Coins").Text = Rules.short(coins) .. " " .. currency
+	find("ShopPanel/Coins").Text = purse .. " " .. currency
 	local detail = find("ShopPanel/List/Speed/Detail")
 	if level >= top then
 		detail.Text, buyOne.Text, buyMax.Text = string.format("Lv.%d (최고)  속도 %s", level, speedAt(level)), "완료", "완료"
@@ -145,7 +146,7 @@ local function refreshMoney()
 	buyOne.TextTransparency = if count > 0 then 0 else 0.5
 	buyMax.TextTransparency = if count > 1 then 0 else 0.5
 end
-for _, name in { "Coins", "SpeedLevel", "Income" } do player:GetAttributeChangedSignal(name):Connect(refreshMoney) end
+for _, name in { "Coins", "SpeedLevel", "Income", "FreeCoins" } do player:GetAttributeChangedSignal(name):Connect(refreshMoney) end
 refreshMoney()
 
 -- 도감: Template 한 칸을 복사해 말랑이 수만큼 만듭니다
@@ -182,9 +183,10 @@ for i, kind in Catalog.list do
 		picture.BackgroundColor3 = rarity.color:Lerp(Color3.new(1, 1, 1), 0.55) -- 파스텔 배경, 본체가 묻히지 않게
 		picture:WaitForChild("Mark").Visible = type(stars) ~= "number" and not showAll()
 		if type(stars) == "number" then
+			local bonus = Rules.standBonus(player:GetAttribute("StandTier")) * Rules.rebirthBonus(player:GetAttribute("Rebirth"))
 			if not known[kind.id] then Portrait.fill(picture, kind) end
 			title.Text = kind.name
-			detail.Text = string.format("%s +%s/초\n%s\n%s", string.rep("★", stars), Rules.short(Rules.income(kind.income, stars) * Rules.standBonus(player:GetAttribute("StandTier"))), kind.desc, kind.study)
+			detail.Text = string.format("%s +%s/초\n%s\n%s", if stars > 0 then string.rep("★", stars) else "모두 팔았어요", Rules.short(Rules.income(kind.income, stars) * bonus), kind.desc, kind.study)
 			if not known[kind.id] then
 				known[kind.id] = true
 			end
@@ -201,7 +203,7 @@ for i, kind in Catalog.list do
 	refresh()
 	player:GetAttributeChangedSignal("IndexUnlocked"):Connect(refresh)
 	player:GetAttributeChangedSignal("Star_" .. kind.id):Connect(refresh)
-	player:GetAttributeChangedSignal("StandTier"):Connect(function() if type(player:GetAttribute("Star_" .. kind.id)) == "number" then refresh() end end)
+	for _, name in { "StandTier", "Rebirth" } do player:GetAttributeChangedSignal(name):Connect(function() if type(player:GetAttribute("Star_" .. kind.id)) == "number" then refresh() end end) end
 end
 -- 구역별로 골라 보기
 local tabs = { [0] = find("IndexPanel/Tabs/All"), find("IndexPanel/Tabs/Zone1"), find("IndexPanel/Tabs/Zone2"), find("IndexPanel/Tabs/Zone3"), find("IndexPanel/Tabs/Zone4") }
@@ -239,7 +241,7 @@ for i = 1, 14 do
 	rays[i] = ray
 end
 local cardTime, cardAge = 0, 0
-local function showReward(kind: any, stars: number, reward: number, together: boolean)
+local function showReward(kind: any, stars: number, reward: number, together: boolean, first: boolean)
 	local rarity = Catalog.rarity(kind)
 	Portrait.fill(rewardPicture, kind)
 	glow.BackgroundColor3 = rarity.color
@@ -247,7 +249,7 @@ local function showReward(kind: any, stars: number, reward: number, together: bo
 	local rarityText = card:WaitForChild("Rarity")
 	rarityText.Text, rarityText.TextColor3 = rarity.name, Color3.new(1, 1, 1) -- 등급 색 글씨는 밝은 등급에서 안 읽힘
 	card:WaitForChild("Title").Text = kind.name
-	card:WaitForChild("Detail").Text = string.format("%s  +%s/초\n+%s %s%s", if stars == 1 then "NEW!" else string.rep("★", stars), Rules.short(Rules.income(kind.income, stars)), Rules.short(reward), currency, if together then " (협동 2배!)" else "")
+	card:WaitForChild("Detail").Text = string.format("%s  +%s/초\n+%s %s%s", if first then "NEW!" else string.rep("★", stars), Rules.short(Rules.income(kind.income, stars)), Rules.short(reward), currency, if together then " (협동 2배!)" else "")
 	cardTime, cardAge = 2.6 + kind.rarity * 0.4, 0 -- 희귀할수록 오래 보여줍니다
 	card.Visible = true
 end
@@ -271,10 +273,10 @@ local function drawReward(dt: number)
 		ray.BackgroundTransparency = 1 - 0.7 * fade
 	end
 end
-notice.OnClientEvent:Connect(function(id: string, stars: number, reward: number, together: boolean)
+notice.OnClientEvent:Connect(function(id: string, stars: number, reward: number, together: boolean, first: boolean)
 	local kind = Catalog.byId[id]
-	showReward(kind, stars, reward, together)
-	if stars == 1 then -- 새로 모은 것만 셉니다. 저장에서 불러온 말랑이는 새 것이 아닙니다
+	showReward(kind, stars, reward, together, first)
+	if first then -- 새로 모은 것만 셉니다. 저장에서 불러온 말랑이는 새 것이 아닙니다
 		fresh += 1
 		refreshTitle()
 	end

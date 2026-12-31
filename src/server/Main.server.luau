@@ -34,8 +34,8 @@ Carry.onDelivered = function(humans: { number }, kind: any, how: any)
 	for _, id in humans do
 		local player = Players:GetPlayerByUserId(id)
 		if player then
-			local stars, reward = Shop.collect(player, kind, #humans > 1)
-			notice:FireClient(player, kind.id, stars, reward, #humans > 1)
+			local stars, reward, first = Shop.collect(player, kind, #humans > 1)
+			notice:FireClient(player, kind.id, stars, reward, #humans > 1, first)
 			Tutorial.delivered(id)
 			if not how.lesson then Goals.delivered(player, how) end
 		end
@@ -91,12 +91,35 @@ local function chooseFriend(player: Player)
 end
 
 local function readNews(player: Player) if News.read(player) then saveNow(player) end end
+-- 내 가게 앞으로 순간이동. 말랑이를 들고 있거나 튜토리얼 중이면 안 됩니다(몬스터를 피해 옮기는 놀이가 없어지지 않게).
+local lastHome: { [Player]: number } = {}
+local function goHome(player: Player)
+	local id = player.UserId
+	local root, profile = Carry.root(id), Shop.get(player)
+	local front = profile and profile.plot and profile.plot:FindFirstChild("Front")
+	if not root or not front or Carry.held(id) or (Carry.lesson[id] or 3) < 3 then return end
+	if os.clock() - (lastHome[player] or -math.huge) < 2 then return end
+	lastHome[player] = os.clock()
+	local at = front.Position + Vector3.new(0, 4, 0)
+	root.AssemblyLinearVelocity = Vector3.zero;
+	(root.Parent :: Model):PivotTo(CFrame.lookAt(at, at + Vector3.new(math.sign(at.X), 0, 0))) -- 가게를 바라봅니다
+end
 local lastAction: { [Player]: number } = {}
-remote.OnServerEvent:Connect(function(player: Player, action: unknown)
+local ACTIONS: { [string]: (Player, unknown) -> () } = {
+	upgrade = function(player) Shop.upgrade(player, 1) end,
+	upgradeMax = function(player) Shop.upgrade(player, math.huge) end,
+	stand = function(player) Shop.upgradeStand(player) end,
+	news = readNews,
+	sell = function(player, id) Shop.sell(player, id) end,
+	home = goHome,
+	rebirth = function(player) if Shop.rebirth(player) then saveNow(player) end end,
+}
+remote.OnServerEvent:Connect(function(player: Player, action: unknown, detail: unknown)
 	local now = os.clock()
 	if now - (lastAction[player] or 0) < 0.08 then return end
 	lastAction[player] = now
-	if action == "upgrade" then Shop.upgrade(player, 1) elseif action == "stand" then Shop.upgradeStand(player) elseif action == "news" then readNews(player) elseif action == "upgradeMax" then Shop.upgrade(player, math.huge) else Carry.input(player, action) end
+	local act = if type(action) == "string" then ACTIONS[action] else nil
+	if act then act(player, detail) else Carry.input(player, action) end
 end)
 remote.Parent = ReplicatedStorage
 -- 게임 소유자(개인 계정이면 그 사람, 그룹이면 그룹 소유자)인지. 스튜디오에서 시험할 때도 소유자로 봅니다.
@@ -112,12 +135,13 @@ local function rankOf(owner: boolean): string? return if owner then "admin" else
 local function welcome(player: Player)
 	local owner = isOwner(player)
 	player:SetAttribute("Rank", rankOf(owner))
+	Shop.setFree(player, owner and config:GetAttribute("OwnerFreeCoins") == true) -- 무한 코인은 게임 소유자만
 	local everyone = config:GetAttribute("DevShowAll") == true
 	player:SetAttribute("IndexUnlocked", everyone or (config:GetAttribute("OwnerShowAll") == true and owner))
 end
 local function join(player: Player)
-	task.spawn(welcome, player)
 	Shop.join(player)
+	task.spawn(welcome, player)
 	Goals.join(player)
 	task.spawn(chooseFriend, player)
 	task.spawn(function()
@@ -151,7 +175,7 @@ Players.PlayerRemoving:Connect(function(player: Player)
 	Goals.leave(player)
 	News.leave(player)
 	if data and Save.active(player.UserId) then task.spawn(Save.leave, player.UserId, data) end
-	lastAction[player] = nil
+	lastAction[player], lastHome[player] = nil, nil
 	avatarOf[player.UserId] = nil
 	local f = actors:FindFirstChild("Partner" .. player.UserId)
 	if f then f:Destroy() end

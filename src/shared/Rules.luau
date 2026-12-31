@@ -61,6 +61,15 @@ function Rules.standBonus(tier: any): number
 	local stand = Rules.STANDS[tier]
 	return if stand then stand.bonus else 1
 end
+-- 환생. 코인과 속도 단계가 처음으로 돌아가는 대신 초당 수입이 영원히 늘어납니다. 말랑이, 도감, 가판대는 그대로입니다.
+-- 값은 드라이브의 기획 문서(stretch_n_run_monetization_balance.md)의 "첫 환생": 1,000~1,500코인, 수익 1.5배. 다음 환생은 아래에 줄을 더합니다.
+Rules.REBIRTHS = { { cost = 1500, bonus = 1.5 } } :: { any }
+function Rules.rebirthBonus(count: any): number
+	local step = Rules.REBIRTHS[count]
+	return if step then step.bonus else 1
+end
+-- 별 하나(한 마리)를 팔 때 받는 코인. 초당 수입 20초어치라 갖고 있는 쪽이 길게는 이득입니다.
+function Rules.sellPrice(base: number): number return math.max(1, math.floor(base * 20)) end
 function Rules.reward(base: number, together: boolean): number return base * (if together then 20 else 10) end
 function Rules.short(n: number): string
 	for _, unit in { { 1e12, "조" }, { 1e8, "억" }, { 1e4, "만" } } do
