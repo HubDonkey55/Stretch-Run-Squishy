@@ -1573,7 +1573,7 @@
          ],
          [
           0,
-          152
+          118
          ]
         ]
        },
@@ -2638,7 +2638,7 @@
          ],
          [
           0,
-          152
+          118
          ]
         ]
        },
@@ -2682,7 +2682,7 @@
          ],
          [
           0,
-          96
+          50
          ]
         ]
        },
@@ -2708,18 +2708,18 @@
         ]
        }
       },
-      "CoinIcon": {
-       "$className": "Frame",
+      "CoinButton": {
+       "$className": "TextButton",
        "$properties": {
         "Position": {
          "UDim2": [
           [
            0,
-           5
+           0
           ],
           [
            0,
-           2
+           0
           ]
          ]
         },
@@ -2727,11 +2727,133 @@
          "UDim2": [
           [
            0,
-           39
+           192
           ],
           [
            0,
-           39
+           64
+          ]
+         ]
+        },
+        "BorderSizePixel": 0,
+        "Text": "",
+        "TextSize": 16,
+        "TextColor3": [
+         0.2078,
+         0.0902,
+         0.1765
+        ],
+        "FontFace": {
+         "Font": {
+          "family": "rbxasset://fonts/families/GothamSSm.json",
+          "weight": "Bold",
+          "style": "Normal"
+         }
+        },
+        "BackgroundColor3": [
+         1.0,
+         0.9451,
+         0.8157
+        ],
+        "AutoButtonColor": true,
+        "ZIndex": 4
+       },
+       "Corner": {
+        "$className": "UICorner",
+        "$properties": {
+         "CornerRadius": {
+          "UDim": [
+           0,
+           18
+          ]
+         }
+        }
+       },
+       "Outline": {
+        "$className": "UIStroke",
+        "$properties": {
+         "Color": [
+          0.2863,
+          0.2118,
+          0.2667
+         ],
+         "Thickness": 2,
+         "ApplyStrokeMode": "Border",
+         "LineJoinMode": "Round"
+        }
+       },
+       "Arrow": {
+        "$className": "TextLabel",
+        "$properties": {
+         "Position": {
+          "UDim2": [
+           [
+            1,
+            -26
+           ],
+           [
+            0,
+            0
+           ]
+          ]
+         },
+         "Size": {
+          "UDim2": [
+           [
+            0,
+            22
+           ],
+           [
+            1,
+            0
+           ]
+          ]
+         },
+         "BorderSizePixel": 0,
+         "Text": "›",
+         "TextSize": 28,
+         "TextColor3": [
+          0.6627,
+          0.4039,
+          0.1922
+         ],
+         "FontFace": {
+          "Font": {
+           "family": "rbxasset://fonts/families/GothamSSm.json",
+           "weight": "Bold",
+           "style": "Normal"
+          }
+         },
+         "BackgroundTransparency": 1,
+         "Active": false,
+         "ZIndex": 5
+        }
+       }
+      },
+      "CoinIcon": {
+       "$className": "Frame",
+       "$properties": {
+        "Position": {
+         "UDim2": [
+          [
+           0,
+           9
+          ],
+          [
+           0,
+           12
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           0,
+           40
+          ],
+          [
+           0,
+           40
           ]
          ]
         },
@@ -2914,11 +3036,11 @@
          "UDim2": [
           [
            0,
-           0
+           4
           ],
           [
            0,
-           -3
+           7
           ]
          ]
         },
@@ -2957,33 +3079,33 @@
          "UDim2": [
           [
            0,
-           53
+           55
           ],
           [
            0,
-           1
+           4
           ]
          ]
         },
         "Size": {
          "UDim2": [
           [
-           0.64,
-           -56
+           0,
+           112
           ],
           [
            0,
-           41
+           32
           ]
          ]
         },
         "BorderSizePixel": 0,
         "Text": "0",
-        "TextSize": 32,
+        "TextSize": 25,
         "TextColor3": [
-         1.0,
-         0.8627,
-         0.2863
+         0.251,
+         0.1686,
+         0.2235
         ],
         "FontFace": {
          "Font": {
@@ -2996,26 +3118,27 @@
         "TextScaled": true,
         "TextXAlignment": "Left",
         "RichText": true,
+        "Active": false,
         "ZIndex": 7
+       },
+       "Fit": {
+        "$className": "UITextSizeConstraint",
+        "$properties": {
+         "MaxTextSize": 25,
+         "MinTextSize": 9
+        }
        },
        "Edge": {
         "$className": "UIStroke",
         "$properties": {
          "Color": [
-          0.1333,
-          0.1098,
-          0.1961
+          0.251,
+          0.1686,
+          0.2235
          ],
-         "Thickness": 3,
+         "Thickness": 0.6,
          "ApplyStrokeMode": "Contextual",
          "LineJoinMode": "Round"
-        }
-       },
-       "Fit": {
-        "$className": "UITextSizeConstraint",
-        "$properties": {
-         "MaxTextSize": 32,
-         "MinTextSize": 9
         }
        }
       },
@@ -3025,34 +3148,34 @@
         "Position": {
          "UDim2": [
           [
-           0.64,
-           4
+           0,
+           56
           ],
           [
            0,
-           8
+           35
           ]
          ]
         },
         "Size": {
          "UDim2": [
           [
-           0.36,
-           -14
+           0,
+           110
           ],
           [
            0,
-           31
+           24
           ]
          ]
         },
         "BorderSizePixel": 0,
         "Text": "+0",
-        "TextSize": 23,
+        "TextSize": 18,
         "TextColor3": [
-         1.0,
-         0.8627,
-         0.2863
+         0.2118,
+         0.4078,
+         0.3373
         ],
         "FontFace": {
          "Font": {
@@ -3063,28 +3186,29 @@
         },
         "BackgroundTransparency": 1,
         "TextScaled": true,
-        "TextXAlignment": "Right",
+        "TextXAlignment": "Left",
         "RichText": true,
+        "Active": false,
         "ZIndex": 7
+       },
+       "Fit": {
+        "$className": "UITextSizeConstraint",
+        "$properties": {
+         "MaxTextSize": 18,
+         "MinTextSize": 9
+        }
        },
        "Edge": {
         "$className": "UIStroke",
         "$properties": {
          "Color": [
-          0.1333,
-          0.1098,
-          0.1961
+          0.2118,
+          0.4078,
+          0.3373
          ],
-         "Thickness": 2.5,
+         "Thickness": 0.4,
          "ApplyStrokeMode": "Contextual",
          "LineJoinMode": "Round"
-        }
-       },
-       "Fit": {
-        "$className": "UITextSizeConstraint",
-        "$properties": {
-         "MaxTextSize": 23,
-         "MinTextSize": 9
         }
        }
       },
@@ -3099,7 +3223,7 @@
           ],
           [
            0,
-           46
+           0
           ]
          ]
         },
@@ -3308,7 +3432,7 @@
           ],
           [
            0,
-           46
+           0
           ]
          ]
         },
@@ -3774,7 +3898,7 @@
           ],
           [
            0,
-           46
+           0
           ]
          ]
         },
@@ -3843,7 +3967,7 @@
           ],
           [
            0,
-           51
+           5
           ]
          ]
         },
@@ -3886,7 +4010,7 @@
           ],
           [
            0,
-           46
+           0
           ]
          ]
         },
@@ -3955,7 +4079,7 @@
           ],
           [
            0,
-           46
+           0
           ]
          ]
         },
@@ -4022,7 +4146,7 @@
          ],
          [
           0,
-          100
+          66
          ]
         ]
        },
@@ -4034,7 +4158,7 @@
          ],
          [
           0,
-          96
+          50
          ]
         ]
        },
@@ -4055,7 +4179,7 @@
         ],
         [
          1,
-         -219
+         -173
         ]
        ]
       },
@@ -4442,7 +4566,7 @@
         ],
         [
          0,
-         164
+         130
         ]
        ]
       },
@@ -4474,7 +4598,7 @@
         ],
         [
          1,
-         -263
+         -217
         ]
        ]
       },
@@ -4542,7 +4666,7 @@
         ],
         [
          0,
-         196
+         162
         ]
        ]
       },
