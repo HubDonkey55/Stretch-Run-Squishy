@@ -453,38 +453,36 @@ def bright(d):  # 그라데이션이 있는 조각의 바탕을 흰색으로 바
     return d
 
 
-def stat_pill(pos, size, top_c, bot_c, icon, z=3):  # 알약 바탕 + 왼쪽으로 살짝 튀어나온 아이콘
-    return E(
-        "Frame",
-        pos,
-        size,
-        {
-            "Corner": corner(999),
-            "Outline": stroke(PLUM, 4),
-            "Shade": grad(top_c, bot_c, 90),
-            "Gloss": gloss_bar(U(0.08, 0, 0, 4), U(0.86, 0, 0.22, 0), 0.45, z + 1),
-            "Icon": bright(icon),
+def grad_many(colors, rot=0):  # 여러 색이 이어지는 그라데이션
+    n = len(colors) - 1
+    return {
+        "$className": "UIGradient",
+        "$properties": {
+            "Color": {"ColorSequence": {"keypoints": [{"time": round(k / n, 4), "color": rgb(c)} for k, c in enumerate(colors)]}},
+            "Rotation": rot,
         },
-        BackgroundColor3=WHITE,
-        ZIndex=z,
-        Active=False,
-    )
+    }
 
 
-def menu_button(pos, top_c, bot_c, edge_c, title, sub, icon, badge=False):
+CANDY_RAINBOW = ["#F2A9B8", "#F6C6A0", "#F5E2A0", "#B5DFB8", "#A9D3EC", "#C9B6E6"]  # 차분한 파스텔 무지개
+HUD_YELLOW = rgb("#FFE7A3")
+HUD_W, HUD_BTN, HUD_GAP = 560, 62, 13  # 하단 HUD 블록의 폭, 버튼 높이, 막대와 버튼 사이
+
+
+def menu_button(pos, phone_pos, shade, title, sub, icon, badge=False):  # HUD 블록 맨 아래의 큰 버튼
     kids = {
-        "Corner": corner(24),
-        "Outline": stroke(PLUM, 4.5),
-        "Shade": grad(top_c, bot_c, 90),
-        "Gloss": gloss_bar(U(0.07, 0, 0, 5), U(0.86, 0, 0.2, 0), 0.55, 4),
+        "Corner": corner(13),
+        "Outline": stroke(PLUM, 4),
+        "Shade": shade,
+        "Gloss": E("Frame", U(0, 5, 0, 4), U(1, -10, 0.36, 0), {"Corner": corner(9)}, BackgroundColor3=WHITE, BackgroundTransparency=0.72, ZIndex=4, Active=False),
         "Icon": bright(icon),
-        "Label": T("TextLabel", U(0, 80, 0, 9), U(1, -88, 0, 38), title, 32, {"Edge": text_stroke(PLUM, 3)}, TextXAlignment="Left", TextColor3=WHITE, ZIndex=6),
-        "Sub": T("TextLabel", U(0, 81, 0, 48), U(1, -88, 0, 20), sub, 15, TextXAlignment="Left", TextColor3=edge_c, ZIndex=6),
+        "Label": T("TextLabel", U(0, 74, 0, 0), U(1, -128, 1, -4), title, 33, {"Edge": text_stroke(PLUM, 3.5)}, TextColor3=WHITE, ZIndex=6),
+        "Sub": T("TextLabel", U(1, -98, 1, -25), U(0, 88, 0, 20), sub, 17, TextXAlignment="Right", TextColor3=PLUM, ZIndex=6),
     }
     if badge:
         kids["Badge"] = T(
             "TextLabel",
-            U(0, -14, 0, -14),
+            U(1, -24, 0, -18),
             U(0, 40, 0, 40),
             "1",
             21,
@@ -495,7 +493,11 @@ def menu_button(pos, top_c, bot_c, edge_c, title, sub, icon, badge=False):
             Visible=False,
             ZIndex=8,
         )
-    return T("TextButton", pos, U(0, 206, 0, 80), "", 22, kids, AnchorPoint=[1, 0], BackgroundColor3=WHITE, ZIndex=3)
+    b = T("TextButton", pos, U(0, HUD_W // 2 - 6, 0, HUD_BTN), "", 22, kids, AnchorPoint=[0, 1], BackgroundColor3=WHITE, ZIndex=3)
+    return phone(b, phone_pos, scale=PHONE_HUD)
+
+
+PHONE_HUD = 0.72  # 휴대폰에서 HUD 블록 전체의 배율. 버튼 높이가 44보다 작아지지 않게 합니다
 
 
 def awning_stripes(count=8, z=6):
@@ -942,40 +944,81 @@ def ui():
         "IndexButton": None,
         "Stats": None,
     }
-    # 상점은 초록, 도감은 하늘색: 색만 보고도 구분됩니다. 휴대폰에서는 오른쪽 위로 올라가 놓기/늘려/점프 버튼을 피합니다.
-    hud["ShopButton"] = phone(
-        menu_button(U(1, -22, 0.5, -96), rgb("#CDEBD6"), rgb("#8CC9A4"), rgb("#24523A"), "상점", "속도 강화", icon_shop_badge(U(0, 12, 0.5, -29), 58, 5)),
-        U(1, -14, 0, 10), scale=0.76,
+    # 하단 중앙 HUD 블록: [코인 ........ 초당 수입] / [속도 강화 막대] / [상점][도감]
+    # 버튼은 Hud.client.luau가 Hud 바로 아래에서 찾으므로 Stats와 따로 두고 자리만 맞춥니다. 휴대폰에서는 블록이 왼쪽 위로 갑니다.
+    k = PHONE_HUD
+    btn_bottom = round(8 + (98 + HUD_GAP + HUD_BTN) * k)
+    hud["ShopButton"] = menu_button(
+        U(0.5, -HUD_W // 2, 1, -12), U(0, 16, 0, btn_bottom), grad(rgb("#FBE8B4"), rgb("#EFC27C"), 90), "상점", "속도 강화", icon_shop_badge(U(0, 10, 0.5, -26), 52, 5),
     )
-    hud["IndexButton"] = phone(
-        menu_button(U(1, -22, 0.5, 10), rgb("#D3E9F5"), rgb("#94C3E0"), rgb("#274B66"), "도감", "말랑이 60종", icon_squishy_badge(U(0, 12, 0.5, -29), 58, 5), badge=True),
-        U(1, -14, 0, 84), scale=0.76,
+    hud["IndexButton"] = menu_button(
+        U(0.5, 6, 1, -12), U(0, round(16 + (HUD_W // 2 + 6) * k), 0, btn_bottom), grad_many(CANDY_RAINBOW, 15), "도감", "60종", icon_squishy_badge(U(0, 10, 0.5, -26), 52, 5), badge=True,
     )
 
-    # 하단 중앙 재화 알약 3개. Speed / Coins / PerSecond는 Hud.client.luau가 찾으므로 Stats의 직계 자식으로 둡니다.
-    # 코인이 주인공이라 가장 크고, 초당 수입은 작은 보조 알약입니다. 휴대폰에서는 왼쪽 위에 세로로 쌓입니다.
-    def number(pos, size, text, ts, color=PLUM, **kw):
-        return T("TextLabel", pos, size, text, ts, TextXAlignment="Left", TextColor3=color, RichText=True, ZIndex=6, **kw)
+    def hud_text(pos, size, text, ts, color, side, z=7, edge=3):
+        return T("TextLabel", pos, size, text, ts, {"Edge": text_stroke(PLUM, edge)}, TextXAlignment=side, TextColor3=color, RichText=True, ZIndex=z)
 
     hud["Stats"] = phone(
         E(
             "Frame",
-            U(0.5, -309, 1, -20),
-            U(0, 618, 0, 66),
+            U(0.5, -HUD_W // 2, 1, -(12 + HUD_BTN + HUD_GAP)),
+            U(0, HUD_W, 0, 98),
             {
-                "SpeedBg": phone(stat_pill(U(0, 6, 0, 8), U(0, 164, 0, 54), rgb("#E6F5EA"), rgb("#BFE2CB"), icon_speed(U(0, -6, 0.5, -29), 58, 5)), U(0, 6, 0, 78)),
-                "CoinsBg": phone(stat_pill(U(0, 192, 0, 0), U(0, 264, 0, 66), rgb("#FFF8E2"), rgb("#F3DFA8"), icon_coin(U(0, -8, 0.5, -36), 72, 5)), U(0, 8, 0, 0)),
-                "PerSecBg": phone(stat_pill(U(0, 478, 0, 16), U(0, 136, 0, 42), rgb("#E8F3FA"), rgb("#C4DFEE"), icon_income(U(0, -4, 0.5, -22), 44, 5)), U(0, 4, 0, 144)),
-                "Speed": phone(number(U(0, 66, 0, 8), U(0, 98, 0, 54), "22", 31), U(0, 66, 0, 78)),
-                "Coins": phone(number(U(0, 264, 0, 0), U(0, 188, 0, 66), "0", 34), U(0, 80, 0, 0)),
-                "PerSecond": phone(number(U(0, 525, 0, 16), U(0, 86, 0, 42), "+0", 19), U(0, 51, 0, 144)),
+                "CoinIcon": bright(icon_coin(U(0, 2, 0, -4), 46, 5)),
+                "Coins": hud_text(U(0, 56, 0, 0), U(0, 320, 0, 44), "0", 35, HUD_YELLOW, "Left", edge=3.5),
+                "PerSecond": hud_text(U(1, -184, 0, 14), U(0, 180, 0, 28), "+0", 21, HUD_YELLOW, "Right"),
+                # 속도 강화 막대. LevelFill의 폭과 LevelText는 Hud.client.luau가 단계에 맞춰 바꿉니다
+                "LevelBar": E(
+                    "Frame",
+                    U(0, 0, 0, 52),
+                    U(1, 0, 0, 46),
+                    {
+                        "Corner": corner(13),
+                        "Outline": stroke(PLUM, 4),
+                        "Shade": grad(rgb("#9DB9E3"), rgb("#7C9CCF"), 90),
+                    },
+                    BackgroundColor3=WHITE,
+                    ZIndex=3,
+                    Active=False,
+                ),
+                "LevelFill": E(
+                    "Frame",
+                    U(0, 0, 0, 52),
+                    U(0, 50, 0, 46),
+                    {
+                        "Corner": corner(13),
+                        "Shade": grad_many(CANDY_RAINBOW),
+                        # 채워진 끝에 앉은 말랑이
+                        "Face": E(
+                            "Frame",
+                            U(1, -44, 0.5, -19),
+                            U(0, 40, 0, 38),
+                            {
+                                "Corner": corner(999),
+                                "Outline": stroke(PLUM, 3),
+                                "EyeL": E("Frame", U(0.24, 0, 0.34, 0), U(0, 6, 0, 8), {"Corner": corner(999)}, BackgroundColor3=PLUM, ZIndex=6),
+                                "EyeR": E("Frame", U(0.60, 0, 0.34, 0), U(0, 6, 0, 8), {"Corner": corner(999)}, BackgroundColor3=PLUM, ZIndex=6),
+                                "CheekL": E("Frame", U(0.10, 0, 0.60, 0), U(0, 8, 0, 5), {"Corner": corner(999)}, BackgroundColor3=RED_LT, ZIndex=6),
+                                "CheekR": E("Frame", U(0.70, 0, 0.60, 0), U(0, 8, 0, 5), {"Corner": corner(999)}, BackgroundColor3=RED_LT, ZIndex=6),
+                            },
+                            BackgroundColor3=PINK_LT,
+                            ZIndex=5,
+                            Active=False,
+                        ),
+                    },
+                    BackgroundColor3=WHITE,
+                    ZIndex=4,
+                    Active=False,
+                ),
+                "Speed": hud_text(U(0, 58, 0, 52), U(0, 200, 0, 46), "속도 22", 26, WHITE, "Left"),
+                "LevelText": hud_text(U(1, -262, 0, 52), U(0, 200, 0, 46), "0/25", 24, WHITE, "Right"),
             },
             AnchorPoint=[0, 1],
             BackgroundTransparency=1,
             ZIndex=2,
             Active=False,
         ),
-        U(0, 14, 0, 140), U(0, 280, 0, 186), 0.7,
+        U(0, 16, 0, round(8 + 98 * k)), scale=k,
     )
     for name in ("GameBadge", "KeyHints"):  # 휴대폰에서는 자리가 좁고 키보드 안내가 필요 없어 숨깁니다
         phone(hud[name], hidden=True)
@@ -1011,45 +1054,25 @@ def ui():
             "ZIndexBehavior": "Sibling",
         },
         "Hud": E("Frame", U(0, 0, 0, 0), U(1, 0, 1, 0), hud, BackgroundTransparency=1),
-        # 늘어남 막대: 초록(좋음)과 빨강(위험) 구간의 글씨는 구간 안에 있어 구간이 움직이면 함께 움직입니다
+        # 늘어남 막대: 들고 있을 때만 HUD 블록 바로 위에 같은 폭으로 나옵니다(휴대폰은 블록이 위에 있어 바로 아래).
+        # 초록(좋음)과 빨강(위험) 구간의 글씨는 구간 안에 있어 구간이 움직이면 함께 움직입니다
         "StretchBar": phone(E(
             "Frame",
-            U(0.5, 0, 0, 52),
-            U(0.42, 0, 0, 38),
+            U(0.5, 0, 1, -236),
+            U(0, HUD_W, 0, 34),
             {
-                "SizeLimit": limit(540, 38),
-                "Corner": corner(999),
-                "Outline": stroke(PLUM, 4.5),
-                "SlowLabel": T("TextLabel", U(0, 0, 0, 0), U(0.214, 0, 1, 0), "느림", 16, TextColor3=rgb("#7A5F55"), ZIndex=4),
+                "Corner": corner(11),
+                "Outline": stroke(PLUM, 4),
+                "SlowLabel": T("TextLabel", U(0, 0, 0, 0), U(0.214, 0, 1, 0), "느림", 17, TextColor3=rgb("#7A5F55"), ZIndex=4),
                 "Good": seg(rgb("#8FCDA6"), 2, "빨라요!", rgb("#1F4A33")),
                 "Danger": seg(rgb("#E58D82"), 3, "위험!", rgb("#5E1D18")),
                 "Needle": E(
                     "Frame",
                     U(0, 0, 0.5, 0),
-                    U(0, 9, 1.3, 0),
-                    {
-                        "Corner": corner(999),
-                        "Outline": stroke(PLUM, 3),
-                        # 얼굴은 막대 위에 앉아 있어 구간의 색과 글씨를 가리지 않습니다
-                        "Face": E(
-                            "Frame",
-                            U(0.5, 0, 0, 4),
-                            U(0, 46, 0, 40),
-                            {
-                                "Corner": corner(999),
-                                "Outline": stroke(PLUM, 4),
-                                "EyeL": E("Frame", U(0.24, 0, 0.32, 0), U(0, 7, 0, 9), {"Corner": corner(999)}, BackgroundColor3=PLUM, ZIndex=8),
-                                "EyeR": E("Frame", U(0.62, 0, 0.32, 0), U(0, 7, 0, 9), {"Corner": corner(999)}, BackgroundColor3=PLUM, ZIndex=8),
-                                "CheekL": E("Frame", U(0.10, 0, 0.58, 0), U(0, 9, 0, 6), {"Corner": corner(999)}, BackgroundColor3=PINK, ZIndex=8),
-                                "CheekR": E("Frame", U(0.71, 0, 0.58, 0), U(0, 9, 0, 6), {"Corner": corner(999)}, BackgroundColor3=PINK, ZIndex=8),
-                            },
-                            AnchorPoint=[0.5, 1],
-                            BackgroundColor3=CREAM_SOFT,
-                            ZIndex=7,
-                        ),
-                    },
+                    U(0, 11, 1.4, 0),
+                    {"Corner": corner(999), "Outline": stroke(PLUM, 3.5)},
                     AnchorPoint=[0.5, 0.5],
-                    BackgroundColor3=CREAM_SOFT,
+                    BackgroundColor3=WHITE,
                     ZIndex=6,
                 ),
             },
@@ -1057,31 +1080,30 @@ def ui():
             BackgroundColor3=PEACH,
             Visible=False,
             ZIndex=5,
-        ), U(0.5, 0, 0, 48), U(0.36, 0, 0, 30)),
-        # 막대의 바늘(아래로 6 튀어나옴)보다 밑에서 시작합니다. 길면 줄어들어 옆의 버튼을 덮지 않습니다.
+        ), U(0, round(16 + HUD_W * k / 2), 0, btn_bottom + 14), U(0, round(HUD_W * k), 0, 28)),
+        # 막대 바로 위(휴대폰은 바로 아래)의 안내. 길면 글씨가 줄어듭니다.
         "Status": phone(T(
             "TextLabel",
-            U(0.2, 0, 0, 104),
-            U(0.6, 0, 0, 36),
+            U(0.5, -330, 1, -282),
+            U(0, 660, 0, 36),
             "",
-            26,
-            {"Edge": text_stroke(PLUM, 3), "TextLimit": text_limit(26)},
-            TextColor3=WHITE,
+            27,
+            {"Edge": text_stroke(PLUM, 3.5), "TextLimit": text_limit(27)},
+            TextColor3=HUD_YELLOW,
             TextScaled=True,
             ZIndex=6,
-        ), U(0.31, 0, 0, 88), U(0.38, 0, 0, 40)),
+        ), U(0, 16, 0, btn_bottom + 50), U(0, round(HUD_W * k), 0, 24)),
         "Toast": phone(T(
             "TextLabel",
-            U(0.15, 0, 0.16, 0),
-            U(0.7, 0, 0, 74),
+            U(0.2, 0, 0, 40),
+            U(0.6, 0, 0, 74),
             "",
-            30,
-            TextColor3=GOLD_LT,
-            TextStrokeColor3=PLUM,
-            TextStrokeTransparency=0,
-            TextWrapped=True,
+            32,
+            {"Edge": text_stroke(PLUM, 3.5), "TextLimit": text_limit(32)},
+            TextColor3=HUD_YELLOW,
+            TextScaled=True,
             ZIndex=8,
-        ), U(0.29, 0, 0.3, 0), U(0.42, 0, 0, 84)),
+        ), U(0, 16, 0, btn_bottom + 14), U(0, round(HUD_W * k), 0, 56)),
         "Version": phone(T(
             "TextLabel",
             U(1, -116, 1, -30),
