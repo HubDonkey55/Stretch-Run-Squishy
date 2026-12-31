@@ -12,10 +12,12 @@ local function watchLight(light: Instance)
 	if not light:IsA("PointLight") or light:GetAttribute("Lux") == nil then return end
 	local function refresh()
 		light.Brightness = ((light:GetAttribute("Lux") or 0) :: number) / 400 * ((config:GetAttribute("LampPower") or 1) :: number)
+			* (1 + 2 * ((config:GetAttribute("NightGlow") or 0) :: number)) -- 밤에는 세 배까지(DayNight.luau)
 	end
 	refresh()
 	light:GetAttributeChangedSignal("Lux"):Connect(refresh)
 	config:GetAttributeChangedSignal("LampPower"):Connect(refresh)
+	config:GetAttributeChangedSignal("NightGlow"):Connect(refresh)
 end
 
 local folder = Instance.new("Folder")

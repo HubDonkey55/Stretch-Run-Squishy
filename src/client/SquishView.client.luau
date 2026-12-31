@@ -12,6 +12,7 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Catalog = require(Shared:WaitForChild("Catalog")) :: any
 local Looks = require(Shared:WaitForChild("Looks")) :: any
 local Jelly = require(script.Parent:WaitForChild("Jelly")) :: any
+local DayNight = require(script.Parent:WaitForChild("DayNight")) :: any
 local player = Players.LocalPlayer
 local playerGui = player:WaitForChild("PlayerGui")
 local mainGui = playerGui:WaitForChild("MallangiUI") :: any
@@ -68,6 +69,7 @@ local function close()
 	view, holding = nil, nil
 	if jelly then jelly.hide() end
 	now.stage:Destroy()
+	DayNight.hold(false)
 	RunService:UnbindFromRenderStep("SquishView")
 	ContextActionService:UnbindAction("SquishViewFreeze")
 	local camera = workspace.CurrentCamera :: Camera
@@ -105,6 +107,7 @@ local function open(kind: any)
 	jelly = soft or plain
 	opening = false
 	if view or busy() then return end -- 만드는 동안 상황이 바뀐 경우
+	DayNight.hold(true) -- 밤에도 밝은 오후 빛에서 봅니다
 	-- 해가 말랑이의 왼쪽 앞을 비추도록 무대를 돌립니다. 앞은 -Z
 	local sun = Lighting:GetSunDirection()
 	local base = CFrame.new(HOME) * CFrame.Angles(0, math.atan2(sun.X, sun.Z) - math.atan2(0.6, -1), 0)

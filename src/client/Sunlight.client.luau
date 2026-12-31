@@ -4,10 +4,11 @@
 -- 빛은 바닥 "아래"에 둡니다. 바닥 윗면은 빛을 등지고 있어 발밑에 밝은 얼룩이 생기지 않습니다.
 -- 세기는 MallangiConfig의 BounceLight(0이면 끔). 그림자 자체는 build_world.py의 Lighting 설정이 만듭니다.
 local Players = game:GetService("Players")
-local Lighting = game:GetService("Lighting")
 local RunService = game:GetService("RunService")
 local UserInputService = game:GetService("UserInputService")
 local config = game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("MallangiConfig")
+local DayNight = require(script.Parent:WaitForChild("DayNight")) :: any
+DayNight.start() -- 낮과 밤
 local world = workspace:WaitForChild("World")
 local player = Players.LocalPlayer
 
@@ -54,9 +55,9 @@ local function sample(at: Vector3)
 		return
 	end
 	floorY = hit.Position.Y
-	local sun = Lighting:GetSunDirection()
-	local lit = sun.Y > 0.05 and look(hit.Position + Vector3.new(0, 0.1, 0), sun * 150) == nil
-	spots[turn] = { color = (hit.Instance :: BasePart).Color, sun = if lit then math.min(1, sun.Y * 1.6) else SHADE }
+	local from, strength = DayNight.light() -- 낮에는 해, 밤에는 달
+	local lit = from.Y > 0.05 and look(hit.Position + Vector3.new(0, 0.1, 0), from * 150) == nil
+	spots[turn] = { color = (hit.Instance :: BasePart).Color, sun = if lit then strength else SHADE * strength }
 end
 
 local lamps: { PointLight } = {}

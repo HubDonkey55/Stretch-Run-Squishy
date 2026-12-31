@@ -18,6 +18,7 @@ COLORS = {
     "mole": (138, 114, 102), "mole_dark": (108, 88, 80), "mole_skin": (232, 190, 185), "sack": (232, 214, 188), "sack_fold": (212, 190, 162),
     "cat": (236, 208, 170), "cat_dark": (206, 162, 120), "cat_light": (252, 244, 232), "mask": (112, 82, 74),
     "tint": (255, 0, 255), "tint_dark": (200, 0, 200), "tint_light": (128, 0, 128),
+    "sun": (252, 214, 122), "sun_light": (255, 232, 164), "sun_deep": (244, 180, 108), "moon": (212, 215, 226), "moon_deep": (184, 188, 204), "crater": (160, 164, 184), "cap": (158, 164, 214), "cap_dark": (126, 132, 190), "blush": (240, 160, 160),
 }
 NAMES = list(COLORS); CELL, GRID = 8, 8
 assert len(NAMES) <= GRID * GRID
