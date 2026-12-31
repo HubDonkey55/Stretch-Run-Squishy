@@ -292,9 +292,9 @@ for s, n in ((-1, "L"), (1, "R")):
                 spot(deco, f"FestPot{n}{k}{j}", "FestPot", s * x, 44 + 78 * k + dz); post(deco, f"FestPotBox{n}{k}{j}", s * x, 44 + 78 * k + dz, 2.6, 2)
     for j, z in enumerate((12, 91, 169, 225)):  # 가로등
         pole(f"FestLamp{n}{j}", s * 27, z, 0.7, 8)
-        deco[f"FestLampGlass{n}{j}"] = B([2.6, 3.2, 2.6], [s * 27, 8.3, z], CREAM_F, CanCollide=False)
-        deco[f"FestLampCap{n}{j}"] = R([0.6, 2, 2], [s * 27, 10, z], MINT_F, 0, 90, Shape="Cylinder", CanCollide=False)
-        light(deco, f"FestLampGlow{n}{j}", s * 27, 8.3, z, LAMP_LUX, 26)
+        deco[f"FestLampGlass{n}{j}"] = B([2.6, 3.2, 2.6], [s * 27, 8.3, z], CREAM_F, CanCollide=False, CastShadow=False)  # 등갓이 제 불빛을 막지 않게
+        deco[f"FestLampCap{n}{j}"] = R([0.6, 2, 2], [s * 27, 10, z], MINT_F, 0, 90, Shape="Cylinder", CanCollide=False, CastShadow=False)
+        light(deco, f"FestLampGlow{n}{j}", s * 27, 8.3, z, LAMP_LUX, 26); deco[f"FestLampGlow{n}{j}"]["Light"]["$attributes"]["LampShadow"] = {"Bool": True}
     for j in range(7): deco[f"FestHedge{n}{j}"] = B([4.7, 4.5, 3.4], [s * (17 + 4.4 * j), 2, 252.4], hexc("83B977"), CanCollide=False)
 if USE_MODELS: spot(deco, "FestParty", "FestParty", 0, 253.6)
 
@@ -545,6 +545,7 @@ cfg = {"RestLength": 8, "RestRadius": 2.6, "SlipGrace": 0.15, "BaseSpeed": 22, "
        "NestRespawn": 6,  # 박스를 가져간 둥지에 새 박스가 놓이기까지(초)
        "NestRegen": 600,  # 아무도 집지 않은 박스가 다른 박스로 바뀌기까지(초). 시험할 때는 스튜디오에서 30처럼 줄여보세요.
        "MonsterJoinGap": 28, "MonsterJoinSpeed": 0.85, "AiWait": 4, "ZoneHalfWidth": HALF,
+       "BounceLight": 1,  # 바닥에서 튕겨 올라오는 반사광 세기. 0이면 끔(Sunlight.client.luau)
        "LampPower": 1}  # 가로등과 오븐 불빛 전체 세기. 0이면 꺼지고 2면 두 배
 DEV_SHOW_ALL = False  # True면 모든 사람이 도감에서 모든 말랑이를 봅니다
 OWNER_SHOW_ALL = True  # 게임 소유자에게만 도감을 모두 열어 줍니다(시험용). 다른 사람에게는 모은 것만 보입니다
@@ -567,14 +568,16 @@ proj = {"name": f"Stretch Run Squishy {VERSION}", "tree": {"$className": "DataMo
             "Hud": L("client/Hud.client.luau"), "Avatars": L("client/Avatars.luau"), "Portrait": L("client/Portrait.luau"),
             "ModelKit": L("client/ModelKit.luau"), "OpenEffect": L("client/OpenEffect.luau"), "SoftBody": L("client/SoftBody.luau"),
             "Jelly": L("client/Jelly.luau"), "Tutorial": L("client/Tutorial.client.luau"), "Goals": L("client/Goals.client.luau"), "News": L("client/News.client.luau"), "Nametag": L("client/Nametag.client.luau"), "Stand": L("client/Stand.client.luau"), "SquishView": L("client/SquishView.client.luau"),
-            "Effects": L("client/Effects.client.luau"), "Models": L("client/Models.client.luau")}},
+            "Effects": L("client/Effects.client.luau"), "Models": L("client/Models.client.luau"), "Sunlight": L("client/Sunlight.client.luau")}},
     "StarterGui": {"$className": "StarterGui", "MallangiUI": ui()},
-    # 늦은 오후 햇살: 해를 조금 낮춰 가로등 불빛이 보이게 함
+    # 오후 햇살: 그림자가 키의 1.3배쯤 되게 함
     # 바닥이 하얗게 날아가지 않게 주변광·밝기를 한 단계 낮춤 (V7.1 파스텔 유지)
-    "Lighting": {"$className": "Lighting", "$properties": {"Ambient": [0.48, 0.45, 0.45], "OutdoorAmbient": [0.57, 0.53, 0.53],
+    "Lighting": {"$className": "Lighting", "$properties": {"Ambient": [0.36, 0.34, 0.36], "OutdoorAmbient": [0.46, 0.44, 0.47],
             # 조명 방식을 적지 않으면 스튜디오가 열 때마다 옛 방식으로 읽고 밝기를 두 배로 바꿉니다
-            "Technology": "Voxel", "LightingStyle": "Soft",
-            "Brightness": 2.1, "ClockTime": 16.4, "ExposureCompensation": -0.08, "EnvironmentDiffuseScale": 0.5, "EnvironmentSpecularScale": 0.15},
+            # Realistic: 해와 등의 그림자가 물체 모양 그대로 나오고 움직임을 따라갑니다. 예전 값은 Voxel, Soft(4스터드 칸 단위라 그림자가 뭉개짐)
+            # 렉이 심하면 "Technology": "ShadowMap", "LightingStyle": "Soft"로 낮춥니다(해 그림자는 남음)
+            "Technology": "Future", "LightingStyle": "Realistic", "PrioritizeLightingQuality": True, "GlobalShadows": True, "ShadowSoftness": 0.3,
+            "Brightness": 2.1, "ClockTime": 15.5, "ExposureCompensation": -0.08, "EnvironmentDiffuseScale": 0.8, "EnvironmentSpecularScale": 0.3},
         "Calm": {"$className": "ColorCorrectionEffect", "$properties": {"Saturation": -0.08, "Contrast": 0.04, "Brightness": -0.02}},
         "Haze": {"$className": "Atmosphere", "$properties": {"Density": 0.1, "Haze": 0.4, "Glare": 0, "Color": [0.7, 0.72, 0.74], "Decay": [0.5, 0.5, 0.54]}}},
     "SoundService": {"$className": "SoundService", "MallangiSounds": {"$className": "Folder",

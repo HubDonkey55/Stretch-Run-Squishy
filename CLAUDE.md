@@ -49,6 +49,7 @@
 
 ## 불빛과 조명
 - 등마다 `Lux` 속성(400 = 밝기 1, 실제 럭스 단위는 아님), 전체 세기는 `MallangiConfig`의 `LampPower`. 기본값은 `build_world.py`의 `LAMP_LUX`, `OVEN_LUX`.
+- 조명은 `Realistic`(사용자가 현실적인 빛과 움직이는 그림자를 원함). 로블록스에는 진짜 글로벌 일루미네이션이 없어 바닥 색 반사광을 `src/client/Sunlight.client.luau`가 흉내 낸다. 세기는 `MallangiConfig`의 `BounceLight`(0이면 끔). 렉이 심하면 `ShadowMap`, `Soft`로 낮춘다. 로블록스 화면 확인은 아직.
 - `Lighting`의 `Technology`를 빼지 않는다. 빠지면 스튜디오가 열 때마다 옛 방식으로 읽고 밝기를 두 배로 바꿔 바닥이 하얗게 날아간다.
 - 몬스터 집은 옆벽, 뒷벽, 지붕이 막혀 있고 출구 쪽만 트여 있다. 몬스터는 문 앞까지 똑바로 나온 뒤에 쫓는다(`Monsters.luau`의 `door`).
 

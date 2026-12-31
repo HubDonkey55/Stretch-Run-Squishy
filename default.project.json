@@ -99,6 +99,9 @@
       "ZoneHalfWidth": {
        "Float64": 75
       },
+      "BounceLight": {
+       "Float64": 1
+      },
       "LampPower": {
        "Float64": 1
       },
@@ -211,6 +214,9 @@
     },
     "Models": {
      "$path": "src/client/Models.client.luau"
+    },
+    "Sunlight": {
+     "$path": "src/client/Sunlight.client.luau"
     }
    }
   },
@@ -10247,22 +10253,25 @@
    "$className": "Lighting",
    "$properties": {
     "Ambient": [
-     0.48,
-     0.45,
-     0.45
+     0.36,
+     0.34,
+     0.36
     ],
     "OutdoorAmbient": [
-     0.57,
-     0.53,
-     0.53
+     0.46,
+     0.44,
+     0.47
     ],
-    "Technology": "Voxel",
-    "LightingStyle": "Soft",
+    "Technology": "Future",
+    "LightingStyle": "Realistic",
+    "PrioritizeLightingQuality": true,
+    "GlobalShadows": true,
+    "ShadowSoftness": 0.3,
     "Brightness": 2.1,
-    "ClockTime": 16.4,
+    "ClockTime": 15.5,
     "ExposureCompensation": -0.08,
-    "EnvironmentDiffuseScale": 0.5,
-    "EnvironmentSpecularScale": 0.15
+    "EnvironmentDiffuseScale": 0.8,
+    "EnvironmentSpecularScale": 0.3
    },
    "Calm": {
     "$className": "ColorCorrectionEffect",
@@ -20217,7 +20226,8 @@
        "Material": "SmoothPlastic",
        "TopSurface": "Smooth",
        "BottomSurface": "Smooth",
-       "CanCollide": false
+       "CanCollide": false,
+       "CastShadow": false
       },
       "Mesh": {
        "$className": "SpecialMesh",
@@ -20258,7 +20268,8 @@
        "TopSurface": "Smooth",
        "BottomSurface": "Smooth",
        "Shape": "Cylinder",
-       "CanCollide": false
+       "CanCollide": false,
+       "CastShadow": false
       }
      },
      "FestLampGlowL0": {
@@ -20313,6 +20324,9 @@
        "$attributes": {
         "Lux": {
          "Float64": 140
+        },
+        "LampShadow": {
+         "Bool": true
         }
        }
       }
@@ -20383,7 +20397,8 @@
        "Material": "SmoothPlastic",
        "TopSurface": "Smooth",
        "BottomSurface": "Smooth",
-       "CanCollide": false
+       "CanCollide": false,
+       "CastShadow": false
       },
       "Mesh": {
        "$className": "SpecialMesh",
@@ -20424,7 +20439,8 @@
        "TopSurface": "Smooth",
        "BottomSurface": "Smooth",
        "Shape": "Cylinder",
-       "CanCollide": false
+       "CanCollide": false,
+       "CastShadow": false
       }
      },
      "FestLampGlowL1": {
@@ -20479,6 +20495,9 @@
        "$attributes": {
         "Lux": {
          "Float64": 140
+        },
+        "LampShadow": {
+         "Bool": true
         }
        }
       }
@@ -20549,7 +20568,8 @@
        "Material": "SmoothPlastic",
        "TopSurface": "Smooth",
        "BottomSurface": "Smooth",
-       "CanCollide": false
+       "CanCollide": false,
+       "CastShadow": false
       },
       "Mesh": {
        "$className": "SpecialMesh",
@@ -20590,7 +20610,8 @@
        "TopSurface": "Smooth",
        "BottomSurface": "Smooth",
        "Shape": "Cylinder",
-       "CanCollide": false
+       "CanCollide": false,
+       "CastShadow": false
       }
      },
      "FestLampGlowL2": {
@@ -20645,6 +20666,9 @@
        "$attributes": {
         "Lux": {
          "Float64": 140
+        },
+        "LampShadow": {
+         "Bool": true
         }
        }
       }
@@ -20715,7 +20739,8 @@
        "Material": "SmoothPlastic",
        "TopSurface": "Smooth",
        "BottomSurface": "Smooth",
-       "CanCollide": false
+       "CanCollide": false,
+       "CastShadow": false
       },
       "Mesh": {
        "$className": "SpecialMesh",
@@ -20756,7 +20781,8 @@
        "TopSurface": "Smooth",
        "BottomSurface": "Smooth",
        "Shape": "Cylinder",
-       "CanCollide": false
+       "CanCollide": false,
+       "CastShadow": false
       }
      },
      "FestLampGlowL3": {
@@ -20811,6 +20837,9 @@
        "$attributes": {
         "Lux": {
          "Float64": 140
+        },
+        "LampShadow": {
+         "Bool": true
         }
        }
       }
@@ -24753,7 +24782,8 @@
        "Material": "SmoothPlastic",
        "TopSurface": "Smooth",
        "BottomSurface": "Smooth",
-       "CanCollide": false
+       "CanCollide": false,
+       "CastShadow": false
       },
       "Mesh": {
        "$className": "SpecialMesh",
@@ -24794,7 +24824,8 @@
        "TopSurface": "Smooth",
        "BottomSurface": "Smooth",
        "Shape": "Cylinder",
-       "CanCollide": false
+       "CanCollide": false,
+       "CastShadow": false
       }
      },
      "FestLampGlowR0": {
@@ -24849,6 +24880,9 @@
        "$attributes": {
         "Lux": {
          "Float64": 140
+        },
+        "LampShadow": {
+         "Bool": true
         }
        }
       }
@@ -24919,7 +24953,8 @@
        "Material": "SmoothPlastic",
        "TopSurface": "Smooth",
        "BottomSurface": "Smooth",
-       "CanCollide": false
+       "CanCollide": false,
+       "CastShadow": false
       },
       "Mesh": {
        "$className": "SpecialMesh",
@@ -24960,7 +24995,8 @@
        "TopSurface": "Smooth",
        "BottomSurface": "Smooth",
        "Shape": "Cylinder",
-       "CanCollide": false
+       "CanCollide": false,
+       "CastShadow": false
       }
      },
      "FestLampGlowR1": {
@@ -25015,6 +25051,9 @@
        "$attributes": {
         "Lux": {
          "Float64": 140
+        },
+        "LampShadow": {
+         "Bool": true
         }
        }
       }
@@ -25085,7 +25124,8 @@
        "Material": "SmoothPlastic",
        "TopSurface": "Smooth",
        "BottomSurface": "Smooth",
-       "CanCollide": false
+       "CanCollide": false,
+       "CastShadow": false
       },
       "Mesh": {
        "$className": "SpecialMesh",
@@ -25126,7 +25166,8 @@
        "TopSurface": "Smooth",
        "BottomSurface": "Smooth",
        "Shape": "Cylinder",
-       "CanCollide": false
+       "CanCollide": false,
+       "CastShadow": false
       }
      },
      "FestLampGlowR2": {
@@ -25181,6 +25222,9 @@
        "$attributes": {
         "Lux": {
          "Float64": 140
+        },
+        "LampShadow": {
+         "Bool": true
         }
        }
       }
@@ -25251,7 +25295,8 @@
        "Material": "SmoothPlastic",
        "TopSurface": "Smooth",
        "BottomSurface": "Smooth",
-       "CanCollide": false
+       "CanCollide": false,
+       "CastShadow": false
       },
       "Mesh": {
        "$className": "SpecialMesh",
@@ -25292,7 +25337,8 @@
        "TopSurface": "Smooth",
        "BottomSurface": "Smooth",
        "Shape": "Cylinder",
-       "CanCollide": false
+       "CanCollide": false,
+       "CastShadow": false
       }
      },
      "FestLampGlowR3": {
@@ -25347,6 +25393,9 @@
        "$attributes": {
         "Lux": {
          "Float64": 140
+        },
+        "LampShadow": {
+         "Bool": true
         }
        }
       }
