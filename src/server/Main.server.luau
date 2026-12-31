@@ -10,6 +10,8 @@ local Save = require(script.Parent:WaitForChild("Save")) :: any
 local Tutorial = require(script.Parent:WaitForChild("Tutorial")) :: any
 local Goals = require(script.Parent:WaitForChild("Goals")) :: any
 local News = require(script.Parent:WaitForChild("News")) :: any
+local Update = require(script.Parent:WaitForChild("Update")) :: any
+Update.start()
 local config = ReplicatedStorage:WaitForChild("Shared"):WaitForChild("MallangiConfig")
 local world = workspace:WaitForChild("World")
 Players.RespawnTime = 3
@@ -81,6 +83,12 @@ local function actor(name: string, role: string, pos: Vector3, extra: number): F
 	return f
 end
 
+-- 집에서 자는 몬스터. 자리와 모습이 바뀌지 않으므로 한 번만 보냅니다
+for i, m in Monsters.list do actor("Monster" .. i, "monster", m.home, m.zone * 10 + m.variant):SetAttribute("Mode", "sleep") end
+local chases = Instance.new("Folder")
+chases.Name = "Chases"
+chases.Parent = ReplicatedStorage
+
 -- AI 동료의 모습이 될 친구를 한 명 고릅니다. 모두의 화면에서 같은 친구로 보입니다.
 local avatarOf: { [number]: number } = {}
 local function chooseFriend(player: Player)
@@ -130,11 +138,13 @@ local function isOwner(player: Player): boolean
 	return ok and rank == 255
 end
 -- 이름표에 붙일 칭호(Shared/Ranks.luau의 이름). 없으면 nil
-local function rankOf(owner: boolean): string? return if owner then "admin" else nil end
+-- 칭호만 주는 사람: 로블록스 사용자 이름(별명 말고 @ 뒤의 이름, 소문자로). 무한 코인이나 도감 열기 같은 권한은 주지 않습니다
+local TITLES: { [string]: string } = { gang_0629 = "subadmin" }
+local function rankOf(player: Player, owner: boolean): string? return if owner then "admin" else TITLES[string.lower(player.Name)] end
 -- 칭호를 붙이고, 도감을 모두 열어 볼 사람을 정합니다. 보기와 만져보기만 열리고, 코인이나 모은 기록은 그대로입니다.
 local function welcome(player: Player)
 	local owner = isOwner(player)
-	player:SetAttribute("Rank", rankOf(owner))
+	player:SetAttribute("Rank", rankOf(player, owner))
 	Shop.setFree(player, owner and config:GetAttribute("OwnerFreeCoins") == true) -- 무한 코인은 게임 소유자만
 	local everyone = config:GetAttribute("DevShowAll") == true
 	player:SetAttribute("IndexUnlocked", everyone or (config:GetAttribute("OwnerShowAll") == true and owner))
@@ -170,6 +180,7 @@ end)
 Players.PlayerRemoving:Connect(function(player: Player)
 	Carry.leave(player.UserId)
 	Tutorial.leave(player.UserId)
+	Monsters.leave(player.UserId)
 	local data = snapshot(player)
 	Shop.leave(player)
 	Goals.leave(player)
@@ -200,6 +211,23 @@ RunService.Heartbeat:Connect(function(dt: number)
 	sendTimer += dt
 	if sendTimer < 1 / 20 then return end
 	sendTimer = 0
-	for i, m in Monsters.list do actor("Monster" .. i, "monster", m.pos, m.zone * 10 + m.variant):SetAttribute("Mode", m.mode) end
+	-- 깨어난 몬스터는 "대장_번호"로 따로 보냅니다. 화면은 자기 대장의 것만 그립니다(MonsterView.luau)
+	local awake: { [string]: boolean } = {}
+	for id, runs in Monsters.runs do
+		for i, run in runs do
+			local name = id .. "_" .. i
+			awake[name] = true
+			local f = chases:FindFirstChild(name)
+			if not f then
+				f = Instance.new("Folder")
+				f.Name = name
+			end
+			f:SetAttribute("Pos", run.pos)
+			f:SetAttribute("Mode", run.mode)
+			if f.Parent ~= chases then f.Parent = chases end
+		end
+	end
+	for _, f in chases:GetChildren() do if not awake[f.Name] then f:Destroy() end end
+	for _, player in Players:GetPlayers() do player:SetAttribute("Leader", Monsters.leader(player.UserId)) end
 	for id, pos in Carry.partners do actor("Partner" .. id, "partner", pos, id):SetAttribute("Avatar", avatarOf[id] or 0) end
 end)

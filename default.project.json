@@ -169,6 +169,9 @@
     },
     "News": {
      "$path": "src/server/News.luau"
+    },
+    "Update": {
+     "$path": "src/server/Update.luau"
     }
    }
   },
@@ -244,6 +247,15 @@
     },
     "Rebirth": {
      "$path": "src/client/Rebirth.client.luau"
+    },
+    "MonsterView": {
+     "$path": "src/client/MonsterView.luau"
+    },
+    "UpdateNotice": {
+     "$path": "src/client/UpdateNotice.client.luau"
+    },
+    "ChatTag": {
+     "$path": "src/client/ChatTag.client.luau"
     }
    }
   },
@@ -10532,6 +10544,12 @@
       0.54
      ]
     }
+   }
+  },
+  "TextChatService": {
+   "$className": "TextChatService",
+   "$properties": {
+    "ChatVersion": "TextChatService"
    }
   },
   "SoundService": {
@@ -29704,7 +29722,7 @@
       },
       "$attributes": {
        "Luck": {
-        "Float64": 1.6
+        "Float64": 1.5
        },
        "Model": {
         "String": "BakeryNest"
@@ -29756,7 +29774,7 @@
       },
       "$attributes": {
        "Luck": {
-        "Float64": 2.6
+        "Float64": 2
        },
        "Model": {
         "String": "BakeryNest"
@@ -38526,7 +38544,7 @@
       },
       "$attributes": {
        "Luck": {
-        "Float64": 1.6
+        "Float64": 1.5
        }
       },
       "Mesh": {
@@ -38970,7 +38988,7 @@
       },
       "$attributes": {
        "Luck": {
-        "Float64": 2.6
+        "Float64": 2
        }
       },
       "Mesh": {
@@ -50614,7 +50632,7 @@
       },
       "$attributes": {
        "Luck": {
-        "Float64": 1.6
+        "Float64": 1.5
        }
       },
       "Mesh": {
@@ -51058,7 +51076,7 @@
       },
       "$attributes": {
        "Luck": {
-        "Float64": 2.6
+        "Float64": 2
        }
       },
       "Mesh": {
@@ -64574,7 +64592,7 @@
       },
       "$attributes": {
        "Luck": {
-        "Float64": 1.6
+        "Float64": 1.5
        }
       },
       "Mesh": {
@@ -65018,7 +65036,7 @@
       },
       "$attributes": {
        "Luck": {
-        "Float64": 2.6
+        "Float64": 2
        }
       },
       "Mesh": {

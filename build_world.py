@@ -413,7 +413,7 @@ for i, (name, floor, road, wall, stripe, cap, rib, glass) in enumerate(Z):
             f[f"House{den}Post{q}"] = P([1.6, 9, 1.6], [dx + sx * (w / 2 - 1), 5.5, z0 + dz + l / 2 - 1], shade(rib, 0.85), "Wood")
         f["House" + den + "Roof"] = R([w + 3, 1.2, 7], [dx, 10.8, z0 + dz + l / 2 - 2.5], shade(stripe, 0.92), 0, 0)
         f["House" + den + "Sign"] = B([3, 3, 1], [dx, 8.6, z0 + dz + l / 2 + 0.6], stripe, CanCollide=False)
-    for j, (nx, nz, luck) in enumerate(((-25, -105, 1), (25, -155, 1.6), (0, -205, 2.6))):
+    for j, (nx, nz, luck) in enumerate(((-25, -105, 1), (25, -155, 1.5), (0, -205, 2))):
         if bakery:
             f[f"Nest{j + 1}"] = P([13, 1.4, 13], [nx, 0.7, z0 + nz], (196, 164, 132), Transparency=1, CastShadow=False,
                                   attrs={"Luck": luck, "Model": "BakeryNest", "ScaleX": 1, "ScaleY": 1, "ScaleZ": 1})
@@ -565,13 +565,13 @@ proj = {"name": f"Stretch Run Squishy {VERSION}", "tree": {"$className": "DataMo
         "MallangiConfig": {"$className": "Configuration", "$attributes": {**{k: F(v) for k, v in cfg.items()}, "CurrencyName": {"String": "코인"}, "DevShowAll": {"Bool": DEV_SHOW_ALL}, "OwnerShowAll": {"Bool": OWNER_SHOW_ALL}, "OwnerFreeCoins": {"Bool": OWNER_FREE_COINS}}}}},
     "ReplicatedFirst": {"$className": "ReplicatedFirst", "Loading": {**L("loading/Loading.client.luau"), "Toy3D": L("loading/Toy3D.luau"), "Toy2D": L("loading/Toy2D.luau")}},  # 로딩창
     "ServerScriptService": {"$className": "ServerScriptService", "Mallangi": {"$className": "Folder", "Main": L("server/Main.server.luau"),
-        "Carry": L("server/Carry.luau"), "Monsters": L("server/Monsters.luau"), "Shop": L("server/Shop.luau"), "Save": L("server/Save.luau"), "Tutorial": L("server/Tutorial.luau"), "Goals": L("server/Goals.luau"), "News": L("server/News.luau")}},
+        "Carry": L("server/Carry.luau"), "Monsters": L("server/Monsters.luau"), "Shop": L("server/Shop.luau"), "Save": L("server/Save.luau"), "Tutorial": L("server/Tutorial.luau"), "Goals": L("server/Goals.luau"), "News": L("server/News.luau"), "Update": L("server/Update.luau")}},
     "StarterPlayer": {"$className": "StarterPlayer", "$properties": {"CharacterWalkSpeed": 22},
         "StarterPlayerScripts": {"$className": "StarterPlayerScripts", "Visuals": L("client/Visuals.client.luau"),
             "Hud": L("client/Hud.client.luau"), "Avatars": L("client/Avatars.luau"), "Portrait": L("client/Portrait.luau"),
             "ModelKit": L("client/ModelKit.luau"), "OpenEffect": L("client/OpenEffect.luau"), "SoftBody": L("client/SoftBody.luau"),
             "Jelly": L("client/Jelly.luau"), "Tutorial": L("client/Tutorial.client.luau"), "Goals": L("client/Goals.client.luau"), "News": L("client/News.client.luau"), "Nametag": L("client/Nametag.client.luau"), "Stand": L("client/Stand.client.luau"), "SquishView": L("client/SquishView.client.luau"),
-            "Effects": L("client/Effects.client.luau"), "Models": L("client/Models.client.luau"), "Sunlight": L("client/Sunlight.client.luau"), "DayNight": L("client/DayNight.luau"), "HomeIcon": L("client/HomeIcon.luau"), "Home": L("client/Home.client.luau"), "Bag": L("client/Bag.client.luau"), "Rebirth": L("client/Rebirth.client.luau")}},
+            "Effects": L("client/Effects.client.luau"), "Models": L("client/Models.client.luau"), "Sunlight": L("client/Sunlight.client.luau"), "DayNight": L("client/DayNight.luau"), "HomeIcon": L("client/HomeIcon.luau"), "Home": L("client/Home.client.luau"), "Bag": L("client/Bag.client.luau"), "Rebirth": L("client/Rebirth.client.luau"), "MonsterView": L("client/MonsterView.luau"), "UpdateNotice": L("client/UpdateNotice.client.luau"), "ChatTag": L("client/ChatTag.client.luau")}},
     "StarterGui": {"$className": "StarterGui", "MallangiUI": ui()},
     # 오후 햇살: 그림자가 키의 1.3배쯤 되게 함
     # 바닥이 하얗게 날아가지 않게 주변광·밝기를 한 단계 낮춤 (V7.1 파스텔 유지)
@@ -583,6 +583,7 @@ proj = {"name": f"Stretch Run Squishy {VERSION}", "tree": {"$className": "DataMo
             "Brightness": 2.1, "ClockTime": 15.5, "ExposureCompensation": -0.08, "EnvironmentDiffuseScale": 0.8, "EnvironmentSpecularScale": 0.3},
         "Calm": {"$className": "ColorCorrectionEffect", "$properties": {"Saturation": -0.08, "Contrast": 0.04, "Brightness": -0.02}},
         "Haze": {"$className": "Atmosphere", "$properties": {"Density": 0.1, "Haze": 0.4, "Glare": 0, "Color": [0.7, 0.72, 0.74], "Decay": [0.5, 0.5, 0.54]}}},
+    "TextChatService": {"$className": "TextChatService", "$properties": {"ChatVersion": "TextChatService"}},  # 채팅창 칭호(ChatTag.client.luau)에 필요
     "SoundService": {"$className": "SoundService", "MallangiSounds": {"$className": "Folder",
         **{n: {"$className": "Sound", "$properties": {"SoundId": f"rbxassetid://{i}" if i else "", "Volume": v, "Looped": l}} for n, (i, v, l) in SOUNDS.items()}}},
     "Workspace": {"$className": "Workspace", "$properties": {"StreamingEnabled": False}, "World": W}}}

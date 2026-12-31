@@ -9,6 +9,7 @@ local SoundService = game:GetService("SoundService")
 local config = ReplicatedStorage:WaitForChild("Shared"):WaitForChild("MallangiConfig")
 local items = ReplicatedStorage:WaitForChild("Items")
 local actors = ReplicatedStorage:WaitForChild("Actors")
+local viewOf = require(script.Parent:WaitForChild("MonsterView")) :: any -- 나를 쫓는 몬스터만
 local notice = ReplicatedStorage:WaitForChild("MallangiNotice") :: RemoteEvent
 local sounds = SoundService:WaitForChild("MallangiSounds")
 local player = Players.LocalPlayer
@@ -138,9 +139,10 @@ local function read(dt: number)
 	local near = 0
 	for _, actor in actors:GetChildren() do
 		if actor:GetAttribute("Role") == "monster" then
-			local mode = (actor:GetAttribute("Mode") or "sleep") :: string
+			local now = viewOf(actor)
+			local mode = (now:GetAttribute("Mode") or "sleep") :: string
 			if root then
-				local pos = actor:GetAttribute("Pos") :: Vector3
+				local pos = now:GetAttribute("Pos") :: Vector3
 				local distance = Vector3.new(pos.X - root.Position.X, 0, pos.Z - root.Position.Z).Magnitude
 				if mode ~= modes[actor] and mode == "alert" and distance < 200 then
 					play("MonsterWake")

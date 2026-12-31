@@ -60,6 +60,9 @@
 - 둥지의 말랑이는 등급 색 박스에 숨긴다: 일반 흰색, 희귀 연두, 초희귀 파랑, 전설 보라, 신화 노랑
 - 박스를 가져간 둥지는 6초 뒤 새 박스가 놓인다 (`NestRespawn` 6). **아무도 집지 않은 박스만** 10분 뒤 다른 박스로 바뀐다 (`NestRegen` 600, 박스마다 따로 셈). 모든 둥지를 10분마다 한꺼번에 채우던 방식은 사용자가 없앴다
 - 도감은 **모은 말랑이만** 열린다. 게임 소유자(사용자)에게만 모두 열린다(`OwnerShowAll`, 보기와 만져보기만 열리고 모은 기록은 그대로). 스튜디오에서도 모두 열린다. `DevShowAll`을 켜면 모두에게 열리니 켜지 않는다
+- 쫓는 몬스터는 사람마다 따로다(사용자가 정함). 남을 쫓는 몬스터는 보이지도 닿지도 않고, 말랑이를 함께 든 두 사람은 같은 몬스터에 쫓긴다(`Monsters.luau`의 `runs`, `MonsterView.luau`)
+- 등급 확률(사용자가 신화를 낮추자고 함): 일반 55, 희귀 25, 초희귀 17.5, 전설 2, 신화 0.5(%). 드라이브의 `stretch_n_run_rarity_spawn_rates.md`를 5단계로 맞춘 것. 둥지 행운은 1, 1.5, 2
+- 새 버전을 게시하면 옛 버전 서버 사람들에게 알림이 뜬다(사용자가 요청. `src/server/Update.luau`, `src/client/UpdateNotice.client.luau`, `tools/publish_place.py`)
 - 몬스터에 닿으면 즉시 죽는다. 둥지마다 주인 몬스터 하나만 깨고, 나머지는 지나간 뒤 뒤에서 합류한다
 - AI 동료와 손님은 친구 아바타로 보인다
 - 가판대 재질은 나무, 돌, 철, 대리석, 금, 다이아몬드, 유리, 보라색 수정, 얼음 순서로 한 단계씩 바꾼다(순서는 사용자가 정함). 가격과 보너스는 `Rules.STANDS`에 있고 Claude가 제안한 값이라 바뀔 수 있다. 보너스는 초당 수입에만 붙고 배달 보상에는 붙지 않는다. 가판대 모델은 ChatGPT가 디자인했고(`assets/blender/SquishyMarket/`), 재질을 바꾸면 나무 몸통(`MarketBody`)과 진열대만 색과 재질이 바뀌고 천막(`MarketCloth`)은 그대로다(`src/client/Stand.client.luau`)
@@ -67,7 +70,7 @@
 - 첫 접속 컷신(약 6초, 건너뛰기)과 3단계 튜토리얼은 **끝낸 적이 없는 사람에게만** 나온다(`src/server/Tutorial.luau`, `src/client/Tutorial.client.luau`). 튜토리얼 중에는 몬스터가 쫓거나 잡지 않고, 대신 1구역 박스를 열 수 없다. 끝나면 200코인(첫 속도 강화 150)을 한 번 준다. 스폰이 이미 마을 안이라 튜토리얼 말랑이만 도착점(`goal`)이 자기 가게다. 리깅과 새 애니메이션은 아직 쓰지 않는다
 - 오늘의 목표(사용자가 고름): 매일 오전 9시(한국 시간)에 3개가 바뀌고, 배달로 채운다. 하나에 수입 3분어치(최소 200코인), 셋을 다 하면 한 번 더. 목록은 `src/shared/Goals.luau`, 판정은 `src/server/Goals.luau`. 목표 id를 바꾸면 그날 채운 기록이 끊긴다. 튜토리얼 배달은 세지 않는다. 숫자는 Claude가 제안한 값이라 바뀔 수 있다
 - 마을 게시판(사용자가 정함): 스폰 오른쪽 길가의 `NoticeBoard`에서 소식을 언제든 보고, 업데이트 뒤 처음 들어오면 못 본 소식이 한 번만 뜬다. 소식은 `src/shared/News.luau` 맨 위에 추가하고 id를 1 늘린다. 이미 게시한 id는 바꾸지 않는다. 처음 온 사람에게는 띄우지 않고, 작은 수정은 `popup = false`로 적는다. 버전을 올릴 때마다 소식도 함께 쓴다
-- 머리 위 이름표: 칭호, 닉네임, 환생과 레벨 순서(사용자가 정함). 게임 소유자는 **금색 ADMIN**. 칭호의 모습은 `src/shared/Ranks.luau`, 누구에게 줄지는 `Main.server.luau`의 `rankOf`, 그리기는 `src/client/Nametag.client.luau`. 레벨은 속도 단계이고, 환생은 1번 이상 했을 때만 나온다
+- 머리 위 이름표: 칭호, 닉네임, 환생과 레벨 순서(사용자가 정함). 게임 소유자는 **금색 ADMIN**, gang_0629는 **붉은색 Sub_Admin**(사용자가 정함. 칭호만 주고 권한은 주지 않는다. `Main.server.luau`의 `TITLES`). 두 칭호는 채팅창에도 나온다(`src/client/ChatTag.client.luau`). 칭호의 모습은 `src/shared/Ranks.luau`, 누구에게 줄지는 `Main.server.luau`의 `rankOf`, 그리기는 `src/client/Nametag.client.luau`. 레벨은 속도 단계이고, 환생은 1번 이상 했을 때만 나온다
 - 들고 달리는 말랑이는 로딩창처럼 이어진 한 덩어리로 보인다(`src/client/SoftBody.luau`). 가까운 2개(휴대폰은 1개)만 그렇게 그리고 나머지는 공을 이은 모습이다. 늘어남과 놓치는 판정은 바꾸지 않는다. 말랑이 만지기는 가게가 아니라 **도감에서, 모은 말랑이만** 할 수 있다(사용자가 정함. `src/client/SquishView.client.luau`, `Jelly.luau`). 내 화면에서만 움직이고 코인은 주지 않는다. 메시를 못 만드는 기기에서는 공으로 만든 대신할 몸(`Jelly.new`의 `plain`)으로 만진다. 못 모은 말랑이를 누르면 이유를 알려준다
 - 환생(사용자가 요청): 지금은 환생 1만. 1,500코인, 초당 수입 영원히 1.5배(드라이브의 `stretch_n_run_monetization_balance.md`). 코인과 속도 단계만 0이 되고 말랑이, 도감, 가판대는 남는다(이 부분은 Claude의 제안). 값은 `Rules.REBIRTHS`에 줄을 더해 늘린다. 화면은 상점의 `Slot3`(`src/client/Rebirth.client.luau`)
 - 가방(사용자가 요청): 필요 없는 말랑이를 별 하나(한 마리)씩 판다(`src/client/Bag.client.luau`, `Shop.sell`). 값은 초당 수입 20초어치(Claude의 제안). 다 팔면 별이 0으로 남아 도감 기록과 만지기는 유지된다. `Star_` 속성이나 저장의 0을 "안 모음"으로 다루지 않는다

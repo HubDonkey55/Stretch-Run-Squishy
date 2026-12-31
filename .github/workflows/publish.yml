@@ -38,4 +38,5 @@ jobs:
         env:
           ROBLOX_API_KEY: ${{ secrets.ROBLOX_API_KEY }}
           ROBLOX_PLACE_ID: "81678014428140"  # Stretch & Run! w. Squishy (비밀 아님)
+          ROBLOX_UNIVERSE_ID: "10797829313"  # 업데이트 알림을 보낼 체험 번호(비밀 아님)
         run: python3 tools/publish_place.py "$FILE"

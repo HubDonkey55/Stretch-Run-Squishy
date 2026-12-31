@@ -8,13 +8,14 @@ export type Kind = {
 }
 export type Rarity = { name: string, english: string, color: Color3, hex: string, weight: number }
 local function rgb(r: number, g: number, b: number): Color3 return Color3.fromRGB(r, g, b) end
--- 등급: 이름과 받침 링 색. weight는 나올 확률(%)입니다.
+-- 등급: 이름과 받침 링 색. weight는 나올 확률(%)입니다. 기준은 드라이브의 stretch_n_run_rarity_spawn_rates.md(6단계 표)이고,
+-- 게임은 5단계라 표의 희귀 12와 영웅 5.5를 초희귀로 합쳤습니다. 안쪽 둥지는 행운(build_world.py의 luck 1, 1.5, 2)이 붙어 신화가 0.5%, 0.75%, 1%입니다.
 local rarities: { Rarity } = {
-	{ name = "일반", english = "Common", color = rgb(232, 232, 228), hex = "#E8E8E4", weight = 50 },
-	{ name = "희귀", english = "Uncommon", color = rgb(149, 185, 110), hex = "#95B96E", weight = 27 },
-	{ name = "초희귀", english = "Rare", color = rgb(118, 153, 202), hex = "#7699CA", weight = 14 },
-	{ name = "전설", english = "Legendary", color = rgb(153, 112, 188), hex = "#9970BC", weight = 7 },
-	{ name = "신화", english = "Mythic", color = rgb(210, 188, 111), hex = "#D2BC6F", weight = 2 },
+	{ name = "일반", english = "Common", color = rgb(232, 232, 228), hex = "#E8E8E4", weight = 55 },
+	{ name = "희귀", english = "Uncommon", color = rgb(149, 185, 110), hex = "#95B96E", weight = 25 },
+	{ name = "초희귀", english = "Rare", color = rgb(118, 153, 202), hex = "#7699CA", weight = 17.5 },
+	{ name = "전설", english = "Legendary", color = rgb(153, 112, 188), hex = "#9970BC", weight = 2 },
+	{ name = "신화", english = "Mythic", color = rgb(210, 188, 111), hex = "#D2BC6F", weight = 0.5 },
 }
 -- 당기는 느낌: 탄력, 출렁임이 멈추는 빠르기, 놓치는 배율
 local FEEL = {

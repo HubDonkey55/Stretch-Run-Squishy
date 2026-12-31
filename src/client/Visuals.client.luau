@@ -9,6 +9,7 @@ local Rules = require(Shared:WaitForChild("Rules")) :: any
 local Looks = require(Shared:WaitForChild("Looks")) :: any
 local Avatars = require(script.Parent:WaitForChild("Avatars")) :: any
 local ModelKit = require(script.Parent:WaitForChild("ModelKit")) :: any
+local viewOf = require(script.Parent:WaitForChild("MonsterView")) :: any
 local OpenEffect = require(script.Parent:WaitForChild("OpenEffect")) :: any
 local SoftBody = require(script.Parent:WaitForChild("SoftBody")) :: any
 local config = Shared:WaitForChild("MallangiConfig")
@@ -111,14 +112,15 @@ actorFolder.ChildRemoved:Connect(function(f: Instance)
 end)
 local function drawActors(dt: number)
 	for folder, a in actors do
-		local goal = folder:GetAttribute("Pos") :: Vector3
+		local now = viewOf(folder) -- 나를 쫓는 몬스터의 자리와 상태
+		local goal = now:GetAttribute("Pos") :: Vector3
 		local move = goal - a.pos
 		if move.Magnitude > 40 then a.pos = goal else a.pos += move * math.min(1, dt * 14) end
 		local flat = Vector3.new(move.X, 0, move.Z)
 		local walking = flat.Magnitude > 0.15
 		if walking then
 			a.look = a.look:Lerp(flat.Unit, math.min(1, dt * 10))
-		elseif folder:GetAttribute("Mode") == "sleep" then -- 집에 돌아오면 문 쪽을 보고 잡니다
+		elseif now:GetAttribute("Mode") == "sleep" then -- 집에 돌아오면 문 쪽을 보고 잡니다
 			a.look = a.look:Lerp(Vector3.new(0, 0, 1), math.min(1, dt * 5))
 		end
 		a.bob += dt * (if walking then 16 else 2)
@@ -127,7 +129,7 @@ local function drawActors(dt: number)
 		if a.label then
 			local extra = folder:GetAttribute("Extra") :: number
 			local info = Catalog.monstersByZone[extra // 10][extra % 10] or Catalog.monsters[extra // 10]
-			local mode = folder:GetAttribute("Mode")
+			local mode = now:GetAttribute("Mode")
 			a.label.Text = if mode == "alert" then "!" elseif mode == "chase" then "!" elseif mode == "sleep" then info.name .. " Zzz" else info.name
 			local angry = mode == "alert" or mode == "chase"
 			a.label.TextColor3 = if angry then Color3.fromRGB(216, 120, 125) else Color3.new(1, 1, 1)

@@ -26,3 +26,14 @@ if "error" in op: sys.exit(f"게시하지 못했습니다: {op['error']}")
 done = op.get("response", {})
 if not done.get("isPublished"): sys.exit(f"저장은 됐지만 게시되지 않았습니다: {done}")
 print(f"게시했습니다: {os.path.basename(path)} -> 버전 {done.get('revisionId')}")
+
+# 옛 버전 서버에 있는 사람들에게 업데이트를 알립니다(src/server/Update.luau가 받음). 실패해도 게시는 끝난 것이라 멈추지 않습니다.
+# API 키에 messaging-service 권한이 없으면, 새 버전 서버가 처음 열릴 때 대신 알립니다.
+universe, version = os.environ.get("ROBLOX_UNIVERSE_ID", ""), str(done.get("revisionId") or "")
+if universe.isdigit() and version.isdigit():
+    note = urllib.request.Request(os.environ.get("ROBLOX_API_BASE", "https://apis.roblox.com") + f"/cloud/v2/universes/{universe}:publishMessage", method="POST",
+                                  data=json.dumps({"topic": "GameUpdate", "message": version}).encode(), headers={"x-api-key": key, "Content-Type": "application/json"})
+    try:
+        urllib.request.urlopen(note, timeout=30).close(); print("업데이트 알림을 보냈습니다")
+    except urllib.error.HTTPError as e: print(f"업데이트 알림은 보내지 못했습니다({e.code}). API 키에 메시지 권한이 있는지 확인해 주세요. 새 서버가 열리면 대신 알립니다.")
+    except OSError as e: print(f"업데이트 알림은 보내지 못했습니다: {e}. 새 서버가 열리면 대신 알립니다.")

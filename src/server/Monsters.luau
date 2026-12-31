@@ -8,8 +8,12 @@ local Catalog = require(Shared:WaitForChild("Catalog")) :: any
 local Rules = require(Shared:WaitForChild("Rules")) :: any
 local config = Shared:WaitForChild("MallangiConfig")
 local Carry = require(script.Parent:WaitForChild("Carry")) :: any
-type Monster = { zone: number, variant: number, home: Vector3, pos: Vector3, mode: string, timer: number, speed: number, pattern: string, reach: number, wake: number, age: number, guards: number, door: Vector3?, out: boolean }
-local Monsters = { list = {} :: { Monster } }
+-- 쫓는 몬스터는 사람마다 따로 있습니다. 남을 쫓는 몬스터는 나에게 보이지도 닿지도 않습니다.
+--   list: 집에서 자는 원본(모두에게 같음). runs[대장][번호]: 그 사람 때문에 깨어난 몬스터.
+--   말랑이를 함께 든 두 사람은 먼저 잡은 쪽(대장)의 몬스터를 같이 보고 같이 쫓깁니다.
+type Base = { zone: number, variant: number, home: Vector3, speed: number, pattern: string, reach: number, wake: number, guards: number, door: Vector3? }
+export type Run = { pos: Vector3, mode: string, timer: number, age: number, out: boolean }
+local Monsters = { list = {} :: { Base }, runs = {} :: { [number]: { [number]: Run } } }
 local SAFE_Z = -3 -- 이 선을 넘어 마을로는 들어오지 못합니다
 -- 월드 파일에 설정이 빠져도 퇴로를 막지 않도록 기본값을 코드에 둡니다
 local DEFAULT: { [string]: number } = { MonsterJoinGap = 28, MonsterJoinSpeed = 0.85 }
@@ -22,89 +26,131 @@ function Monsters.add(part: BasePart, zone: number, variant: number?)
 	local kinds = Catalog.monstersByZone[zone]
 	local v = ((variant or 1) - 1) % #kinds + 1
 	local info = kinds[v]
-	table.insert(Monsters.list, { zone = zone, variant = v, home = home, pos = home, mode = "sleep", timer = 0, speed = info.speed, pattern = info.pattern, reach = info.reach, wake = info.wake, age = 0, guards = (part:GetAttribute("Guards") or GUARDS[part.Name] or 0) :: number,
+	table.insert(Monsters.list, { zone = zone, variant = v, home = home, speed = info.speed, pattern = info.pattern, reach = info.reach, wake = info.wake, guards = (part:GetAttribute("Guards") or GUARDS[part.Name] or 0) :: number,
 		-- 벽이 있는 집은 문 앞까지 똑바로 나온 뒤에 쫓습니다(비스듬히 나오면 옆벽을 뚫고 지나감)
-		door = if part:GetAttribute("Model") then home + Vector3.new(0, 0, part.Size.Z / 2 + 3) else nil, out = false })
+		door = if part:GetAttribute("Model") then home + Vector3.new(0, 0, part.Size.Z / 2 + 3) else nil })
+end
+-- 이 사람이 함께 쫓기는 대장. 남의 말랑이 반대쪽을 잡고 있으면 그 사람, 아니면 자기 자신
+function Monsters.leader(id: number): number
+	local item = Carry.held(id)
+	return if item and item.a ~= 0 then item.a else id
+end
+-- 대장이 훔친 말랑이들. 놓쳐서 바닥에 있는 것은 마지막으로 들었던 사람의 것으로 봅니다
+local function lootOf(id: number): { any }
+	local loot = {}
+	for _, item in Carry.items do
+		if item.stolen and (if item.a ~= 0 then item.a else item.last) == id then table.insert(loot, item) end
+	end
+	return loot
 end
 -- 돌려주는 값: 목표 위치, 말랑이, 지키는 주인인지
-local function quarry(m: Monster): (Vector3?, any, boolean)
+local function quarry(m: Base, run: Run?, loot: { any }): (Vector3?, any, boolean)
+	local at = if run then run.pos else m.home
 	local best: Vector3?, bestItem, bestDistance, bestOwn = nil, nil, math.huge, false
-	for _, item in Carry.items do
-		if item.zone == m.zone and item.stolen then
-			local spots: { Vector3 } = {}
-			local safe = false -- 튜토리얼 중인 사람은 쫓지 않습니다
-			for _, id in Carry.humans(item) do safe = safe or Carry.lesson[id] ~= nil end
-			if safe then continue end
-			if item.phase == "held" or item.phase == "waiting" then
-				for _, id in Carry.humans(item) do
-					local root = Carry.root(id)
-					if root then table.insert(spots, root.Position) end
-				end
-			else
-				spots[1] = item.pos
+	for _, item in loot do
+		if item.zone ~= m.zone then continue end
+		local spots: { Vector3 } = {}
+		local safe = false -- 튜토리얼 중인 사람은 쫓지 않습니다
+		for _, id in Carry.humans(item) do safe = safe or Carry.lesson[id] ~= nil end
+		if safe then continue end
+		if item.phase == "held" or item.phase == "waiting" then
+			for _, id in Carry.humans(item) do
+				local root = Carry.root(id)
+				if root then table.insert(spots, root.Position) end
 			end
-			local own = m.guards == 0 or m.guards == item.place
-			if not own then
-				-- 이미 쫓는 중이면 계속 쫓고, 자고 있으면 모두 옆을 지나 집 쪽으로 충분히 멀어졌을 때만 깹니다
-				local passed = item.phase == "held" and #spots > 0
-				for _, spot in spots do
-					if spot.Z < m.pos.Z + (if m.mode == "sleep" then cfg("MonsterJoinGap") else 0) then passed = false end
-				end
-				if not passed then continue end
-			end
+		else
+			spots[1] = item.pos
+		end
+		local own = m.guards == 0 or m.guards == item.place
+		if not own then
+			-- 이미 쫓는 중이면 계속 쫓고, 자고 있으면 모두 옆을 지나 집 쪽으로 충분히 멀어졌을 때만 깹니다
+			local passed = item.phase == "held" and #spots > 0
 			for _, spot in spots do
-				local d = flat(spot, m.pos)
-				if (own and not bestOwn) or (own == bestOwn and d < bestDistance) then best, bestItem, bestDistance, bestOwn = spot, item, d, own end
+				if spot.Z < at.Z + (if not run then cfg("MonsterJoinGap") else 0) then passed = false end
 			end
+			if not passed then continue end
+		end
+		for _, spot in spots do
+			local d = flat(spot, at)
+			if (own and not bestOwn) or (own == bestOwn and d < bestDistance) then best, bestItem, bestDistance, bestOwn = spot, item, d, own end
 		end
 	end
 	return best, bestItem, bestOwn
 end
-function Monsters.update(dt: number)
-	for _, m in Monsters.list do
-		local target, item, own = quarry(m)
-		if not target then
-			if m.mode ~= "sleep" then
-				m.mode = "return"
-				m.pos = Rules.step(m.pos, if m.door and m.out then m.door else m.home, m.speed * dt)
-				if m.door and flat(m.pos, m.door) < 0.5 then m.out = false end
-				if flat(m.pos, m.home) < 0.5 then m.mode = "sleep" end
-			end
-			continue
+-- 몬스터 하나를 움직입니다. 집에 돌아와 잠들면 false
+local function step(m: Base, run: Run, target: Vector3?, item: any, own: boolean, dt: number): boolean
+	if not target then
+		run.mode = "return"
+		run.pos = Rules.step(run.pos, if m.door and run.out then m.door else m.home, m.speed * dt)
+		if m.door and flat(run.pos, m.door) < 0.5 then run.out = false end
+		return flat(run.pos, m.home) >= 0.5
+	end
+	if run.mode == "alert" then
+		run.timer -= dt
+		if run.timer <= 0 then run.mode = "chase" end
+		return true
+	end
+	run.mode = "chase"
+	run.age += dt
+	-- 멀어지면 속도를 높여 늘 바로 뒤에서 쫓기는 느낌을 줍니다
+	local rush = if flat(target, run.pos) > cfg("MonsterCatchDistance") then cfg("MonsterCatchUp") else 1
+	-- 행동 패턴: dash는 2.2초마다 0.55초 돌진, zigzag는 옆으로 흔들며 접근, guard는 느리게
+	local patternSpeed, aim = 1, target
+	if m.pattern == "dash" then patternSpeed = if run.age % 2.2 < 0.55 then 1.75 else 0.72
+	elseif m.pattern == "guard" then patternSpeed = 0.82
+	elseif m.pattern == "zigzag" then
+		local away = Vector3.new(target.X - run.pos.X, 0, target.Z - run.pos.Z)
+		if away.Magnitude > 1 then aim = target + Vector3.new(-away.Z, 0, away.X).Unit * math.sin(run.age * 5) * 9 end
+	end
+	if m.door and not run.out then
+		aim, patternSpeed = m.door, 1
+		if flat(run.pos, m.door) < 1 then run.out = true end
+	end
+	local pos = Rules.step(run.pos, aim, m.speed * rush * patternSpeed * (if own then 1 else cfg("MonsterJoinSpeed")) * cfg("MonsterSpeed") * dt)
+	run.pos = Vector3.new(pos.X, pos.Y, math.min(pos.Z, SAFE_Z))
+	return true
+end
+-- 깨어 있는 몬스터에 닿으면 죽습니다. 이 몬스터가 쫓는 사람들(대장과 함께 든 사람)만 닿습니다
+local function catch(m: Base, run: Run, group: { number })
+	for _, id in group do
+		local root = Carry.root(id)
+		if root and not Carry.lesson[id] and flat(root.Position, run.pos) < cfg("MonsterReach") * (m.reach / 6) and math.abs(root.Position.Y - run.pos.Y) < 12 then
+			local humanoid = (root.Parent :: Instance):FindFirstChildOfClass("Humanoid")
+			if humanoid then humanoid.Health = 0 end
 		end
-		if m.mode == "sleep" then m.mode, m.timer = "alert", cfg("MonsterWake") * m.wake end
-		if m.mode == "alert" then
-			m.timer -= dt
-			if m.timer <= 0 then m.mode = "chase" end
-			continue
-		end
-		m.mode = "chase"
-		m.age += dt
-		-- 멀어지면 속도를 높여 늘 바로 뒤에서 쫓기는 느낌을 줍니다
-		local rush = if flat(target, m.pos) > cfg("MonsterCatchDistance") then cfg("MonsterCatchUp") else 1
-		-- 행동 패턴: dash는 2.2초마다 0.55초 돌진, zigzag는 옆으로 흔들며 접근, guard는 느리게
-		local patternSpeed, aim = 1, target
-		if m.pattern == "dash" then patternSpeed = if m.age % 2.2 < 0.55 then 1.75 else 0.72
-		elseif m.pattern == "guard" then patternSpeed = 0.82
-		elseif m.pattern == "zigzag" then
-			local away = Vector3.new(target.X - m.pos.X, 0, target.Z - m.pos.Z)
-			if away.Magnitude > 1 then aim = target + Vector3.new(-away.Z, 0, away.X).Unit * math.sin(m.age * 5) * 9 end
-		end
-		if m.door and not m.out then
-			aim, patternSpeed = m.door, 1
-			if flat(m.pos, m.door) < 1 then m.out = true end
-		end
-		local pos = Rules.step(m.pos, aim, m.speed * rush * patternSpeed * (if own then 1 else cfg("MonsterJoinSpeed")) * cfg("MonsterSpeed") * dt)
-		m.pos = Vector3.new(pos.X, pos.Y, math.min(pos.Z, SAFE_Z))
-		-- 깨어 있는 몬스터에 닿으면 누구든 죽습니다
-		for _, player in Players:GetPlayers() do
-			local root = Carry.root(player.UserId)
-			if root and not Carry.lesson[player.UserId] and flat(root.Position, m.pos) < cfg("MonsterReach") * (m.reach / 6) and math.abs(root.Position.Y - m.pos.Y) < 12 then
-				local humanoid = (root.Parent :: Instance):FindFirstChildOfClass("Humanoid")
-				if humanoid then humanoid.Health = 0 end
-			end
-		end
-		if own and item.phase == "free" and flat(item.pos, m.pos) < 5 then Carry.returnToNest(item) end
 	end
 end
+function Monsters.update(dt: number)
+	local groups: { [number]: { number } } = {}
+	for _, player in Players:GetPlayers() do
+		local boss = Monsters.leader(player.UserId)
+		groups[boss] = groups[boss] or {}
+		table.insert(groups[boss], player.UserId)
+	end
+	for _, player in Players:GetPlayers() do
+		local id = player.UserId
+		local loot = lootOf(id)
+		local runs = Monsters.runs[id]
+		if #loot == 0 and not runs then continue end
+		runs = runs or {}
+		for i, m in Monsters.list do
+			local run = runs[i]
+			local target, item, own = quarry(m, run, loot)
+			if target and not run then
+				run = { pos = m.home, mode = "alert", timer = cfg("MonsterWake") * m.wake, age = 0, out = false }
+				runs[i] = run
+			end
+			if not run then continue end
+			if not step(m, run, target, item, own, dt) then
+				runs[i] = nil
+				continue
+			end
+			if run.mode ~= "chase" then continue end
+			catch(m, run, groups[id] or {})
+			if own and item.phase == "free" and flat(item.pos, run.pos) < 5 then Carry.returnToNest(item) end
+		end
+		Monsters.runs[id] = if next(runs) then runs else nil
+	end
+end
+function Monsters.leave(id: number) Monsters.runs[id] = nil end
 return Monsters

@@ -1,6 +1,6 @@
 --!strict
 -- 머리 위 이름표(임시 모양): 칭호 / 닉네임 / 환생과 레벨. 로블록스 기본 이름표 대신 보여줍니다.
--- 칭호는 서버가 Rank 속성으로 정합니다. 환생은 아직 없어서 Rebirth 속성이 1 이상일 때만 나옵니다.
+-- 칭호는 서버가 Rank 속성으로 정합니다. 환생은 한 번 이상 했을 때만 나옵니다. 채팅창 칭호는 ChatTag.client.luau.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local TweenService = game:GetService("TweenService")

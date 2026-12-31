@@ -7,7 +7,7 @@ local Catalog = require(Shared:WaitForChild("Catalog")) :: any
 local Rules = require(Shared:WaitForChild("Rules")) :: any
 local config = Shared:WaitForChild("MallangiConfig")
 export type Item = {
-	folder: Folder, grab: Part, kind: any, zone: number, nest: Vector3, phase: string, a: number, b: number, ai: boolean,
+	folder: Folder, grab: Part, kind: any, zone: number, nest: Vector3, phase: string, a: number, b: number, last: number, ai: boolean, -- last: 마지막으로 들었던 사람(놓친 말랑이를 쫓는 몬스터의 주인)
 	stretching: boolean, pos: Vector3, wait: number, slip: number, free: number, stolen: boolean, missed: boolean, age: number, boxed: boolean, luck: number, place: number,
 	owner: number, goal: Vector3?, -- 튜토리얼 말랑이만 씁니다: 잡을 수 있는 사람(0이면 누구나)과 도착점(없으면 마을)
 }
@@ -45,6 +45,7 @@ local function publish(item: Item)
 	prompt.Enabled = item.phase ~= "gone" and not (item.phase == "held" and not item.ai)
 end
 local function clear(item: Item, phase: string, pos: Vector3)
+	if item.a ~= 0 then item.last = item.a end
 	item.phase, item.pos, item.a, item.b, item.ai, item.stretching = phase, pos, 0, 0, false, false
 	item.wait, item.slip, item.free = 0, 0, 0
 	if phase == "nest" or phase == "gone" then item.missed, item.age = false, 0 end -- 놓친 적과 걸린 시간은 둥지로 돌아갈 때만 지웁니다
@@ -138,7 +139,7 @@ function Carry.addNest(part: BasePart, zone: number)
 	local luck = (part:GetAttribute("Luck") or 1) :: number
 	nests += 1
 	build("Item" .. nests, {
-		folder = Instance.new("Folder"), grab = Instance.new("Part"), kind = Catalog.pick(zone, math.random(), luck), zone = zone, nest = nest, phase = "nest", a = 0, b = 0,
+		folder = Instance.new("Folder"), grab = Instance.new("Part"), kind = Catalog.pick(zone, math.random(), luck), zone = zone, nest = nest, phase = "nest", a = 0, b = 0, last = 0,
 		ai = false, stretching = false, pos = nest, wait = 0, slip = 0, free = 0, stolen = false, missed = false, age = 0, boxed = true, luck = luck, place = tonumber(string.match(part.Name, "%d+")) or 1,
 		owner = 0, goal = nil,
 	})
@@ -146,7 +147,7 @@ end
 -- 튜토리얼 말랑이: 상자 없이 보이고, 주인만 잡고, goal에 닿으면 배달됩니다. 구역이 0이라 몬스터가 쫓지 않습니다.
 function Carry.addLesson(owner: number, kind: any, pos: Vector3, goal: Vector3): Item
 	local item: Item = {
-		folder = Instance.new("Folder"), grab = Instance.new("Part"), kind = kind, zone = 0, nest = pos, phase = "nest", a = 0, b = 0,
+		folder = Instance.new("Folder"), grab = Instance.new("Part"), kind = kind, zone = 0, nest = pos, phase = "nest", a = 0, b = 0, last = 0,
 		ai = false, stretching = false, pos = pos, wait = 0, slip = 0, free = 0, stolen = false, missed = false, age = 0, boxed = false, luck = 1, place = 0,
 		owner = owner, goal = goal,
 	}
