@@ -1,6 +1,5 @@
 # main에 올라간 게임을 로블록스 비공개 베타에 자동으로 게시합니다.
-# 준비: Settings > Secrets and variables > Actions 에서
-#   Secrets 탭: ROBLOX_API_KEY (비밀)   Variables 탭: ROBLOX_PLACE_ID (플레이스 번호)
+# 준비: Settings > Secrets and variables > Actions > Secrets에 ROBLOX_API_KEY를 넣습니다(universe의 publish 권한)
 name: 로블록스에 게시
 on:
   push:
@@ -36,5 +35,5 @@ jobs:
       - name: 게시
         env:
           ROBLOX_API_KEY: ${{ secrets.ROBLOX_API_KEY }}
-          ROBLOX_PLACE_ID: ${{ vars.ROBLOX_PLACE_ID }}
+          ROBLOX_PLACE_ID: "81678014428140"  # Stretch & Run! w. Squishy (비밀 아님)
         run: python3 tools/publish_place.py "$FILE"

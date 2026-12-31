@@ -4,7 +4,7 @@ import json, os, sys, time, urllib.error, urllib.request, uuid
 API = os.environ.get("ROBLOX_API_BASE", "https://apis.roblox.com") + "/assets/v1/"
 path = sys.argv[1]; key, place = os.environ.get("ROBLOX_API_KEY", ""), os.environ.get("ROBLOX_PLACE_ID", "")
 if not key: sys.exit("ROBLOX_API_KEY가 없습니다. 저장소의 Settings > Secrets and variables > Actions에 넣어 주세요.")
-if not place.isdigit(): sys.exit("ROBLOX_PLACE_ID가 없습니다. 같은 화면의 Variables 탭에 플레이스 번호를 넣어 주세요.")
+if not place.isdigit(): sys.exit("ROBLOX_PLACE_ID가 없습니다. .github/workflows/publish.yml에 플레이스 번호를 넣어 주세요.")
 
 def call(method, url, body=None, kind=None):
     req = urllib.request.Request(API + url, data=body, method=method, headers={"x-api-key": key, **({"Content-Type": kind} if kind else {})})
