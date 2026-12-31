@@ -541,7 +541,9 @@ W["Plots"] = plots
 F = lambda v: {"Float64": v}
 cfg = {"RestLength": 8, "RestRadius": 2.6, "SlipGrace": 0.15, "BaseSpeed": 22, "SpeedPerLevel": 1.2, "MaxLevel": 25,
        "ClumpSpeed": 0.62, "TugForce": 55, "SnapKick": 32, "MonsterSpeed": 1, "MonsterWake": 0.8, "MonsterReach": 6,
-       "MonsterCatchUp": 1.3, "MonsterCatchDistance": 45, "ScreenShake": 1, "SpeedLines": 1, "SpeedView": 1,
+       "MonsterCatchUp": 1.15, "MonsterCatchDistance": 18,  # 이보다 멀어지면 빨라져 바로 뒤까지 쫓아옵니다
+       "MonsterFollow": 0.8, "MonsterLimit": 0.95, "MonsterRush": 1.12,  # 난이도: Monsters.luau의 chaseSpeed
+       "ScreenShake": 1, "SpeedLines": 1, "SpeedView": 1,
        "NestRespawn": 6,  # 박스를 가져간 둥지에 새 박스가 놓이기까지(초)
        "NestRegen": 600,  # 아무도 집지 않은 박스가 다른 박스로 바뀌기까지(초). 시험할 때는 스튜디오에서 30처럼 줄여보세요.
        "MonsterJoinGap": 28, "MonsterJoinSpeed": 0.85, "AiWait": 4, "ZoneHalfWidth": HALF,
@@ -572,7 +574,7 @@ proj = {"name": f"Stretch Run Squishy {VERSION}", "tree": {"$className": "DataMo
             "Hud": L("client/Hud.client.luau"), "Avatars": L("client/Avatars.luau"), "Portrait": L("client/Portrait.luau"),
             "ModelKit": L("client/ModelKit.luau"), "OpenEffect": L("client/OpenEffect.luau"), "SoftBody": L("client/SoftBody.luau"),
             "Jelly": L("client/Jelly.luau"), "Tutorial": L("client/Tutorial.client.luau"), "Goals": L("client/Goals.client.luau"), "News": L("client/News.client.luau"), "Nametag": L("client/Nametag.client.luau"), "Stand": L("client/Stand.client.luau"), "SquishView": L("client/SquishView.client.luau"),
-            "Effects": L("client/Effects.client.luau"), "Models": L("client/Models.client.luau"), "Sunlight": L("client/Sunlight.client.luau"), "DayNight": L("client/DayNight.luau"), "HomeIcon": L("client/HomeIcon.luau"), "Home": L("client/Home.client.luau"), "Bag": L("client/Bag.client.luau"), "Rebirth": L("client/Rebirth.client.luau"), "MonsterView": L("client/MonsterView.luau"), "UpdateNotice": L("client/UpdateNotice.client.luau"), "ChatTag": L("client/ChatTag.client.luau"), "MoonBox": L("client/MoonBox.client.luau"), "Daily": L("client/Daily.client.luau")}},
+            "Effects": L("client/Effects.client.luau"), "Models": L("client/Models.client.luau"), "Sunlight": L("client/Sunlight.client.luau"), "DayNight": L("client/DayNight.luau"), "HomeIcon": L("client/HomeIcon.luau"), "Home": L("client/Home.client.luau"), "Bag": L("client/Bag.client.luau"), "Rebirth": L("client/Rebirth.client.luau"), "MonsterView": L("client/MonsterView.luau"), "UpdateNotice": L("client/UpdateNotice.client.luau"), "ChatTag": L("client/ChatTag.client.luau"), "MoonBox": L("client/MoonBox.client.luau"), "Daily": L("client/Daily.client.luau"), "Chase": L("client/Chase.client.luau")}},
     "StarterGui": {"$className": "StarterGui", "MallangiUI": ui()},
     # 오후 햇살: 그림자가 키의 1.3배쯤 되게 함
     # 바닥이 하얗게 날아가지 않게 주변광·밝기를 한 단계 낮춤 (V7.1 파스텔 유지)

@@ -16,7 +16,7 @@ export type Run = { pos: Vector3, mode: string, timer: number, age: number, out:
 local Monsters = { list = {} :: { Base }, runs = {} :: { [number]: { [number]: Run } }, haste = 1 } -- haste: 밤에 빨라지는 배율(Night.luau)
 local SAFE_Z = -3 -- 이 선을 넘어 마을로는 들어오지 못합니다
 -- 월드 파일에 설정이 빠져도 퇴로를 막지 않도록 기본값을 코드에 둡니다
-local DEFAULT: { [string]: number } = { MonsterJoinGap = 28, MonsterJoinSpeed = 0.85 }
+local DEFAULT: { [string]: number } = { MonsterJoinGap = 28, MonsterJoinSpeed = 0.85, MonsterFollow = 0.8, MonsterLimit = 0.95, MonsterRush = 1.12 }
 local GUARDS: { [string]: number } = { Den = 3, Den2 = 2, Den3 = 1 } -- 집 이름 -> 지키는 둥지 번호
 local function cfg(name: string): number return (config:GetAttribute(name) or DEFAULT[name]) :: number end
 local function flat(a: Vector3, b: Vector3): number return Vector3.new(a.X - b.X, 0, a.Z - b.Z).Magnitude end
@@ -77,8 +77,16 @@ local function quarry(m: Base, run: Run?, loot: { any }): (Vector3?, any, boolea
 	end
 	return best, bestItem, bestOwn
 end
--- 몬스터 하나를 움직입니다. 집에 돌아와 잠들면 false
-local function step(m: Base, run: Run, target: Vector3?, item: any, own: boolean, dt: number): boolean
+-- 쫓는 빠르기. 쫓기는 사람이 속도를 올리면 몬스터도 MonsterFollow만큼 따라 빨라져, 강화한 뒤에도 바로 뒤에서 쫓기는 느낌이 납니다.
+-- 단, 잘 늘려서 뛰는 사람보다는 늘 조금 느립니다(MonsterLimit). 뭉쳐서 느려지거나 멈칫하면 따라잡힙니다.
+-- 원래 몬스터가 더 빠른 구역은 그대로라, 속도를 올려야 갈 수 있는 것은 변하지 않습니다.
+local function chaseSpeed(m: Base, runner: number, far: boolean): number
+	local pace = (m.speed + cfg("MonsterFollow") * math.max(0, runner - cfg("BaseSpeed"))) * Monsters.haste
+	pace = math.max(m.speed, math.min(pace, runner * cfg("MonsterLimit")))
+	return if far then math.max(pace * cfg("MonsterCatchUp"), runner * cfg("MonsterRush")) else pace
+end
+-- 몬스터 하나를 움직입니다. 집에 돌아와 잠들면 false. runner는 쫓기는 사람의 제 속도입니다
+local function step(m: Base, run: Run, target: Vector3?, item: any, own: boolean, runner: number, dt: number): boolean
 	if not target then
 		run.mode = "return"
 		run.pos = Rules.step(run.pos, if m.door and run.out then m.door else m.home, m.speed * dt)
@@ -93,11 +101,11 @@ local function step(m: Base, run: Run, target: Vector3?, item: any, own: boolean
 	run.mode = "chase"
 	run.age += dt
 	-- 멀어지면 속도를 높여 늘 바로 뒤에서 쫓기는 느낌을 줍니다
-	local rush = if flat(target, run.pos) > cfg("MonsterCatchDistance") then cfg("MonsterCatchUp") else 1
+	local pace = chaseSpeed(m, runner, flat(target, run.pos) > cfg("MonsterCatchDistance"))
 	-- 행동 패턴: dash는 2.2초마다 0.55초 돌진, zigzag는 옆으로 흔들며 접근, guard는 느리게
 	local patternSpeed, aim = 1, target
 	if m.pattern == "dash" then patternSpeed = if run.age % 2.2 < 0.55 then 1.75 else 0.72
-	elseif m.pattern == "guard" then patternSpeed = 0.82
+	elseif m.pattern == "guard" then patternSpeed = 0.94
 	elseif m.pattern == "zigzag" then
 		local away = Vector3.new(target.X - run.pos.X, 0, target.Z - run.pos.Z)
 		if away.Magnitude > 1 then aim = target + Vector3.new(-away.Z, 0, away.X).Unit * math.sin(run.age * 5) * 9 end
@@ -106,7 +114,7 @@ local function step(m: Base, run: Run, target: Vector3?, item: any, own: boolean
 		aim, patternSpeed = m.door, 1
 		if flat(run.pos, m.door) < 1 then run.out = true end
 	end
-	local pos = Rules.step(run.pos, aim, m.speed * rush * patternSpeed * (if own then 1 else cfg("MonsterJoinSpeed")) * cfg("MonsterSpeed") * Monsters.haste * dt)
+	local pos = Rules.step(run.pos, aim, pace * patternSpeed * (if own then 1 else cfg("MonsterJoinSpeed")) * cfg("MonsterSpeed") * dt)
 	run.pos = Vector3.new(pos.X, pos.Y, math.min(pos.Z, SAFE_Z))
 	return true
 end
@@ -133,6 +141,8 @@ function Monsters.update(dt: number)
 		local runs = Monsters.runs[id]
 		if #loot == 0 and not runs then continue end
 		runs = runs or {}
+		local runner = 0 -- 함께 들면 둘 중 빠른 쪽
+		for _, one in groups[id] or {} do runner = math.max(runner, Carry.speedOf(one)) end
 		for i, m in Monsters.list do
 			local run = runs[i]
 			local target, item, own = quarry(m, run, loot)
@@ -141,7 +151,7 @@ function Monsters.update(dt: number)
 				runs[i] = run
 			end
 			if not run then continue end
-			if not step(m, run, target, item, own, dt) then
+			if not step(m, run, target, item, own, runner, dt) then
 				runs[i] = nil
 				continue
 			end
