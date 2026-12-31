@@ -28,8 +28,21 @@ local function find(path: string): any
 	return at
 end
 local shopPanel, indexPanel = find("ShopPanel"), find("IndexPanel")
-if UserInputService.TouchEnabled then -- 휴대폰은 왼쪽 아래에 이동 조작이 있어 위로 옮깁니다
-	find("Hud/Stats").Position = UDim2.new(0, 16, 0.4, -110)
+if UserInputService.TouchEnabled then -- 휴대폰은 아래쪽에 이동과 점프 조작이 있어 위로 옮깁니다. 자리는 build_ui.py의 phone()에 있습니다
+	find("Hud/Stats/PerSecond")
+	find("Hud/IndexButton/Badge")
+	for _, item in gui:GetDescendants() do
+		if not item:IsA("GuiObject") then continue end
+		item.Position = (item:GetAttribute("PhonePosition") or item.Position) :: UDim2
+		item.Size = (item:GetAttribute("PhoneSize") or item.Size) :: UDim2
+		if item:GetAttribute("PhoneHidden") then item.Visible = false end
+		local scale = item:GetAttribute("PhoneScale")
+		if type(scale) == "number" then
+			local fit = Instance.new("UIScale")
+			fit.Scale = scale
+			fit.Parent = item
+		end
+	end
 end
 
 local function open(panel: any)
@@ -54,9 +67,10 @@ local function refreshMoney()
 	local level = (player:GetAttribute("SpeedLevel") or 0) :: number
 	local top = cfg("MaxLevel")
 	local function speedAt(l: number): string return Rules.short(math.floor(Rules.walkSpeed(l, cfg("BaseSpeed"), cfg("SpeedPerLevel")))) end
-	find("Hud/Stats/Speed").Text = "속도 " .. speedAt(level)
-	find("Hud/Stats/Coins").Text = Rules.short(coins) .. " " .. currency
-	find("Hud/Stats/PerSecond").Text = "초당 +" .. Rules.short((player:GetAttribute("Income") or 0) :: number)
+	-- 숫자는 크게, 단위는 작게(RichText)
+	find("Hud/Stats/Speed").Text = speedAt(level) .. ' <font size="16">속도</font>'
+	find("Hud/Stats/Coins").Text = Rules.short(coins) .. ' <font size="18">' .. currency .. "</font>"
+	find("Hud/Stats/PerSecond").Text = "+" .. Rules.short((player:GetAttribute("Income") or 0) :: number) .. '<font size="15">/초</font>'
 	find("ShopPanel/Coins").Text = Rules.short(coins) .. " " .. currency
 	local detail = find("ShopPanel/List/Speed/Detail")
 	if level >= top then

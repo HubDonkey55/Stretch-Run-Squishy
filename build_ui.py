@@ -420,6 +420,84 @@ def icon_squishy_badge(pos, sz=46, z=5):
     )
 
 
+# --- HUD 부품: 알약형 재화 칸, 큰 메뉴 버튼 ---
+# 주의: UIGradient는 BackgroundColor3와 곱해집니다. 그라데이션 색을 그대로 보이려면 바탕을 WHITE로 둡니다.
+def text_stroke(color=PLUM, thickness=2.5):  # 글자를 따라가는 두꺼운 외곽선
+    return stroke(color, thickness, "Contextual")
+
+
+def text_limit(biggest):  # TextScaled 글씨가 너무 커지지 않게
+    return {"$className": "UITextSizeConstraint", "$properties": {"MaxTextSize": biggest, "MinTextSize": 9}}
+
+
+def phone(d, pos=None, size=None, scale=None, hidden=False):
+    """휴대폰에서 쓸 자리와 크기를 속성으로 적어 둡니다. Hud.client.luau가 읽어서 적용합니다."""
+    a = d.setdefault("$attributes", {})
+    if pos:
+        a["PhonePosition"] = pos
+    if size:
+        a["PhoneSize"] = size
+    if scale:
+        a["PhoneScale"] = {"Float64": scale}
+    if hidden:
+        a["PhoneHidden"] = {"Bool": True}
+    return d
+
+
+def bright(d):  # 그라데이션이 있는 조각의 바탕을 흰색으로 바꿔 파스텔 색이 그대로 보이게 합니다(HUD 아이콘용)
+    if "Shade" in d:
+        d["$properties"]["BackgroundColor3"] = WHITE
+    for k, v in d.items():
+        if isinstance(v, dict) and not k.startswith("$"):
+            bright(v)
+    return d
+
+
+def stat_pill(pos, size, top_c, bot_c, icon, z=3):  # 알약 바탕 + 왼쪽으로 살짝 튀어나온 아이콘
+    return E(
+        "Frame",
+        pos,
+        size,
+        {
+            "Corner": corner(999),
+            "Outline": stroke(PLUM, 4),
+            "Shade": grad(top_c, bot_c, 90),
+            "Gloss": gloss_bar(U(0.08, 0, 0, 4), U(0.86, 0, 0.22, 0), 0.45, z + 1),
+            "Icon": bright(icon),
+        },
+        BackgroundColor3=WHITE,
+        ZIndex=z,
+        Active=False,
+    )
+
+
+def menu_button(pos, top_c, bot_c, edge_c, title, sub, icon, badge=False):
+    kids = {
+        "Corner": corner(24),
+        "Outline": stroke(PLUM, 4.5),
+        "Shade": grad(top_c, bot_c, 90),
+        "Gloss": gloss_bar(U(0.07, 0, 0, 5), U(0.86, 0, 0.2, 0), 0.55, 4),
+        "Icon": bright(icon),
+        "Label": T("TextLabel", U(0, 80, 0, 9), U(1, -88, 0, 38), title, 32, {"Edge": text_stroke(PLUM, 3)}, TextXAlignment="Left", TextColor3=WHITE, ZIndex=6),
+        "Sub": T("TextLabel", U(0, 81, 0, 48), U(1, -88, 0, 20), sub, 15, TextXAlignment="Left", TextColor3=edge_c, ZIndex=6),
+    }
+    if badge:
+        kids["Badge"] = T(
+            "TextLabel",
+            U(0, -14, 0, -14),
+            U(0, 40, 0, 40),
+            "1",
+            21,
+            {"Corner": corner(999), "Outline": stroke(PLUM, 3.5), "Edge": text_stroke(PLUM, 2)},
+            BackgroundTransparency=0,
+            BackgroundColor3=RED,
+            TextColor3=WHITE,
+            Visible=False,
+            ZIndex=8,
+        )
+    return T("TextButton", pos, U(0, 206, 0, 80), "", 22, kids, AnchorPoint=[1, 0], BackgroundColor3=WHITE, ZIndex=3)
+
+
 def awning_stripes(count=8, z=6):
     d = {}
     w = 1.0 / count
@@ -864,199 +942,43 @@ def ui():
         "IndexButton": None,
         "Stats": None,
     }
-    # 명시적 AnchorPoint 설정 (위 dict 리터럴 깔끔하게 대입)
-    hud["ShopButton"] = candy_button(
-        U(1, -20, 0.5, -74),
-        U(0, 182, 0, 66),
-        "",
-        GREEN_LT,
-        GREEN,
-        GREEN_DK,
-        22,
-        {
-            "Icon": icon_shop_badge(U(0, 12, 0.5, -23), 46, 5),
-            "Label": T(
-                "TextLabel",
-                U(0, 66, 0, 8),
-                U(1, -78, 0, 30),
-                "상점",
-                24,
-                TextXAlignment="Left",
-                TextColor3=WHITE,
-                TextStrokeColor3=PLUM,
-                TextStrokeTransparency=0,
-                ZIndex=6,
-            ),
-            "Sub": T(
-                "TextLabel",
-                U(0, 67, 0, 36),
-                U(1, -78, 0, 18),
-                "속도 강화",
-                13,
-                TextXAlignment="Left",
-                TextColor3=CREAM,
-                TextStrokeColor3=GREEN_DK,
-                TextStrokeTransparency=0.1,
-                ZIndex=6,
-            ),
-        },
-        rad=22,
-        z=3,
-        text_stroke=False,
+    # 상점은 초록, 도감은 하늘색: 색만 보고도 구분됩니다. 휴대폰에서는 오른쪽 위로 올라가 놓기/늘려/점프 버튼을 피합니다.
+    hud["ShopButton"] = phone(
+        menu_button(U(1, -22, 0.5, -96), rgb("#CDEBD6"), rgb("#8CC9A4"), rgb("#24523A"), "상점", "속도 강화", icon_shop_badge(U(0, 12, 0.5, -29), 58, 5)),
+        U(1, -14, 0, 10), scale=0.76,
     )
-    hud["ShopButton"]["$properties"]["AnchorPoint"] = [1, 0]
+    hud["IndexButton"] = phone(
+        menu_button(U(1, -22, 0.5, 10), rgb("#D3E9F5"), rgb("#94C3E0"), rgb("#274B66"), "도감", "말랑이 60종", icon_squishy_badge(U(0, 12, 0.5, -29), 58, 5), badge=True),
+        U(1, -14, 0, 84), scale=0.76,
+    )
 
-    hud["IndexButton"] = candy_button(
-        U(1, -20, 0.5, 4),
-        U(0, 182, 0, 66),
-        "",
-        SKY_LT,
-        SKY,
-        SKY_DK,
-        22,
-        {
-            "Icon": icon_squishy_badge(U(0, 12, 0.5, -23), 46, 5),
-            "Label": T(
-                "TextLabel",
-                U(0, 66, 0, 8),
-                U(1, -78, 0, 30),
-                "도감",
-                24,
-                TextXAlignment="Left",
-                TextColor3=WHITE,
-                TextStrokeColor3=PLUM,
-                TextStrokeTransparency=0,
-                ZIndex=6,
-            ),
-            "Sub": T(
-                "TextLabel",
-                U(0, 67, 0, 36),
-                U(1, -78, 0, 18),
-                "말랑이 60종 · 사전",
-                13,
-                TextXAlignment="Left",
-                TextColor3=CREAM,
-                TextStrokeColor3=SKY_DK,
-                TextStrokeTransparency=0.1,
-                ZIndex=6,
-            ),
-            "Badge": T(
-                "TextLabel",
-                U(0, -8, 0, -10),
-                U(0, 30, 0, 30),
-                "1",
-                15,
-                {
-                    "Corner": corner(999),
-                    "Outline": stroke(PLUM, 2.5),
-                    "Shade": grad(RED_LT, RED, 90),
-                },
-                BackgroundTransparency=0,
-                BackgroundColor3=RED,
-                TextColor3=WHITE,
-                TextStrokeColor3=PLUM,
-                TextStrokeTransparency=0,
-                Visible=False,
-                ZIndex=8,
-            ),
-        },
-        rad=22,
-        z=3,
-        text_stroke=False,
-    )
-    hud["IndexButton"]["$properties"]["AnchorPoint"] = [1, 0]
+    # 하단 중앙 재화 알약 3개. Speed / Coins / PerSecond는 Hud.client.luau가 찾으므로 Stats의 직계 자식으로 둡니다.
+    # 코인이 주인공이라 가장 크고, 초당 수입은 작은 보조 알약입니다. 휴대폰에서는 왼쪽 위에 세로로 쌓입니다.
+    def number(pos, size, text, ts, color=PLUM, **kw):
+        return T("TextLabel", pos, size, text, ts, TextXAlignment="Left", TextColor3=color, RichText=True, ZIndex=6, **kw)
 
-    # 하단 중앙 가로 캔디 스탯 독 (AnchorPoint=[0,1] 유지 → 모바일 터치 위치 보정에도 안 잘림!)
-    hud["Stats"] = E(
-        "Frame",
-        U(0.5, -276, 1, -18),
-        U(0, 552, 0, 74),
-        {
-            "Corner": corner(24),
-            "Outline": stroke(PLUM, 4.5),
-            "Shade": grad(PLUM_MID, PLUM_DEEP, 90),
-            "Gloss": gloss_bar(U(0.03, 0, 0, 4), U(0.94, 0, 0.24, 0), 0.80, 3),
-            # 3개 컬러 스탯 슬롯 배경 (Speed / Coins / PerSecond는 Hud.client.luau용 직계 자식으로 유지!)
-            "SpeedBg": E(
-                "Frame",
-                U(0, 12, 0, 11),
-                U(0, 154, 0, 52),
-                {
-                    "Corner": corner(16),
-                    "Outline": stroke(GREEN, 2),
-                    "Icon": icon_speed(U(0, 8, 0.5, -17), 34, 5),
-                },
-                BackgroundColor3=rgb("#1C0C18"),
-                ZIndex=3,
-                Active=False,
-            ),
-            "CoinsBg": E(
-                "Frame",
-                U(0, 176, 0, 9),
-                U(0, 200, 0, 56),
-                {
-                    "Corner": corner(18),
-                    "Outline": stroke(GOLD, 2.5),
-                    "Icon": icon_coin(U(0, 9, 0.5, -19), 38, 5),
-                },
-                BackgroundColor3=rgb("#190A15"),
-                ZIndex=3,
-                Active=False,
-            ),
-            "PerSecBg": E(
-                "Frame",
-                U(0, 386, 0, 11),
-                U(0, 154, 0, 52),
-                {
-                    "Corner": corner(16),
-                    "Outline": stroke(SKY, 2),
-                    "Icon": icon_income(U(0, 8, 0.5, -17), 34, 5),
-                },
-                BackgroundColor3=rgb("#1C0C18"),
-                ZIndex=3,
-                Active=False,
-            ),
-            "Speed": T(
-                "TextLabel",
-                U(0, 62, 0, 11),
-                U(0, 96, 0, 52),
-                "속도 22",
-                20,
-                TextXAlignment="Left",
-                TextColor3=CREAM,
-                TextStrokeColor3=PLUM,
-                TextStrokeTransparency=0,
-                ZIndex=6,
-            ),
-            "Coins": T(
-                "TextLabel",
-                U(0, 232, 0, 9),
-                U(0, 134, 0, 56),
-                "0 코인",
-                25,
-                TextXAlignment="Left",
-                TextColor3=COIN_YEL,
-                TextStrokeColor3=PLUM,
-                TextStrokeTransparency=0,
-                ZIndex=6,
-            ),
-            "PerSecond": T(
-                "TextLabel",
-                U(0, 436, 0, 11),
-                U(0, 96, 0, 52),
-                "초당 +0",
-                18,
-                TextXAlignment="Left",
-                TextColor3=LIME,
-                TextStrokeColor3=PLUM,
-                TextStrokeTransparency=0,
-                ZIndex=6,
-            ),
-        },
-        AnchorPoint=[0, 1],
-        BackgroundColor3=PLUM_CARD,
-        ZIndex=2,
+    hud["Stats"] = phone(
+        E(
+            "Frame",
+            U(0.5, -309, 1, -20),
+            U(0, 618, 0, 66),
+            {
+                "SpeedBg": phone(stat_pill(U(0, 6, 0, 8), U(0, 164, 0, 54), rgb("#E6F5EA"), rgb("#BFE2CB"), icon_speed(U(0, -6, 0.5, -29), 58, 5)), U(0, 6, 0, 78)),
+                "CoinsBg": phone(stat_pill(U(0, 192, 0, 0), U(0, 264, 0, 66), rgb("#FFF8E2"), rgb("#F3DFA8"), icon_coin(U(0, -8, 0.5, -36), 72, 5)), U(0, 8, 0, 0)),
+                "PerSecBg": phone(stat_pill(U(0, 478, 0, 16), U(0, 136, 0, 42), rgb("#E8F3FA"), rgb("#C4DFEE"), icon_income(U(0, -4, 0.5, -22), 44, 5)), U(0, 4, 0, 144)),
+                "Speed": phone(number(U(0, 66, 0, 8), U(0, 98, 0, 54), "22", 31), U(0, 66, 0, 78)),
+                "Coins": phone(number(U(0, 264, 0, 0), U(0, 188, 0, 66), "0", 34), U(0, 80, 0, 0)),
+                "PerSecond": phone(number(U(0, 525, 0, 16), U(0, 86, 0, 42), "+0", 19), U(0, 51, 0, 144)),
+            },
+            AnchorPoint=[0, 1],
+            BackgroundTransparency=1,
+            ZIndex=2,
+            Active=False,
+        ),
+        U(0, 14, 0, 140), U(0, 280, 0, 186), 0.7,
     )
+    for name in ("GameBadge", "KeyHints"):  # 휴대폰에서는 자리가 좁고 키보드 안내가 필요 없어 숨깁니다
+        phone(hud[name], hidden=True)
 
     mid = {
         "AnchorPoint": [0.5, 0.5],
@@ -1066,12 +988,15 @@ def ui():
         "ZIndex": 9,
     }
 
-    def seg(c, z=2):
+    def seg(c, z, text, text_c):
         return E(
             "Frame",
             U(0, 0, 0, 0),
             U(0, 0, 1, 0),
-            {"Corner": corner(999)},
+            {
+                "Corner": corner(8),
+                "Label": T("TextLabel", U(0, 2, 0, 0), U(1, -4, 1, 0), text, 17, {"TextLimit": text_limit(17)}, TextColor3=text_c, TextScaled=True, ZIndex=z + 2),
+            },
             BackgroundColor3=c,
             ZIndex=z,
         )
@@ -1086,29 +1011,42 @@ def ui():
             "ZIndexBehavior": "Sibling",
         },
         "Hud": E("Frame", U(0, 0, 0, 0), U(1, 0, 1, 0), hud, BackgroundTransparency=1),
-        "StretchBar": E(
+        # 늘어남 막대: 초록(좋음)과 빨강(위험) 구간의 글씨는 구간 안에 있어 구간이 움직이면 함께 움직입니다
+        "StretchBar": phone(E(
             "Frame",
-            U(0.5, 0, 0, 18),
-            U(0.42, 0, 0, 34),
+            U(0.5, 0, 0, 52),
+            U(0.42, 0, 0, 38),
             {
-                "SizeLimit": limit(500, 34),
+                "SizeLimit": limit(540, 38),
                 "Corner": corner(999),
-                "Outline": stroke(PLUM, 4),
-                "Good": seg(GREEN, 2),
-                "Danger": seg(RED, 3),
-                "SafeLabel": T("TextLabel", U(0.08, 0, 0, 2), U(0.3, 0, 1, -4), "안전", 13, TextColor3=WHITE, TextStrokeColor3=PLUM, TextStrokeTransparency=0, ZIndex=4),
-                "DangerLabel": T("TextLabel", U(0.68, 0, 0, 2), U(0.3, 0, 1, -4), "위험!", 13, TextColor3=WHITE, TextStrokeColor3=PLUM, TextStrokeTransparency=0, ZIndex=4),
+                "Outline": stroke(PLUM, 4.5),
+                "SlowLabel": T("TextLabel", U(0, 0, 0, 0), U(0.214, 0, 1, 0), "느림", 16, TextColor3=rgb("#7A5F55"), ZIndex=4),
+                "Good": seg(rgb("#8FCDA6"), 2, "빨라요!", rgb("#1F4A33")),
+                "Danger": seg(rgb("#E58D82"), 3, "위험!", rgb("#5E1D18")),
                 "Needle": E(
                     "Frame",
                     U(0, 0, 0.5, 0),
-                    U(0, 26, 1.5, 0),
+                    U(0, 9, 1.3, 0),
                     {
                         "Corner": corner(999),
                         "Outline": stroke(PLUM, 3),
-                        "EyeL": E("Frame", U(0.22, 0, 0.34, 0), U(0, 5, 0, 5), {"Corner": corner(999)}, BackgroundColor3=PLUM, ZIndex=7),
-                        "EyeR": E("Frame", U(0.60, 0, 0.34, 0), U(0, 5, 0, 5), {"Corner": corner(999)}, BackgroundColor3=PLUM, ZIndex=7),
-                        "CheekL": E("Frame", U(0.14, 0, 0.56, 0), U(0, 5, 0, 3), {"Corner": corner(999)}, BackgroundColor3=PINK, ZIndex=7),
-                        "CheekR": E("Frame", U(0.66, 0, 0.56, 0), U(0, 5, 0, 3), {"Corner": corner(999)}, BackgroundColor3=PINK, ZIndex=7),
+                        # 얼굴은 막대 위에 앉아 있어 구간의 색과 글씨를 가리지 않습니다
+                        "Face": E(
+                            "Frame",
+                            U(0.5, 0, 0, 4),
+                            U(0, 46, 0, 40),
+                            {
+                                "Corner": corner(999),
+                                "Outline": stroke(PLUM, 4),
+                                "EyeL": E("Frame", U(0.24, 0, 0.32, 0), U(0, 7, 0, 9), {"Corner": corner(999)}, BackgroundColor3=PLUM, ZIndex=8),
+                                "EyeR": E("Frame", U(0.62, 0, 0.32, 0), U(0, 7, 0, 9), {"Corner": corner(999)}, BackgroundColor3=PLUM, ZIndex=8),
+                                "CheekL": E("Frame", U(0.10, 0, 0.58, 0), U(0, 9, 0, 6), {"Corner": corner(999)}, BackgroundColor3=PINK, ZIndex=8),
+                                "CheekR": E("Frame", U(0.71, 0, 0.58, 0), U(0, 9, 0, 6), {"Corner": corner(999)}, BackgroundColor3=PINK, ZIndex=8),
+                            },
+                            AnchorPoint=[0.5, 1],
+                            BackgroundColor3=CREAM_SOFT,
+                            ZIndex=7,
+                        ),
                     },
                     AnchorPoint=[0.5, 0.5],
                     BackgroundColor3=CREAM_SOFT,
@@ -1119,19 +1057,20 @@ def ui():
             BackgroundColor3=PEACH,
             Visible=False,
             ZIndex=5,
-        ),
-        "Status": T(
+        ), U(0.5, 0, 0, 48), U(0.36, 0, 0, 30)),
+        # 막대의 바늘(아래로 6 튀어나옴)보다 밑에서 시작합니다. 길면 줄어들어 옆의 버튼을 덮지 않습니다.
+        "Status": phone(T(
             "TextLabel",
-            U(0.2, 0, 0, 62),
-            U(0.6, 0, 0, 32),
+            U(0.2, 0, 0, 104),
+            U(0.6, 0, 0, 36),
             "",
-            21,
+            26,
+            {"Edge": text_stroke(PLUM, 3), "TextLimit": text_limit(26)},
             TextColor3=WHITE,
-            TextStrokeColor3=PLUM,
-            TextStrokeTransparency=0,
+            TextScaled=True,
             ZIndex=6,
-        ),
-        "Toast": T(
+        ), U(0.31, 0, 0, 88), U(0.38, 0, 0, 40)),
+        "Toast": phone(T(
             "TextLabel",
             U(0.15, 0, 0.16, 0),
             U(0.7, 0, 0, 74),
@@ -1140,9 +1079,10 @@ def ui():
             TextColor3=GOLD_LT,
             TextStrokeColor3=PLUM,
             TextStrokeTransparency=0,
+            TextWrapped=True,
             ZIndex=8,
-        ),
-        "Version": T(
+        ), U(0.29, 0, 0.3, 0), U(0.42, 0, 0, 84)),
+        "Version": phone(T(
             "TextLabel",
             U(1, -116, 1, -30),
             U(0, 102, 0, 22),
@@ -1154,7 +1094,7 @@ def ui():
             TextXAlignment="Center",
             TextColor3=CREAM,
             ZIndex=4,
-        ),
+        ), U(0.5, -51, 1, -26)),
         "Reward": E(
             "Frame",
             U(0.5, 0, 0.42, 0),

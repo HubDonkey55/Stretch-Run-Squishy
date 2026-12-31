@@ -79,6 +79,33 @@ make("UIPadding", { PaddingTop = UDim.new(0.18, 0), PaddingBottom = UDim.new(0.1
 local startScale = make("UIScale", { Scale = 1 }, start)
 gui.Parent = player:WaitForChild("PlayerGui")
 
+-- 메인화면에 있는 동안 다른 화면(재화, 상점 버튼, 채팅, 인벤토리 등)을 모두 숨기고, 게임을 시작할 때 원래대로 돌려놓습니다.
+local StarterGui = game:GetService("StarterGui")
+local hidden: { [Instance]: boolean } = {} -- 값은 원래 켜져 있었는지
+local hiding = true
+local watching: { RBXScriptConnection } = {}
+local function hide(screen: any)
+	if screen == gui or not screen:IsA("LayerCollector") then return end
+	hidden[screen] = screen.Enabled
+	screen.Enabled = false
+	table.insert(watching, screen:GetPropertyChangedSignal("Enabled"):Connect(function()
+		if hiding and screen.Enabled then -- 다른 스크립트가 켜면 기억해 두고 다시 끕니다
+			hidden[screen] = true
+			screen.Enabled = false
+		end
+	end))
+end
+for _, screen in gui.Parent:GetChildren() do hide(screen) end
+table.insert(watching, gui.Parent.ChildAdded:Connect(hide))
+local function coreGui(on: boolean) pcall(function() StarterGui:SetCoreGuiEnabled(Enum.CoreGuiType.All, on) end) end
+coreGui(false)
+local function showOthers()
+	hiding = false
+	for _, link in watching do link:Disconnect() end
+	for screen, was in hidden do (screen :: any).Enabled = was end
+	coreGui(true)
+end
+
 -- ── 말랑이 ─────────────────────────────────────────────────────────
 -- 3D 말랑이를 먼저 만들어 보고, 못 만들거나 너무 느리면 2D 말랑이로 바꿉니다.
 local toy: any = nil
@@ -201,6 +228,7 @@ local function finish()
 	if toy then toy.destroy() end
 	toy = nil
 	ContextActionService:UnbindAction("LoadingFreeze")
+	showOthers()
 	local slide = TweenService:Create(root, TweenInfo.new(0.6, Enum.EasingStyle.Quad, Enum.EasingDirection.In), { Position = UDim2.fromScale(0, -1.05) })
 	slide:Play()
 	slide.Completed:Wait()
