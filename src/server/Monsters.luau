@@ -13,7 +13,7 @@ local Carry = require(script.Parent:WaitForChild("Carry")) :: any
 --   말랑이를 함께 든 두 사람은 먼저 잡은 쪽(대장)의 몬스터를 같이 보고 같이 쫓깁니다.
 type Base = { zone: number, variant: number, home: Vector3, speed: number, pattern: string, reach: number, wake: number, guards: number, door: Vector3? }
 export type Run = { pos: Vector3, mode: string, timer: number, age: number, out: boolean }
-local Monsters = { list = {} :: { Base }, runs = {} :: { [number]: { [number]: Run } } }
+local Monsters = { list = {} :: { Base }, runs = {} :: { [number]: { [number]: Run } }, haste = 1 } -- haste: 밤에 빨라지는 배율(Night.luau)
 local SAFE_Z = -3 -- 이 선을 넘어 마을로는 들어오지 못합니다
 -- 월드 파일에 설정이 빠져도 퇴로를 막지 않도록 기본값을 코드에 둡니다
 local DEFAULT: { [string]: number } = { MonsterJoinGap = 28, MonsterJoinSpeed = 0.85 }
@@ -106,7 +106,7 @@ local function step(m: Base, run: Run, target: Vector3?, item: any, own: boolean
 		aim, patternSpeed = m.door, 1
 		if flat(run.pos, m.door) < 1 then run.out = true end
 	end
-	local pos = Rules.step(run.pos, aim, m.speed * rush * patternSpeed * (if own then 1 else cfg("MonsterJoinSpeed")) * cfg("MonsterSpeed") * dt)
+	local pos = Rules.step(run.pos, aim, m.speed * rush * patternSpeed * (if own then 1 else cfg("MonsterJoinSpeed")) * cfg("MonsterSpeed") * Monsters.haste * dt)
 	run.pos = Vector3.new(pos.X, pos.Y, math.min(pos.Z, SAFE_Z))
 	return true
 end

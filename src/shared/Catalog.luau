@@ -227,4 +227,17 @@ function Catalog.pick(zone: number, roll: number, luck: number?): Kind
 	end
 	return last
 end
+-- 밤에만 나오는 달빛 박스의 확률(%): 초희귀, 전설, 신화만 나옵니다. 둥지의 행운은 붙지 않습니다(server/Night.luau)
+Catalog.MOON = { [3] = 82, [4] = 15, [5] = 3 } :: { [number]: number }
+function Catalog.pickMoon(zone: number, roll: number, among: number): Kind
+	local left, rarity = roll * 100, 3
+	for r = 3, 5 do
+		rarity = r
+		left -= Catalog.MOON[r]
+		if left < 0 then break end
+	end
+	local same = {}
+	for _, kind in list do if kind.zone == zone and kind.rarity == rarity then table.insert(same, kind) end end
+	return same[math.min(#same, math.floor(among * #same) + 1)]
+end
 return Catalog

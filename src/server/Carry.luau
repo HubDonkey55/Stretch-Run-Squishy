@@ -9,6 +9,7 @@ local config = Shared:WaitForChild("MallangiConfig")
 export type Item = {
 	folder: Folder, grab: Part, kind: any, zone: number, nest: Vector3, phase: string, a: number, b: number, last: number, ai: boolean, -- last: 마지막으로 들었던 사람(놓친 말랑이를 쫓는 몬스터의 주인)
 	stretching: boolean, pos: Vector3, wait: number, slip: number, free: number, stolen: boolean, missed: boolean, age: number, boxed: boolean, luck: number, place: number,
+	moon: boolean, -- 밤에만 나오는 달빛 박스(Night.luau)
 	owner: number, goal: Vector3?, -- 튜토리얼 말랑이만 씁니다: 잡을 수 있는 사람(0이면 누구나)과 도착점(없으면 마을)
 }
 local Carry = { items = {} :: { Item }, partners = {} :: { [number]: Vector3 }, lesson = {} :: { [number]: number } } -- lesson: 튜토리얼 중인 사람의 단계
@@ -33,6 +34,7 @@ local function publish(item: Item)
 	f:SetAttribute("Kind", item.kind.id)
 	f:SetAttribute("Rest", item.pos)
 	f:SetAttribute("Boxed", item.boxed)
+	f:SetAttribute("Moon", item.moon)
 	f:SetAttribute("A", item.a)
 	f:SetAttribute("B", item.b)
 	f:SetAttribute("Ai", item.ai)
@@ -40,7 +42,7 @@ local function publish(item: Item)
 	f:SetAttribute("Phase", item.phase) -- 마지막에 바꿔 화면이 새 위치를 먼저 압니다
 	item.grab.Position = item.pos
 	local prompt = item.grab:FindFirstChild("Prompt") :: ProximityPrompt
-	prompt.ObjectText = if item.owner ~= 0 then "첫 말랑이" elseif item.boxed then Catalog.rarity(item.kind).name .. " 박스" else "???"
+	prompt.ObjectText = if item.owner ~= 0 then "첫 말랑이" elseif item.boxed then (if item.moon then "달빛 " else "") .. Catalog.rarity(item.kind).name .. " 박스" else "???"
 	prompt.ActionText = if item.boxed then "박스 열기" else "양끝 잡기"
 	prompt.Enabled = item.phase ~= "gone" and not (item.phase == "held" and not item.ai)
 end
@@ -141,7 +143,7 @@ function Carry.addNest(part: BasePart, zone: number)
 	build("Item" .. nests, {
 		folder = Instance.new("Folder"), grab = Instance.new("Part"), kind = Catalog.pick(zone, math.random(), luck), zone = zone, nest = nest, phase = "nest", a = 0, b = 0, last = 0,
 		ai = false, stretching = false, pos = nest, wait = 0, slip = 0, free = 0, stolen = false, missed = false, age = 0, boxed = true, luck = luck, place = tonumber(string.match(part.Name, "%d+")) or 1,
-		owner = 0, goal = nil,
+		owner = 0, goal = nil, moon = false,
 	})
 end
 -- 튜토리얼 말랑이: 상자 없이 보이고, 주인만 잡고, goal에 닿으면 배달됩니다. 구역이 0이라 몬스터가 쫓지 않습니다.
@@ -149,7 +151,7 @@ function Carry.addLesson(owner: number, kind: any, pos: Vector3, goal: Vector3):
 	local item: Item = {
 		folder = Instance.new("Folder"), grab = Instance.new("Part"), kind = kind, zone = 0, nest = pos, phase = "nest", a = 0, b = 0, last = 0,
 		ai = false, stretching = false, pos = pos, wait = 0, slip = 0, free = 0, stolen = false, missed = false, age = 0, boxed = false, luck = 1, place = 0,
-		owner = owner, goal = goal,
+		owner = owner, goal = goal, moon = false,
 	}
 	build("Lesson" .. owner, item)
 	return item
@@ -187,9 +189,14 @@ local function refill(item: Item, swap: boolean)
 		item.kind = Catalog.pick(item.zone, math.random(), item.luck)
 		if not swap or item.kind ~= old then break end
 	end
-	item.stolen = false
+	item.stolen, item.moon = false, false
 	clear(item, "nest", item.nest)
 end
+function Carry.setMoon(item: Item, kind: any) -- 둥지에 놓인 박스를 달빛 박스로 바꿉니다
+	item.kind, item.moon = kind, true
+	clear(item, "nest", item.nest)
+end
+function Carry.endMoon(item: Item) refill(item, false) end
 function Carry.update(dt: number)
 	local rest, clump = cfg("RestLength"), cfg("ClumpSpeed")
 	-- 짐이 없는 AI 동료는 주인을 따라다닙니다
@@ -215,7 +222,7 @@ function Carry.update(dt: number)
 		elseif item.phase == "nest" then
 			-- 아무도 집어 들지 않은 박스는 오래 지나면 다른 박스로 바뀝니다. 누가 집었다 놓으면 처음부터 다시 셉니다.
 			item.wait += dt
-			if item.owner == 0 and item.wait > cfg("NestRegen") then refill(item, true) end
+			if item.owner == 0 and not item.moon and item.wait > cfg("NestRegen") then refill(item, true) end
 		elseif item.phase == "free" then
 			item.free += dt
 			if item.free > 25 then Carry.returnToNest(item) end
@@ -252,7 +259,7 @@ function Carry.update(dt: number)
 				Carry.drop(item, true)
 			elseif if item.goal then flat(pa, item.goal) < GOAL_RANGE else pa.Z > HOME_Z and pb.Z > HOME_Z then
 				local humans, kind = Carry.humans(item), item.kind
-				local how = { together = #humans > 1, clean = not item.missed, seconds = item.age, rarity = kind.rarity, lesson = item.owner ~= 0 }
+				local how = { together = #humans > 1, clean = not item.missed, seconds = item.age, rarity = kind.rarity, lesson = item.owner ~= 0, moon = item.moon }
 				clear(item, "gone", item.nest)
 				item.stolen = false
 				Carry.onDelivered(humans, kind, how)

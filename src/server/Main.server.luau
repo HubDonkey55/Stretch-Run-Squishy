@@ -10,6 +10,7 @@ local Save = require(script.Parent:WaitForChild("Save")) :: any
 local Tutorial = require(script.Parent:WaitForChild("Tutorial")) :: any
 local Goals = require(script.Parent:WaitForChild("Goals")) :: any
 local News = require(script.Parent:WaitForChild("News")) :: any
+local Night = require(script.Parent:WaitForChild("Night")) :: any
 local Update = require(script.Parent:WaitForChild("Update")) :: any
 Update.start()
 local config = ReplicatedStorage:WaitForChild("Shared"):WaitForChild("MallangiConfig")
@@ -33,15 +34,18 @@ local function snapshot(player: Player): any
 	return data
 end
 Carry.onDelivered = function(humans: { number }, kind: any, how: any)
+	local names = {}
 	for _, id in humans do
 		local player = Players:GetPlayerByUserId(id)
 		if player then
+			table.insert(names, player.DisplayName)
 			local stars, reward, first = Shop.collect(player, kind, #humans > 1)
 			notice:FireClient(player, kind.id, stars, reward, #humans > 1, first)
 			Tutorial.delivered(id)
 			if not how.lesson then Goals.delivered(player, how) end
 		end
 	end
+	if how.moon then Night.delivered(names) end
 end
 Carry.onLessonGrab = Tutorial.grabbed
 local function saveNow(player: Player) -- 튜토리얼이나 목표를 끝낸 것은 바로 저장합니다
@@ -198,6 +202,7 @@ RunService.Heartbeat:Connect(function(dt: number)
 	Carry.update(dt)
 	Tutorial.update(dt)
 	Goals.update(dt)
+	Night.update(dt)
 	Monsters.update(dt)
 	Shop.update(dt)
 	for _, player in Players:GetPlayers() do

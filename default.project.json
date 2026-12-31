@@ -105,6 +105,9 @@
       "NightMinutes": {
        "Float64": 4
       },
+      "NightMonster": {
+       "Float64": 1.1
+      },
       "ClockLock": {
        "Float64": -1
       },
@@ -172,6 +175,9 @@
     },
     "Update": {
      "$path": "src/server/Update.luau"
+    },
+    "Night": {
+     "$path": "src/server/Night.luau"
     }
    }
   },
@@ -256,6 +262,9 @@
     },
     "ChatTag": {
      "$path": "src/client/ChatTag.client.luau"
+    },
+    "MoonBox": {
+     "$path": "src/client/MoonBox.client.luau"
     }
    }
   },

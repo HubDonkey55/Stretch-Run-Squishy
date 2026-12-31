@@ -79,6 +79,16 @@ function Rules.short(n: number): string
 	return if n < 100 and n % 1 ~= 0 then string.format("%.1f", n) else tostring(math.floor(n))
 end
 
+-- 게임 속 시각(0~24)과 몇 번째 날인지. now는 서버 시계(초), day와 night는 길이(분), lock이 0 이상이면 그 시각에 멈춥니다.
+-- 화면(DayNight.luau)과 서버(Night.luau)가 같은 식을 써서 낮밤이 어긋나지 않습니다. 낮은 6시~18시입니다.
+function Rules.clock(now: number, day: number, night: number, lock: number): (number, number)
+	local long, dark = math.max(0.1, day) * 60, math.max(0.1, night) * 60
+	local count, t = now // (long + dark), now % (long + dark)
+	if lock >= 0 then return lock % 24, count end
+	return if t < long then 6 + t / long * 12 else (18 + (t - long) / dark * 12) % 24, count
+end
+function Rules.isNight(clock: number): boolean return clock >= 18 or clock < 6 end
+
 -- 목표 쪽으로 최대 distance만큼 움직인 자리
 function Rules.step(pos: Vector3, target: Vector3, distance: number): Vector3
 	local flat = Vector3.new(target.X - pos.X, 0, target.Z - pos.Z)

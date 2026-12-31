@@ -7,7 +7,9 @@ local Lighting = game:GetService("Lighting")
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
 local UserInputService = game:GetService("UserInputService")
-local config = game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("MallangiConfig")
+local Shared = game:GetService("ReplicatedStorage"):WaitForChild("Shared")
+local config = Shared:WaitForChild("MallangiConfig")
+local Rules = require(Shared:WaitForChild("Rules")) :: any
 local ModelKit = require(script.Parent:WaitForChild("ModelKit")) :: any
 
 local AFTERNOON = 15.5 -- 로딩창과 도감에서 말랑이를 볼 때의 시각
@@ -28,11 +30,7 @@ local function setting(name: string, default: number): number
 end
 -- 지금 시각(0~24). 낮은 6시~18시, 밤은 18시~6시로 고르게 흐릅니다. 서버가 처음 열린 때와 관계없이 모든 서버가 같습니다.
 function DayNight.clock(now: number): number
-	local lock = setting("ClockLock", -1)
-	if lock >= 0 then return lock % 24 end
-	local day, night = math.max(0.1, setting("DayMinutes", 6)) * 60, math.max(0.1, setting("NightMinutes", 4)) * 60
-	local t = now % (day + night)
-	return if t < day then 6 + t / day * 12 else (18 + (t - day) / night * 12) % 24
+	return (Rules.clock(now, setting("DayMinutes", 6), setting("NightMinutes", 4), setting("ClockLock", -1)))
 end
 -- 지금 그림자를 만드는 빛이 오는 쪽(낮에는 해, 밤에는 달)과 그 세기(0~1)
 function DayNight.light(): (Vector3, number)
