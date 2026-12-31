@@ -1,5 +1,5 @@
 {
- "name": "Stretch Run Squishy B.0.17",
+ "name": "Stretch Run Squishy B.0.18",
  "tree": {
   "$className": "DataModel",
   "ReplicatedStorage": {
@@ -3889,7 +3889,7 @@
        ]
       },
       "BorderSizePixel": 0,
-      "Text": "B.0.17 · Bakery",
+      "Text": "B.0.18 · Bakery",
       "TextSize": 12,
       "TextColor3": [
        1.0,
@@ -9365,6 +9365,14 @@
       "SoundId": "rbxassetid://15675069601",
       "Volume": 0.25,
       "Looped": true
+     }
+    },
+    "LoadReady": {
+     "$className": "Sound",
+     "$properties": {
+      "SoundId": "rbxassetid://12222253",
+      "Volume": 0.5,
+      "Looped": false
      }
     },
     "ChaseMusic": {

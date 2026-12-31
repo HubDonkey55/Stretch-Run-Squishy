@@ -1,5 +1,6 @@
 --!strict
 -- 로딩창. 모델이 만들어지는 동안 가운데의 말랑이를 만지며 기다립니다.
+-- 로딩이 끝나도 저절로 넘어가지 않고, 시작 버튼을 누를 때까지 기다립니다.
 -- 말랑이는 Toy3D(움푹 들어가는 3D)이고, 쓸 수 없는 기기에서는 Toy2D가 나옵니다. ReplicatedFirst에 있어 가장 먼저 실행됩니다.
 -- 진행률은 Models.client.luau가 플레이어의 LoadDone, LoadTotal, LoadReady 속성에 적습니다(내 화면에서만 보이는 값).
 local ContextActionService = game:GetService("ContextActionService")
@@ -11,7 +12,7 @@ local TweenService = game:GetService("TweenService")
 local UserInputService = game:GetService("UserInputService")
 local player = Players.LocalPlayer
 
-local MIN_SHOW, SKIP_AFTER, GIVE_UP = 3, 8, 90 -- 최소로 보여주는 시간, "바로 시작"이 나오는 시간, 저절로 넘어가는 시간(초)
+local MIN_SHOW, SKIP_AFTER, GIVE_UP = 3, 8, 90 -- 최소로 보여주는 시간, "바로 시작"이 나오는 시간, 로딩이 안 끝나도 시작 버튼을 켜는 시간(초)
 local INK, CREAM, CHOCO = Color3.fromRGB(53, 23, 45), Color3.fromRGB(250, 241, 230), Color3.fromRGB(92, 66, 58)
 local PINK, WHITE = Color3.fromRGB(228, 165, 185), Color3.fromRGB(255, 252, 246)
 local TIPS = {
@@ -70,6 +71,12 @@ local tip = text(root, TIPS[1], 60, INK, { Position = UDim2.fromScale(0.5, 0.943
 local skip = make("TextButton", { AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.fromScale(0.98, 0.875), Size = UDim2.fromScale(0.17, 0.062), BackgroundColor3 = CHOCO, BorderSizePixel = 0, Font = Enum.Font.GothamBold, TextScaled = true, TextColor3 = WHITE, Text = "바로 시작", Visible = false, ZIndex = 70 }, root)
 make("UICorner", { CornerRadius = UDim.new(1, 0) }, skip)
 make("UIPadding", { PaddingTop = UDim.new(0.2, 0), PaddingBottom = UDim.new(0.2, 0), PaddingLeft = UDim.new(0.08, 0), PaddingRight = UDim.new(0.08, 0) }, skip)
+-- 로딩이 끝나면 진행 막대 자리에 나오는 시작 버튼. 누를 때까지 말랑이를 계속 만질 수 있습니다.
+local start = make("TextButton", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.863), Size = UDim2.fromScale(0.34, 0.082), BackgroundColor3 = Color3.fromRGB(206, 104, 138), BorderSizePixel = 0, AutoButtonColor = true, Font = Enum.Font.GothamBold, TextScaled = true, TextColor3 = WHITE, Text = "게임 시작!", Visible = false, ZIndex = 72 }, root)
+make("UICorner", { CornerRadius = UDim.new(1, 0) }, start)
+make("UIStroke", { Color = WHITE, Thickness = 4, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, start)
+make("UIPadding", { PaddingTop = UDim.new(0.18, 0), PaddingBottom = UDim.new(0.18, 0), PaddingLeft = UDim.new(0.08, 0), PaddingRight = UDim.new(0.08, 0) }, start)
+local startScale = make("UIScale", { Scale = 1 }, start)
 gui.Parent = player:WaitForChild("PlayerGui")
 
 -- ── 말랑이 ─────────────────────────────────────────────────────────
@@ -134,8 +141,38 @@ ContextActionService:BindActionAtPriority("LoadingFreeze", function() return Enu
 
 -- ── 진행 ───────────────────────────────────────────────────────────
 local started = os.clock()
-local skipped = false
-table.insert(links, skip.Activated:Connect(function() skipped = true end))
+local ready, chosen = false, false
+local function sound(name: string) -- 소리는 SoundService의 MallangiSounds에서 바꿉니다
+	local sounds = game:GetService("SoundService"):FindFirstChild("MallangiSounds")
+	local item = sounds and sounds:FindFirstChild(name) :: any
+	if item and item.SoundId ~= "" then item:Play() end
+end
+local function choose()
+	if chosen then return end
+	chosen = true
+	sound("Click")
+end
+table.insert(links, skip.Activated:Connect(choose))
+table.insert(links, start.Activated:Connect(choose))
+table.insert(links, UserInputService.InputBegan:Connect(function(input: InputObject, used: boolean) -- 키보드 Enter와 게임패드 A
+	if ready and not used and (input.KeyCode == Enum.KeyCode.Return or input.KeyCode == Enum.KeyCode.ButtonA) then choose() end
+end))
+-- 다 됐다고 한 번 알립니다: 효과음 + 버튼이 통 튀어나오고 둘레로 고리가 퍼집니다
+local function announce()
+	ready = true
+	sound("LoadReady")
+	skip.Visible, bar.Visible, start.Visible = false, false, true
+	hint.Text = "준비 끝! 마음껏 만지다가 시작하세요"
+	startScale.Scale = 0.3
+	TweenService:Create(startScale, TweenInfo.new(0.55, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Scale = 1 }):Play()
+	local ring = make("Frame", { AnchorPoint = Vector2.new(0.5, 0.5), Position = start.Position, Size = start.Size, BackgroundTransparency = 1, ZIndex = 71 }, root)
+	make("UICorner", { CornerRadius = UDim.new(1, 0) }, ring)
+	local line = make("UIStroke", { Color = WHITE, Thickness = 8, Transparency = 0 }, ring)
+	local spread = TweenInfo.new(0.9, Enum.EasingStyle.Quad, Enum.EasingDirection.Out, 0, false, 0.15)
+	TweenService:Create(ring, spread, { Size = UDim2.fromScale(0.5, 0.2) }):Play()
+	TweenService:Create(line, spread, { Transparency = 1 }):Play()
+	task.delay(1.2, function() ring:Destroy() end)
+end
 local function progress(): number
 	if player:GetAttribute("LoadReady") then return 1 end
 	local total = (player:GetAttribute("LoadTotal") or 0) :: number
@@ -180,6 +217,10 @@ table.insert(links, RunService.RenderStepped:Connect(function(dt: number)
 		tipAt, tipIndex = age, tipIndex % #TIPS + 1
 		tip.Text = TIPS[tipIndex]
 	end
-	if age > SKIP_AFTER then skip.Visible = true end
-	if (shown >= 1 and age > MIN_SHOW) or skipped or age > GIVE_UP then task.spawn(finish) end
+	if age > SKIP_AFTER and not ready then skip.Visible = true end
+	if chosen then
+		task.spawn(finish)
+	elseif not ready and ((shown >= 1 and age > MIN_SHOW) or age > GIVE_UP) then
+		announce()
+	end
 end))

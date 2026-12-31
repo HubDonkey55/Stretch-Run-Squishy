@@ -42,7 +42,7 @@
 스튜디오의 `ReplicatedStorage > Shared > MallangiConfig` 속성에서 속도, 화폐 이름 등을 바꿀 수 있습니다.
 
 ## 소리 바꾸기
-`SoundService > MallangiSounds`의 각 소리에 `SoundId`를 넣습니다. 비어 있으면 소리가 나지 않습니다. 기본 소리는 모두 로블록스 공식 계정이 올린 것입니다. `ChaseMusic`과 `Death`는 비어 있습니다.
+`SoundService > MallangiSounds`의 각 소리에 `SoundId`를 넣습니다. 비어 있으면 소리가 나지 않습니다. 기본 소리는 모두 로블록스 공식 계정이 올린 것입니다. `ChaseMusic`과 `Death`는 비어 있습니다. `LoadReady`는 로딩이 끝났을 때 나는 소리입니다.
 
 ## 화면 효과 세기
 `MallangiConfig`의 `ScreenShake`, `SpeedLines`, `SpeedView`를 바꿉니다. 0이면 꺼집니다.

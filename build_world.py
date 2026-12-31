@@ -493,6 +493,7 @@ SOUNDS = {"Click": (15675059323, 0.4, False), "Open": (15675028888, 0.35, False)
           "Stretch": (12222106, 0.5, False), "Slip": (12222103, 0.7, False), "MonsterWake": (9120031442, 0.7, False),
           "Heartbeat": (12221944, 0.6, False), "Wind": (15675021174, 0.5, True), "Deliver": (12222253, 0.5, False),
           "Coin": (127645268874265, 0.4, False), "Buy": (10066947742, 0.5, False), "LobbyMusic": (15675069601, 0.25, True),
+          "LoadReady": (12222253, 0.5, False),  # 로딩이 끝났을 때(지금은 Deliver와 같은 소리)
           "ChaseMusic": (0, 0.5, True), "Death": (0, 0.6, False)}
 proj = {"name": f"Stretch Run Squishy {VERSION}", "tree": {"$className": "DataModel",
     "ReplicatedStorage": {"$className": "ReplicatedStorage", "Shared": {"$className": "Folder", "Catalog": L("shared/Catalog.luau"),
