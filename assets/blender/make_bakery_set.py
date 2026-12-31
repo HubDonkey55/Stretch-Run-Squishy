@@ -105,7 +105,7 @@ def gate(m):
     m.lathe([(1.7, 23.9), (1.95, 24.2), (1.7, 24.6)], "pink", 12); m.strawberry(0, 0, 27.2, 1.45, rot=(180, 0, 0))
 
 # ── 로비 입구 간판: 눕힌 케이크 64 x 13, 기둥은 x ±30 ─────────────────────
-# 글씨는 모델에 새기지 않고 게임에서 판 위에 쓴다. 글씨 자리(가로 ±26, 높이 22.5~29.5)는 비워 둔다. 앞뒤 모양이 같다.
+# 글씨는 따로 만든 LobbySignText를 앞뒤에 붙인다. 글씨 자리(가로 ±26, 높이 22.5~29.5)는 비워 둔다. 앞뒤 모양이 같다.
 def lobby_sign(m):
     X, Z0, Z1, R = 32.0, 19.5, 32.5, 3.0; m.smooth = 52
     def board(d, n=3):  # 모서리가 둥근 네모. d만큼 안쪽
@@ -139,6 +139,33 @@ def lobby_sign(m):
         for q in (-1, 1):
             for dx, z, r, y0, y1, c in ((0.95, 36.5, 0.36, 1.7, 2.2, "ink"), (1.7, 35.75, 0.42, 1.4, 1.95, "pink_deep")): m.plate(disc(r, q * dx, z, 7), *sorted((f * y0, f * y1)), c)
         m.tube([(-0.4, f * 2.24, 35.95), (0, f * 2.26, 35.72), (0.4, f * 2.24, 35.95)], 0.1, "ink", 3)
+
+# ── 간판에 붙이는 입체 글씨. 외곽선은 outline_text.py가 만든 sign_text.json. 뒷면이 y 0, 앞으로 1.5 튀어나온다 ──
+def letters(m, polys, y0, y1, color, bevel=0.0):
+    """외곽선(구멍 포함)에 두께를 준다. bevel만큼 바깥으로 부풀려 앞 모서리를 둥글린다. y0이 뒤, y1이 앞(작은 값)."""
+    from mathutils.geometry import tessellate_polygon
+    def grow(ring, d):
+        out, n = [], len(ring)
+        for i in range(n):
+            p, q, t = Vector(ring[i - 1]), Vector(ring[i]), Vector(ring[(i + 1) % n]); a, b = (q - p).normalized(), (t - q).normalized()
+            k = Vector((a.y + b.y, -a.x - b.x)); k = k.normalized() if k.length > 1e-6 else Vector((a.y, -a.x))
+            out.append(q + k * d / max(0.75, k.dot(Vector((a.y, -a.x)))))  # 뾰족한 모서리가 길게 튀지 않게 제한
+        return out
+    for poly in polys:
+        steps = [(0.0, y1), (bevel, y1 + bevel), (bevel, y0)] if bevel else [(0.0, y1), (0.0, y0)]
+        v = [[[m.bm.verts.new((p[0], y, p[1])) for p in grow(ring, d)] for ring in poly] for d, y in steps]
+        for a, b in zip(v, v[1:]):
+            for ra, rb in zip(a, b):
+                n = len(ra)
+                for j in range(n): m.face((ra[j], rb[j], rb[(j + 1) % n], ra[(j + 1) % n]), color)
+        tri = tessellate_polygon([[Vector((x, z, 0)) for x, z in ring] for ring in poly])
+        for cap, flip in ((v[0], False), (v[-1], True)):
+            flat = [q for ring in cap for q in ring]
+            for t in tri: m.face([flat[i] for i in (t[::-1] if flip else t)], color)
+def lobby_sign_text(m):
+    import json; m.smooth = 50
+    d = json.load(open(os.path.join(HERE, "sign_text.json"), encoding="utf-8"))["LobbySignText"]; lift = lambda ps: [[[(x, z + 0.45) for x, z in r] for r in p] for p in ps]
+    letters(m, lift(d["back"]), 0.0, -0.7, "choco"); letters(m, lift(d["face"]), -0.6, -1.5, "frost", 0.2)
 
 # ── 메뉴판 14.5 x 12.5 ────────────────────────────────────────────────
 def menu_board(m):
@@ -299,7 +326,7 @@ def add_eyes(ob, collection=None):
     e = m.finish((0, 0, 0), collection); e.parent = ob; return e
 
 BUILD = {"BakeryAwning": awning, "BakeryNest": nest, "NestRing": nest_ring, "MallangiBox": gift_box, "MallangiLid": gift_lid, "CandyLamp": lamp,
-         "BerryPlanter": planter, "BakeryGate": gate, "MenuBoard": menu_board, "LobbySign": lobby_sign, "DenMole": den_mole, "DenCat": den_cat, "DenDog": den_dog,
+         "BerryPlanter": planter, "BakeryGate": gate, "MenuBoard": menu_board, "LobbySign": lobby_sign, "LobbySignText": lobby_sign_text, "DenMole": den_mole, "DenCat": den_cat, "DenDog": den_dog,
          "MonsterDog": dog, "MonsterMole": mole, "MonsterCat": cat}
 
 def build(name, location=(0, 0, 0), collection=None):
