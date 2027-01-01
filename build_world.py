@@ -326,6 +326,33 @@ if USE_MODELS:
         for m, y in (("F", 2.9), ("B", 8.4)): block("Canopy" + n + m, x - 0.35, x + 0.35, y - 0.35, y + 0.35, 3.27, 11)
     block("BasketL", -5.6, -5, -0.7, 6.9, 3.27, 6); block("BasketR", 5, 5.6, -0.7, 6.9, 3.27, 6); block("BasketB", -5.6, 5.6, 6.4, 6.9, 3.27, 6)
     block("BasketFL", -5.6, -2.2, -0.8, -0.3, 3.27, 6); block("BasketFR", 2.2, 5.6, -0.8, -0.3, 3.27, 6)  # 앞은 가운데가 문
+
+# 말랑 관람차(Codex 모델, assets/blender/Festival/Wheel/Kit). 로비 뒤쪽 왼편, 열기구 맞은편. 도는 것은 Wheel.client.luau가 맡습니다.
+# 좌표는 조립 자료(README.md) 그대로 (관람차 가운데에서 x, 높이, z)입니다. 아직 탈 수는 없습니다.
+if USE_MODELS:
+    wx, wz, hub = -92, 244, 31
+    def sky(name, kind, x, y, z):  # y = 모델 바닥 높이
+        spot(deco, name, kind, round(wx + x, 4), round(wz + z, 4)); deco[name]["$properties"]["CFrame"][1] = round(y + 0.5, 4)
+    sky("SkyFrame", "SkyFrame", 0, 0, 0.35); sky("SkyPlatform", "SkyPlatform", 0, 0.055, -6.775); sky("SkyWheel", "SkyWheel", 0, 7.35, -0.209915)
+    for n in range(8):
+        ax, ay = -23 * math.cos(n * math.pi / 4), hub + 23 * math.sin(n * math.pi / 4)
+        sky(f"SkyCabin{n}", "SkyCabin" + ("Rose", "Blue", "Honey", "Mint")[n % 4], ax, ay - 6.55, -0.04)
+        sky(f"SkyGate{n}", "SkyGate", ax, ay - 5.95, -2.62)
+    deco["SkyWheelHub"] = P([1, 1, 1], [wx, hub, wz], (255, 255, 255), Transparency=1, CastShadow=False, CanCollide=False, CanQuery=False, CanTouch=False)
+    def wall(name, x0, x1, y0, y1, z0, z1):  # 보이지 않는 벽과 발판
+        deco["Sky" + name] = P([round(x1 - x0, 3), round(y1 - y0, 3), round(z1 - z0, 3)], [round(wx + (x0 + x1) / 2, 3), round((y0 + y1) / 2, 3), round(wz + (z0 + z1) / 2, 3)],
+                               (255, 255, 255), Transparency=1, CastShadow=False)
+    wall("Deck", -21.5, 21.5, 0, 2.05, -10.05, -3.25); wall("Base", -21, 21, 0, 1.1, -3.25, 7.5)
+    wall("Pit", -14, 14, 1.1, 13, -3.2, 3.2)  # 지나가는 탑승칸 밑으로 들어가지 못하게
+    for s, n in ((-1, "L"), (1, "R")):
+        deco["SkyStairs" + n] = R([6.9, 1.99, 5], [wx + s * 24, 1.055, wz - 6.55], (255, 255, 255), -90 * s, 0, Transparency=1, CastShadow=False, cls="WedgePart")
+        lo, hi = sorted((s * 3.8, s * 20.2)); wall("Rail" + n, lo, hi, 2.05, 4.5, -9.9, -9.5)
+        wall("SignPost" + n, s * 6 - 0.3, s * 6 + 0.3, 2.05, 10.4, -10.07, -9.53); wall("Leg" + n, s * 12.9 - 2.1, s * 12.9 + 2.1, 1.1, 9, 5.2, 7.8)
+        note = P([5, 1.7, 0.1], [wx + s * 15, 4, wz - 10.24], (255, 255, 255), Transparency=1, CastShadow=False, CanCollide=False)
+        board_text(note, "곧 열려요!", (5, 1.7), "Front", 60); deco["SkyNote" + n] = note
+    title = P([11.3, 1.9, 0.1], [wx, 9.1, wz - 10.26], (255, 255, 255), Transparency=1, CastShadow=False, CanCollide=False)
+    board_text(title, "말랑 관람차", (11.3, 1.9), "Front", 60); deco["SkyTitle"] = title
+    light(deco, "SkyGlow", wx, 8, wz - 7, LAMP_LUX, 30)
 W["LobbyDeco"] = deco
 
 # ── 구역 ────────────────────────────────────────────────────────────────
@@ -577,7 +604,7 @@ proj = {"name": f"Stretch Run Squishy {VERSION}", "tree": {"$className": "DataMo
             "Hud": L("client/Hud.client.luau"), "Avatars": L("client/Avatars.luau"), "Portrait": L("client/Portrait.luau"),
             "ModelKit": L("client/ModelKit.luau"), "OpenEffect": L("client/OpenEffect.luau"), "SoftBody": L("client/SoftBody.luau"),
             "Jelly": L("client/Jelly.luau"), "Tutorial": L("client/Tutorial.client.luau"), "Goals": L("client/Goals.client.luau"), "News": L("client/News.client.luau"), "Nametag": L("client/Nametag.client.luau"), "Stand": L("client/Stand.client.luau"), "SquishView": L("client/SquishView.client.luau"),
-            "Effects": L("client/Effects.client.luau"), "Models": L("client/Models.client.luau"), "Sunlight": L("client/Sunlight.client.luau"), "DayNight": L("client/DayNight.luau"), "HomeIcon": L("client/HomeIcon.luau"), "Clock": L("client/Clock.client.luau"), "Home": L("client/Home.client.luau"), "Bag": L("client/Bag.client.luau"), "Rebirth": L("client/Rebirth.client.luau"), "MonsterView": L("client/MonsterView.luau"), "UpdateNotice": L("client/UpdateNotice.client.luau"), "ChatTag": L("client/ChatTag.client.luau"), "Words": L("client/Words.luau"), "WordData": L("client/WordData.luau"), "ZoneBanner": L("client/ZoneBanner.client.luau"), "MoonBox": L("client/MoonBox.client.luau"), "Daily": L("client/Daily.client.luau"), "Chase": L("client/Chase.client.luau"), "SpeedSign": L("client/SpeedSign.client.luau")}},
+            "Effects": L("client/Effects.client.luau"), "Models": L("client/Models.client.luau"), "Sunlight": L("client/Sunlight.client.luau"), "DayNight": L("client/DayNight.luau"), "HomeIcon": L("client/HomeIcon.luau"), "Clock": L("client/Clock.client.luau"), "Home": L("client/Home.client.luau"), "Bag": L("client/Bag.client.luau"), "Rebirth": L("client/Rebirth.client.luau"), "MonsterView": L("client/MonsterView.luau"), "UpdateNotice": L("client/UpdateNotice.client.luau"), "ChatTag": L("client/ChatTag.client.luau"), "Words": L("client/Words.luau"), "WordData": L("client/WordData.luau"), "ZoneBanner": L("client/ZoneBanner.client.luau"), "MoonBox": L("client/MoonBox.client.luau"), "Daily": L("client/Daily.client.luau"), "Chase": L("client/Chase.client.luau"), "SpeedSign": L("client/SpeedSign.client.luau"), "Wheel": L("client/Wheel.client.luau")}},
     "StarterGui": {"$className": "StarterGui", "MallangiUI": ui()},
     # 오후 햇살: 그림자가 키의 1.3배쯤 되게 함
     # 바닥이 하얗게 날아가지 않게 주변광·밝기를 한 단계 낮춤 (V7.1 파스텔 유지)

@@ -313,6 +313,9 @@
     },
     "SpeedSign": {
      "$path": "src/client/SpeedSign.client.luau"
+    },
+    "Wheel": {
+     "$path": "src/client/Wheel.client.luau"
     }
    }
   },
@@ -27028,6 +27031,1714 @@
        "BottomSurface": "Smooth",
        "Transparency": 1,
        "CastShadow": false
+      }
+     },
+     "SkyFrame": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1,
+        1,
+        1
+       ],
+       "CFrame": [
+        -92,
+        0.5,
+        244.35,
+        1.0,
+        -0.0,
+        0.0,
+        0.0,
+        1.0,
+        0,
+        -0.0,
+        0.0,
+        1.0
+       ],
+       "Color": [
+        0.8941,
+        0.7451,
+        0.7843
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "Transparency": 1,
+       "CastShadow": false,
+       "CanCollide": false
+      },
+      "$attributes": {
+       "Model": {
+        "String": "SkyFrame"
+       },
+       "ScaleX": {
+        "Float64": 1
+       },
+       "ScaleY": {
+        "Float64": 1
+       },
+       "ScaleZ": {
+        "Float64": 1
+       }
+      }
+     },
+     "SkyPlatform": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1,
+        1,
+        1
+       ],
+       "CFrame": [
+        -92,
+        0.555,
+        237.225,
+        1.0,
+        -0.0,
+        0.0,
+        0.0,
+        1.0,
+        0,
+        -0.0,
+        0.0,
+        1.0
+       ],
+       "Color": [
+        0.8941,
+        0.7451,
+        0.7843
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "Transparency": 1,
+       "CastShadow": false,
+       "CanCollide": false
+      },
+      "$attributes": {
+       "Model": {
+        "String": "SkyPlatform"
+       },
+       "ScaleX": {
+        "Float64": 1
+       },
+       "ScaleY": {
+        "Float64": 1
+       },
+       "ScaleZ": {
+        "Float64": 1
+       }
+      }
+     },
+     "SkyWheel": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1,
+        1,
+        1
+       ],
+       "CFrame": [
+        -92,
+        7.85,
+        243.7901,
+        1.0,
+        -0.0,
+        0.0,
+        0.0,
+        1.0,
+        0,
+        -0.0,
+        0.0,
+        1.0
+       ],
+       "Color": [
+        0.8941,
+        0.7451,
+        0.7843
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "Transparency": 1,
+       "CastShadow": false,
+       "CanCollide": false
+      },
+      "$attributes": {
+       "Model": {
+        "String": "SkyWheel"
+       },
+       "ScaleX": {
+        "Float64": 1
+       },
+       "ScaleY": {
+        "Float64": 1
+       },
+       "ScaleZ": {
+        "Float64": 1
+       }
+      }
+     },
+     "SkyCabin0": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1,
+        1,
+        1
+       ],
+       "CFrame": [
+        -115.0,
+        24.95,
+        243.96,
+        1.0,
+        -0.0,
+        0.0,
+        0.0,
+        1.0,
+        0,
+        -0.0,
+        0.0,
+        1.0
+       ],
+       "Color": [
+        0.8941,
+        0.7451,
+        0.7843
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "Transparency": 1,
+       "CastShadow": false,
+       "CanCollide": false
+      },
+      "$attributes": {
+       "Model": {
+        "String": "SkyCabinRose"
+       },
+       "ScaleX": {
+        "Float64": 1
+       },
+       "ScaleY": {
+        "Float64": 1
+       },
+       "ScaleZ": {
+        "Float64": 1
+       }
+      }
+     },
+     "SkyGate0": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1,
+        1,
+        1
+       ],
+       "CFrame": [
+        -115.0,
+        25.55,
+        241.38,
+        1.0,
+        -0.0,
+        0.0,
+        0.0,
+        1.0,
+        0,
+        -0.0,
+        0.0,
+        1.0
+       ],
+       "Color": [
+        0.8941,
+        0.7451,
+        0.7843
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "Transparency": 1,
+       "CastShadow": false,
+       "CanCollide": false
+      },
+      "$attributes": {
+       "Model": {
+        "String": "SkyGate"
+       },
+       "ScaleX": {
+        "Float64": 1
+       },
+       "ScaleY": {
+        "Float64": 1
+       },
+       "ScaleZ": {
+        "Float64": 1
+       }
+      }
+     },
+     "SkyCabin1": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1,
+        1,
+        1
+       ],
+       "CFrame": [
+        -108.2635,
+        41.2135,
+        243.96,
+        1.0,
+        -0.0,
+        0.0,
+        0.0,
+        1.0,
+        0,
+        -0.0,
+        0.0,
+        1.0
+       ],
+       "Color": [
+        0.8941,
+        0.7451,
+        0.7843
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "Transparency": 1,
+       "CastShadow": false,
+       "CanCollide": false
+      },
+      "$attributes": {
+       "Model": {
+        "String": "SkyCabinBlue"
+       },
+       "ScaleX": {
+        "Float64": 1
+       },
+       "ScaleY": {
+        "Float64": 1
+       },
+       "ScaleZ": {
+        "Float64": 1
+       }
+      }
+     },
+     "SkyGate1": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1,
+        1,
+        1
+       ],
+       "CFrame": [
+        -108.2635,
+        41.8135,
+        241.38,
+        1.0,
+        -0.0,
+        0.0,
+        0.0,
+        1.0,
+        0,
+        -0.0,
+        0.0,
+        1.0
+       ],
+       "Color": [
+        0.8941,
+        0.7451,
+        0.7843
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "Transparency": 1,
+       "CastShadow": false,
+       "CanCollide": false
+      },
+      "$attributes": {
+       "Model": {
+        "String": "SkyGate"
+       },
+       "ScaleX": {
+        "Float64": 1
+       },
+       "ScaleY": {
+        "Float64": 1
+       },
+       "ScaleZ": {
+        "Float64": 1
+       }
+      }
+     },
+     "SkyCabin2": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1,
+        1,
+        1
+       ],
+       "CFrame": [
+        -92.0,
+        47.95,
+        243.96,
+        1.0,
+        -0.0,
+        0.0,
+        0.0,
+        1.0,
+        0,
+        -0.0,
+        0.0,
+        1.0
+       ],
+       "Color": [
+        0.8941,
+        0.7451,
+        0.7843
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "Transparency": 1,
+       "CastShadow": false,
+       "CanCollide": false
+      },
+      "$attributes": {
+       "Model": {
+        "String": "SkyCabinHoney"
+       },
+       "ScaleX": {
+        "Float64": 1
+       },
+       "ScaleY": {
+        "Float64": 1
+       },
+       "ScaleZ": {
+        "Float64": 1
+       }
+      }
+     },
+     "SkyGate2": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1,
+        1,
+        1
+       ],
+       "CFrame": [
+        -92.0,
+        48.55,
+        241.38,
+        1.0,
+        -0.0,
+        0.0,
+        0.0,
+        1.0,
+        0,
+        -0.0,
+        0.0,
+        1.0
+       ],
+       "Color": [
+        0.8941,
+        0.7451,
+        0.7843
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "Transparency": 1,
+       "CastShadow": false,
+       "CanCollide": false
+      },
+      "$attributes": {
+       "Model": {
+        "String": "SkyGate"
+       },
+       "ScaleX": {
+        "Float64": 1
+       },
+       "ScaleY": {
+        "Float64": 1
+       },
+       "ScaleZ": {
+        "Float64": 1
+       }
+      }
+     },
+     "SkyCabin3": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1,
+        1,
+        1
+       ],
+       "CFrame": [
+        -75.7365,
+        41.2135,
+        243.96,
+        1.0,
+        -0.0,
+        0.0,
+        0.0,
+        1.0,
+        0,
+        -0.0,
+        0.0,
+        1.0
+       ],
+       "Color": [
+        0.8941,
+        0.7451,
+        0.7843
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "Transparency": 1,
+       "CastShadow": false,
+       "CanCollide": false
+      },
+      "$attributes": {
+       "Model": {
+        "String": "SkyCabinMint"
+       },
+       "ScaleX": {
+        "Float64": 1
+       },
+       "ScaleY": {
+        "Float64": 1
+       },
+       "ScaleZ": {
+        "Float64": 1
+       }
+      }
+     },
+     "SkyGate3": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1,
+        1,
+        1
+       ],
+       "CFrame": [
+        -75.7365,
+        41.8135,
+        241.38,
+        1.0,
+        -0.0,
+        0.0,
+        0.0,
+        1.0,
+        0,
+        -0.0,
+        0.0,
+        1.0
+       ],
+       "Color": [
+        0.8941,
+        0.7451,
+        0.7843
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "Transparency": 1,
+       "CastShadow": false,
+       "CanCollide": false
+      },
+      "$attributes": {
+       "Model": {
+        "String": "SkyGate"
+       },
+       "ScaleX": {
+        "Float64": 1
+       },
+       "ScaleY": {
+        "Float64": 1
+       },
+       "ScaleZ": {
+        "Float64": 1
+       }
+      }
+     },
+     "SkyCabin4": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1,
+        1,
+        1
+       ],
+       "CFrame": [
+        -69.0,
+        24.95,
+        243.96,
+        1.0,
+        -0.0,
+        0.0,
+        0.0,
+        1.0,
+        0,
+        -0.0,
+        0.0,
+        1.0
+       ],
+       "Color": [
+        0.8941,
+        0.7451,
+        0.7843
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "Transparency": 1,
+       "CastShadow": false,
+       "CanCollide": false
+      },
+      "$attributes": {
+       "Model": {
+        "String": "SkyCabinRose"
+       },
+       "ScaleX": {
+        "Float64": 1
+       },
+       "ScaleY": {
+        "Float64": 1
+       },
+       "ScaleZ": {
+        "Float64": 1
+       }
+      }
+     },
+     "SkyGate4": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1,
+        1,
+        1
+       ],
+       "CFrame": [
+        -69.0,
+        25.55,
+        241.38,
+        1.0,
+        -0.0,
+        0.0,
+        0.0,
+        1.0,
+        0,
+        -0.0,
+        0.0,
+        1.0
+       ],
+       "Color": [
+        0.8941,
+        0.7451,
+        0.7843
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "Transparency": 1,
+       "CastShadow": false,
+       "CanCollide": false
+      },
+      "$attributes": {
+       "Model": {
+        "String": "SkyGate"
+       },
+       "ScaleX": {
+        "Float64": 1
+       },
+       "ScaleY": {
+        "Float64": 1
+       },
+       "ScaleZ": {
+        "Float64": 1
+       }
+      }
+     },
+     "SkyCabin5": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1,
+        1,
+        1
+       ],
+       "CFrame": [
+        -75.7365,
+        8.6865,
+        243.96,
+        1.0,
+        -0.0,
+        0.0,
+        0.0,
+        1.0,
+        0,
+        -0.0,
+        0.0,
+        1.0
+       ],
+       "Color": [
+        0.8941,
+        0.7451,
+        0.7843
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "Transparency": 1,
+       "CastShadow": false,
+       "CanCollide": false
+      },
+      "$attributes": {
+       "Model": {
+        "String": "SkyCabinBlue"
+       },
+       "ScaleX": {
+        "Float64": 1
+       },
+       "ScaleY": {
+        "Float64": 1
+       },
+       "ScaleZ": {
+        "Float64": 1
+       }
+      }
+     },
+     "SkyGate5": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1,
+        1,
+        1
+       ],
+       "CFrame": [
+        -75.7365,
+        9.2865,
+        241.38,
+        1.0,
+        -0.0,
+        0.0,
+        0.0,
+        1.0,
+        0,
+        -0.0,
+        0.0,
+        1.0
+       ],
+       "Color": [
+        0.8941,
+        0.7451,
+        0.7843
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "Transparency": 1,
+       "CastShadow": false,
+       "CanCollide": false
+      },
+      "$attributes": {
+       "Model": {
+        "String": "SkyGate"
+       },
+       "ScaleX": {
+        "Float64": 1
+       },
+       "ScaleY": {
+        "Float64": 1
+       },
+       "ScaleZ": {
+        "Float64": 1
+       }
+      }
+     },
+     "SkyCabin6": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1,
+        1,
+        1
+       ],
+       "CFrame": [
+        -92.0,
+        1.95,
+        243.96,
+        1.0,
+        -0.0,
+        0.0,
+        0.0,
+        1.0,
+        0,
+        -0.0,
+        0.0,
+        1.0
+       ],
+       "Color": [
+        0.8941,
+        0.7451,
+        0.7843
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "Transparency": 1,
+       "CastShadow": false,
+       "CanCollide": false
+      },
+      "$attributes": {
+       "Model": {
+        "String": "SkyCabinHoney"
+       },
+       "ScaleX": {
+        "Float64": 1
+       },
+       "ScaleY": {
+        "Float64": 1
+       },
+       "ScaleZ": {
+        "Float64": 1
+       }
+      }
+     },
+     "SkyGate6": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1,
+        1,
+        1
+       ],
+       "CFrame": [
+        -92.0,
+        2.55,
+        241.38,
+        1.0,
+        -0.0,
+        0.0,
+        0.0,
+        1.0,
+        0,
+        -0.0,
+        0.0,
+        1.0
+       ],
+       "Color": [
+        0.8941,
+        0.7451,
+        0.7843
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "Transparency": 1,
+       "CastShadow": false,
+       "CanCollide": false
+      },
+      "$attributes": {
+       "Model": {
+        "String": "SkyGate"
+       },
+       "ScaleX": {
+        "Float64": 1
+       },
+       "ScaleY": {
+        "Float64": 1
+       },
+       "ScaleZ": {
+        "Float64": 1
+       }
+      }
+     },
+     "SkyCabin7": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1,
+        1,
+        1
+       ],
+       "CFrame": [
+        -108.2635,
+        8.6865,
+        243.96,
+        1.0,
+        -0.0,
+        0.0,
+        0.0,
+        1.0,
+        0,
+        -0.0,
+        0.0,
+        1.0
+       ],
+       "Color": [
+        0.8941,
+        0.7451,
+        0.7843
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "Transparency": 1,
+       "CastShadow": false,
+       "CanCollide": false
+      },
+      "$attributes": {
+       "Model": {
+        "String": "SkyCabinMint"
+       },
+       "ScaleX": {
+        "Float64": 1
+       },
+       "ScaleY": {
+        "Float64": 1
+       },
+       "ScaleZ": {
+        "Float64": 1
+       }
+      }
+     },
+     "SkyGate7": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1,
+        1,
+        1
+       ],
+       "CFrame": [
+        -108.2635,
+        9.2865,
+        241.38,
+        1.0,
+        -0.0,
+        0.0,
+        0.0,
+        1.0,
+        0,
+        -0.0,
+        0.0,
+        1.0
+       ],
+       "Color": [
+        0.8941,
+        0.7451,
+        0.7843
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "Transparency": 1,
+       "CastShadow": false,
+       "CanCollide": false
+      },
+      "$attributes": {
+       "Model": {
+        "String": "SkyGate"
+       },
+       "ScaleX": {
+        "Float64": 1
+       },
+       "ScaleY": {
+        "Float64": 1
+       },
+       "ScaleZ": {
+        "Float64": 1
+       }
+      }
+     },
+     "SkyWheelHub": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1,
+        1,
+        1
+       ],
+       "CFrame": [
+        -92,
+        31,
+        244,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        1.0,
+        1.0,
+        1.0
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "Transparency": 1,
+       "CastShadow": false,
+       "CanCollide": false,
+       "CanQuery": false,
+       "CanTouch": false
+      }
+     },
+     "SkyDeck": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        43.0,
+        2.05,
+        6.8
+       ],
+       "CFrame": [
+        -92.0,
+        1.025,
+        237.35,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        1.0,
+        1.0,
+        1.0
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "Transparency": 1,
+       "CastShadow": false
+      }
+     },
+     "SkyBase": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        42,
+        1.1,
+        10.75
+       ],
+       "CFrame": [
+        -92.0,
+        0.55,
+        246.125,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        1.0,
+        1.0,
+        1.0
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "Transparency": 1,
+       "CastShadow": false
+      }
+     },
+     "SkyPit": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        28,
+        11.9,
+        6.4
+       ],
+       "CFrame": [
+        -92.0,
+        7.05,
+        244.0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        1.0,
+        1.0,
+        1.0
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "Transparency": 1,
+       "CastShadow": false
+      }
+     },
+     "SkyStairsL": {
+      "$className": "WedgePart",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        6.9,
+        1.99,
+        5
+       ],
+       "CFrame": [
+        -116,
+        1.055,
+        237.45,
+        0.0,
+        -0.0,
+        1.0,
+        0.0,
+        1.0,
+        0,
+        -1.0,
+        0.0,
+        0.0
+       ],
+       "Color": [
+        1.0,
+        1.0,
+        1.0
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "Transparency": 1,
+       "CastShadow": false
+      }
+     },
+     "SkyRailL": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        16.4,
+        2.45,
+        0.4
+       ],
+       "CFrame": [
+        -104.0,
+        3.275,
+        234.3,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        1.0,
+        1.0,
+        1.0
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "Transparency": 1,
+       "CastShadow": false
+      }
+     },
+     "SkySignPostL": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        0.6,
+        8.35,
+        0.54
+       ],
+       "CFrame": [
+        -98.0,
+        6.225,
+        234.2,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        1.0,
+        1.0,
+        1.0
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "Transparency": 1,
+       "CastShadow": false
+      }
+     },
+     "SkyLegL": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        4.2,
+        7.9,
+        2.6
+       ],
+       "CFrame": [
+        -104.9,
+        5.05,
+        250.5,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        1.0,
+        1.0,
+        1.0
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "Transparency": 1,
+       "CastShadow": false
+      }
+     },
+     "SkyNoteL": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        5,
+        1.7,
+        0.1
+       ],
+       "CFrame": [
+        -107,
+        4,
+        233.76,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        1.0,
+        1.0,
+        1.0
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "Transparency": 1,
+       "CastShadow": false,
+       "CanCollide": false
+      },
+      "TextFront": {
+       "$className": "SurfaceGui",
+       "$properties": {
+        "Face": "Front",
+        "SizingMode": "FixedSize",
+        "CanvasSize": [
+         300,
+         102
+        ],
+        "LightInfluence": 0,
+        "MaxDistance": 260
+       },
+       "Label": {
+        "$className": "TextLabel",
+        "$properties": {
+         "Position": {
+          "UDim2": [
+           [
+            0.05,
+            0
+           ],
+           [
+            0.1,
+            0
+           ]
+          ]
+         },
+         "Size": {
+          "UDim2": [
+           [
+            0.9,
+            0
+           ],
+           [
+            0.8,
+            0
+           ]
+          ]
+         },
+         "BackgroundTransparency": 1,
+         "FontFace": {
+          "Font": {
+           "family": "rbxassetid://12187361718",
+           "weight": "ExtraBold",
+           "style": "Normal"
+          }
+         },
+         "TextScaled": true,
+         "TextColor3": [
+          0.2078,
+          0.0902,
+          0.1765
+         ],
+         "Text": "곧 열려요!"
+        }
+       }
+      }
+     },
+     "SkyStairsR": {
+      "$className": "WedgePart",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        6.9,
+        1.99,
+        5
+       ],
+       "CFrame": [
+        -68,
+        1.055,
+        237.45,
+        0.0,
+        -0.0,
+        -1.0,
+        0.0,
+        1.0,
+        0,
+        1.0,
+        -0.0,
+        0.0
+       ],
+       "Color": [
+        1.0,
+        1.0,
+        1.0
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "Transparency": 1,
+       "CastShadow": false
+      }
+     },
+     "SkyRailR": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        16.4,
+        2.45,
+        0.4
+       ],
+       "CFrame": [
+        -80.0,
+        3.275,
+        234.3,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        1.0,
+        1.0,
+        1.0
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "Transparency": 1,
+       "CastShadow": false
+      }
+     },
+     "SkySignPostR": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        0.6,
+        8.35,
+        0.54
+       ],
+       "CFrame": [
+        -86.0,
+        6.225,
+        234.2,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        1.0,
+        1.0,
+        1.0
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "Transparency": 1,
+       "CastShadow": false
+      }
+     },
+     "SkyLegR": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        4.2,
+        7.9,
+        2.6
+       ],
+       "CFrame": [
+        -79.1,
+        5.05,
+        250.5,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        1.0,
+        1.0,
+        1.0
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "Transparency": 1,
+       "CastShadow": false
+      }
+     },
+     "SkyNoteR": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        5,
+        1.7,
+        0.1
+       ],
+       "CFrame": [
+        -77,
+        4,
+        233.76,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        1.0,
+        1.0,
+        1.0
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "Transparency": 1,
+       "CastShadow": false,
+       "CanCollide": false
+      },
+      "TextFront": {
+       "$className": "SurfaceGui",
+       "$properties": {
+        "Face": "Front",
+        "SizingMode": "FixedSize",
+        "CanvasSize": [
+         300,
+         102
+        ],
+        "LightInfluence": 0,
+        "MaxDistance": 260
+       },
+       "Label": {
+        "$className": "TextLabel",
+        "$properties": {
+         "Position": {
+          "UDim2": [
+           [
+            0.05,
+            0
+           ],
+           [
+            0.1,
+            0
+           ]
+          ]
+         },
+         "Size": {
+          "UDim2": [
+           [
+            0.9,
+            0
+           ],
+           [
+            0.8,
+            0
+           ]
+          ]
+         },
+         "BackgroundTransparency": 1,
+         "FontFace": {
+          "Font": {
+           "family": "rbxassetid://12187361718",
+           "weight": "ExtraBold",
+           "style": "Normal"
+          }
+         },
+         "TextScaled": true,
+         "TextColor3": [
+          0.2078,
+          0.0902,
+          0.1765
+         ],
+         "Text": "곧 열려요!"
+        }
+       }
+      }
+     },
+     "SkyTitle": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        11.3,
+        1.9,
+        0.1
+       ],
+       "CFrame": [
+        -92,
+        9.1,
+        233.74,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        1.0,
+        1.0,
+        1.0
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "Transparency": 1,
+       "CastShadow": false,
+       "CanCollide": false
+      },
+      "TextFront": {
+       "$className": "SurfaceGui",
+       "$properties": {
+        "Face": "Front",
+        "SizingMode": "FixedSize",
+        "CanvasSize": [
+         678,
+         114
+        ],
+        "LightInfluence": 0,
+        "MaxDistance": 260
+       },
+       "Label": {
+        "$className": "TextLabel",
+        "$properties": {
+         "Position": {
+          "UDim2": [
+           [
+            0.05,
+            0
+           ],
+           [
+            0.1,
+            0
+           ]
+          ]
+         },
+         "Size": {
+          "UDim2": [
+           [
+            0.9,
+            0
+           ],
+           [
+            0.8,
+            0
+           ]
+          ]
+         },
+         "BackgroundTransparency": 1,
+         "FontFace": {
+          "Font": {
+           "family": "rbxassetid://12187361718",
+           "weight": "ExtraBold",
+           "style": "Normal"
+          }
+         },
+         "TextScaled": true,
+         "TextColor3": [
+          0.2078,
+          0.0902,
+          0.1765
+         ],
+         "Text": "말랑 관람차"
+        }
+       }
+      }
+     },
+     "SkyGlow": {
+      "$className": "Part",
+      "$properties": {
+       "Anchored": true,
+       "Size": [
+        1,
+        1,
+        1
+       ],
+       "CFrame": [
+        -92,
+        8,
+        237,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       "Color": [
+        1.0,
+        0.8706,
+        0.6667
+       ],
+       "Material": "SmoothPlastic",
+       "TopSurface": "Smooth",
+       "BottomSurface": "Smooth",
+       "Transparency": 1,
+       "CastShadow": false,
+       "CanCollide": false,
+       "CanQuery": false,
+       "CanTouch": false
+      },
+      "Light": {
+       "$className": "PointLight",
+       "$properties": {
+        "Color": [
+         1.0,
+         0.8706,
+         0.6667
+        ],
+        "Brightness": 0.35,
+        "Range": 30,
+        "Shadows": false
+       },
+       "$attributes": {
+        "Lux": {
+         "Float64": 140
+        }
+       }
       }
      }
     },
