@@ -12,7 +12,7 @@ export type Item = {
 	moon: boolean, -- 밤에만 나오는 달빛 박스(Night.luau)
 	owner: number, goal: Vector3?, -- 튜토리얼 말랑이만 씁니다: 잡을 수 있는 사람(0이면 누구나)과 도착점(없으면 마을)
 }
-local Carry = { items = {} :: { Item }, partners = {} :: { [number]: Vector3 }, lesson = {} :: { [number]: number } } -- lesson: 튜토리얼 중인 사람의 단계
+local Carry = { items = {} :: { Item }, partners = {} :: { [number]: Vector3 }, lesson = {} :: { [number]: number }, busy = {} :: { [number]: boolean } } -- lesson: 튜토리얼 중인 사람의 단계, busy: 장애물 코스를 달리는 사람(AI 동료가 따라가지 않고 기다림)
 Carry.onDelivered = nil :: any
 Carry.speedOf = nil :: any
 Carry.onLessonGrab = nil :: any
@@ -203,7 +203,7 @@ function Carry.update(dt: number)
 	for _, player in Players:GetPlayers() do
 		local id = player.UserId
 		local root = Carry.root(id)
-		if root and not Carry.held(id) then
+		if root and not Carry.held(id) and not Carry.busy[id] then
 			local ground = root.Position - Vector3.new(0, 3, 0)
 			local pos = Carry.partners[id]
 			if not pos or flat(pos, ground) > 60 then

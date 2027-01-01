@@ -12,6 +12,10 @@ local Goals = require(script.Parent:WaitForChild("Goals")) :: any
 local News = require(script.Parent:WaitForChild("News")) :: any
 local Daily = require(script.Parent:WaitForChild("Daily")) :: any
 local Night = require(script.Parent:WaitForChild("Night")) :: any
+local Obby = require(script.Parent:WaitForChild("Obby")) :: any
+local Course = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Course")) :: any
+local Catalog = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Catalog")) :: any
+local Rules = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Rules")) :: any
 local Update = require(script.Parent:WaitForChild("Update")) :: any
 Update.start()
 local config = ReplicatedStorage:WaitForChild("Shared"):WaitForChild("MallangiConfig")
@@ -26,7 +30,7 @@ notice.Parent = ReplicatedStorage
 
 Carry.speedOf = function(userId: number): number
 	local player = Players:GetPlayerByUserId(userId)
-	return if player then Shop.speed(player) * Tutorial.speed(userId) else 16
+	return if player then Obby.speed(userId, Shop.speed(player)) * Tutorial.speed(userId) else 16
 end
 -- 저장할 값: 가게, 오늘의 목표, 본 소식
 local function snapshot(player: Player): any
@@ -49,6 +53,25 @@ Carry.onDelivered = function(humans: { number }, kind: any, how: any)
 	if how.moon then Night.delivered(names) end
 end
 Carry.onLessonGrab = Tutorial.grabbed
+-- 장애물 코스 결승: 그 구역의 말랑이 하나. 밤에는 처음 들어온 사람이 달빛 박스를 받습니다
+local lastFinish: { player: Player, time: number, coins: number }? = nil
+Obby.onFinish = function(player: Player, run: any)
+	local moon = Night.claim()
+	local kind = if moon then Catalog.pickMoon(run.zone, math.random(), math.random()) else Catalog.pick(run.zone, math.random(), 1)
+	local before = lastFinish
+	local together = before ~= nil and before.player ~= player and before.player.Parent ~= nil and os.clock() - before.time < Course.TOGETHER
+	local stars, reward, first = Shop.collect(player, kind, together)
+	notice:FireClient(player, kind.id, stars, reward, together, first)
+	if together and before then -- 먼저 들어온 친구도 함께한 보너스를 받습니다
+		Shop.grant(before.player, before.coins)
+		before.player:SetAttribute("ObbyBonus", before.coins)
+	end
+	lastFinish = if together then nil else { player = player, time = os.clock(), coins = Rules.reward(kind.income, false) }
+	local lesson = Carry.lesson[player.UserId] ~= nil
+	Tutorial.delivered(player.UserId)
+	if not lesson then Goals.delivered(player, { together = together, clean = run.falls == 0, seconds = run.seconds, rarity = kind.rarity, course = true }) end
+	if moon then Night.delivered({ player.DisplayName }) end
+end
 local function saveNow(player: Player) -- 튜토리얼이나 목표를 끝낸 것은 바로 저장합니다
 	local data = snapshot(player)
 	if data and Save.active(player.UserId) then task.spawn(Save.write, player.UserId, data) end
@@ -62,6 +85,7 @@ local NESTS = { Nest1 = true, Nest2 = true, Nest3 = true }
 local DENS = { Den = 1, Den2 = 2, Den3 = 3 } -- 이름 -> Catalog.monstersByZone[zone] 번호
 for zone = 1, 4 do
 	local area = world:WaitForChild("Zone" .. zone)
+	if Obby.add(zone, area) and zone == 1 then Tutorial.course, Night.course = true, true end
 	for _, part in area:GetChildren() do
 		if part:IsA("BasePart") then
 			if NESTS[part.Name] then Carry.addNest(part, zone) end
@@ -113,6 +137,7 @@ local function goHome(player: Player)
 	local front = profile and profile.plot and profile.plot:FindFirstChild("Front")
 	if not root or not front or Carry.held(id) or (Carry.lesson[id] or 3) < 3 then return end
 	if os.clock() - (lastHome[player] or -math.huge) < 2 then return end
+	Obby.stop(player)
 	lastHome[player] = os.clock()
 	local at = front.Position + Vector3.new(0, 4, 0)
 	root.AssemblyLinearVelocity = Vector3.zero;
@@ -126,6 +151,7 @@ local ACTIONS: { [string]: (Player, unknown) -> () } = {
 	news = readNews,
 	sell = function(player, id) Shop.sell(player, id) end,
 	home = goHome,
+	quit = function(player) Obby.stop(player) end, -- 장애물 코스 그만하기
 	daily = function(player) if Daily.claim(player) then saveNow(player) end end,
 	rebirth = function(player) if Shop.rebirth(player) then saveNow(player) end end,
 }
@@ -189,6 +215,8 @@ Players.PlayerRemoving:Connect(function(player: Player)
 	Carry.leave(player.UserId)
 	Tutorial.leave(player.UserId)
 	Monsters.leave(player.UserId)
+	Obby.leave(player.UserId)
+	if lastFinish and lastFinish.player == player then lastFinish = nil end
 	local data = snapshot(player)
 	Shop.leave(player)
 	Goals.leave(player)
@@ -204,6 +232,7 @@ end)
 local sendTimer = 0
 RunService.Heartbeat:Connect(function(dt: number)
 	dt = math.min(dt, 0.1)
+	Obby.update(dt)
 	Carry.update(dt)
 	Tutorial.update(dt)
 	Goals.update(dt)

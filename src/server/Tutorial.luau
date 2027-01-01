@@ -12,7 +12,7 @@ local LAST = 8 -- 3단계 안내를 보여주는 시간(초)
 local GIVE_UP = 600 -- 이만큼 지나도 끝나지 않으면 보상을 주고 끝냅니다(막히는 사람이 없게)
 local BOOST, BOOST_TIME = 1.5, 2.5 -- 가게에 도착했을 때 잠깐 빨라지는 정도
 type State = { player: Player, item: any, step: number, age: number, after: number }
-local Tutorial = { onSaved = nil :: any }
+local Tutorial = { onSaved = nil :: any, course = false } -- course: 1구역이 장애물 코스면 1 코스로 가기 -> 2 결승까지 -> 3 첫 보상
 local states: { [number]: State } = {}
 local boosts: { [number]: number } = {}
 
@@ -51,7 +51,7 @@ function Tutorial.begin(player: Player)
 	if states[id] or not front then return end
 	local place = tonumber(string.match(profile.plot.Name, "%d+")) or 1 -- 여러 명이 동시에 시작해도 겹치지 않게 옆으로 나눕니다
 	local state: State = { player = player, item = nil, step = 0, age = 0, after = 0 }
-	state.item = Carry.addLesson(id, easiest(), Vector3.new((place - 3.5) * 6, LIFT, START_Z), front.Position)
+	if not Tutorial.course then state.item = Carry.addLesson(id, easiest(), Vector3.new((place - 3.5) * 6, LIFT, START_Z), front.Position) end
 	states[id] = state
 	setStep(id, state, 1)
 end
@@ -68,7 +68,7 @@ function Tutorial.update(dt: number)
 	for id, left in table.clone(boosts) do boosts[id] = if left > dt then left - dt else nil end
 	for id, state in table.clone(states) do
 		state.age += dt
-		if state.step == 1 and state.item and state.item.phase == "held" then setStep(id, state, 2) end
+		if state.step == 1 and (if Tutorial.course then state.player:GetAttribute("ObbyStage") ~= nil else state.item and state.item.phase == "held") then setStep(id, state, 2) end
 		if state.step == 3 then
 			removeItem(state)
 			state.after += dt

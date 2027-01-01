@@ -18,6 +18,9 @@ local player = Players.LocalPlayer
 local playerGui = player:WaitForChild("PlayerGui")
 local mainGui = playerGui:WaitForChild("MallangiUI") :: any
 local world = workspace:WaitForChild("World")
+local Course = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Course")) :: any
+local courseFolder = Course.folder(world:WaitForChild("Zone1")) -- 1구역이 장애물 코스면 튜토리얼도 코스로 안내합니다
+local checks: { BasePart } = if courseFolder then Course.checks(courseFolder) else {}
 local PINK, WHITE, INK = Color3.fromRGB(206, 104, 138), Color3.fromRGB(255, 252, 246), Color3.fromRGB(53, 23, 45)
 local GUIDE = Color3.fromRGB(246, 196, 120)
 local LATE = 15 -- 게임에 들어온 지 이만큼(초) 지났으면 컷신은 건너뛰고 안내만 합니다(걷는 도중에 화면을 뺏지 않게)
@@ -87,10 +90,11 @@ local function cutscene()
 	local function shots()
 		local zone = world:WaitForChild("Zone1", 5) :: Instance
 		-- 0~2초: 1구역 둥지 앞에서 통통 튀는 말랑이
-		local nest = zone:WaitForChild("Nest1", 5) :: BasePart
+		local nest = (if courseFolder then checks[#checks] else zone:WaitForChild("Nest1", 5)) :: BasePart
 		local inward = if nest.Position.X > 0 then -1 else 1
-		local spot = nest.Position + Vector3.new(inward * 12, 0, 0)
-		local ground = CFrame.lookAt(Vector3.new(spot.X, 0.1, spot.Z), Vector3.new(spot.X + inward, 0.1, spot.Z + 0.8))
+		local spot = if courseFolder then nest.Position else nest.Position + Vector3.new(inward * 12, 0, 0)
+		local low = if courseFolder then nest.Position.Y - nest.Size.Y / 2 else 0.1 -- 결승 발판 위
+		local ground = CFrame.lookAt(Vector3.new(spot.X, low, spot.Z), Vector3.new(spot.X + inward, low, spot.Z + 0.8))
 		local model = Looks.display(Catalog.byId.pudding) :: Model
 		local body = model.PrimaryPart :: BasePart
 		model:PivotTo(ground * CFrame.new(0, body.Size.Y / 2, 0))
@@ -122,7 +126,7 @@ local function cutscene()
 		rest(0.5) -- 로딩창이 다 걷힐 때까지
 		fly(look(middle + face * 9 + Vector3.new(0, 2.5, 0), middle), 1.5, Enum.EasingStyle.Sine)
 		-- 2~4초: 가까운 경비원 쪽으로 휙
-		local den = zone:WaitForChild("Den3", 5) :: BasePart
+		local den = (if courseFolder then courseFolder:FindFirstChild("Pin3") else zone:WaitForChild("Den3", 5)) :: BasePart -- 코스에서는 도는 밀대
 		local guard = Vector3.new(den.Position.X, 5, den.Position.Z)
 		fly(look(guard + Vector3.new(7, 5, 30), guard), 0.5, Enum.EasingStyle.Quint)
 		fly(look(guard + Vector3.new(2, 2, 19), guard), 1.5, Enum.EasingStyle.Sine)
@@ -159,6 +163,10 @@ local TEXT = {
 	if touch then "늘려! 버튼으로 늘이고, 안전 구역으로 돌아가세요!" else "F를 눌러 늘이고, 안전 구역으로 돌아가세요!",
 	"첫 코인 획득! 이제 두 번째 말랑이를 구해보세요.",
 }
+if courseFolder then
+	TEXT[1], TEXT[2] = "빛나는 길을 따라 출발판에 올라가요!", "장애물을 넘어 결승까지! 떨어져도 괜찮아요"
+	TEXT[3] = "첫 말랑이를 만났어요! 코스를 깰 때마다 한 마리씩 와요."
+end
 local function myItem(): Instance? return items:FindFirstChild("Lesson" .. player.UserId) end
 local function guide()
 	local folder = make("Folder", { Name = "TutorialGuide" }, workspace)
@@ -193,6 +201,10 @@ local function guide()
 		local target: Instance? = disc
 		if now == 3 then
 			goal = gate
+		elseif courseFolder then
+			local stage = player:GetAttribute("ObbyStage") :: number?
+			local check = checks[if stage then math.min(stage + 2, #checks) else 1]
+			goal = check.Position - Vector3.new(0, check.Size.Y / 2 - 0.2, 0)
 		elseif carrying then
 			local front = plot and plot:FindFirstChild("Front") :: BasePart?
 			if front then goal = Vector3.new(front.Position.X, 0.3, front.Position.Z) end

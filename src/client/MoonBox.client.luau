@@ -29,6 +29,10 @@ local high = make("Attachment", { Position = Vector3.new(0, TALL, 0) }, base)
 make("Beam", { Attachment0 = low, Attachment1 = high, Width0 = 7, Width1 = 3, FaceCamera = true, LightEmission = 0.35, LightInfluence = 0, Segments = 1, Color = ColorSequence.new(MOON), Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.55), NumberSequenceKeypoint.new(1, 1) }) }, base)
 make("PointLight", { Color = MOON, Brightness = 0.9, Range = 24, Shadows = false }, base)
 local small: any = nil
+-- 1구역이 장애물 코스면 결승의 상자가 달빛 박스입니다
+local zone = workspace:WaitForChild("World"):WaitForChild("Zone1")
+local course = zone:FindFirstChild("Obby")
+local prize = (if course then course:FindFirstChild("Prize") else nil) :: BasePart?
 task.spawn(function()
 	while not player:GetAttribute("LoadReady") do task.wait(0.5) end
 	small = ModelKit.get("SleepyMoon")
@@ -39,6 +43,7 @@ RunService.RenderStepped:Connect(function()
 	for _, f in items:GetChildren() do
 		if f:GetAttribute("Moon") == true and f:GetAttribute("Boxed") == true and f:GetAttribute("Phase") ~= "gone" then at = f:GetAttribute("Rest") :: Vector3 end
 	end
+	if prize and ReplicatedStorage:GetAttribute("MoonBox") == "on" then at = prize.Position + Vector3.new(0, 1.5, 0) end
 	base.Parent = if at then workspace else nil
 	if small then small.Parent = if at then workspace else nil end
 	if not at then return end

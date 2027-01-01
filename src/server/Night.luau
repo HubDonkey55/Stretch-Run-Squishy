@@ -10,7 +10,8 @@ local Carry = require(script.Parent:WaitForChild("Carry")) :: any
 local Monsters = require(script.Parent:WaitForChild("Monsters")) :: any
 local config = Shared:WaitForChild("MallangiConfig")
 local ZONE = 1
-local Night = {}
+local Night = { course = false } -- course: 1구역이 장애물 코스면 둥지 대신 결승 상자가 달빛 박스가 됩니다(밤마다 처음 들어온 한 사람)
+local waiting = false
 local current: any = nil -- 지금 놓여 있거나 누가 옮기고 있는 달빛 박스
 local lastNight, timer = -1, 1
 local function cfg(name: string, default: number): number
@@ -34,6 +35,16 @@ function Night.update(dt: number)
 	local clock, count = Rules.clock(workspace:GetServerTimeNow(), cfg("DayMinutes", 6), cfg("NightMinutes", 4), cfg("ClockLock", -1))
 	local night = Rules.isNight(clock)
 	Monsters.haste = if night then cfg("NightMonster", 1.05) else 1
+	if Night.course then
+		if night and lastNight ~= count then
+			lastNight, waiting = count, true
+			ReplicatedStorage:SetAttribute("MoonBox", "on")
+		elseif not night and waiting then
+			waiting = false
+			ReplicatedStorage:SetAttribute("MoonBox", "gone")
+		end
+		return
+	end
 	if current and not current.moon then current = nil end
 	if night and not current and lastNight ~= count then
 		local item = choose()
@@ -46,6 +57,12 @@ function Night.update(dt: number)
 		current = nil
 		ReplicatedStorage:SetAttribute("MoonBox", "gone")
 	end
+end
+-- 결승에 들어온 사람이 달빛 박스를 받을 차례인지. 한 번 받으면 그 밤에는 끝입니다
+function Night.claim(): boolean
+	local yes = waiting
+	waiting = false
+	return yes
 end
 function Night.delivered(names: { string })
 	current = nil

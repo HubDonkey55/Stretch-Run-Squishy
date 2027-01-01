@@ -374,6 +374,73 @@ Z = [
   (82, 76, 108), (150, 134, 186), (160, 144, 198), (130, 116, 164), (196, 182, 230)),
 ]
 end = -ZONE_LEN * len(Z)
+# 장애물 코스(사용자가 정한 새 방향, gogang-Log.md). True면 1구역의 둥지와 몬스터 집 대신 코스가 놓입니다. 2~4구역은 코스가 생길 때까지 예전 방식 그대로입니다
+USE_OBBY = True
+USE_MONSTERS = True  # False면 모든 구역의 둥지와 몬스터가 사라집니다(시험용). 코드는 지우지 않습니다
+def obby_bakery(f):
+    """1구역: 오른쪽으로 들어가 안쪽에서 길 위 다리를 건너 왼쪽으로 돌아옵니다. 가운데 길(폭 26)은 2~4구역에서 말랑이를 옮기는 길이라 비워 둡니다.
+    발판 사이는 5.3스터드 이하입니다(속도 22의 점프는 약 11). 움직이는 것은 Move 속성을 보고 ObbyView.client.luau가 움직입니다."""
+    o = {"$className": "Folder"}; X, TOP = 46, 3
+    COOKIE, CHOCO, CREAM, BREAD, CRUST, PINK_, MINT_, WAFFLE, STEEL = (222, 178, 128), (150, 108, 82), (252, 242, 226), (244, 218, 172), (206, 150, 98), (236, 172, 190), (160, 212, 190), (232, 186, 120), (214, 206, 204)
+    def slab(name, x, z, w, l, top, color, thick=1.4, trim=None):
+        o[name] = P([w, thick, l], [x, round(top - thick / 2, 3), z], color)
+        if trim: o[name + "Trim"] = P([w + 0.5, 0.5, l + 0.5], [x, round(top - thick - 0.2, 3), z], trim, CanCollide=False)
+    def disc(name, x, z, d, top, color, thick=1.4):  # 눕힌 원판
+        o[name] = R([thick, d, d], [x, round(top - thick / 2, 3), z], color, 0, 90, Shape="Cylinder")
+    def check(n, x, z, w, l, top, flag=True):  # 체크포인트: 보이지 않는 판정 상자와 깃발
+        o[f"Check{n}"] = P([w, 9, l], [x, top + 4.6, z], (255, 255, 255), Transparency=1, CanCollide=False, CanQuery=False, CanTouch=False, CastShadow=False)
+        if flag:
+            s = 1 if x > 0 else -1
+            o[f"Pole{n}"] = R([8, 0.5, 0.5], [x + s * (w / 2 - 1), top + 4, z], CREAM, 0, 90, Shape="Cylinder", CanCollide=False)
+            o[f"Flag{n}"] = P([0.25, 2.4, 3.6], [x + s * (w / 2 - 1), top + 6.6, z + 2], STEEL, CanCollide=False, attrs={"Stage": n})
+    def pin(name, x, z, length, period, phase=0):  # 도는 밀대. 밟지 말고 뛰어넘습니다
+        o[name + "Axis"] = R([2.6, 2.2, 2.2], [x, TOP + 1.3, z], CHOCO, 0, 90, Shape="Cylinder")
+        o[name] = P([length, 1.7, 1.7], [x, TOP + 1.25, z], BREAD, "Wood", Shape="Cylinder", CanCollide=False, attrs={"Move": "spin", "Period": period, "Phase": phase, "Range": 0})
+    for s, n in ((1, "R"), (-1, "L")):  # 바닥의 딸기 우유. 여기 닿으면 떨어진 것입니다
+        o["Milk" + n] = P([42, 0.3, 222], [s * 51, 0.16, -121], (246, 216, 224), CanCollide=False, CastShadow=False)
+    # 출발
+    slab("StartPad", X, -35, 24, 18, TOP, CREAM, trim=PINK_); check(0, X, -35, 23, 17, TOP, False)
+    o["StartRamp"] = R([12, TOP, 8], [X - 16, TOP / 2, -35], CREAM, 90, 0, cls="WedgePart")
+    # 장애물 1: 쿠키 징검다리
+    for k, dx in enumerate((-3, 3, -3, 3, 0)):
+        z = -53 - 13 * k; disc(f"Cookie{k}", X + dx, z, 9, TOP, COOKIE)
+        for q, (cx, cz) in enumerate(((-2, 1), (1.6, 2), (0.4, -2.2), (-2.4, -1.8), (2.6, -0.8))): o[f"Chip{k}_{q}"] = B([1, 0.5, 1], [X + dx + cx, TOP + 0.05, z + cz], CHOCO, CanCollide=False, CastShadow=False)
+    slab("Rest1", X, -121, 22, 14, TOP, CREAM, trim=MINT_); check(1, X, -121, 21, 13, TOP)
+    # 장애물 2: 회전 밀대 둘
+    slab("Board1", X, -150, 16, 44, TOP, WAFFLE, trim=CRUST); pin("Pin1", X, -140, 15, 5.5); pin("Pin2", X, -160, 15, 5.5, 0.25)
+    # 장애물 3: 식빵 트램펄린. 안쪽 다리(높이 16)까지 튀어 오릅니다
+    o["Toast"] = P([14, 1.6, 12], [X, 1.9, -180], BREAD, attrs={"Move": "bounce", "Period": 1, "Phase": 0, "Range": 98})
+    o["ToastCrust"] = P([15, 1.3, 13], [X, 1.6, -180], CRUST, CanCollide=False)
+    HIGH = 16
+    slab("Rest2", X, -200, 22, 16, HIGH, CREAM, trim=MINT_); check(2, X, -200, 21, 15, HIGH)
+    for s in (-1, 1): o["Column" + ("L" if s < 0 else "R")] = R([14, 6, 6], [s * X, 7, -200], PINK_, 0, 90, Shape="Cylinder")
+    # 장애물 4: 크루아상 시소 둘. 아래는 가운데 길이라 높이 14까지 비어 있습니다
+    for n, x in (("Seesaw1", 23), ("Seesaw2", -20)):
+        o[n] = P([22, 1.2, 10], [x, HIGH - 0.6, -200], COOKIE, attrs={"Move": "seesaw", "Period": 7, "Phase": 0 if x > 0 else 0.5, "Range": 9})
+    slab("Island", 1, -200, 14, 12, HIGH, CREAM, trim=PINK_)
+    slab("Landing", -X, -200, 22, 16, HIGH, CREAM, trim=PINK_)
+    # 장애물 5: 오븐 김을 타고 오르내리는 쟁반 둘
+    for n, z, mid, ph in (("Tray1", -184, 12, 0), ("Tray2", -170, 7, 0.5)):
+        o[n] = P([12, 1, 12], [-X, mid - 0.5, z], STEEL, attrs={"Move": "lift", "Period": 8, "Phase": ph, "Range": 4})
+    slab("Rest3", -X, -154, 22, 14, TOP, CREAM, trim=MINT_); check(3, -X, -154, 21, 13, TOP)
+    # 마지막: 와플 징검다리와 밀대 하나
+    for k, dx in enumerate((3, -3, 3, -3, 0)):
+        z = -138 + 13 * k; slab(f"Waffle{k}", -X + dx, z, 9, 9, TOP, WAFFLE)
+        for q in (-2.2, 2.2):
+            o[f"WaffleX{k}_{q}"] = P([9.1, 0.3, 0.6], [-X + dx, TOP, z + q], CRUST, CanCollide=False, CastShadow=False); o[f"WaffleZ{k}_{q}"] = P([0.6, 0.3, 9.1], [-X + dx + q, TOP + 0.01, z], CRUST, CanCollide=False, CastShadow=False)
+    slab("Board2", -X, -61, 16, 32, TOP, WAFFLE, trim=CRUST); pin("Pin3", -X, -61, 15, 4.6)
+    slab("FinishPad", -X, -32, 24, 18, TOP, CREAM, trim=PINK_); check(4, -X, -32, 23, 17, TOP, False)
+    o["FinishRamp"] = R([12, TOP, 8], [-X + 16, TOP / 2, -32], CREAM, -90, 0, cls="WedgePart")
+    for s in (-1, 1): o["ArchPost" + ("L" if s < 0 else "R")] = R([13, 1.8, 1.8], [-X + s * 10, TOP + 6.5, -38], PINK_, 0, 90, Shape="Cylinder")
+    for x, sign, text, z, y in ((-X, "FinishSign", "결승", -38, TOP + 12), (X, "StartSign", "출발", -42.5, TOP + 12)):
+        o[sign] = P([22, 4.4, 1], [x, y, z], CREAM); board_text(o[sign], text, (22, 4.4), "Back"); board_text(o[sign], text, (22, 4.4), "Front")
+    for s in (-1, 1): o["StartPost" + ("L" if s < 0 else "R")] = R([13, 1.8, 1.8], [X + s * 10, TOP + 6.5, -42.5], MINT_, 0, 90, Shape="Cylinder")
+    o["Prize"] = P([1, 1, 1], [-X, TOP + 0.5, -29], CREAM, Transparency=1, CanCollide=False, CanQuery=False, CanTouch=False, CastShadow=False)  # 말랑이 상자 자리
+    for part in o.values():  # 로블록스 스타일(사용자가 정함): 단순한 블록과 플라스틱 재질
+        if isinstance(part, dict) and part["$properties"]["Material"] in ("SmoothPlastic", "Wood"): part["$properties"]["Material"] = "Plastic"
+    f["Obby"] = o
+    for j, z in enumerate((-62, -98, -134, -170, -222)):  # 벽 앞의 컵케이크 나무
+        for s, n in ((-1, "L"), (1, "R")): model(f, f"Deco{n}{j}", "CupcakeTree", s * 66, z, (4, 14, 4), j * 70)
 for i, (name, floor, road, wall, stripe, cap, rib, glass) in enumerate(Z):
     z0 = -ZONE_LEN * i; mid = z0 - ZONE_LEN / 2; f = {"$className": "Folder"}
     f["Ground"] = P([HALF * 2 + 12, 4, ZONE_LEN], [0, -2.3, mid], floor[2])
@@ -432,7 +499,9 @@ for i, (name, floor, road, wall, stripe, cap, rib, glass) in enumerate(Z):
         board_text(f["Sign"], "추천 속도", (14, 6), "Back")  # 숫자와 색은 SpeedSign.client.luau가 Rules.ZONE_LEVEL로 적습니다
     # 몬스터 집은 지키는 둥지보다 안쪽(출구 반대편)에 둡니다. 출구 쪽에 두면 도망갈 길을 막습니다.
     # 몬스터 집: 바닥판 + 지붕 아치 + 입구 어둠판 (Den 이름 유지)
-    for den, dx, dz, w, l in (("Den", 0, -238, 22, 18), ("Den2", 50, -186, 18, 16), ("Den3", -50, -136, 18, 16)):
+    obby = bakery and USE_OBBY
+    guarded = USE_MONSTERS and not obby
+    for den, dx, dz, w, l in (("Den", 0, -238, 22, 18), ("Den2", 50, -186, 18, 16), ("Den3", -50, -136, 18, 16)) if guarded else ():
         if bakery:  # 집 모양은 Blender 모델. 옆벽·뒷벽·지붕은 부딪히고, 앞(출구 쪽)만 트여 있습니다
             f[den] = R([w, 1, l], [dx, 0.5, z0 + dz], rib, 180, 0, Transparency=1, CastShadow=False,
                        attrs={"Model": {"Den": "DenMole", "Den2": "DenCat", "Den3": "DenDog"}[den], "ScaleX": w / 18, "ScaleY": 1.2, "ScaleZ": l / 16})
@@ -447,7 +516,7 @@ for i, (name, floor, road, wall, stripe, cap, rib, glass) in enumerate(Z):
             f[f"House{den}Post{q}"] = P([1.6, 9, 1.6], [dx + sx * (w / 2 - 1), 5.5, z0 + dz + l / 2 - 1], shade(rib, 0.85), "Wood")
         f["House" + den + "Roof"] = R([w + 3, 1.2, 7], [dx, 10.8, z0 + dz + l / 2 - 2.5], shade(stripe, 0.92), 0, 0)
         f["House" + den + "Sign"] = B([3, 3, 1], [dx, 8.6, z0 + dz + l / 2 + 0.6], stripe, CanCollide=False)
-    for j, (nx, nz, luck) in enumerate(((-25, -105, 1), (25, -155, 1.5), (0, -205, 2))):
+    for j, (nx, nz, luck) in enumerate(((-25, -105, 1), (25, -155, 1.5), (0, -205, 2)) if guarded else ()):
         if bakery:
             f[f"Nest{j + 1}"] = P([13, 1.4, 13], [nx, 0.7, z0 + nz], (196, 164, 132), Transparency=1, CastShadow=False,
                                   attrs={"Luck": luck, "Model": "BakeryNest", "ScaleX": 1, "ScaleY": 1, "ScaleZ": 1})
@@ -457,7 +526,7 @@ for i, (name, floor, road, wall, stripe, cap, rib, glass) in enumerate(Z):
         f[f"Cushion{j + 1}"] = B([10.5, 1.6, 10.5], [nx, 1.8, z0 + nz], (250, 243, 230), CanCollide=False)
         for q in range(8):  # 쿠션 둘레 구슬 장식
             f[f"CushionBead{j + 1}_{q}"] = B([1.5, 1.5, 1.5], [nx + math.cos(q * 0.785) * 6.4, 1.9, z0 + nz + math.sin(q * 0.785) * 6.4], stripe, CanCollide=False)
-    for j, (dx, dz) in enumerate(((-52, -45), (54, -72), (-56, -128), (50, -190), (16, -60), (-14, -132))):
+    for j, (dx, dz) in enumerate(() if obby else ((-52, -45), (54, -72), (-56, -128), (50, -190), (16, -60), (-14, -132))):
         n = f"Deco{j + 1}"
         if bakery:  # 컵케이크 나무 4그루와 케이크 받침대 2개. 길 가까이의 것은 살짝 바깥으로
             if j < 4: model(f, n, "CupcakeTree", dx * (1.06 if j == 3 else 1), z0 + (-52, -72, -160, -158)[j], (4, 14, 4), j * 70)  # 몬스터 집과 겹치지 않는 자리
@@ -490,13 +559,15 @@ for i, (name, floor, road, wall, stripe, cap, rib, glass) in enumerate(Z):
             model(f, f"Pot{j}", "BerryPlanter", dx, z0 + dz, (4.6, 6, 4.6), j * 90); continue
         bush(f, f"Pot{j}", dx, z0 + dz, shade(stripe, 0.9) if i != 1 else (140, 186, 128), cap, 0.9)
 
-    if bakery:  # 앞면이 가운데 길을 보게 놓음
+    if obby: obby_bakery(f)
+    if bakery:  # 길 양옆 가로등
+        for j, (dx, dz) in enumerate(((20, -28), (-20, -70), (20, -118), (-20, -150), (20, -190), (-20, -215))):
+            lamp(f, f"CandyLamp{j}", dx, z0 + dz)
+    if bakery and not obby:  # 앞면이 가운데 길을 보게 놓음
         model(f, "BakeryCaseA", "DisplayCase", -56, z0 - 26, (19, 9.8, 8), -90)
         model(f, "BakeryCaseB", "DisplayCase", 56, z0 - 214, (19, 9.8, 8), 90)
         oven_model(f, "BakeryOvenA", 57, z0 - 40, 90)
         awning_model(f, "BakeryAwningA", -56, z0 - 26, -90); awning_model(f, "BakeryAwningB", 56, z0 - 214, 90)
-        for j, (dx, dz) in enumerate(((20, -28), (-20, -70), (20, -118), (-20, -150), (20, -190), (-20, -215))):  # 길 양옆 가로등
-            lamp(f, f"CandyLamp{j}", dx, z0 + dz)
         model(f, "BakeryFlourA", "FlourSacks", -58, z0 - 205, (11, 8, 6.5), -90)
         model(f, "BakeryFlourB", "FlourSacks", 60, z0 - 56, (11, 8, 6.5), 90)
         model(f, "BakeryCakeA", "CakeStand", -56, z0 - 88, (3, 15, 3), 0)
@@ -516,7 +587,7 @@ for i, (name, floor, road, wall, stripe, cap, rib, glass) in enumerate(Z):
         spot(f, "BakeryMenuA", "MenuBoard", 40, z0 - 18, 180)
         f["BakeryMenuPost"] = P([14, 12, 1.4], [40, 6, z0 - 18], (255, 255, 255), Transparency=1, CastShadow=False)
         f["BakeryMenuText"] = P([1, 1, 1], [40, 7.6, z0 - 16.6], (255, 255, 255), Transparency=1, CanCollide=False, CastShadow=False,
-                                attrs={"Label": "경비견 주의!\n말랑이를 훔쳐라", "LabelHeight": 0, "LabelSize": 2.4})
+                                attrs={"Label": "장애물을 넘어\n말랑이를 만나요" if obby else "경비견 주의!\n말랑이를 훔쳐라", "LabelHeight": 0, "LabelSize": 2.4})
 
 f = W["Zone4"]
 f["EndWallBase"] = P([HALF * 2 + 12, 5, 7], [0, 2.5, end - 3], (66, 58, 88), "Basalt")
@@ -600,17 +671,17 @@ SOUNDS = {"Click": (15675059323, 0.4, False), "Open": (15675028888, 0.35, False)
           "ChaseMusic": (0, 0.5, True), "Death": (0, 0.6, False)}
 proj = {"name": f"Stretch Run Squishy {VERSION}", "tree": {"$className": "DataModel",
     "ReplicatedStorage": {"$className": "ReplicatedStorage", "Shared": {"$className": "Folder", "Catalog": L("shared/Catalog.luau"),
-        "Rules": L("shared/Rules.luau"), "Goals": L("shared/Goals.luau"), "News": L("shared/News.luau"), "Ranks": L("shared/Ranks.luau"), "Daily": L("shared/Daily.luau"), "Fonts": L("shared/Fonts.luau"), "Looks": L("shared/Looks.luau"), "Models": {"$path": "src/models"},
+        "Rules": L("shared/Rules.luau"), "Goals": L("shared/Goals.luau"), "News": L("shared/News.luau"), "Ranks": L("shared/Ranks.luau"), "Daily": L("shared/Daily.luau"), "Fonts": L("shared/Fonts.luau"), "Course": L("shared/Course.luau"), "Looks": L("shared/Looks.luau"), "Models": {"$path": "src/models"},
         "MallangiConfig": {"$className": "Configuration", "$attributes": {**{k: F(v) for k, v in cfg.items()}, "CurrencyName": {"String": "코인"}, "DevShowAll": {"Bool": DEV_SHOW_ALL}, "OwnerShowAll": {"Bool": OWNER_SHOW_ALL}, "OwnerFreeCoins": {"Bool": OWNER_FREE_COINS}}}}},
     "ReplicatedFirst": {"$className": "ReplicatedFirst", "Loading": {**L("loading/Loading.client.luau"), "Toy3D": L("loading/Toy3D.luau"), "Toy2D": L("loading/Toy2D.luau")}},  # 로딩창
     "ServerScriptService": {"$className": "ServerScriptService", "Mallangi": {"$className": "Folder", "Main": L("server/Main.server.luau"),
-        "Carry": L("server/Carry.luau"), "Monsters": L("server/Monsters.luau"), "Shop": L("server/Shop.luau"), "Save": L("server/Save.luau"), "Tutorial": L("server/Tutorial.luau"), "Goals": L("server/Goals.luau"), "News": L("server/News.luau"), "Update": L("server/Update.luau"), "Night": L("server/Night.luau"), "Daily": L("server/Daily.luau")}},
+        "Carry": L("server/Carry.luau"), "Monsters": L("server/Monsters.luau"), "Shop": L("server/Shop.luau"), "Save": L("server/Save.luau"), "Tutorial": L("server/Tutorial.luau"), "Goals": L("server/Goals.luau"), "News": L("server/News.luau"), "Update": L("server/Update.luau"), "Night": L("server/Night.luau"), "Obby": L("server/Obby.luau"), "Daily": L("server/Daily.luau")}},
     "StarterPlayer": {"$className": "StarterPlayer", "$properties": {"CharacterWalkSpeed": 22},
         "StarterPlayerScripts": {"$className": "StarterPlayerScripts", "Visuals": L("client/Visuals.client.luau"),
             "Hud": L("client/Hud.client.luau"), "Avatars": L("client/Avatars.luau"), "Portrait": L("client/Portrait.luau"),
             "ModelKit": L("client/ModelKit.luau"), "OpenEffect": L("client/OpenEffect.luau"), "SoftBody": L("client/SoftBody.luau"),
             "Jelly": L("client/Jelly.luau"), "Tutorial": L("client/Tutorial.client.luau"), "Goals": L("client/Goals.client.luau"), "News": L("client/News.client.luau"), "Nametag": L("client/Nametag.client.luau"), "Stand": L("client/Stand.client.luau"), "SquishView": L("client/SquishView.client.luau"),
-            "Effects": L("client/Effects.client.luau"), "Models": L("client/Models.client.luau"), "Sunlight": L("client/Sunlight.client.luau"), "DayNight": L("client/DayNight.luau"), "HomeIcon": L("client/HomeIcon.luau"), "Clock": L("client/Clock.client.luau"), "Home": L("client/Home.client.luau"), "Bag": L("client/Bag.client.luau"), "Rebirth": L("client/Rebirth.client.luau"), "MonsterView": L("client/MonsterView.luau"), "UpdateNotice": L("client/UpdateNotice.client.luau"), "ChatTag": L("client/ChatTag.client.luau"), "MeshBody": L("client/MeshBody.luau"), "DexFilter": L("client/DexFilter.client.luau"), "Words": L("client/Words.luau"), "WordData": L("client/WordData.luau"), "ZoneBanner": L("client/ZoneBanner.client.luau"), "MoonBox": L("client/MoonBox.client.luau"), "Daily": L("client/Daily.client.luau"), "Chase": L("client/Chase.client.luau"), "SpeedSign": L("client/SpeedSign.client.luau"), "Wheel": L("client/Wheel.client.luau")}},
+            "Effects": L("client/Effects.client.luau"), "Models": L("client/Models.client.luau"), "Sunlight": L("client/Sunlight.client.luau"), "DayNight": L("client/DayNight.luau"), "HomeIcon": L("client/HomeIcon.luau"), "Clock": L("client/Clock.client.luau"), "Home": L("client/Home.client.luau"), "Bag": L("client/Bag.client.luau"), "Rebirth": L("client/Rebirth.client.luau"), "MonsterView": L("client/MonsterView.luau"), "UpdateNotice": L("client/UpdateNotice.client.luau"), "ChatTag": L("client/ChatTag.client.luau"), "MeshBody": L("client/MeshBody.luau"), "DexFilter": L("client/DexFilter.client.luau"), "ObbyView": L("client/ObbyView.client.luau"), "Words": L("client/Words.luau"), "WordData": L("client/WordData.luau"), "ZoneBanner": L("client/ZoneBanner.client.luau"), "MoonBox": L("client/MoonBox.client.luau"), "Daily": L("client/Daily.client.luau"), "Chase": L("client/Chase.client.luau"), "SpeedSign": L("client/SpeedSign.client.luau"), "Wheel": L("client/Wheel.client.luau")}},
     "StarterGui": {"$className": "StarterGui", "MallangiUI": ui()},
     # 오후 햇살: 그림자가 키의 1.3배쯤 되게 함
     # 바닥이 하얗게 날아가지 않게 주변광·밝기를 한 단계 낮춤 (V7.1 파스텔 유지)
