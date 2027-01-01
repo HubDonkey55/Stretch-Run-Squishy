@@ -9,20 +9,26 @@
 |등급|외형|개별 FBX|삼각형|크기|
 |---|---|---|---:|---|
 |일반|크림빵|[CreamBun](FBX/CreamBun.fbx)|1384|2.84 × 2.256 × 1.55|
-|일반|우유 식빵|[MilkToast](FBX/MilkToast.fbx)|1578|2.46 × 1.487 × 2.339|
+|일반|우유 식빵|[MilkToast](FBX/MilkToast.fbx)|1404|2.44 × 1.497 × 2.24|
 |일반|크루아상|[Croissant](FBX/Croissant.fbx)|1680|3.443 × 1.954 × 1.659|
 |일반|프레첼|[Pretzel](FBX/Pretzel.fbx)|2496|2.97 × 1.226 × 2.245|
 |일반|딸기|[Strawberry](FBX/Strawberry.fbx)|1788|2.38 × 1.96 × 2.55|
 |희귀|딸기 도넛|[BerryDonut](FBX/BerryDonut.fbx)|2316|3.13 × 3.208 × 1.177|
 |희귀|딸기 와플|[BerryWaffle](FBX/BerryWaffle.fbx)|1982|2.52 × 2.135 × 2.181|
 |희귀|핑크 마카롱|[Macaron](FBX/Macaron.fbx)|1716|2.68 × 2.418 × 1.799|
-|희귀|핑크 파인애플번|[PineappleBun](FBX/PineappleBun.fbx)|2594|2.548 × 2.334 × 2.007|
+|희귀|멜론빵|[MelonBread](FBX/MelonBread.fbx)|3000|2.714 × 2.501 × 1.923|
 |초희귀|캐러멜 푸딩|[Pudding](FBX/Pudding.fbx)|1780|2.56 × 2.3 × 2.713|
 |초희귀|딸기 생크림 케이크|[BerryCake](FBX/BerryCake.fbx)|1998|2.46 × 2.139 × 2.649|
-|초희귀|마카롱 붕어빵|[FishMacaron](FBX/FishMacaron.fbx)|2476|2.891 × 1.59 × 1.739|
+|초희귀|마카롱 붕어빵|[FishMacaron](FBX/FishMacaron.fbx)|2772|3.228 × 1.589 × 1.779|
 |전설|레인보우 케이크|[RainbowCake](FBX/RainbowCake.fbx)|2552|2.44 × 2.036 × 2.324|
 |전설|딸기 소프트아이스크림|[SoftServe](FBX/SoftServe.fbx)|2166|2.113 × 1.908 × 3.174|
 |신화|버터 브릭바|[Butter](FBX/Butter.fbx)|392|3.88 × 1.408 × 1.053|
+
+## 수정한 세 종류
+
+![식빵, 멜론빵, 붕어빵](Revision.jpg)
+
+식빵과 멜론빵은 얼굴을 제외한 몸체가 각각 한 덩어리로 이어진다. 삼각형으로 분할해 검사한 결과 두 몸체 모두 비인접 면끼리 교차한 곳은 0개다. 마카롱 붕어빵은 얼굴 장식 점을 제거하고 꼬리 쪽에 비늘 7개를 배치했다.
 
 ## 표정과 변형
 
