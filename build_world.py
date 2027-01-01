@@ -340,8 +340,6 @@ Z = [
  ("별빛 동굴", ((98, 90, 128), (84, 76, 112), (60, 54, 84)), ((124, 110, 158), (108, 96, 140), (78, 68, 106)),
   (82, 76, 108), (150, 134, 186), (160, 144, 198), (130, 116, 164), (196, 182, 230)),
 ]
-# 구역마다 추천 속도 단계. 가끔 실수하는 사람이 거의 살아남는 단계를 서버 코드로 뛰어 보게 해서 쟀습니다. 몬스터 속도를 바꾸면 다시 재야 합니다
-RECOMMEND = {1: 6, 2: 10, 3: 18}
 end = -ZONE_LEN * len(Z)
 for i, (name, floor, road, wall, stripe, cap, rib, glass) in enumerate(Z):
     z0 = -ZONE_LEN * i; mid = z0 - ZONE_LEN / 2; f = {"$className": "Folder"}
@@ -397,8 +395,8 @@ for i, (name, floor, road, wall, stripe, cap, rib, glass) in enumerate(Z):
         f["SignPost"] = P([1.5, 6.3, 1.5], [-34, 3.15, z0 - 6], (110, 90, 72), "Wood")
         f["SignFrame"] = P([15.5, 7.5, 0.7], [-34, 10, z0 - 6.35], shade(rib, 0.8), "Wood")
         f["Sign"] = P([14, 6, 1], [-34, 10, z0 - 6], mix(cap, (255, 255, 255), 0.3), "Wood",
-                      attrs={"Label": f"{i + 1}구역 · {name}", "LabelHeight": 5, "LabelSize": 3, "NeedLevel": RECOMMEND[i]})
-        board_text(f["Sign"], f"추천 속도 {RECOMMEND[i]}단계", (14, 6), "Back")  # 내 단계와 비교한 글과 색은 SpeedSign.client.luau
+                      attrs={"Label": f"{i + 1}구역 · {name}", "LabelHeight": 5, "LabelSize": 3})
+        board_text(f["Sign"], "추천 속도", (14, 6), "Back")  # 숫자와 색은 SpeedSign.client.luau가 Rules.ZONE_LEVEL로 적습니다
     # 몬스터 집은 지키는 둥지보다 안쪽(출구 반대편)에 둡니다. 출구 쪽에 두면 도망갈 길을 막습니다.
     # 몬스터 집: 바닥판 + 지붕 아치 + 입구 어둠판 (Den 이름 유지)
     for den, dx, dz, w, l in (("Den", 0, -238, 22, 18), ("Den2", 50, -186, 18, 16), ("Den3", -50, -136, 18, 16)):
@@ -542,7 +540,8 @@ for i in range(6):
 W["Plots"] = plots
 
 F = lambda v: {"Float64": v}
-cfg = {"RestLength": 8, "RestRadius": 2.6, "SlipGrace": 0.15, "BaseSpeed": 22, "SpeedPerLevel": 1.2, "MaxLevel": 25,
+cfg = {"RestLength": 8, "RestRadius": 2.6, "SlipGrace": 0.15, "BaseSpeed": 22, "SpeedPerLevel": 1.2, "MaxLevel": 200,  # 속도 숫자와 실제 빠르기의 식은 src/shared/Rules.luau
+      
        "ClumpSpeed": 0.62, "TugForce": 55, "SnapKick": 32, "MonsterSpeed": 1, "MonsterWake": 0.8, "MonsterReach": 6,
        # 난이도(Monsters.luau의 chaseSpeed). Easy는 처음 값이고, 속도를 MonsterHardAt 단계까지 올리는 동안 서서히 뒤의 값으로 바뀝니다
        "MonsterHardAt": 15, "MonsterFollow": 0.62, "MonsterLimitEasy": 0.82, "MonsterLimit": 0.86,

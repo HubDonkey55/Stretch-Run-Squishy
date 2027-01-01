@@ -30,8 +30,25 @@ function Rules.partnerSpeed(s: number, stretching: boolean, speed: number, clump
 end
 
 -- 성장
-function Rules.walkSpeed(level: number, base: number, perLevel: number): number return base + perLevel * level end
-function Rules.upgradeCost(level: number): number return math.floor(150 * 1.65 ^ level) end
+-- 속도는 둘로 나뉩니다(사용자가 정함).
+--   보이는 숫자(score): 단계마다 15%씩 커져 끝없이 늘어납니다. 0단계 22, 25단계 약 700, 200단계 약 30조
+--   실제로 달리는 빠르기(walkSpeed, 스터드/초): 25단계까지는 한 단계에 1.2씩, 그 뒤로는 90에 서서히 가까워집니다.
+--   더 빠르면 구역을 몇 초 만에 지나가 조종하기 어렵고, 벽과 몬스터 판정이 어긋날 수 있습니다
+local EASY, TOP = 25, 90
+Rules.EASY_LEVEL = EASY
+function Rules.score(level: number): number return math.floor(22 * 1.15 ^ level + 0.5) end
+function Rules.walkSpeed(level: number, base: number, perLevel: number): number
+	local knee = base + perLevel * EASY
+	if level <= EASY then return base + perLevel * level end
+	return knee + (TOP - knee) * (1 - math.exp(-(level - EASY) * perLevel / (TOP - knee)))
+end
+-- 구역마다 추천 속도 단계. 가끔 실수하는 사람이 거의 살아남는 단계를 서버 코드로 뛰어 보게 해서 쟀습니다.
+-- 새 월드를 만들면 뒤에 더합니다. 4구역이 몇백 수준이고, 그 위의 큰 숫자는 앞으로 나올 월드의 몫입니다
+Rules.ZONE_LEVEL = { 0, 6, 10, 18 } :: { number }
+-- 강화 값. 25단계까지는 1.65배씩, 그 뒤로는 1.09배씩 비싸집니다
+function Rules.upgradeCost(level: number): number
+	return math.floor(150 * 1.65 ^ math.min(level, EASY) * 1.09 ^ math.max(0, level - EASY))
+end
 -- 가진 돈으로 살 수 있는 단계 수와 값
 function Rules.affordable(level: number, coins: number, maxLevel: number): (number, number)
 	local count, total = 0, 0

@@ -82,7 +82,17 @@ end
 --   MonsterLimit: 잘 늘려서 뛰는 사람 속도의 몇 배까지 내는지. 늘 1보다 작아 도망칠 수 있습니다
 --   MonsterCatchDistance보다 멀어지면 MonsterRush배로 따라붙습니다. 늘 1보다 작게 둡니다. 몬스터가 사람보다 빠르면 "너무 빠르다"고 느낍니다(사용자 의견)
 -- 원래 몬스터가 더 빠른 구역은 그대로라, 속도를 올려야 갈 수 있는 것은 변하지 않습니다.
+-- 2구역부터는 그 구역의 추천 속도를 기준으로 합니다: 추천 단계에서는 아슬아슬하고, 더 올릴수록 여유가 생깁니다.
+-- 멀어지면(FAR_GAP) 바로 뒤까지 따라붙어, 잘 뛰는 사람도 긴장하게 합니다
+local OUTER_FOLLOW, OUTER_RUSH, FAR_GAP = 0.15, 1.04, 28
 local function chaseSpeed(m: Base, runner: number, gap: number): number
+	if m.zone > 1 then
+		local need = Rules.walkSpeed(Rules.ZONE_LEVEL[m.zone] or 0, cfg("BaseSpeed"), cfg("SpeedPerLevel"))
+		local pace = (m.speed + OUTER_FOLLOW * math.max(0, runner - need)) * Monsters.haste
+		return if gap > FAR_GAP then math.max(pace, runner * OUTER_RUSH) else pace
+	end
+	-- 1구역 몬스터는 EASY_LEVEL 단계까지만 함께 빨라집니다. 더 강화하면 그만큼 여유가 생깁니다(강화할수록 어려워지면 안 됨)
+	runner = math.min(runner, Rules.walkSpeed(Rules.EASY_LEVEL, cfg("BaseSpeed"), cfg("SpeedPerLevel")))
 	local extra = math.max(0, runner - cfg("BaseSpeed"))
 	local hard = math.clamp(extra / math.max(0.1, cfg("SpeedPerLevel") * cfg("MonsterHardAt")), 0, 1)
 	local function ramp(name: string): number return cfg(name .. "Easy") + (cfg(name) - cfg(name .. "Easy")) * hard end

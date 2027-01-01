@@ -121,16 +121,25 @@ end
 local buyOne, buyMax = find("ShopPanel/List/Speed/BuyOne"), find("ShopPanel/List/Speed/BuyMax")
 buyOne.Activated:Connect(function() remote:FireServer("upgrade") end)
 buyMax.Activated:Connect(function() remote:FireServer("upgradeMax") end)
-local UNIT = "스터드/초" -- 로블록스의 WalkSpeed 단위(1초에 가는 거리)
+-- 속도 막대가 향하는 곳: 다음 구역의 추천 단계. 마지막 구역까지 넘었으면 최고 단계
+local function nextGoal(level: number, top: number): (number, number, string)
+	local from = 0
+	for zone, need in Rules.ZONE_LEVEL do
+		if level < need then return from, need, zone .. "구역까지\n" end
+		from = need
+	end
+	return from, top, ""
+end
 local function refreshMoney()
 	local coins = (player:GetAttribute("Coins") or 0) :: number
 	local level = (player:GetAttribute("SpeedLevel") or 0) :: number
 	local top = cfg("MaxLevel")
-	local function speedAt(l: number): string return Rules.short(math.floor(Rules.walkSpeed(l, cfg("BaseSpeed"), cfg("SpeedPerLevel")))) end
+	local function speedAt(l: number): string return Rules.short(Rules.score(l)) end
 	-- 숫자는 크게, 단위는 작게(RichText)
-	find("Hud/Stats/Speed").Text = "속도 " .. speedAt(level) .. " " .. Fonts.unit(UNIT, 15)
-	find("Hud/Stats/LevelText").Text = level .. "/" .. top
-	local filled = math.clamp(level / math.max(top, 1), 0, 1)
+	find("Hud/Stats/Speed").Text = "속도 " .. Fonts.hangul(speedAt(level))
+	local from, to, place = nextGoal(level, top)
+	find("Hud/Stats/LevelText").Text = Fonts.hangul(place) .. level .. "/" .. to
+	local filled = math.clamp((level - from) / math.max(to - from, 1), 0, 1)
 	find("Hud/Stats/LevelFill").Size = UDim2.new(filled, 54 * (1 - filled), 0, 50) -- 0단계에도 말랑이 얼굴은 보이게
 	local purse = if player:GetAttribute("FreeCoins") then "무한" else Rules.short(coins) -- 게임 소유자는 무한 코인
 	find("Hud/Stats/Coins").Text = Fonts.hangul(purse) .. " " .. Fonts.unit(currency, 22)
@@ -138,13 +147,13 @@ local function refreshMoney()
 	find("ShopPanel/Coins").Text = purse .. " " .. currency
 	local detail = find("ShopPanel/List/Speed/Detail")
 	if level >= top then
-		detail.Text, buyOne.Text, buyMax.Text = string.format("Lv.%d (최고)  속도 %s %s", level, speedAt(level), UNIT), "완료", "완료"
+		detail.Text, buyOne.Text, buyMax.Text = string.format("Lv.%d (최고)  속도 %s", level, speedAt(level)), "완료", "완료"
 		buyOne.AutoButtonColor, buyMax.AutoButtonColor = false, false
 		return
 	end
 	local cost = Rules.upgradeCost(level)
 	local count, total = Rules.affordable(level, coins, top)
-	detail.Text = string.format("Lv.%d → %d   속도 %s → %s %s", level, level + 1, speedAt(level), speedAt(level + 1), UNIT)
+	detail.Text = string.format("Lv.%d → %d   속도 %s → %s", level, level + 1, speedAt(level), speedAt(level + 1))
 	buyOne.Text = string.format("+1\n%s", Rules.short(cost))
 	buyMax.Text = if count > 1 then string.format("+%d\n%s", count, Rules.short(total)) else "최대"
 	buyOne.TextTransparency = if count > 0 then 0 else 0.5

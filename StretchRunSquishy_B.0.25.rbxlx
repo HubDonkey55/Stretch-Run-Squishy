@@ -1805,7 +1805,7 @@ return Looks
       <Item class="Configuration" referent="14">
         <Properties>
           <string name="Name">MallangiConfig</string>
-          <BinaryString name="AttributesSerialize">JwAAAAYAAABBaVdhaXQGAAAAAAAAEEAJAAAAQmFzZVNwZWVkBgAAAAAAADZACwAAAEJvdW5jZUxpZ2h0BgAAAAAAAPA/CQAAAENsb2NrTG9jawYAAAAAAADwvwoAAABDbHVtcFNwZWVkBtejcD0K1+M/DAAAAEN1cnJlbmN5TmFtZQIGAAAA7L2U7J24CgAAAERheU1pbnV0ZXMGAAAAAAAAGEAKAAAARGV2U2hvd0FsbAMACQAAAExhbXBQb3dlcgYAAAAAAADwPwgAAABNYXhMZXZlbAYAAAAAAAA5QBQAAABNb25zdGVyQ2F0Y2hEaXN0YW5jZQYAAAAAAAA4QBgAAABNb25zdGVyQ2F0Y2hEaXN0YW5jZUVhc3kGAAAAAAAAQUANAAAATW9uc3RlckZvbGxvdwbXo3A9CtfjPw0AAABNb25zdGVySGFyZEF0BgAAAAAAAC5ADgAAAE1vbnN0ZXJKb2luR2FwBgAAAAAAADxAEAAAAE1vbnN0ZXJKb2luU3BlZWQGMzMzMzMz6z8MAAAATW9uc3RlckxpbWl0BoXrUbgehes/EAAAAE1vbnN0ZXJMaW1pdEVhc3kGPQrXo3A96j8MAAAATW9uc3RlclJlYWNoBgAAAAAAABhACwAAAE1vbnN0ZXJSdXNoBgrXo3A9Cu8/DwAAAE1vbnN0ZXJSdXNoRWFzeQbNzMzMzMzsPwwAAABNb25zdGVyU3BlZWQGAAAAAAAA8D8LAAAATW9uc3Rlcldha2UGmpmZmZmZ6T8JAAAATmVzdFJlZ2VuBgAAAAAAwIJACwAAAE5lc3RSZXNwYXduBgAAAAAAABhADAAAAE5pZ2h0TWludXRlcwYAAAAAAAAQQAwAAABOaWdodE1vbnN0ZXIGzczMzMzM8D8OAAAAT3duZXJGcmVlQ29pbnMDAQwAAABPd25lclNob3dBbGwDAQoAAABSZXN0TGVuZ3RoBgAAAAAAACBACgAAAFJlc3RSYWRpdXMGzczMzMzMBEALAAAAU2NyZWVuU2hha2UGAAAAAAAA8D8JAAAAU2xpcEdyYWNlBjMzMzMzM8M/CAAAAFNuYXBLaWNrBgAAAAAAAEBACgAAAFNwZWVkTGluZXMGAAAAAAAA8D8NAAAAU3BlZWRQZXJMZXZlbAYzMzMzMzPzPwkAAABTcGVlZFZpZXcGAAAAAAAA8D8IAAAAVHVnRm9yY2UGAAAAAACAS0ANAAAAWm9uZUhhbGZXaWR0aAYAAAAAAMBSQA==</BinaryString>
+          <BinaryString name="AttributesSerialize">JwAAAAYAAABBaVdhaXQGAAAAAAAAEEAJAAAAQmFzZVNwZWVkBgAAAAAAADZACwAAAEJvdW5jZUxpZ2h0BgAAAAAAAPA/CQAAAENsb2NrTG9jawYAAAAAAADwvwoAAABDbHVtcFNwZWVkBtejcD0K1+M/DAAAAEN1cnJlbmN5TmFtZQIGAAAA7L2U7J24CgAAAERheU1pbnV0ZXMGAAAAAAAAGEAKAAAARGV2U2hvd0FsbAMACQAAAExhbXBQb3dlcgYAAAAAAADwPwgAAABNYXhMZXZlbAYAAAAAAABpQBQAAABNb25zdGVyQ2F0Y2hEaXN0YW5jZQYAAAAAAAA4QBgAAABNb25zdGVyQ2F0Y2hEaXN0YW5jZUVhc3kGAAAAAAAAQUANAAAATW9uc3RlckZvbGxvdwbXo3A9CtfjPw0AAABNb25zdGVySGFyZEF0BgAAAAAAAC5ADgAAAE1vbnN0ZXJKb2luR2FwBgAAAAAAADxAEAAAAE1vbnN0ZXJKb2luU3BlZWQGMzMzMzMz6z8MAAAATW9uc3RlckxpbWl0BoXrUbgehes/EAAAAE1vbnN0ZXJMaW1pdEVhc3kGPQrXo3A96j8MAAAATW9uc3RlclJlYWNoBgAAAAAAABhACwAAAE1vbnN0ZXJSdXNoBgrXo3A9Cu8/DwAAAE1vbnN0ZXJSdXNoRWFzeQbNzMzMzMzsPwwAAABNb25zdGVyU3BlZWQGAAAAAAAA8D8LAAAATW9uc3Rlcldha2UGmpmZmZmZ6T8JAAAATmVzdFJlZ2VuBgAAAAAAwIJACwAAAE5lc3RSZXNwYXduBgAAAAAAABhADAAAAE5pZ2h0TWludXRlcwYAAAAAAAAQQAwAAABOaWdodE1vbnN0ZXIGzczMzMzM8D8OAAAAT3duZXJGcmVlQ29pbnMDAQwAAABPd25lclNob3dBbGwDAQoAAABSZXN0TGVuZ3RoBgAAAAAAACBACgAAAFJlc3RSYWRpdXMGzczMzMzMBEALAAAAU2NyZWVuU2hha2UGAAAAAAAA8D8JAAAAU2xpcEdyYWNlBjMzMzMzM8M/CAAAAFNuYXBLaWNrBgAAAAAAAEBACgAAAFNwZWVkTGluZXMGAAAAAAAA8D8NAAAAU3BlZWRQZXJMZXZlbAYzMzMzMzPzPwkAAABTcGVlZFZpZXcGAAAAAAAA8D8IAAAAVHVnRm9yY2UGAAAAAACAS0ANAAAAWm9uZUhhbGZXaWR0aAYAAAAAAMBSQA==</BinaryString>
         </Properties>
       </Item>
       <Item class="Folder" referent="15">
@@ -2593,8 +2593,25 @@ function Rules.partnerSpeed(s: number, stretching: boolean, speed: number, clump
 end
 
 -- 성장
-function Rules.walkSpeed(level: number, base: number, perLevel: number): number return base + perLevel * level end
-function Rules.upgradeCost(level: number): number return math.floor(150 * 1.65 ^ level) end
+-- 속도는 둘로 나뉩니다(사용자가 정함).
+--   보이는 숫자(score): 단계마다 15%씩 커져 끝없이 늘어납니다. 0단계 22, 25단계 약 700, 200단계 약 30조
+--   실제로 달리는 빠르기(walkSpeed, 스터드/초): 25단계까지는 한 단계에 1.2씩, 그 뒤로는 90에 서서히 가까워집니다.
+--   더 빠르면 구역을 몇 초 만에 지나가 조종하기 어렵고, 벽과 몬스터 판정이 어긋날 수 있습니다
+local EASY, TOP = 25, 90
+Rules.EASY_LEVEL = EASY
+function Rules.score(level: number): number return math.floor(22 * 1.15 ^ level + 0.5) end
+function Rules.walkSpeed(level: number, base: number, perLevel: number): number
+	local knee = base + perLevel * EASY
+	if level <= EASY then return base + perLevel * level end
+	return knee + (TOP - knee) * (1 - math.exp(-(level - EASY) * perLevel / (TOP - knee)))
+end
+-- 구역마다 추천 속도 단계. 가끔 실수하는 사람이 거의 살아남는 단계를 서버 코드로 뛰어 보게 해서 쟀습니다.
+-- 새 월드를 만들면 뒤에 더합니다. 4구역이 몇백 수준이고, 그 위의 큰 숫자는 앞으로 나올 월드의 몫입니다
+Rules.ZONE_LEVEL = { 0, 6, 10, 18 } :: { number }
+-- 강화 값. 25단계까지는 1.65배씩, 그 뒤로는 1.09배씩 비싸집니다
+function Rules.upgradeCost(level: number): number
+	return math.floor(150 * 1.65 ^ math.min(level, EASY) * 1.09 ^ math.max(0, level - EASY))
+end
 -- 가진 돈으로 살 수 있는 단계 수와 값
 function Rules.affordable(level: number, coins: number, maxLevel: number): (number, number)
 	local count, total = 0, 0
@@ -3458,7 +3475,17 @@ end
 --   MonsterLimit: 잘 늘려서 뛰는 사람 속도의 몇 배까지 내는지. 늘 1보다 작아 도망칠 수 있습니다
 --   MonsterCatchDistance보다 멀어지면 MonsterRush배로 따라붙습니다. 늘 1보다 작게 둡니다. 몬스터가 사람보다 빠르면 "너무 빠르다"고 느낍니다(사용자 의견)
 -- 원래 몬스터가 더 빠른 구역은 그대로라, 속도를 올려야 갈 수 있는 것은 변하지 않습니다.
+-- 2구역부터는 그 구역의 추천 속도를 기준으로 합니다: 추천 단계에서는 아슬아슬하고, 더 올릴수록 여유가 생깁니다.
+-- 멀어지면(FAR_GAP) 바로 뒤까지 따라붙어, 잘 뛰는 사람도 긴장하게 합니다
+local OUTER_FOLLOW, OUTER_RUSH, FAR_GAP = 0.15, 1.04, 28
 local function chaseSpeed(m: Base, runner: number, gap: number): number
+	if m.zone > 1 then
+		local need = Rules.walkSpeed(Rules.ZONE_LEVEL[m.zone] or 0, cfg("BaseSpeed"), cfg("SpeedPerLevel"))
+		local pace = (m.speed + OUTER_FOLLOW * math.max(0, runner - need)) * Monsters.haste
+		return if gap > FAR_GAP then math.max(pace, runner * OUTER_RUSH) else pace
+	end
+	-- 1구역 몬스터는 EASY_LEVEL 단계까지만 함께 빨라집니다. 더 강화하면 그만큼 여유가 생깁니다(강화할수록 어려워지면 안 됨)
+	runner = math.min(runner, Rules.walkSpeed(Rules.EASY_LEVEL, cfg("BaseSpeed"), cfg("SpeedPerLevel")))
 	local extra = math.max(0, runner - cfg("BaseSpeed"))
 	local hard = math.clamp(extra / math.max(0.1, cfg("SpeedPerLevel") * cfg("MonsterHardAt")), 0, 1)
 	local function ramp(name: string): number return cfg(name .. "Easy") + (cfg(name) - cfg(name .. "Easy")) * hard end
@@ -7349,18 +7376,19 @@ return Update
               </Font>
               <UDim2 name="Position">
                 <XS>1</XS>
-                <XO>-268</XO>
+                <XO>-168</XO>
                 <YS>0</YS>
-                <YO>0</YO>
+                <YO>3</YO>
               </UDim2>
               <bool name="RichText">true</bool>
               <UDim2 name="Size">
                 <XS>0</XS>
-                <XO>200</XO>
+                <XO>100</XO>
                 <YS>0</YS>
-                <YO>50</YO>
+                <YO>44</YO>
               </UDim2>
-              <string name="Text">0/25</string>
+              <string name="Text">2구역까지
+0/6</string>
               <Color3 name="TextColor3">
                 <R>1</R>
                 <G>1</G>
@@ -7567,7 +7595,7 @@ return Update
               <bool name="RichText">true</bool>
               <UDim2 name="Size">
                 <XS>0</XS>
-                <XO>120</XO>
+                <XO>104</XO>
                 <YS>0</YS>
                 <YO>50</YO>
               </UDim2>
@@ -7663,7 +7691,7 @@ local function fillArt()
 		if old then old.Visible = false end
 	end
 	local speed, number = stats:WaitForChild("Speed"), stats:WaitForChild("SpeedNumber")
-	local function copy() number.Text = (string.gsub(speed.Text, "^속도 ", "")) end -- "46 스터드/초"처럼 단위까지
+	local function copy() number.Text = (string.gsub(speed.Text, "^속도 ", "")) end -- "속도 2.4만"에서 숫자만
 	speed:GetPropertyChangedSignal("Text"):Connect(copy)
 	copy()
 end
@@ -14536,16 +14564,25 @@ end
 local buyOne, buyMax = find("ShopPanel/List/Speed/BuyOne"), find("ShopPanel/List/Speed/BuyMax")
 buyOne.Activated:Connect(function() remote:FireServer("upgrade") end)
 buyMax.Activated:Connect(function() remote:FireServer("upgradeMax") end)
-local UNIT = "스터드/초" -- 로블록스의 WalkSpeed 단위(1초에 가는 거리)
+-- 속도 막대가 향하는 곳: 다음 구역의 추천 단계. 마지막 구역까지 넘었으면 최고 단계
+local function nextGoal(level: number, top: number): (number, number, string)
+	local from = 0
+	for zone, need in Rules.ZONE_LEVEL do
+		if level < need then return from, need, zone .. "구역까지\n" end
+		from = need
+	end
+	return from, top, ""
+end
 local function refreshMoney()
 	local coins = (player:GetAttribute("Coins") or 0) :: number
 	local level = (player:GetAttribute("SpeedLevel") or 0) :: number
 	local top = cfg("MaxLevel")
-	local function speedAt(l: number): string return Rules.short(math.floor(Rules.walkSpeed(l, cfg("BaseSpeed"), cfg("SpeedPerLevel")))) end
+	local function speedAt(l: number): string return Rules.short(Rules.score(l)) end
 	-- 숫자는 크게, 단위는 작게(RichText)
-	find("Hud/Stats/Speed").Text = "속도 " .. speedAt(level) .. " " .. Fonts.unit(UNIT, 15)
-	find("Hud/Stats/LevelText").Text = level .. "/" .. top
-	local filled = math.clamp(level / math.max(top, 1), 0, 1)
+	find("Hud/Stats/Speed").Text = "속도 " .. Fonts.hangul(speedAt(level))
+	local from, to, place = nextGoal(level, top)
+	find("Hud/Stats/LevelText").Text = Fonts.hangul(place) .. level .. "/" .. to
+	local filled = math.clamp((level - from) / math.max(to - from, 1), 0, 1)
 	find("Hud/Stats/LevelFill").Size = UDim2.new(filled, 54 * (1 - filled), 0, 50) -- 0단계에도 말랑이 얼굴은 보이게
 	local purse = if player:GetAttribute("FreeCoins") then "무한" else Rules.short(coins) -- 게임 소유자는 무한 코인
 	find("Hud/Stats/Coins").Text = Fonts.hangul(purse) .. " " .. Fonts.unit(currency, 22)
@@ -14553,13 +14590,13 @@ local function refreshMoney()
 	find("ShopPanel/Coins").Text = purse .. " " .. currency
 	local detail = find("ShopPanel/List/Speed/Detail")
 	if level >= top then
-		detail.Text, buyOne.Text, buyMax.Text = string.format("Lv.%d (최고)  속도 %s %s", level, speedAt(level), UNIT), "완료", "완료"
+		detail.Text, buyOne.Text, buyMax.Text = string.format("Lv.%d (최고)  속도 %s", level, speedAt(level)), "완료", "완료"
 		buyOne.AutoButtonColor, buyMax.AutoButtonColor = false, false
 		return
 	end
 	local cost = Rules.upgradeCost(level)
 	local count, total = Rules.affordable(level, coins, top)
-	detail.Text = string.format("Lv.%d → %d   속도 %s → %s %s", level, level + 1, speedAt(level), speedAt(level + 1), UNIT)
+	detail.Text = string.format("Lv.%d → %d   속도 %s → %s", level, level + 1, speedAt(level), speedAt(level + 1))
 	buyOne.Text = string.format("+1\n%s", Rules.short(cost))
 	buyMax.Text = if count > 1 then string.format("+%d\n%s", count, Rules.short(total)) else "최대"
 	buyOne.TextTransparency = if count > 0 then 0 else 0.5
@@ -16078,20 +16115,19 @@ return SoftBody
         <Properties>
           <string name="Name">SpeedSign</string>
           <string name="Source"><![CDATA[--!strict
--- 2~4구역 입구 표지판: 추천 속도 단계와 내 단계를 함께 보여줍니다. 막지는 않고 알려주기만 합니다.
--- 추천 단계는 build_world.py의 RECOMMEND(표지판의 NeedLevel 속성)입니다.
+-- 2~4구역 입구 표지판: 추천 속도와 내 속도를 함께 보여줍니다. 막지는 않고 알려주기만 합니다.
+-- 추천 단계는 Rules.ZONE_LEVEL, 보이는 숫자는 Rules.score입니다.
+local Rules = require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("Rules")) :: any
 local player = game:GetService("Players").LocalPlayer
 local world = workspace:WaitForChild("World")
 local READY, EARLY = Color3.fromRGB(44, 110, 78), Color3.fromRGB(176, 66, 80) -- 충분함, 아직 이름
-for zone = 2, 4 do
-	local sign = world:WaitForChild("Zone" .. zone):WaitForChild("Sign")
-	local need = sign:GetAttribute("NeedLevel")
-	local label = sign:WaitForChild("TextBack"):WaitForChild("Label") :: TextLabel
-	if type(need) ~= "number" then continue end
+for zone = 2, #Rules.ZONE_LEVEL do
+	local need = Rules.ZONE_LEVEL[zone]
+	local label = world:WaitForChild("Zone" .. zone):WaitForChild("Sign"):WaitForChild("TextBack"):WaitForChild("Label") :: TextLabel
 	local function refresh()
 		local level = (player:GetAttribute("SpeedLevel") or 0) :: number
 		local ready = level >= need
-		label.Text = string.format("추천 속도 %d단계\n%s", need, if ready then "준비됐어요!" else string.format("나는 지금 %d단계", level))
+		label.Text = string.format("추천 속도 %s\n%s", Rules.short(Rules.score(need)), if ready then "준비됐어요!" else "내 속도 " .. Rules.short(Rules.score(level)))
 		label.TextColor3 = if ready then READY else EARLY
 	end
 	player:GetAttributeChangedSignal("SpeedLevel"):Connect(refresh)
@@ -51186,7 +51222,7 @@ end
           <Properties>
             <string name="Name">Sign</string>
             <bool name="Anchored">true</bool>
-            <BinaryString name="AttributesSerialize">BAAAAAUAAABMYWJlbAIYAAAAMuq1rOyXrSDCtyDqs7zsnbwg7KCV7JuQCwAAAExhYmVsSGVpZ2h0BgAAAAAAABRACQAAAExhYmVsU2l6ZQYAAAAAAAAIQAkAAABOZWVkTGV2ZWwGAAAAAAAAGEA=</BinaryString>
+            <BinaryString name="AttributesSerialize">AwAAAAUAAABMYWJlbAIYAAAAMuq1rOyXrSDCtyDqs7zsnbwg7KCV7JuQCwAAAExhYmVsSGVpZ2h0BgAAAAAAABRACQAAAExhYmVsU2l6ZQYAAAAAAAAIQA==</BinaryString>
             <token name="BottomSurface">0</token>
             <CoordinateFrame name="CFrame">
               <X>-34</X>
@@ -51246,7 +51282,7 @@ end
                   <YS>0.8</YS>
                   <YO>0</YO>
                 </UDim2>
-                <string name="Text">추천 속도 6단계</string>
+                <string name="Text">추천 속도</string>
                 <Color3 name="TextColor3">
                   <R>0.2078</R>
                   <G>0.0902</G>
@@ -62591,7 +62627,7 @@ end
           <Properties>
             <string name="Name">Sign</string>
             <bool name="Anchored">true</bool>
-            <BinaryString name="AttributesSerialize">BAAAAAUAAABMYWJlbAIYAAAAM+q1rOyXrSDCtyDrj5nrrLwg7ZiR6rOhCwAAAExhYmVsSGVpZ2h0BgAAAAAAABRACQAAAExhYmVsU2l6ZQYAAAAAAAAIQAkAAABOZWVkTGV2ZWwGAAAAAAAAJEA=</BinaryString>
+            <BinaryString name="AttributesSerialize">AwAAAAUAAABMYWJlbAIYAAAAM+q1rOyXrSDCtyDrj5nrrLwg7ZiR6rOhCwAAAExhYmVsSGVpZ2h0BgAAAAAAABRACQAAAExhYmVsU2l6ZQYAAAAAAAAIQA==</BinaryString>
             <token name="BottomSurface">0</token>
             <CoordinateFrame name="CFrame">
               <X>-34</X>
@@ -62651,7 +62687,7 @@ end
                   <YS>0.8</YS>
                   <YO>0</YO>
                 </UDim2>
-                <string name="Text">추천 속도 10단계</string>
+                <string name="Text">추천 속도</string>
                 <Color3 name="TextColor3">
                   <R>0.2078</R>
                   <G>0.0902</G>
@@ -72409,7 +72445,7 @@ end
           <Properties>
             <string name="Name">Sign</string>
             <bool name="Anchored">true</bool>
-            <BinaryString name="AttributesSerialize">BAAAAAUAAABMYWJlbAIYAAAANOq1rOyXrSDCtyDrs4TruZsg64+Z6rW0CwAAAExhYmVsSGVpZ2h0BgAAAAAAABRACQAAAExhYmVsU2l6ZQYAAAAAAAAIQAkAAABOZWVkTGV2ZWwGAAAAAAAAMkA=</BinaryString>
+            <BinaryString name="AttributesSerialize">AwAAAAUAAABMYWJlbAIYAAAANOq1rOyXrSDCtyDrs4TruZsg64+Z6rW0CwAAAExhYmVsSGVpZ2h0BgAAAAAAABRACQAAAExhYmVsU2l6ZQYAAAAAAAAIQA==</BinaryString>
             <token name="BottomSurface">0</token>
             <CoordinateFrame name="CFrame">
               <X>-34</X>
@@ -72469,7 +72505,7 @@ end
                   <YS>0.8</YS>
                   <YO>0</YO>
                 </UDim2>
-                <string name="Text">추천 속도 18단계</string>
+                <string name="Text">추천 속도</string>
                 <Color3 name="TextColor3">
                   <R>0.2078</R>
                   <G>0.0902</G>
