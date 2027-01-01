@@ -7,6 +7,10 @@ local News = {}
 export type Entry = { id: number, version: string, date: string, title: string, popup: boolean, lines: { string } }
 News.LIST = {
 	{
+		id = 11, version = "B.1.03", date = "2027.01.01", title = "장애물 코스가 열렸어요!", popup = true,
+		lines = { "베이커리 마을이 장애물 코스로 바뀌었어요", "끝까지 가면 말랑이 한 마리를 만나요", "떨어져도 괜찮아요. 체크포인트에서 바로 이어 해요", "친구와 함께 들어오면 둘 다 보너스!" },
+	},
+	{
 		id = 10, version = "B.1.02", date = "2027.01.01", title = "도감이 더 편해졌어요", popup = false,
 		lines = { "도감을 월드별이나 희귀도별로 나눠 볼 수 있어요", "보고 싶은 월드와 희귀도만 골라 볼 수도 있어요", "만져보기에서 말랑이를 빙글 돌려 볼 수 있어요" },
 	},
