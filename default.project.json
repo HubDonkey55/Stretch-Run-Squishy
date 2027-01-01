@@ -272,6 +272,9 @@
     "HomeIcon": {
      "$path": "src/client/HomeIcon.luau"
     },
+    "Clock": {
+     "$path": "src/client/Clock.client.luau"
+    },
     "Home": {
      "$path": "src/client/Home.client.luau"
     },
@@ -4324,11 +4327,11 @@
          "UDim2": [
           [
            1,
-           -168
+           -204
           ],
           [
            0,
-           3
+           0
           ]
          ]
         },
@@ -4336,16 +4339,16 @@
          "UDim2": [
           [
            0,
-           100
+           136
           ],
           [
            0,
-           44
+           50
           ]
          ]
         },
         "BorderSizePixel": 0,
-        "Text": "2구역까지\n0/6",
+        "Text": "2구역 0/6",
         "TextSize": 27,
         "TextColor3": [
          1,

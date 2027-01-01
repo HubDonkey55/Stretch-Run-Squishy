@@ -1063,7 +1063,7 @@ def ui():
                 # 그림을 쓸 수 있으면 "속도"는 주아 글씨 그림으로, 숫자는 SpeedNumber로 보여줍니다(HudArt.client.luau)
                 "SpeedArt": art("word_speed", U(0, 64, 0, 5), U(0, 61, 0, 40), 7, "Speed"),
                 "SpeedNumber": hud_text(U(0, 132, 0, 0), U(0, 104, 0, 50), "", 29, WHITE, "Left"),
-                "LevelText": hud_text(U(1, -168, 0, 3), U(0, 100, 0, 44), "2구역까지\n0/6", 27, WHITE, "Right"),
+                "LevelText": hud_text(U(1, -204, 0, 0), U(0, 136, 0, 50), "2구역 0/6", 27, WHITE, "Right"),
             },
             AnchorPoint=[0.5, 1],
             BackgroundTransparency=1,

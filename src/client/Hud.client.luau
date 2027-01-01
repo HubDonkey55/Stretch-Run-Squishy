@@ -125,7 +125,7 @@ buyMax.Activated:Connect(function() remote:FireServer("upgradeMax") end)
 local function nextGoal(level: number, top: number): (number, number, string)
 	local from = 0
 	for zone, need in Rules.ZONE_LEVEL do
-		if level < need then return from, need, zone .. "구역까지\n" end
+		if level < need then return from, need, zone .. "구역 " end
 		from = need
 	end
 	return from, top, ""
