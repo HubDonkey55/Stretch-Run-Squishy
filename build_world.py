@@ -207,8 +207,8 @@ W["LobbyFloor"] = lobby_floor
 W["Spawn"] = P([16, 1, 16], [0, 0.62, 60], (244, 214, 214), cls="SpawnLocation", Neutral=True, Duration=0)
 W["SpawnRing"] = B([20, 0.5, 20], [0, 0.18, 60], CREAM_F, CanCollide=False, CastShadow=False)
 
-# 마을 게시판(임시 모양). 스폰 오른쪽 길가에서 길을 바라봅니다. 소식은 src/shared/News.luau, 창은 News.client.luau.
-# 모델로 바꿀 때도 Panel(ReadNews 버튼)과 Headline(최신 소식 제목) 이름은 유지하세요.
+# 마을 게시판. 스폰 오른쪽 길가에서 길을 바라봅니다. 소식은 src/shared/News.luau, 창은 News.client.luau.
+# Panel(ReadNews 버튼)과 Headline(최신 소식 제목) 이름은 유지하세요.
 bx, bz = 31, 68
 nb = {"$className": "Folder"}
 for q, dz in enumerate((-4.6, 4.6)):
@@ -227,6 +227,12 @@ for q, (dy, dz, h, w, color) in enumerate(((0.35, -3.2, 1.9, 1.5, (250, 226, 234
     nb[f"Paper{q + 1}"] = P([0.12, h, w], [bx - 0.55, 5.1 + dy, bz + dz], color, CanCollide=False, CastShadow=False)
     nb[f"Pin{q + 1}"] = B([0.28, 0.28, 0.28], [bx - 0.65, 5.1 + dy + h / 2 - 0.22, bz + dz], (206, 104, 138), CanCollide=False, CastShadow=False)
 nb["PinMain"] = B([0.32, 0.32, 0.32], [bx - 0.68, 5.72, bz], (206, 104, 138), CanCollide=False, CastShadow=False)
+if USE_MODELS:  # Codex 모델(assets/blender/VillageBoard). 위의 임시 모양은 모델을 안 쓸 때만 나옵니다
+    for name in [n for n in nb if n.startswith(("PostBall", "Roof", "Paper", "Pin"))]: del nb[name]
+    for name, o in nb.items():  # 버튼, 글씨, 부딪히는 판은 안 보이게 남깁니다
+        if name[0] != "$": o["$properties"].update(Transparency=1, CastShadow=False)
+    for name in ("Sign", "Headline"): nb[name]["$properties"]["CFrame"][0] -= 0.05  # 모델 표면과 겹쳐 깜빡이지 않게 살짝 앞으로
+    model(nb, "Board", "VillageBoard", bx, bz, (9.2, 9, 0.8), 90, color=(206, 156, 110))
 W["NoticeBoard"] = nb
 
 deco = {"$className": "Folder"}
