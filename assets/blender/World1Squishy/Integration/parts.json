@@ -20,27 +20,6 @@
   ],
   "lockFaceX": false
  },
- "BerryDonut": {
-  "vertices": 1208,
-  "face": [
-   [
-    969,
-    1208
-   ]
-  ],
-  "top": [],
-  "bodyCenter": [
-   0.0,
-   0.58848,
-   0.03911
-  ],
-  "radii": [
-   1.565,
-   0.58848,
-   1.565
-  ],
-  "lockFaceX": false
- },
  "BerryWaffle": {
   "vertices": 1045,
   "face": [
@@ -269,6 +248,27 @@
    1.19,
    1.2748,
    0.97992
+  ],
+  "lockFaceX": false
+ },
+ "BerryDonut": {
+  "vertices": 1536,
+  "face": [
+   [
+    1297,
+    1536
+   ]
+  ],
+  "top": [],
+  "bodyCenter": [
+   0.0,
+   0.58774,
+   0.02246
+  ],
+  "radii": [
+   1.64329,
+   0.58774,
+   1.63775
   ],
   "lockFaceX": false
  },
