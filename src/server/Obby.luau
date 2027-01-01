@@ -54,7 +54,7 @@ local function advance(player: Player, run: Run, at: Vector3, now: number, dt: n
 	if Course.fell(at) then
 		if run.down == 0 then run.falls += 1 end
 		run.down += dt
-		if run.down > 3 then -- 화면이 되돌리지 못하면 서버가 되돌립니다
+		if run.down > 2.5 then -- 화면이 되돌리지 못하면 서버가 되돌립니다
 			local root = Carry.root(player.UserId)
 			if root then (root.Parent :: Model):PivotTo(CFrame.new(run.checks[run.stage + 1].Position)) end
 			run.down = 0.01
@@ -84,6 +84,9 @@ function Obby.update(dt: number)
 			if run then Obby.stop(player) end
 		elseif run then
 			advance(player, run, root.Position, now, dt)
+		elseif root.Position.Y < -6 then -- 코스를 달리지 않는 사람이 낭떠러지에 빠지면 가운데 길로 올려 줍니다
+			root.AssemblyLinearVelocity = Vector3.zero;
+			(root.Parent :: Model):PivotTo(CFrame.new(math.sign(root.Position.X) * 18, 4, root.Position.Z))
 		elseif not Carry.held(id) then
 			local on: any = nil
 			for _, course in courses do if Course.inside(course.checks[1], root.Position) then on = course end end

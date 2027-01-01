@@ -376,7 +376,29 @@ Z = [
 end = -ZONE_LEN * len(Z)
 # 장애물 코스(사용자가 정한 새 방향, gogang-Log.md). True면 1구역의 둥지와 몬스터 집 대신 코스가 놓입니다. 2~4구역은 코스가 생길 때까지 예전 방식 그대로입니다
 USE_OBBY = True
+PIT = (30, 62, -24, -228, -60)  # 코스 아래의 낭떠러지: 가운데에서 안쪽 끝, 바깥쪽 끝, 앞, 뒤, 바닥 높이. 양옆에 하나씩
 USE_MONSTERS = True  # False면 모든 구역의 둥지와 몬스터가 사라집니다(시험용). 코드는 지우지 않습니다
+def pit_ground(f, color, under):
+    """코스 자리를 파낸 바닥. 가운데 길과 벽 쪽 바닥은 남기고, 낭떠러지 벽은 케이크 층처럼 칠합니다."""
+    x0, x1, z0, z1, deep = PIT; side = HALF + 6
+    def piece(name, a, b, za, zb):
+        f["Floor" + name] = P([b - a, 0.5, za - zb], [(a + b) / 2, -0.25, (za + zb) / 2], color, CastShadow=False)
+        f["Ground" + name] = P([b - a, 4, za - zb], [(a + b) / 2, -2.5, (za + zb) / 2], under)
+    piece("Middle", -x0, x0, 0, -ZONE_LEN)
+    for s, n in ((1, "R"), (-1, "L")):
+        for name, a, b, za, zb in (("Edge", x1, side, 0, -ZONE_LEN), ("Front", x0, x1, 0, z0), ("Back", x0, x1, z1, -ZONE_LEN)): piece(name + n, *sorted((s * a, s * b)), za, zb)
+        mid, wide, long, cz = s * (x0 + x1) / 2, x1 - x0, z0 - z1, (z0 + z1) / 2
+        f["PitFloor" + n] = P([wide + 2, 1, long + 2], [mid, deep - 0.5, cz], (240, 190, 204), CastShadow=False)
+        top = -4.5; layers = ((246, 226, 190), (252, 242, 232), (232, 168, 186), (252, 242, 232), (206, 158, 112))
+        for k, c in enumerate(layers):  # 케이크 층
+            h = (top - deep) / len(layers); y = top - h * (k + 0.5)
+            for m, (w, l, x, z) in enumerate(((1, long, s * (x0 - 0.5), cz), (1, long, s * (x1 + 0.5), cz), (wide + 2, 1, mid, z0 + 0.5), (wide + 2, 1, mid, z1 - 0.5))):
+                f[f"PitWall{n}{k}_{m}"] = P([w, h, l], [x, round(y, 3), z], c, CastShadow=False)
+        for a, b, m in ((z0, -28.5, 0), (-41.5, z1, 1)):  # 가운데 길을 걷다 빠지지 않게 낮은 울타리. 경사로 자리는 비웁니다
+            f[f"PitRail{n}{m}"] = P([1, 0.8, a - b], [s * (x0 - 0.8), 2.6, (a + b) / 2], (252, 242, 226), "Plastic")
+            f[f"PitGuard{n}{m}"] = P([1, 3, a - b], [s * (x0 - 0.8), 1.5, (a + b) / 2], (255, 255, 255), Transparency=1, CastShadow=False)
+            for q in range(max(2, round((a - b) / 16) + 1)):
+                f[f"PitPost{n}{m}_{q}"] = P([1.1, 2.6, 1.1], [s * (x0 - 0.8), 1.3, round(a - 0.6 - (a - b - 1.2) * q / max(1, round((a - b) / 16)), 3) if a - b > 16 else (a - 0.6 if q == 0 else b + 0.6)], (236, 172, 190), "Plastic")
 def obby_bakery(f):
     """1구역: 오른쪽으로 들어가 안쪽에서 길 위 다리를 건너 왼쪽으로 돌아옵니다. 가운데 길(폭 26)은 2~4구역에서 말랑이를 옮기는 길이라 비워 둡니다.
     발판 사이는 5.3스터드 이하입니다(속도 22의 점프는 약 11). 움직이는 것은 Move 속성을 보고 ObbyView.client.luau가 움직입니다."""
@@ -396,14 +418,14 @@ def obby_bakery(f):
     def pin(name, x, z, length, period, phase=0):  # 도는 밀대. 밟지 말고 뛰어넘습니다
         o[name + "Axis"] = R([2.6, 2.2, 2.2], [x, TOP + 1.3, z], CHOCO, 0, 90, Shape="Cylinder")
         o[name] = P([length, 1.7, 1.7], [x, TOP + 1.25, z], BREAD, "Wood", Shape="Cylinder", CanCollide=False, attrs={"Move": "spin", "Period": period, "Phase": phase, "Range": 0})
-    for s, n in ((1, "R"), (-1, "L")):  # 바닥의 딸기 우유. 여기 닿으면 떨어진 것입니다
-        o["Milk" + n] = P([42, 0.3, 222], [s * 51, 0.16, -121], (246, 216, 224), CanCollide=False, CastShadow=False)
+    def stick(name, x, z, top, d=2.4, color=CREAM):  # 낭떠러지 바닥까지 내려가는 기둥
+        low = PIT[4]; o[name + "Stick"] = R([round(top - low, 3), d, d], [x, round((top + low) / 2, 3), z], color, 0, 90, Shape="Cylinder")
     # 출발
     slab("StartPad", X, -35, 24, 18, TOP, CREAM, trim=PINK_); check(0, X, -35, 23, 17, TOP, False)
     o["StartRamp"] = R([12, TOP, 8], [X - 16, TOP / 2, -35], CREAM, 90, 0, cls="WedgePart")
     # 장애물 1: 쿠키 징검다리
     for k, dx in enumerate((-3, 3, -3, 3, 0)):
-        z = -53 - 13 * k; disc(f"Cookie{k}", X + dx, z, 9, TOP, COOKIE)
+        z = -53 - 13 * k; stick(f"Cookie{k}", X + dx, z, TOP - 1.4, color=(CREAM, PINK_, MINT_)[k % 3]); disc(f"Cookie{k}", X + dx, z, 9, TOP, COOKIE)
         for q, (cx, cz) in enumerate(((-2, 1), (1.6, 2), (0.4, -2.2), (-2.4, -1.8), (2.6, -0.8))): o[f"Chip{k}_{q}"] = B([1, 0.5, 1], [X + dx + cx, TOP + 0.05, z + cz], CHOCO, CanCollide=False, CastShadow=False)
     slab("Rest1", X, -121, 22, 14, TOP, CREAM, trim=MINT_); check(1, X, -121, 21, 13, TOP)
     # 장애물 2: 회전 밀대 둘
@@ -413,7 +435,7 @@ def obby_bakery(f):
     o["ToastCrust"] = P([15, 1.3, 13], [X, 1.6, -180], CRUST, CanCollide=False)
     HIGH = 16
     slab("Rest2", X, -200, 22, 16, HIGH, CREAM, trim=MINT_); check(2, X, -200, 21, 15, HIGH)
-    for s in (-1, 1): o["Column" + ("L" if s < 0 else "R")] = R([14, 6, 6], [s * X, 7, -200], PINK_, 0, 90, Shape="Cylinder")
+    for s in (-1, 1): o["Column" + ("L" if s < 0 else "R")] = R([14, 6, 6], [s * X, 7, -200], PINK_, 0, 90, Shape="Cylinder"); stick("Column" + ("L" if s < 0 else "R"), s * X, -200, 0.5, 6, PINK_)
     # 장애물 4: 크루아상 시소 둘. 아래는 가운데 길이라 높이 14까지 비어 있습니다
     for n, x in (("Seesaw1", 23), ("Seesaw2", -20)):
         o[n] = P([22, 1.2, 10], [x, HIGH - 0.6, -200], COOKIE, attrs={"Move": "seesaw", "Period": 7, "Phase": 0 if x > 0 else 0.5, "Range": 9})
@@ -425,7 +447,7 @@ def obby_bakery(f):
     slab("Rest3", -X, -154, 22, 14, TOP, CREAM, trim=MINT_); check(3, -X, -154, 21, 13, TOP)
     # 마지막: 와플 징검다리와 밀대 하나
     for k, dx in enumerate((3, -3, 3, -3, 0)):
-        z = -138 + 13 * k; slab(f"Waffle{k}", -X + dx, z, 9, 9, TOP, WAFFLE)
+        z = -138 + 13 * k; stick(f"Waffle{k}", -X + dx, z, TOP - 1.4, color=(MINT_, CREAM, PINK_)[k % 3]); slab(f"Waffle{k}", -X + dx, z, 9, 9, TOP, WAFFLE)
         for q in (-2.2, 2.2):
             o[f"WaffleX{k}_{q}"] = P([9.1, 0.3, 0.6], [-X + dx, TOP, z + q], CRUST, CanCollide=False, CastShadow=False); o[f"WaffleZ{k}_{q}"] = P([0.6, 0.3, 9.1], [-X + dx + q, TOP + 0.01, z], CRUST, CanCollide=False, CastShadow=False)
     slab("Board2", -X, -61, 16, 32, TOP, WAFFLE, trim=CRUST); pin("Pin3", -X, -61, 15, 4.6)
@@ -438,16 +460,19 @@ def obby_bakery(f):
     o["Prize"] = P([1, 1, 1], [-X, TOP + 0.5, -29], CREAM, Transparency=1, CanCollide=False, CanQuery=False, CanTouch=False, CastShadow=False)  # 말랑이 상자 자리
     for part in o.values():  # 로블록스 스타일(사용자가 정함): 단순한 블록과 플라스틱 재질
         if isinstance(part, dict) and part["$properties"]["Material"] in ("SmoothPlastic", "Wood"): part["$properties"]["Material"] = "Plastic"
+    for name, x, z, d in (("StartPad", X, -35, 7), ("Rest1", X, -121, 6), ("Board1A", X, -138, 5), ("Board1B", X, -162, 5), ("ToastLeg", X, -180, 5), ("Rest3", -X, -154, 6), ("Board2", -X, -61, 6), ("FinishPad", -X, -32, 7)): stick(name, x, z, 1, d, PINK_ if "Board" in name else MINT_)
     f["Obby"] = o
     for j, z in enumerate((-62, -98, -134, -170, -222)):  # 벽 앞의 컵케이크 나무
         for s, n in ((-1, "L"), (1, "R")): model(f, f"Deco{n}{j}", "CupcakeTree", s * 66, z, (4, 14, 4), j * 70)
 for i, (name, floor, road, wall, stripe, cap, rib, glass) in enumerate(Z):
     z0 = -ZONE_LEN * i; mid = z0 - ZONE_LEN / 2; f = {"$className": "Folder"}
-    f["Ground"] = P([HALF * 2 + 12, 4, ZONE_LEN], [0, -2.3, mid], floor[2])
-    floor_tiles(f, "Floor", 0, mid, HALF * 2 + 12, ZONE_LEN, 17, floor[0], floor[1], floor[2],
+    pit = USE_MODELS and i == 0 and USE_OBBY
+    if pit: pit_ground(f, mix(floor[0], floor[1], 0.5), floor[2])
+    else: f["Ground"] = P([HALF * 2 + 12, 4, ZONE_LEN], [0, -2.3, mid], floor[2])
+    if not pit: floor_tiles(f, "Floor", 0, mid, HALF * 2 + 12, ZONE_LEN, 17, floor[0], floor[1], floor[2],
                 mat="Grass" if i == 1 else "SmoothPlastic")
     if i == 0 and FLOOR_TEXTURE:
-        f["FloorFloor"]["Tile"] = {"$className": "Texture", "$properties": {"Texture": f"rbxassetid://{FLOOR_TEXTURE}", "Face": "Top", "StudsPerTileU": 32, "StudsPerTileV": 32}}
+        f["FloorMiddle" if pit else "FloorFloor"]["Tile"] = {"$className": "Texture", "$properties": {"Texture": f"rbxassetid://{FLOOR_TEXTURE}", "Face": "Top", "StudsPerTileU": 32, "StudsPerTileV": 32}}
     road_strip(f, "Path", mid, ZONE_LEN, 26, road[0], road[1], road[2])
     bakery = USE_MODELS and i == 0
     for s, n in ((-1, "L"), (1, "R")):
