@@ -2,6 +2,7 @@
 -- 말랑이 그림: ViewportFrame 안에 실제 말랑이 모형을 넣어 보여줍니다.
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Looks = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Looks")) :: any
+local MeshBody = require(script.Parent:WaitForChild("MeshBody")) :: any
 local Portrait = {}
 function Portrait.clear(view: ViewportFrame)
 	for _, child in view:GetChildren() do
@@ -12,6 +13,7 @@ function Portrait.fill(view: ViewportFrame, kind: any)
 	Portrait.clear(view)
 	local model = Looks.display(kind)
 	model.Parent = view
+	if kind.mesh then task.spawn(MeshBody.dress, model, kind) end -- 모델이 준비되면 바꿔 씌웁니다
 	local size = 1.5 * kind.scale ^ 0.5
 	local camera = Instance.new("Camera")
 	camera.FieldOfView = 35

@@ -13,6 +13,7 @@ local ModelKit = require(script.Parent:WaitForChild("ModelKit")) :: any
 local viewOf = require(script.Parent:WaitForChild("MonsterView")) :: any
 local OpenEffect = require(script.Parent:WaitForChild("OpenEffect")) :: any
 local SoftBody = require(script.Parent:WaitForChild("SoftBody")) :: any
+local MeshBody = require(script.Parent:WaitForChild("MeshBody")) :: any
 local config = Shared:WaitForChild("MallangiConfig")
 local items = ReplicatedStorage:WaitForChild("Items")
 local actorFolder = ReplicatedStorage:WaitForChild("Actors")
@@ -185,13 +186,72 @@ end
 
 -- 말랑이
 type Node = { pos: Vector3, vel: Vector3, part: Part }
-type Squish = { folder: Instance, model: Model, nodes: { Node }, eyes: { Part }, cheeks: { Part }, radius: number, kind: any, label: TextLabel, shown: boolean, box: Model?, boxLabel: TextLabel?, lid: BasePart?, boxBody: BasePart?, boxed: boolean, burst: number, topper: Model?, revealed: boolean, pedestal: Model?, skinned: boolean, lastHand: Vector3? }
+type Squish = { folder: Instance, model: Model, nodes: { Node }, eyes: { Part }, cheeks: { Part }, radius: number, kind: any, label: TextLabel, shown: boolean, box: Model?, boxLabel: TextLabel?, lid: BasePart?, boxBody: BasePart?, boxed: boolean, burst: number, topper: Model?, revealed: boolean, pedestal: Model?, skinned: boolean, lastHand: Vector3?, still: MeshPart?, stillSize: Vector3, pose: any, meshed: boolean, asked: boolean }
 local squishes: { Squish } = {}
 -- 가까운 말랑이 몇 개에만 이어진 피부를 씌웁니다. 휴대폰은 메모리가 적어 하나만(내가 든 것 우선)
 local SKIN_NEAR = 110
 local skins = SoftBody.pool(visuals, if game:GetService("UserInputService").TouchEnabled then 1 else 2)
+local bodies = MeshBody.pool(visuals, if game:GetService("UserInputService").TouchEnabled then 1 else 2) -- Blender 말랑이의 늘어나는 몸
 local function showNodes(q: Squish, on: boolean)
 	for _, node in q.nodes do node.part.Transparency = if on then 0 else 1 end
+end
+local function handSpeed(q: Squish, a: Vector3?, b: Vector3?, center: Vector3, dt: number): number
+	local now = if a and b then (a + b) / 2 else center
+	local last = q.lastHand
+	q.lastHand = if a and b then now else nil
+	return if last and a and b then math.min(60, Vector3.new(now.X - last.X, 0, now.Z - last.Z).Magnitude / math.max(dt, 1e-3)) else 0
+end
+-- 도형으로 그린 몸(공, 눈, 볼)을 숨기거나 되돌립니다
+local function setMeshed(q: Squish, on: boolean)
+	if q.meshed == on then return end
+	q.meshed = on
+	if on and q.skinned then
+		skins.release(q)
+		q.skinned = false
+	end
+	showNodes(q, not on)
+	for _, list in { q.eyes, q.cheeks } do for _, part in list do part.Transparency = if on then 1 else 0 end end
+	if on then
+		if q.topper then q.topper.Parent = nil end
+	else
+		bodies.release(q)
+		if q.still then q.still.Parent = nil end
+	end
+end
+-- Blender 모델이 있는 말랑이를 그립니다. 아직 준비되지 않았으면 false를 돌려주고 예전 모습으로 그립니다
+local function drawMesh(q: Squish, a: Vector3?, b: Vector3?, stretch: number, rest: number, eye: Vector3, dt: number): boolean
+	local kind = q.kind
+	if not kind.mesh then return false end
+	if not q.still then
+		local part = ModelKit.peek(kind.mesh)
+		if not part then
+			if not q.asked then
+				q.asked = true
+				task.spawn(ModelKit.get, kind.mesh)
+			end
+			return false
+		end
+		q.still, q.stillSize = part, part.Size
+	end
+	setMeshed(q, true)
+	local still, held = q.still :: MeshPart, a ~= nil and b ~= nil
+	local center = q.nodes[(NODES + 1) // 2].pos
+	local mine = q.folder:GetAttribute("A") == player.UserId or q.folder:GetAttribute("B") == player.UserId
+	local speed = handSpeed(q, a, b, center, dt)
+	local body = bodies.get(q)
+	if body and (center - eye).Magnitude > SKIN_NEAR * 1.2 then
+		bodies.release(q)
+		body = nil
+	elseif not body and (center - eye).Magnitude < SKIN_NEAR then
+		body = bodies.take(q, mine, kind.mesh)
+	end
+	still.Parent = if body then nil else visuals
+	if body then
+		body.draw(q.pose, q.nodes, q.radius, rest, held, speed, stretch, eye, dt)
+	else
+		MeshBody.still(still, q.stillSize, q.pose, q.nodes, q.radius, rest, held, eye, dt)
+	end
+	return true
 end
 -- 피부를 씌웠으면 가운데의 굵기 배율을, 아니면 1을 돌려줍니다
 local function drawSkin(q: Squish, a: Vector3?, b: Vector3?, stretch: number, floor: number, eye: Vector3, dt: number): number
@@ -210,10 +270,7 @@ local function drawSkin(q: Squish, a: Vector3?, b: Vector3?, stretch: number, fl
 	end
 	if not body then return 1 end
 	local held = a ~= nil and b ~= nil
-	local now = if a and b then (a + b) / 2 else center
-	local speed = if q.lastHand and held then Vector3.new(now.X - q.lastHand.X, 0, now.Z - q.lastHand.Z).Magnitude / math.max(dt, 1e-3) else 0
-	q.lastHand = if held then now else nil
-	return body.draw(q.nodes, q.radius, Rules.profile, held, math.min(speed, 60), stretch, if held then nil else floor, dt)
+	return body.draw(q.nodes, q.radius, Rules.profile, held, handSpeed(q, a, b, center, dt), stretch, if held then nil else floor, dt)
 end
 local OPEN_TIME, BOX_Y = 0.75, -0.95 -- 상자가 열리는 시간, 말랑이 자리에서 상자 바닥까지
 -- 컵케이크 상자. Blender 모델이 준비되기 전에는 네모 상자를 보여줍니다. 둘 다 바닥이 기준입니다.
@@ -280,6 +337,9 @@ local function setBox(q: Squish, rarity: any)
 	end
 end
 local function paint(q: Squish)
+	setMeshed(q, false)
+	if q.still then q.still:Destroy() end
+	q.still, q.asked = nil, false
 	q.kind = Catalog.byId[q.folder:GetAttribute("Kind")]
 	local rarity = Catalog.rarity(q.kind)
 	for i, node in q.nodes do
@@ -318,6 +378,7 @@ local function addSquish(folder: Instance)
 	local q: Squish = {
 		folder = folder, model = model, nodes = nodes, eyes = pair("Eye", Looks.INK), cheeks = pair("Cheek", Looks.CHEEK),
 		radius = cfg("RestRadius"), kind = Catalog.list[1], label = tag(nodes[(NODES + 1) // 2].part, "", 4.5, 1.6), shown = false, box = nil, boxLabel = nil, lid = nil, boxBody = nil, boxed = true, burst = 0, topper = nil, revealed = false, pedestal = nil, skinned = false, lastHand = nil,
+		still = nil, stillSize = Vector3.one, pose = MeshBody.pose(), meshed = false, asked = false,
 	}
 	paint(q)
 	folder:GetAttributeChangedSignal("Kind"):Connect(function() paint(q) end)
@@ -330,6 +391,8 @@ items.ChildRemoved:Connect(function(f: Instance) -- 튜토리얼 말랑이처럼
 		if q.folder ~= f then continue end
 		table.remove(squishes, i)
 		if q.skinned then skins.release(q) end
+		setMeshed(q, false)
+		if q.still then q.still:Destroy() end
 		for _, thing in { q.model, q.box, q.topper, q.pedestal } :: { any } do thing:Destroy() end
 		break
 	end
@@ -388,6 +451,7 @@ local function drawSquish(q: Squish, dt: number, eye: Vector3)
 	if not visible then
 		-- 배달했거나 멀어지면 장식도 함께 숨깁니다. 안 그러면 그 자리에 떠 있습니다.
 		if q.topper then q.topper.Parent = nil end
+		setMeshed(q, false)
 		if q.skinned then
 			skins.release(q)
 			q.skinned, q.lastHand = false, nil
@@ -423,6 +487,8 @@ local function drawSquish(q: Squish, dt: number, eye: Vector3)
 		node.part.CFrame = CFrame.new(node.pos)
 	end
 	local center = q.nodes[(NODES + 1) // 2].pos
+	if drawMesh(q, a, b, s, restRadius, eye, dt) then return end
+	setMeshed(q, false)
 	local swell = drawSkin(q, a, b, s, floor, eye, dt)
 	if q.topper then
 		q.topper.Parent = if visible and not boxed then visuals else nil
@@ -493,10 +559,23 @@ local function watchLabel(part: Instance)
 end
 for _, part in world:GetDescendants() do watchLabel(part) end
 world.DescendantAdded:Connect(watchLabel)
+-- 진열된 말랑이(서버가 도형으로 놓음)에 Blender 모델을 씌웁니다
+local function dressShelf(model: Instance)
+	local kind = Catalog.byId[model.Name]
+	if not model:IsA("Model") or not kind or not kind.mesh then return end
+	local waited = 0
+	while model.Parent and (not model.PrimaryPart or not model:GetAttribute("Tall")) and waited < 10 do waited += task.wait(0.1) end
+	local mesh = if model.Parent and model.PrimaryPart then MeshBody.dress(model, kind) else nil
+	if mesh then
+		model.DescendantAdded:Connect(function(part: Instance) if part:IsA("BasePart") and part ~= mesh then part.Transparency = 1 end end)
+	end
+end
 
 -- 가게 간판과 손님(연출). 수입은 서버가 초마다 계산합니다.
 local plots = world:WaitForChild("Plots")
 for _, plot in plots:GetChildren() do
+	for _, model in plot:GetChildren() do task.spawn(dressShelf, model) end
+	plot.ChildAdded:Connect(dressShelf)
 	local sign = plot:WaitForChild("Sign")
 	local label = tag(sign, "빈 가게", 3.5, 2)
 	-- 가게 위에 주인 얼굴을 띄워 멀리서도 내 가게를 찾습니다
@@ -601,6 +680,16 @@ local function drawGuests(dt: number)
 	end
 end
 
+-- 로딩이 끝나면 말랑이 모델을 하나씩 미리 만들어, 박스가 열릴 때 바로 나오게 합니다
+task.spawn(function()
+	while not player:GetAttribute("LoadReady") do task.wait(0.5) end
+	for _, kind in Catalog.list do
+		if kind.mesh then
+			ModelKit.get(kind.mesh)
+			task.wait(0.1)
+		end
+	end
+end)
 RunService.RenderStepped:Connect(function(dt: number)
 	dt = math.min(dt, 1 / 20)
 	local camera = workspace.CurrentCamera

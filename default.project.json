@@ -293,6 +293,9 @@
     "ChatTag": {
      "$path": "src/client/ChatTag.client.luau"
     },
+    "MeshBody": {
+     "$path": "src/client/MeshBody.luau"
+    },
     "Words": {
      "$path": "src/client/Words.luau"
     },

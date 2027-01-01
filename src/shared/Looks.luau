@@ -87,23 +87,8 @@ local DECO: { [string]: (Body) -> () } = {
 	spout = function(b) bit(b, 0, 1.12, 0, 0.08, 0.34, 0.08, b.t); pair(b, 0.12, 1.3, 0, 0.24, 0.12, 0.1, b.t, -0.4) end,
 }
 
--- 종류 전용 그림: 이름만 보고도 알 수 있는 특징. Catalog 60종 전부 있습니다.
+-- 종류 전용 그림: 이름만 보고도 알 수 있는 특징. 2~4구역 45종에 있습니다. 1구역은 Blender 모델이라 모델을 못 그릴 때만 장식(deco)으로 그립니다.
 local ART: { [string]: (Body) -> () } = {
-	mochi = function(b) pair(b, 0.42, 0.3, -0.3, 0.22, 0.18, 0.14, b.c) end,
-	steambun = function(b) for i, x in { -0.25, 0.05, 0.3 } do bit(b, x, 1.35 + (i % 2) * 0.14, 0, 0.16, 0.3, 0.12, WHITE) end end, -- 김
-	dumpling = function(b) pair(b, 0.44, 0.28, -0.28, 0.2, 0.16, 0.14, b.c) end,
-	bread = function(b) bit(b, 0, 0.42, -0.5, 0.78, 0.62, 0.08, b.c:Lerp(WHITE, 0.45)) end, -- 잘린 단면
-	croissant = function(b) pair(b, 0.52, 0.42, 0, 0.22, 0.4, 0.6, b.t, 0.7) end, -- 양끝 뾰족
-	donut = function(b) end,
-	cake = function(b) bit(b, 0, 0.5, -0.52, 0.9, 0.7, 0.06, WHITE) end,
-	egg = function(b) bit(b, 0, 0.16, 0, 0.95, 0.2, 0.95, b.c) end, -- 흰자 퍼진 밑
-	paw = function(b) pair(b, 0.3, 0.14, -0.3, 0.26, 0.2, 0.2, b.c) end,
-	icecream = function(b) bit(b, 0.16, 1.38, -0.1, 0.22, 0.26, 0.22, Color3.fromRGB(190, 100, 112)) end, -- 체리
-	cheesecake = function(b) bit(b, 0, 0.5, -0.52, 0.85, 0.68, 0.06, b.c:Lerp(WHITE, 0.35)) end,
-	pudding = function(b) end,
-	jellybear = function(b) bit(b, 0, 0.34, -0.42, 0.44, 0.5, 0.16, b.t) end, -- 배
-	macaron = function(b) bit(b, 0, 0.82, 0, 0.86, 0.36, 0.86, b.c); bit(b, 0, 0.2, 0, 0.86, 0.36, 0.86, b.c) end, -- 꼬끄 두 장
-	golddumpling = function(b) pair(b, 0.44, 0.28, -0.28, 0.2, 0.16, 0.14, b.c) end,
 	strawberry = function(b) bit(b, 0, 0.18, -0.2, 0.4, 0.3, 0.4, b.c) end,
 	tangerine = function(b) bit(b, 0, 0.98, 0, 0.3, 0.18, 0.3, b.t) end,
 	apple = function(b) bit(b, -0.2, 0.72, -0.42, 0.16, 0.3, 0.08, WHITE) end, -- 윤기
@@ -177,6 +162,7 @@ function Looks.display(kind: any): Model
 	if kind.glow then body.Material = Enum.Material.Neon end
 	if not string.find(kind.deco, "frogeyes") then face(m, r * 0.95, b.h * 0.58, b.d * 0.49, kind.shape == "cube" or kind.shape == "stick" or kind.shape == "loaf") end
 	m.PrimaryPart = body
+	m:SetAttribute("Tall", b.h) -- 바닥에서 꼭대기까지. 고리 모양은 가운데 몸이 작아 따로 적습니다
 	return m
 end
 -- 인게임용 장식만 모은 모형: 도감과 같은 그림이 늘어나는 몸 위에 붙습니다.

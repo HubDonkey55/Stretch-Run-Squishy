@@ -23,6 +23,7 @@
 예전 번호를 이어 씁니다. v13(= D.0.13) 다음이 `D.0.14`입니다.
 
 ## 코드 위치
+- `src/client/MeshBody.luau`: Blender로 만든 1구역 말랑이 15종의 늘어나는 몸, 도감에서 만지기, 진열대와 도감 그림
 - `src/shared/Catalog.luau`: 말랑이 60종(월드1 베이커리 마을은 흔한 스퀴시 15종), 사전 설명, 몬스터 12종(구역별 3종·행동 패턴), 캐릭터 스킨 12종
 - `src/shared/Rules.luau`: 늘어남, 속도, 강화 비용 계산식
 - `src/shared/Looks.luau`: 말랑이 모양과 장식

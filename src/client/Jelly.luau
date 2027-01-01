@@ -142,7 +142,7 @@ function Jelly.new(parent: Instance, plain: boolean?): any
 	local pulls: { [any]: Pull } = {}
 	local lean, leanSpeed, squash, squashSpeed, quiet = Vector3.zero, Vector3.zero, 0, 0, 0
 	local sink, full, middle = Vector3.zero, Vector3.one, Vector3.zero -- 메시 없는 몸에서만 씁니다
-	local jelly = {}
+	local jelly = { dirs = dirs }
 	-- 몸의 자리(at), 반지름, 색을 정하고 보이게 합니다. visible이 false면 모양 계산만 합니다(고리 모양 말랑이)
 	function jelly.attach(at: CFrame, newRadii: Vector3, color: Color3, material: Enum.Material, visible: boolean)
 		radii, size = newRadii, (newRadii.X + newRadii.Y + newRadii.Z) / 3

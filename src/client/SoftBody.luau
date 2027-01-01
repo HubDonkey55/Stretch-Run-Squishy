@@ -21,6 +21,60 @@ local SoftBody = {}
 SoftBody.FEEL = FEEL
 export type Body = { attach: (color: Color3, tip: Color3) -> (), draw: (nodes: { any }, radius: number, profile: (number) -> number, held: boolean, speed: number, stretch: number, floor: number?, dt: number) -> number, hide: () -> (), destroy: () -> () }
 
+-- 고리마다 굵기가 용수철처럼 출렁입니다(0 = 제 굵기, 양수 = 굵어짐). Blender 말랑이(MeshBody.luau)도 함께 씁니다.
+SoftBody.RINGS = RINGS
+function SoftBody.shake(): any
+	local fat, fatSpeed = table.create(RINGS, 0), table.create(RINGS, 0)
+	local grip, gripSpeed, lastStretch, steps = 0, 0, 1, 0
+	local shake = { fat = fat }
+	function shake.reset()
+		for r = 1, RINGS do fat[r], fatSpeed[r] = 0, 0 end
+		grip, gripSpeed, lastStretch, steps = 0, 0, 1, 0
+	end
+	local function wobble(held: boolean, speed: number, stretch: number, dt: number)
+		gripSpeed += (((if held then 1 else 0) - grip) * 260 - gripSpeed * 15) * dt
+		grip += gripSpeed * dt
+		-- 늘어난 정도가 갑자기 바뀌면(놓쳤을 때 퉁) 가운데부터 크게 출렁입니다
+		local jerk = math.clamp((lastStretch - stretch) / math.max(dt, 1e-3), -14, 14)
+		lastStretch = stretch
+		local before = steps
+		steps += dt * (if held then math.clamp(speed / 7, 0, 4.5) else 0)
+		local stomp = math.floor(steps) ~= math.floor(before)
+		for r = 1, RINGS do
+			local t = (r - 1) / (RINGS - 1)
+			local left, right = fat[math.max(1, r - 1)], fat[math.min(RINGS, r + 1)]
+			local push = -FEEL.WOBBLE * fat[r] - FEEL.WOBBLE_DAMP * fatSpeed[r] + FEEL.SPREAD * (left + right - 2 * fat[r])
+			push += jerk * FEEL.SNAP * math.sin(math.pi * t)
+			fatSpeed[r] += push * dt
+			if stomp then -- 발걸음은 한쪽 끝에서 시작해 반대쪽으로 번집니다
+				local from = if math.floor(steps) % 2 == 0 then 0.15 else 0.85
+				fatSpeed[r] += FEEL.STEP * math.exp(-((t - from) / 0.16) ^ 2)
+			end
+		end
+		for r = 1, RINGS do
+			fat[r] = math.clamp(fat[r] + fatSpeed[r] * dt, -0.32, 0.42)
+		end
+	end
+	function shake.step(held: boolean, speed: number, stretch: number, dt: number): number -- 손에 쥔 정도(0~1)를 돌려줍니다
+		local left = math.min(dt, 0.05)
+		while left > 1e-4 do
+			local slice = math.min(left, 1 / 120)
+			wobble(held, speed, stretch, slice)
+			left -= slice
+		end
+		return grip
+	end
+	return shake
+end
+-- 마디를 부드럽게 이은 곡선 위의 자리
+function SoftBody.along(nodes: { any }, u: number): Vector3
+	local n = #nodes
+	local x = math.clamp(u, 0, 1) * (n - 1) + 1
+	local i = math.min(math.floor(x), n - 1)
+	local t = x - i
+	local a, b, c, d = nodes[math.max(1, i - 1)].pos, nodes[i].pos, nodes[i + 1].pos, nodes[math.min(n, i + 2)].pos
+	return (b * 2 + (c - a) * t + (a * 2 - b * 5 + c * 4 - d) * (t * t) + (b * 3 - a - c * 3 + d) * (t * t * t)) * 0.5
+end
 function SoftBody.new(parent: Instance): Body?
 	local mesh = AssetService:CreateEditableMesh() :: any
 	if not mesh then return nil end
@@ -65,9 +119,8 @@ function SoftBody.new(parent: Instance): Body?
 	part.Name, part.Size, part.Color, part.Material = "SoftBody", Vector3.new(LONG, THICK, THICK), Color3.new(1, 1, 1), Enum.Material.SmoothPlastic
 	part.Anchored, part.CanCollide, part.CanQuery, part.CanTouch = true, false, false, false
 
-	-- 고리마다 굵기가 용수철처럼 출렁입니다(0 = 제 굵기, 양수 = 굵어짐)
-	local fat, fatSpeed = table.create(RINGS, 0), table.create(RINGS, 0)
-	local grip, gripSpeed, lastStretch, steps = 0, 0, 1, 0
+	local shake = SoftBody.shake()
+	local fat = shake.fat
 	local axis = Vector3.xAxis -- 몸이 놓인 방향. 짧아져도 갑자기 뒤집히지 않게 기억해 둡니다
 	local body = {}
 	function body.attach(color: Color3, tip: Color3)
@@ -78,8 +131,7 @@ function SoftBody.new(parent: Instance): Body?
 			local base = color:Lerp(tip, 0.25 * t * t)
 			mesh:SetColor(colorIds[i], if up > 0 then base:Lerp(Color3.new(1, 1, 1), up * 0.14) else base:Lerp(Color3.new(0.35, 0.16, 0.24), -up * 0.13))
 		end
-		for r = 1, RINGS do fat[r], fatSpeed[r] = 0, 0 end
-		grip, gripSpeed, lastStretch, steps = 0, 0, 1, 0
+		shake.reset()
 		part.Parent = parent
 	end
 	function body.hide() part.Parent = nil end
@@ -87,47 +139,9 @@ function SoftBody.new(parent: Instance): Body?
 		part:Destroy()
 		mesh:Destroy()
 	end
-	-- 마디를 부드럽게 이은 곡선 위의 자리
-	local function along(nodes: { any }, u: number): Vector3
-		local n = #nodes
-		local x = math.clamp(u, 0, 1) * (n - 1) + 1
-		local i = math.min(math.floor(x), n - 1)
-		local t = x - i
-		local a, b, c, d = nodes[math.max(1, i - 1)].pos, nodes[i].pos, nodes[i + 1].pos, nodes[math.min(n, i + 2)].pos
-		return (b * 2 + (c - a) * t + (a * 2 - b * 5 + c * 4 - d) * (t * t) + (b * 3 - a - c * 3 + d) * (t * t * t)) * 0.5
-	end
-	local function wobble(held: boolean, speed: number, stretch: number, dt: number)
-		gripSpeed += (((if held then 1 else 0) - grip) * 260 - gripSpeed * 15) * dt
-		grip += gripSpeed * dt
-		-- 늘어난 정도가 갑자기 바뀌면(놓쳤을 때 퉁) 가운데부터 크게 출렁입니다
-		local jerk = math.clamp((lastStretch - stretch) / math.max(dt, 1e-3), -14, 14)
-		lastStretch = stretch
-		local before = steps
-		steps += dt * (if held then math.clamp(speed / 7, 0, 4.5) else 0)
-		local stomp = math.floor(steps) ~= math.floor(before)
-		for r = 1, RINGS do
-			local t = (r - 1) / (RINGS - 1)
-			local left, right = fat[math.max(1, r - 1)], fat[math.min(RINGS, r + 1)]
-			local push = -FEEL.WOBBLE * fat[r] - FEEL.WOBBLE_DAMP * fatSpeed[r] + FEEL.SPREAD * (left + right - 2 * fat[r])
-			push += jerk * FEEL.SNAP * math.sin(math.pi * t)
-			fatSpeed[r] += push * dt
-			if stomp then -- 발걸음은 한쪽 끝에서 시작해 반대쪽으로 번집니다
-				local from = if math.floor(steps) % 2 == 0 then 0.15 else 0.85
-				fatSpeed[r] += FEEL.STEP * math.exp(-((t - from) / 0.16) ^ 2)
-			end
-		end
-		for r = 1, RINGS do
-			fat[r] = math.clamp(fat[r] + fatSpeed[r] * dt, -0.32, 0.42)
-		end
-	end
 	-- 한 번 그리고, 가운데의 굵기 배율을 돌려줍니다(얼굴을 표면에 붙이는 데 씁니다)
 	function body.draw(nodes: { any }, radius: number, profile: (number) -> number, held: boolean, speed: number, stretch: number, floor: number?, dt: number): number
-		local left = math.min(dt, 0.05)
-		while left > 1e-4 do
-			local slice = math.min(left, 1 / 120)
-			wobble(held, speed, stretch, slice)
-			left -= slice
-		end
+		local grip = shake.step(held, speed, stretch, dt)
 		local n = #nodes
 		local head, tail = nodes[1].pos, nodes[n].pos
 		local span = tail - head
@@ -156,7 +170,7 @@ function SoftBody.new(parent: Instance): Body?
 			local x = -math.cos(ring / (RINGS + 1) * math.pi)
 			local u = if long > 0.1 then math.clamp(x * half / long + 0.5, 0, 1) else 0.5
 			-- 마디가 휜 만큼 몸도 휩니다(길이 방향은 빼고)
-			local bend = along(nodes, u) - (middle + axis * ((u - 0.5) * long))
+			local bend = SoftBody.along(nodes, u) - (middle + axis * ((u - 0.5) * long))
 			bend -= axis * bend:Dot(axis)
 			local center = middle + axis * (x * half) + bend * (0.35 + 0.65 * pulled)
 			if ring == 0 or ring == RINGS + 1 then

@@ -13,6 +13,8 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Catalog = require(Shared:WaitForChild("Catalog")) :: any
 local Looks = require(Shared:WaitForChild("Looks")) :: any
 local Jelly = require(script.Parent:WaitForChild("Jelly")) :: any
+local MeshBody = require(script.Parent:WaitForChild("MeshBody")) :: any
+local ModelKit = require(script.Parent:WaitForChild("ModelKit")) :: any
 local DayNight = require(script.Parent:WaitForChild("DayNight")) :: any
 local player = Players.LocalPlayer
 local playerGui = player:WaitForChild("PlayerGui")
@@ -51,7 +53,7 @@ make("UIPadding", { PaddingTop = UDim.new(0.24, 0), PaddingBottom = UDim.new(0.2
 gui.Parent = playerGui
 
 type Follow = { part: BasePart, from: CFrame, at: number }
-type View = { stage: Folder, model: Model, at: CFrame, follows: { Follow }, eye: Vector3, look: Vector3 }
+type View = { stage: Folder, model: Model, at: CFrame, follows: { Follow }, skin: any, eye: Vector3, look: Vector3 }
 local jelly: any = nil -- 지금 만지는 몸(soft나 plain)
 local soft: any, plain: any = nil, nil -- 메시로 만든 몸 / 메시 없이 만든 대신할 몸
 local opening = false
@@ -69,6 +71,7 @@ local function close()
 	if not now then return end
 	view, holding = nil, nil
 	if jelly then jelly.hide() end
+	if now.skin then now.skin.destroy() end
 	now.stage:Destroy()
 	DayNight.hold(false)
 	RunService:UnbindFromRenderStep("SquishView")
@@ -106,6 +109,7 @@ local function open(kind: any)
 	end
 	if not soft and not plain then plain = Jelly.new(workspace, true) end
 	jelly = soft or plain
+	local shape = if kind.mesh then ModelKit.get(kind.mesh) else nil -- Blender 모델(못 만들면 예전 모습으로)
 	opening = false
 	if view or busy() then return end -- 만드는 동안 상황이 바뀐 경우
 	DayNight.hold(true) -- 밤에도 밝은 오후 빛에서 봅니다
@@ -117,9 +121,27 @@ local function open(kind: any)
 	local model = Looks.display(kind) :: Model
 	local body = model.PrimaryPart :: BasePart
 	local radii, ring = radiiOf(kind, body)
+	local skin: any = nil
+	if shape then
+		local scale = MeshBody.scale(shape.Size, 1.5 * kind.scale ^ 0.5)
+		local place = base * CFrame.new(0, shape.Size.Y * scale / 2, 0)
+		opening = true
+		jelly.attach(place, shape.Size / 2 * scale, body.Color, Enum.Material.SmoothPlastic, false)
+		local ok, made = pcall(MeshBody.touch, stage, kind, place, scale, jelly)
+		opening = false
+		if ok then skin = made else warn("[말랑이] 모델을 만지지 못합니다: " .. tostring(made)) end
+		if busy() then -- 만드는 동안 말랑이를 들었으면 열지 않습니다
+			if skin then skin.destroy() end
+			jelly.hide()
+			stage:Destroy()
+			DayNight.hold(false)
+			return
+		end
+		if skin then radii = shape.Size / 2 * scale end
+	end
 	local tall = radii.Y * 2
 	model:PivotTo(base * CFrame.new(0, radii.Y, 0))
-	local at = body.CFrame
+	local at = if skin then base * CFrame.new(0, radii.Y, 0) else body.CFrame
 	local function block(size: Vector3, where: Vector3, color: Color3): any
 		return make("Part", { Size = size, CFrame = base * CFrame.new(where), Color = color, Material = Enum.Material.SmoothPlastic, Anchored = true, CanCollide = false, CanQuery = false, CanTouch = false, CastShadow = false }, stage)
 	end
@@ -128,9 +150,9 @@ local function open(kind: any)
 	local lamp = block(Vector3.one, Vector3.new(5, 8, -10), WHITE)
 	lamp.Transparency = 1
 	make("PointLight", { Color = Color3.fromRGB(255, 244, 236), Brightness = 0.9, Range = 40, Shadows = false }, lamp)
-	model.Parent = stage
 	local follows: { Follow } = {}
-	do
+	if not skin then
+		model.Parent = stage
 		jelly.attach(at, radii, body.Color, Enum.Material.SmoothPlastic, not ring) -- 빛나는 말랑이도 크게 볼 때는 눈이 편한 재질로
 		for _, part in model:GetDescendants() do
 			if not part:IsA("BasePart") then continue end
@@ -148,7 +170,7 @@ local function open(kind: any)
 	local wide = camera.ViewportSize.X / math.max(camera.ViewportSize.Y, 1)
 	local far = math.max(tall, radii.X * 2) * 2.35 * math.max(1, 0.9 / math.max(wide, 0.1)) -- 세로로 긴 화면에서는 뒤로 물러납니다
 	local eye, look = (base * CFrame.new(0, tall * 0.5 + far * 0.13, -far)).Position, (base * CFrame.new(0, tall * 0.5 + far * 0.015, 0)).Position
-	view = { stage = stage, model = model, at = at, follows = follows, eye = eye, look = look }
+	view = { stage = stage, model = model, at = at, follows = follows, skin = skin, eye = eye, look = look }
 	title.Text, hint.Text = kind.name, HINT
 	mainGui.Enabled, gui.Enabled = false, true
 	click()
@@ -210,6 +232,7 @@ RunService.RenderStepped:Connect(function(dt: number)
 	local now = view
 	if not now then return end
 	jelly.step(dt)
+	if now.skin and not jelly.isQuiet() then now.skin.draw() end
 	for _, f in now.follows do f.part.CFrame = now.at * (CFrame.new(jelly.moved(f.at)) * f.from) end
 end)
 

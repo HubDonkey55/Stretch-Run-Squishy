@@ -120,7 +120,7 @@ local function arrange(p: Profile)
 			model = Looks.display(rank.kind)
 			p.shelf[id] = model
 		end
-		model:PivotTo(slot.CFrame * CFrame.new(0, slot.Size.Y / 2 + model.PrimaryPart.Size.Y / 2, 0) * CFrame.Angles(0, if slot.Position.X < 0 then -math.pi / 2 else math.pi / 2, 0))
+		model:PivotTo(slot.CFrame * CFrame.new(0, slot.Size.Y / 2 + model:GetAttribute("Tall") / 2, 0) * CFrame.Angles(0, if slot.Position.X < 0 then -math.pi / 2 else math.pi / 2, 0))
 		if fresh then
 			label(p, rank.kind, rank.stars)
 			model.Parent = plot

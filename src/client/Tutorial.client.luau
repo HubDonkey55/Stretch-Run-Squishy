@@ -12,6 +12,7 @@ local Fonts = require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Catalog = require(Shared:WaitForChild("Catalog")) :: any
 local Looks = require(Shared:WaitForChild("Looks")) :: any
+local MeshBody = require(script.Parent:WaitForChild("MeshBody")) :: any
 local items = ReplicatedStorage:WaitForChild("Items")
 local player = Players.LocalPlayer
 local playerGui = player:WaitForChild("PlayerGui")
@@ -93,6 +94,7 @@ local function cutscene()
 		local model = Looks.display(Catalog.byId.pudding) :: Model
 		local body = model.PrimaryPart :: BasePart
 		model:PivotTo(ground * CFrame.new(0, body.Size.Y / 2, 0))
+		MeshBody.dress(model, Catalog.byId.pudding)
 		local parts: { { part: BasePart, size: Vector3, at: CFrame } } = {}
 		for _, part in model:GetDescendants() do
 			if part:IsA("BasePart") then table.insert(parts, { part = part, size = part.Size, at = ground:ToObjectSpace(part.CFrame) }) end

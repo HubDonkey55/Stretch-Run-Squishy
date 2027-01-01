@@ -15,11 +15,27 @@ def two(n):
 # 가판대는 재질을 바꾸는 나무 몸통(MarketBody)과 그대로 두는 천막·간판(MarketCloth)으로 나눠 내보냅니다. 팔레트 색으로 나눕니다.
 WOOD = {(206, 156, 100), (193, 134, 84), (146, 108, 78), (225, 173, 116), (230, 202, 150), (190, 150, 114)}
 SPLIT = {"MarketStand": (("MarketBody", True), ("MarketCloth", False))}
-FOLDERS = ("", "SquishyMarket", os.path.join("Festival", "Berry"), os.path.join("Festival", "Lobby"), os.path.join("Festival", "Wheel", "Kit"), "VillageBoard")  # 게임에 넣는 모델이 있는 폴더
+SQUISHY = os.path.join("World1Squishy", "FBX")  # 말랑이. 이름 앞에 Squishy를 붙이고, 긴 모서리를 미리 나눠 둡니다
+FOLDERS = ("", "SquishyMarket", os.path.join("Festival", "Berry"), os.path.join("Festival", "Lobby"), os.path.join("Festival", "Wheel", "Kit"), "VillageBoard", SQUISHY)  # 게임에 넣는 모델이 있는 폴더
 FILES = sorted(p for d in FOLDERS for p in glob.glob(os.path.join(HERE, d, "*.fbx")))
 ONLY = set(sys.argv[1:]) & {os.path.splitext(os.path.basename(p))[0] for p in FILES}
 JOBS = [(path, name, wood) for path in FILES for base in [os.path.splitext(os.path.basename(path))[0]] if not ONLY or base in ONLY
-        for name, wood in SPLIT.get(base, ((base, None),))]
+        for name, wood in SPLIT.get(base, (("Squishy" + base if SQUISHY in path else base, None),))]
+def finer(tris, most):  # most보다 긴 모서리를 반으로 나눕니다. 모서리마다 길이로만 정하므로 이웃 면과 틈이 벌어지지 않습니다
+    while True:
+        out, split = [], False
+        for p, n, c in tris:
+            long = [(p[i] - p[(i + 1) % 3]).length > most for i in range(3)]
+            if not any(long): out.append((p, n, c)); continue
+            split = True; k = max(range(3), key=lambda i: (p[i] - p[(i + 1) % 3]).length); p, n, long = p[k:] + p[:k], n[k:] + n[:k], long[k:] + long[:k]
+            ring = []
+            for i in range(3):
+                ring.append((p[i], n[i]))
+                if long[i]: j = (i + 1) % 3; ring.append(((p[i] + p[j]) / 2, (n[i] + n[j]).normalized()))
+            ring = ring[1:] + ring[:1]  # 가장 긴 모서리의 가운데에서 부채꼴로 나눕니다
+            for q in range(1, len(ring) - 1): out.append(([ring[0][0], ring[q][0], ring[q + 1][0]], [ring[0][1], ring[q][1], ring[q + 1][1]], c))
+        tris = out
+        if not split: return tris
 for path, name, wood in JOBS:
     bpy.ops.wm.read_factory_settings(use_empty=True); bpy.ops.import_scene.fbx(filepath=path)
     ob = next(o for o in bpy.data.objects if o.type == "MESH"); me = ob.data; me.calc_loop_triangles()
@@ -31,20 +47,17 @@ for path, name, wood in JOBS:
         return px[k:k + 3]
     tris = [(t, color(t)) for t in me.loop_triangles]
     if wood is not None: tris = [(t, c) for t, c in tris if (tuple(round(x * 255) for x in c) in WOOD) == wood]
-    used = sorted({i for t, _ in tris for i in t.vertices}); new = {i: q for q, i in enumerate(used)}
-    pts = [turn(M @ me.vertices[i].co) for i in used]
+    shapes = [([turn(M @ me.vertices[i].co) for i in t.vertices], [turn(N @ Vector(me.corner_normals[l].vector)).normalized() for l in t.loops], c) for t, c in tris]
+    pts = [p for tri, _, _ in shapes for p in tri]
     lo = Vector([min(p[i] for p in pts) for i in range(3)]); hi = Vector([max(p[i] for p in pts) for i in range(3)]); size = hi - lo
-    verts, vid, vmap = [], {}, []
-    for p in pts:  # 0~MAXI로 눈금을 매겨 짧게 저장
-        k = tuple(round((p[i] - lo[i]) / size[i] * MAXI) for i in range(3)); vmap.append(vid.setdefault(k, len(vid)))
-    verts = list(vid); norms, cols, faces = {}, {}, []
-    for t, rgb in tris:
-        v = [vmap[new[i]] for i in t.vertices]
+    if SQUISHY in path: shapes = finer(shapes, 0.46)  # 눌리고 늘어날 때 면이 고르게 휘게
+    vid, norms, cols, faces = {}, {}, {}, []
+    for tri, turned, rgb in shapes:  # 점은 0~MAXI로 눈금을 매겨 짧게 저장
+        v = [vid.setdefault(tuple(round((p[i] - lo[i]) / size[i] * MAXI) for i in range(3)), len(vid)) for p in tri]
         if len(set(v)) < 3: continue
-        n = []
-        for l in t.loops:
-            d = turn(N @ Vector(me.corner_normals[l].vector)).normalized(); n.append(norms.setdefault(tuple(round((c + 1) * 45) for c in d), len(norms)))
+        n = [norms.setdefault(tuple(round((c + 1) * 45) for c in d), len(norms)) for d in turned]
         c = cols.setdefault(tuple(round(x * 91) for x in rgb), len(cols)); faces.append((*v, *n, c))
+    verts = list(vid)
     center = (lo + hi) / 2
     src = f"""--!strict
 -- {name}: assets/blender/export_to_game.py가 만든 파일입니다. 직접 고치지 마세요.

@@ -33,8 +33,9 @@ local function newMesh(): EditableMesh
 	end
 	error("모델을 만들 메모리가 부족합니다")
 end
-local function fill(mesh: EditableMesh, data: any, tint: Color3?): MeshPart
-	local size: Vector3 = data.size
+-- 데이터의 점, 법선, 색, 면을 메시에 넣고 점 번호를 돌려줍니다. box가 있으면 그 크기를 꽉 채웁니다(계속 고칠 메시용)
+local function pour(mesh: EditableMesh, data: any, tint: Color3?, box: Vector3?): { number }
+	local size: Vector3 = box or data.size
 	local vertices: { number }, normals: { number }, colors: { number } = {}, {}, {}
 	for i = 0, #data.vertices // 6 - 1 do -- 모델의 한가운데를 원점으로
 		local x, y, z = pairAt(data.vertices, i * 3), pairAt(data.vertices, i * 3 + 1), pairAt(data.vertices, i * 3 + 2)
@@ -55,6 +56,14 @@ local function fill(mesh: EditableMesh, data: any, tint: Color3?): MeshPart
 		local color = colors[string.byte(data.faceColors, i + 1) - 35]
 		mesh:SetFaceColors(face, { color, color, color })
 	end
+	return vertices
+end
+local function still(part: MeshPart)
+	part.Color, part.Material = Color3.new(1, 1, 1), Enum.Material.SmoothPlastic
+	part.Anchored, part.CanCollide, part.CanQuery, part.CanTouch = true, false, false, false
+end
+local function fill(mesh: EditableMesh, data: any, tint: Color3?): MeshPart
+	pour(mesh, data, tint)
 	mesh:RemoveUnused()
 	-- 더 고치지 않을 모양이므로 가벼운 형태로 바꿔 메모리를 아낍니다. 안 되면 원래 것을 씁니다.
 	local content = Content.fromObject(mesh)
@@ -65,8 +74,8 @@ local function fill(mesh: EditableMesh, data: any, tint: Color3?): MeshPart
 		mesh:Destroy() -- 다음 모델이 쓸 메모리를 바로 돌려줍니다
 	end
 	local part = AssetService:CreateMeshPartAsync(content, { CollisionFidelity = Enum.CollisionFidelity.Box })
-	part.Size, part.Color, part.Material = size, Color3.new(1, 1, 1), Enum.Material.SmoothPlastic
-	part.Anchored, part.CanCollide, part.CanQuery, part.CanTouch = true, false, false, false
+	part.Size = data.size
+	still(part)
 	return part
 end
 -- 한 번에 하나씩만 만듭니다. 여러 개를 동시에 만들면 메모리 한도를 넘어 일부가 빈 상자로 남습니다.
@@ -109,5 +118,36 @@ function ModelKit.get(kind: string, tint: Color3?): MeshPart?
 		making[key] = nil :: any
 	end
 	return ModelKit.peek(kind, tint)
+end
+-- 점을 계속 움직일 수 있는 모델(말랑이 몸). 점 번호 i의 제자리는 home[i](-1~1, 모델 크기의 절반이 1)입니다.
+-- 메모리를 많이 쓰므로 꼭 필요한 몇 개만 만들고 destroy로 지웁니다. box는 움직일 수 있는 범위(스터드)입니다.
+export type Live = { part: MeshPart, mesh: any, ids: { number }, home: { Vector3 }, size: Vector3, destroy: () -> () }
+function ModelKit.live(kind: string, box: Vector3): Live?
+	while busy do task.wait() end
+	busy = true
+	local mesh: any = nil
+	local ok, result = pcall(function(): Live?
+		mesh = AssetService:CreateEditableMesh()
+		if not mesh then return nil end
+		local data = ModelKit.data(kind)
+		local zero = pour(mesh, data, nil, box)
+		local ids, home = {}, {}
+		for i = 0, #data.vertices // 6 - 1 do
+			ids[i + 1] = zero[i]
+			home[i + 1] = Vector3.new(pairAt(data.vertices, i * 3), pairAt(data.vertices, i * 3 + 1), pairAt(data.vertices, i * 3 + 2)) / TOP * 2 - Vector3.one
+		end
+		local part = AssetService:CreateMeshPartAsync(Content.fromObject(mesh), { CollisionFidelity = Enum.CollisionFidelity.Box })
+		part.Size = box
+		still(part)
+		return { part = part, mesh = mesh, ids = ids, home = home, size = data.size, destroy = function()
+			part:Destroy()
+			mesh:Destroy()
+		end }
+	end)
+	busy = false
+	if ok then return result end
+	if mesh then mesh:Destroy() end
+	warn("[모델] 말랑이 몸을 만들지 못했습니다: " .. tostring(result))
+	return nil
 end
 return ModelKit

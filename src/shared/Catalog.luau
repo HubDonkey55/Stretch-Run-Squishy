@@ -4,7 +4,7 @@
 export type Kind = {
 	id: string, name: string, zone: number, rarity: number, income: number,
 	shape: string, deco: string, color: Color3, tip: Color3, scale: number, stiffness: number, damping: number, slipAt: number, glow: boolean?,
-	desc: string, home: string, study: string,
+	desc: string, home: string, study: string, mesh: string?,
 }
 export type Rarity = { name: string, english: string, color: Color3, hex: string, weight: number }
 local function rgb(r: number, g: number, b: number): Color3 return Color3.fromRGB(r, g, b) end
@@ -80,6 +80,13 @@ local INFO: { [string]: { string } } = {
 	galaxy = { "별 소용돌이 우주 모양 말랑이예요.", "우리 은하는 소용돌이 모양이에요." },
 	king = { "왕관과 망토를 쓴 왕 말랑이예요.", "왕관은 지위를 나타내는 장식이에요." },
 }
+-- Blender 모델이 있는 말랑이: id = src/models의 이름. 여기 없으면 Looks.luau의 도형으로 그립니다
+local MESH: { [string]: string } = {
+	mochi = "SquishyCreamBun", steambun = "SquishyPretzel", dumpling = "SquishyStrawberry", bread = "SquishyMilkToast", croissant = "SquishyCroissant",
+	donut = "SquishyBerryDonut", cake = "SquishyBerryWaffle", egg = "SquishyMelonBread", paw = "SquishyMacaron",
+	icecream = "SquishyFishMacaron", cheesecake = "SquishyBerryCake", pudding = "SquishyPudding",
+	jellybear = "SquishySoftServe", macaron = "SquishyRainbowCake", golddumpling = "SquishyButter",
+}
 local function add(zone: number, rarity: number, id: string, name: string, shape: string, deco: string, color: Color3, tip: Color3, feel: string, desc: string?, study: string?)
 	local key = zone .. "-" .. rarity
 	tier[key] = (tier[key] or 0) + 1
@@ -90,6 +97,7 @@ local function add(zone: number, rarity: number, id: string, name: string, shape
 		scale = SCALE[zone] * (1 + 0.05 * (rarity - 1)), stiffness = f[1], damping = f[2], slipAt = f[3], glow = rarity == 5 and zone == 4,
 		desc = desc or (if INFO[id] then INFO[id][1] else name .. "입니다. 양끝을 잡고 쭈욱 늘려서 옮겨요."),
 		home = ZONE_HOME[zone],
+		mesh = MESH[id],
 		study = study or (if INFO[id] then INFO[id][2] else "늘릴수록 빨라지지만, 한계를 넘으면 놓쳐요."),
 	})
 end
@@ -99,21 +107,22 @@ end
 
 -- 1구역(월드1): 베이커리 마을 — 문구점·빵집에서 흔히 보는 말랑이 (15종)
 -- add(구역, 등급, id, 이름, 모양, 장식, 몸 색, 포인트 색, 느낌, 사전 설명, 공부 포인트)
-add(1, 1, "mochi", "모찌 말랑이", "bun", "dots", rgb(250, 247, 239), rgb(240, 205, 213), "basic", "하얀 찹쌀떡 모양. 누르면 천천히 원래대로 돌아와요.", "찹쌀떡은 찹쌀가루를 쪄서 만든 떡이에요.")
-add(1, 1, "steambun", "찐빵 말랑이", "bun", "swirl", rgb(244, 239, 231), rgb(213, 199, 182), "slow", "김이 모락모락 나는 찐빵 모양이에요.", "찐빵은 반죽을 쪄서 부풀린 빵이에요.")
-add(1, 1, "dumpling", "만두 말랑이", "bun", "fold", rgb(246, 234, 223), rgb(221, 187, 168), "basic", "주름이 예쁜 만두 모양이에요.", "만두피의 주름은 속이 새지 않게 오므린 자국이에요.")
-add(1, 1, "bread", "식빵 말랑이", "loaf", "crust", rgb(234, 219, 194), rgb(157, 120, 90), "slow", "둥글게 부푼 식빵 한 덩이 모양이에요.", "식빵은 틀에 넣어 구워 네모난 모양이 돼요.")
-add(1, 1, "croissant", "크로와상 말랑이", "bun", "segments", rgb(206, 175, 138), rgb(158, 115, 80), "basic", "겹겹이 말린 크로와상 모양이에요.", "크로와상은 반죽과 버터를 여러 겹 접어 구워요.")
-add(1, 2, "donut", "딸기 도넛 말랑이", "ring", "icing sprinkles", rgb(227, 194, 172), rgb(227, 158, 183), "bouncy", "분홍 아이싱에 알록달록 스프링클이 뿌려졌어요.", "도넛의 구멍은 속까지 골고루 익히려고 뚫어요.")
-add(1, 2, "cake", "딸기 케이크 말랑이", "cube", "layers cream berry", rgb(250, 237, 240), rgb(229, 166, 183), "wobbly", "생크림과 딸기가 올라간 케이크 한 조각이에요.", "케이크는 층층이 쌓은 스펀지와 크림으로 만들어요.")
-add(1, 2, "egg", "반숙란 말랑이", "egg", "yolk", rgb(247, 245, 241), rgb(211, 169, 104), "wobbly", "노른자가 반짝이는 반숙 달걀 모양이에요.", "반숙은 노른자가 완전히 굳지 않은 상태예요.")
-add(1, 2, "paw", "고양이 발바닥 말랑이", "paw", "pawpads", rgb(250, 242, 239), rgb(231, 174, 187), "stretchy", "분홍 젤리 발바닥이 콕콕 찍혀 있어요.", "고양이 발바닥 젤리는 걸을 때 충격을 줄여줘요.")
-add(1, 3, "icecream", "아이스크림 말랑이", "egg", "scoop sprinkles", rgb(244, 216, 227), rgb(177, 141, 108), "bouncy", "콘 위에 동그란 아이스크림이 얹혔어요.", "아이스크림은 얼리면서 저어 공기를 넣어 부드럽게 만들어요.")
-add(1, 3, "cheesecake", "치즈케이크 말랑이", "cube", "layers cream berry", rgb(225, 209, 165), rgb(174, 144, 111), "slow", "꾸덕한 치즈케이크 한 조각이에요.", "치즈케이크는 크림치즈가 주재료예요.")
-add(1, 3, "pudding", "푸딩 말랑이", "bun", "cap cherry", rgb(222, 203, 143), rgb(138, 98, 68), "wobbly", "캐러멜 소스가 흘러내리는 푸딩이에요.", "푸딩은 달걀과 우유를 굳혀 만든 디저트예요.")
-add(1, 4, "jellybear", "젤리곰 말랑이", "bun", "roundears snout", rgb(226, 155, 176), rgb(240, 205, 216), "stretchy", "반투명한 젤리곰 모양이에요. 길게 늘어나요.", "젤리는 젤라틴이 굳어서 탱글한 식감이 나요.")
-add(1, 4, "macaron", "마카롱 말랑이", "bun", "filling", rgb(205, 224, 240), rgb(236, 189, 208), "firm", "파스텔 마카롱 두 장 사이에 크림이 끼었어요.", "마카롱 꼬끄는 아몬드가루와 머랭으로 만들어요.")
-add(1, 5, "golddumpling", "황금 만두 말랑이", "bun", "fold crown sparkle", rgb(216, 191, 120), rgb(236, 228, 189), "basic", "베이커리 마을의 보물. 왕관을 쓴 황금 만두예요.", "황금은 녹슬지 않아 보물로 쓰여 왔어요.")
+-- 2027-01-01에 Codex 모델 15종으로 모습과 이름을 바꿨습니다. 저장된 기록이 끊기지 않게 id는 예전 이름 그대로 둡니다(같은 등급끼리 바꿈)
+add(1, 1, "mochi", "크림빵 말랑이", "bun", "cap", rgb(246, 214, 150), rgb(226, 150, 84), "basic", "속에 크림을 가득 채운 동그란 빵이에요.", "빵은 효모가 만든 가스 때문에 부풀어요.")
+add(1, 1, "steambun", "프레첼 말랑이", "ring", "seeds", rgb(196, 118, 72), rgb(248, 240, 226), "slow", "매듭처럼 꼬인 쫀득한 프레첼이에요.", "프레첼의 진한 갈색은 굽기 전에 알칼리 물에 담가서 생겨요.")
+add(1, 1, "dumpling", "딸기 말랑이", "egg", "leaf seeds", rgb(214, 92, 100), rgb(244, 214, 140), "basic", "잎 모자를 쓴 새빨간 딸기예요.", "딸기 겉의 씨처럼 보이는 것이 진짜 열매예요.")
+add(1, 1, "bread", "우유 식빵 말랑이", "loaf", "crust", rgb(248, 230, 196), rgb(206, 134, 76), "slow", "뽀얀 속살이 보이는 도톰한 식빵이에요.", "식빵은 틀에 넣어 구워 네모난 모양이 돼요.")
+add(1, 1, "croissant", "크루아상 말랑이", "bun", "segments", rgb(236, 178, 104), rgb(214, 140, 74), "basic", "겹겹이 말린 크루아상 모양이에요.", "크루아상은 반죽과 버터를 여러 겹 접어 구워요.")
+add(1, 2, "donut", "딸기 도넛 말랑이", "ring", "icing sprinkles", rgb(232, 186, 120), rgb(232, 138, 160), "bouncy", "분홍 아이싱에 알록달록 스프링클이 뿌려졌어요.", "도넛의 구멍은 속까지 골고루 익히려고 뚫어요.")
+add(1, 2, "cake", "딸기 와플 말랑이", "cube", "layers cream berry", rgb(240, 186, 108), rgb(224, 142, 74), "wobbly", "바삭한 와플 사이에 크림을 넣고 딸기를 올렸어요.", "와플의 네모난 홈은 겉을 더 바삭하게 해줘요.")
+add(1, 2, "egg", "멜론빵 말랑이", "bun", "dots", rgb(246, 238, 196), rgb(164, 210, 164), "wobbly", "그물 무늬가 있는 동그란 멜론빵이에요.", "멜론빵은 빵 반죽 위에 쿠키 반죽을 덮어 구워요.")
+add(1, 2, "paw", "핑크 마카롱 말랑이", "bun", "filling", rgb(232, 138, 156), rgb(250, 242, 232), "stretchy", "분홍 과자 두 장 사이에 크림이 끼었어요.", "마카롱은 아몬드가루와 달걀흰자 거품으로 만들어요.")
+add(1, 3, "icecream", "마카롱 붕어빵 말랑이", "bun", "filling tailfin", rgb(232, 182, 106), rgb(232, 150, 170), "bouncy", "붕어빵 사이에 분홍 크림을 넣었어요.", "붕어빵은 물고기 모양 틀에 구워서 붙은 이름이에요.")
+add(1, 3, "cheesecake", "딸기 생크림 케이크 말랑이", "cube", "layers cream berry", rgb(250, 242, 232), rgb(232, 150, 168), "slow", "생크림과 딸기가 올라간 케이크예요.", "케이크는 층층이 쌓은 스펀지와 크림으로 만들어요.")
+add(1, 3, "pudding", "캐러멜 푸딩 말랑이", "bun", "cap cherry", rgb(246, 222, 146), rgb(138, 84, 60), "wobbly", "캐러멜 소스가 흘러내리는 푸딩이에요.", "푸딩은 달걀과 우유를 굳혀 만든 디저트예요.")
+add(1, 4, "jellybear", "딸기 소프트아이스크림 말랑이", "egg", "scoop", rgb(240, 166, 186), rgb(226, 164, 92), "stretchy", "빙글빙글 올린 딸기 아이스크림이에요. 길게 늘어나요.", "아이스크림은 얼리면서 저어 공기를 넣어 부드럽게 만들어요.")
+add(1, 4, "macaron", "레인보우 케이크 말랑이", "cube", "layers cream", rgb(246, 240, 232), rgb(172, 152, 214), "firm", "일곱 빛깔로 층층이 쌓은 케이크예요.", "무지개는 물방울에서 빛이 꺾여 생겨요.")
+add(1, 5, "golddumpling", "버터 말랑이", "stick", "sparkle", rgb(246, 214, 106), rgb(250, 236, 170), "basic", "베이커리 마을의 보물. 반짝이는 노란 버터예요.", "버터는 우유의 지방을 모아 굳힌 거예요.")
 -- 2구역: 한정판 과일 모찌 (20종)
 add(2, 1, "strawberry", "딸기 모찌", "egg", "leaf seeds", rgb(211, 135, 142), rgb(231, 215, 174), "basic")
 add(2, 1, "tangerine", "귤 모찌", "ball", "leaf", rgb(213, 164, 112), rgb(229, 204, 166), "bouncy")
