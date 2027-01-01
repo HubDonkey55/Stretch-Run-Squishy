@@ -1,6 +1,11 @@
 # 월드 1 · 베이커리 말랑이 15종
 
-![기본 표정](Collection.jpg)
+[첫 15종 비교 시안](Collection.jpg) · [Claude 연동 자료](Integration/README.md)
+
+멜론빵과 푸딩은 아래 수정본이 최신이다. 반광과 잔결은 Blender에서 렌더링한 예시다.
+
+![멜론빵](Integration/Melon.jpg)
+![푸딩](Integration/Custard.jpg)
 
 ## 모델 목록
 
@@ -16,8 +21,8 @@
 |희귀|딸기 도넛|[BerryDonut](FBX/BerryDonut.fbx)|2316|3.13 × 3.208 × 1.177|
 |희귀|딸기 와플|[BerryWaffle](FBX/BerryWaffle.fbx)|1982|2.52 × 2.135 × 2.181|
 |희귀|핑크 마카롱|[Macaron](FBX/Macaron.fbx)|1716|2.68 × 2.418 × 1.799|
-|희귀|멜론빵|[MelonBread](FBX/MelonBread.fbx)|3000|2.714 × 2.501 × 1.923|
-|초희귀|캐러멜 푸딩|[Pudding](FBX/Pudding.fbx)|1780|2.56 × 2.3 × 2.713|
+|희귀|멜론빵|[MelonBread](FBX/MelonBread.fbx)|3000|2.84 × 2.775 × 1.825|
+|초희귀|캐러멜 푸딩|[Pudding](FBX/Pudding.fbx)|2904|2.496 × 2.364 × 2.851|
 |초희귀|딸기 생크림 케이크|[BerryCake](FBX/BerryCake.fbx)|1998|2.46 × 2.139 × 2.649|
 |초희귀|마카롱 붕어빵|[FishMacaron](FBX/FishMacaron.fbx)|2772|3.228 × 1.589 × 1.779|
 |전설|레인보우 케이크|[RainbowCake](FBX/RainbowCake.fbx)|2552|2.44 × 2.036 × 2.324|

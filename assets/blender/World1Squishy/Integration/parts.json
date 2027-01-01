@@ -1,0 +1,322 @@
+{
+ "BerryCake": {
+  "vertices": 1043,
+  "face": [
+   [
+    714,
+    1043
+   ]
+  ],
+  "top": [],
+  "bodyCenter": [
+   0.0,
+   1.32442,
+   0.02971
+  ],
+  "radii": [
+   1.23,
+   1.32442,
+   1.04
+  ],
+  "lockFaceX": false
+ },
+ "BerryDonut": {
+  "vertices": 1208,
+  "face": [
+   [
+    969,
+    1208
+   ]
+  ],
+  "top": [],
+  "bodyCenter": [
+   0.0,
+   0.58848,
+   0.03911
+  ],
+  "radii": [
+   1.565,
+   0.58848,
+   1.565
+  ],
+  "lockFaceX": false
+ },
+ "BerryWaffle": {
+  "vertices": 1045,
+  "face": [
+   [
+    776,
+    1045
+   ]
+  ],
+  "top": [],
+  "bodyCenter": [
+   0.0,
+   1.09042,
+   0.00731
+  ],
+  "radii": [
+   1.26,
+   1.09042,
+   1.06
+  ],
+  "lockFaceX": false
+ },
+ "Butter": {
+  "vertices": 206,
+  "face": [
+   [
+    105,
+    206
+   ]
+  ],
+  "top": [],
+  "bodyCenter": [
+   0.0,
+   0.5265,
+   0.02394
+  ],
+  "radii": [
+   1.94,
+   0.5265,
+   0.68
+  ],
+  "lockFaceX": true
+ },
+ "CreamBun": {
+  "vertices": 730,
+  "face": [
+   [
+    419,
+    730
+   ]
+  ],
+  "top": [],
+  "bodyCenter": [
+   0.0,
+   0.77518,
+   0.01938
+  ],
+  "radii": [
+   1.42,
+   0.77518,
+   1.1086
+  ],
+  "lockFaceX": false
+ },
+ "Croissant": {
+  "vertices": 864,
+  "face": [
+   [
+    673,
+    864
+   ]
+  ],
+  "top": [],
+  "bodyCenter": [
+   0.0,
+   0.82943,
+   0.0
+  ],
+  "radii": [
+   1.72165,
+   0.82943,
+   0.97722
+  ],
+  "lockFaceX": false
+ },
+ "FishMacaron": {
+  "vertices": 1430,
+  "face": [
+   [
+    1329,
+    1430
+   ]
+  ],
+  "top": [],
+  "bodyCenter": [
+   0.0,
+   0.88926,
+   0.00714
+  ],
+  "radii": [
+   1.61378,
+   0.88926,
+   0.78744
+  ],
+  "lockFaceX": false
+ },
+ "Macaron": {
+  "vertices": 882,
+  "face": [
+   [
+    601,
+    882
+   ]
+  ],
+  "top": [],
+  "bodyCenter": [
+   0.0,
+   0.89969,
+   0.00892
+  ],
+  "radii": [
+   1.34,
+   0.89969,
+   1.2
+  ],
+  "lockFaceX": false
+ },
+ "MilkToast": {
+  "vertices": 718,
+  "face": [
+   [
+    404,
+    718
+   ]
+  ],
+  "top": [],
+  "bodyCenter": [
+   0.0,
+   1.12,
+   0.04397
+  ],
+  "radii": [
+   1.22,
+   1.12,
+   0.7045
+  ],
+  "lockFaceX": false
+ },
+ "Pretzel": {
+  "vertices": 1274,
+  "face": [
+   [
+    945,
+    1274
+   ]
+  ],
+  "top": [],
+  "bodyCenter": [
+   0.0,
+   1.12235,
+   0.03689
+  ],
+  "radii": [
+   1.485,
+   1.12235,
+   0.57596
+  ],
+  "lockFaceX": false
+ },
+ "RainbowCake": {
+  "vertices": 1322,
+  "face": [
+   [
+    1011,
+    1322
+   ]
+  ],
+  "top": [],
+  "bodyCenter": [
+   0.0,
+   1.1618,
+   0.01809
+  ],
+  "radii": [
+   1.22,
+   1.1618,
+   1.0
+  ],
+  "lockFaceX": false
+ },
+ "SoftServe": {
+  "vertices": 1113,
+  "face": [
+   [
+    799,
+    1113
+   ]
+  ],
+  "top": [],
+  "bodyCenter": [
+   0.0,
+   1.58719,
+   0.0
+  ],
+  "radii": [
+   1.05661,
+   1.58719,
+   0.954
+  ],
+  "lockFaceX": false
+ },
+ "Strawberry": {
+  "vertices": 936,
+  "face": [
+   [
+    625,
+    936
+   ]
+  ],
+  "top": [],
+  "bodyCenter": [
+   0.0,
+   1.2748,
+   0.0
+  ],
+  "radii": [
+   1.19,
+   1.2748,
+   0.97992
+  ],
+  "lockFaceX": false
+ },
+ "Pudding": {
+  "vertices": 1474,
+  "face": [
+   [
+    1163,
+    1474
+   ]
+  ],
+  "top": [
+   [
+    785,
+    1162
+   ]
+  ],
+  "bodyCenter": [
+   0.0,
+   0.865,
+   0.0
+  ],
+  "radii": [
+   1.248,
+   0.865,
+   1.18186
+  ],
+  "lockFaceX": false
+ },
+ "MelonBread": {
+  "vertices": 1516,
+  "face": [
+   [
+    1202,
+    1516
+   ]
+  ],
+  "top": [],
+  "bodyCenter": [
+   0.0,
+   0.9125,
+   0.0
+  ],
+  "radii": [
+   1.42,
+   0.9125,
+   1.357
+  ],
+  "lockFaceX": false
+ }
+}
