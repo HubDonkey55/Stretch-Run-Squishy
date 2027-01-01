@@ -1,0 +1,14 @@
+<meta charset="utf-8">
+<style>body{font:14px sans-serif;padding:10px;color:#25204b}a{display:block;margin:7px 0;background:#eef1ff;padding:10px;border-radius:6px}button{padding:7px 12px}</style>
+<strong>말랑이 베이커리 · PNG 3×</strong><p id="state">원본 레이어 추출 중…</p><div id="files"></div>
+<button onclick="parent.postMessage({pluginMessage:'close'},'*')">닫기</button>
+<script>
+onmessage=({data})=>{
+ const m=data.pluginMessage;if(!m)return;
+ if(m.status)document.querySelector('#state').textContent=m.status;
+ if(m.file){const a=document.createElement('a');a.download=m.file;a.textContent=m.file;
+ a.href=URL.createObjectURL(new Blob([m.data],{type:'image/png'}));
+ document.querySelector('#files').appendChild(a);}
+}
+</script>
+
