@@ -5,6 +5,7 @@ local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local UserInputService = game:GetService("UserInputService")
+local Fonts = require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("Fonts")) :: any
 local List = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("News")) :: any
 local remote = ReplicatedStorage:WaitForChild("MallangiInput") :: RemoteEvent
 local items = ReplicatedStorage:WaitForChild("Items")
@@ -34,11 +35,11 @@ make("UISizeConstraint", { MaxSize = Vector2.new(560, 540) }, panel)
 make("UICorner", { CornerRadius = UDim.new(0, 18) }, panel)
 make("UIStroke", { Color = Color3.fromRGB(150, 116, 88), Thickness = 5 }, panel)
 local HEAD, FOOT = if touch then 38 else 54, if touch then 48 else 66
-local title = make("TextLabel", { Name = "Title", Position = UDim2.fromOffset(0, 4), Size = UDim2.new(1, 0, 0, HEAD - 4), BackgroundTransparency = 1, Font = Enum.Font.GothamBold, TextSize = if touch then 20 else 28, TextColor3 = INK, Text = "" }, panel)
+local title = make("TextLabel", { Name = "Title", Position = UDim2.fromOffset(0, 4), Size = UDim2.new(1, 0, 0, HEAD - 4), BackgroundTransparency = 1, FontFace = Fonts.title, TextSize = if touch then 20 else 28, TextColor3 = INK, Text = "" }, panel)
 local list = make("ScrollingFrame", { Name = "List", Position = UDim2.fromOffset(14, HEAD), Size = UDim2.new(1, -28, 1, -HEAD - FOOT), BackgroundTransparency = 1, BorderSizePixel = 0, ScrollBarThickness = 6, ScrollBarImageColor3 = SOFT, CanvasSize = UDim2.new(), AutomaticCanvasSize = Enum.AutomaticSize.Y }, panel)
 make("UIListLayout", { Padding = UDim.new(0, 10), SortOrder = Enum.SortOrder.LayoutOrder }, list)
 make("UIPadding", { PaddingRight = UDim.new(0, 10) }, list)
-local close = make("TextButton", { Name = "Close", AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0.5, 0, 1, -8), Size = UDim2.fromOffset(if touch then 150 else 190, FOOT - 16), BackgroundColor3 = PINK, BorderSizePixel = 0, Font = Enum.Font.GothamBold, TextSize = if touch then 17 else 21, TextColor3 = WHITE, Text = "좋아요!" }, panel)
+local close = make("TextButton", { Name = "Close", AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0.5, 0, 1, -8), Size = UDim2.fromOffset(if touch then 150 else 190, FOOT - 16), BackgroundColor3 = PINK, BorderSizePixel = 0, FontFace = Fonts.title, TextSize = if touch then 17 else 21, TextColor3 = WHITE, Text = "좋아요!" }, panel)
 make("UICorner", { CornerRadius = UDim.new(1, 0) }, close)
 
 local small, big = if touch then 13 else 17, if touch then 16 else 21
@@ -49,12 +50,12 @@ local function fill(entries: { any })
 		make("UICorner", { CornerRadius = UDim.new(0, 8) }, card)
 		make("UIPadding", { PaddingTop = UDim.new(0, 10), PaddingBottom = UDim.new(0, 12), PaddingLeft = UDim.new(0, 14), PaddingRight = UDim.new(0, 14) }, card)
 		make("UIListLayout", { Padding = UDim.new(0, 5), SortOrder = Enum.SortOrder.LayoutOrder }, card)
-		local function line(order: number, text: string, size: number, color: Color3, font: Enum.Font)
-			make("TextLabel", { Name = "Line" .. order, LayoutOrder = order, Size = UDim2.new(1, 0, 0, 0), AutomaticSize = Enum.AutomaticSize.Y, BackgroundTransparency = 1, Font = font, TextSize = size, TextColor3 = color, TextWrapped = true, TextXAlignment = Enum.TextXAlignment.Left, Text = text }, card)
+		local function line(order: number, text: string, size: number, color: Color3, font: Font)
+			make("TextLabel", { Name = "Line" .. order, LayoutOrder = order, Size = UDim2.new(1, 0, 0, 0), AutomaticSize = Enum.AutomaticSize.Y, BackgroundTransparency = 1, FontFace = font, TextSize = size, TextColor3 = color, TextWrapped = true, TextXAlignment = Enum.TextXAlignment.Left, Text = text }, card)
 		end
-		line(1, entry.title, big, INK, Enum.Font.GothamBold)
-		line(2, entry.version .. "  ·  " .. entry.date, small - 3, SOFT, Enum.Font.Gotham)
-		for n, text in entry.lines do line(2 + n, "• " .. text, small, INK, Enum.Font.GothamMedium) end
+		line(1, entry.title, big, INK, Fonts.title)
+		line(2, entry.version .. "  ·  " .. entry.date, small - 3, SOFT, Fonts.body)
+		for n, text in entry.lines do line(2 + n, "• " .. text, small, INK, Fonts.body) end
 	end
 	list.CanvasPosition = Vector2.new()
 end

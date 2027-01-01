@@ -8,6 +8,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local TweenService = game:GetService("TweenService")
 local UserInputService = game:GetService("UserInputService")
+local Fonts = require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("Fonts")) :: any
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Catalog = require(Shared:WaitForChild("Catalog")) :: any
 local Looks = require(Shared:WaitForChild("Looks")) :: any
@@ -55,7 +56,7 @@ local function cutscene()
 	local camera = workspace.CurrentCamera :: Camera
 	local gui = make("ScreenGui", { Name = "TutorialCutscene", IgnoreGuiInset = true, ResetOnSpawn = false, DisplayOrder = 600 })
 	-- 화면 크기에 비례(Scale)하되 휴대폰에서도 누를 수 있는 크기를 지킵니다
-	local skip = make("TextButton", { Name = "Skip", AnchorPoint = Vector2.new(1, 1), Position = UDim2.fromScale(0.96, 0.93), Size = UDim2.fromScale(0.2, 0.1), BackgroundColor3 = PINK, BorderSizePixel = 0, Font = Enum.Font.GothamBold, TextScaled = true, TextColor3 = WHITE, Text = "건너뛰기 / Skip" }, gui)
+	local skip = make("TextButton", { Name = "Skip", AnchorPoint = Vector2.new(1, 1), Position = UDim2.fromScale(0.96, 0.93), Size = UDim2.fromScale(0.2, 0.1), BackgroundColor3 = PINK, BorderSizePixel = 0, FontFace = Fonts.title, TextScaled = true, TextColor3 = WHITE, Text = "건너뛰기 / Skip" }, gui)
 	make("UISizeConstraint", { MinSize = Vector2.new(130, 44), MaxSize = Vector2.new(300, 72) }, skip)
 	make("UICorner", { CornerRadius = UDim.new(1, 0) }, skip)
 	make("UIPadding", { PaddingTop = UDim.new(0.24, 0), PaddingBottom = UDim.new(0.24, 0), PaddingLeft = UDim.new(0.1, 0), PaddingRight = UDim.new(0.1, 0) }, skip)
@@ -161,7 +162,7 @@ local function guide()
 	local folder = make("Folder", { Name = "TutorialGuide" }, workspace)
 	local gui = make("ScreenGui", { Name = "TutorialGuide", ResetOnSpawn = false, DisplayOrder = 20 }, playerGui)
 	-- PC는 HUD가 아래에 있어 위쪽, 휴대폰은 위쪽 버튼과 아래쪽 늘어남 막대 사이에 놓습니다
-	local line = make("TextLabel", { Name = "Line", AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.fromScale(0.5, if touch then 0.52 else 0.18), Size = UDim2.fromScale(if touch then 0.4 else 0.5, if touch then 0.1 else 0.07), BackgroundColor3 = WHITE, BackgroundTransparency = 0.1, BorderSizePixel = 0, Font = Enum.Font.GothamBold, TextScaled = true, TextColor3 = INK, Text = "" }, gui)
+	local line = make("TextLabel", { Name = "Line", AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.fromScale(0.5, if touch then 0.52 else 0.18), Size = UDim2.fromScale(if touch then 0.4 else 0.5, if touch then 0.1 else 0.07), BackgroundColor3 = WHITE, BackgroundTransparency = 0.1, BorderSizePixel = 0, FontFace = Fonts.title, TextScaled = true, TextColor3 = INK, Text = "" }, gui)
 	make("UICorner", { CornerRadius = UDim.new(1, 0) }, line)
 	make("UIPadding", { PaddingTop = UDim.new(0.22, 0), PaddingBottom = UDim.new(0.22, 0), PaddingLeft = UDim.new(0.05, 0), PaddingRight = UDim.new(0.05, 0) }, line)
 	-- 도착점 표시: 바닥의 납작한 원

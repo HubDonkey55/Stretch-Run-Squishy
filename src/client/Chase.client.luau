@@ -6,6 +6,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local GuiService = game:GetService("GuiService")
 local UserInputService = game:GetService("UserInputService")
+local Fonts = require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("Fonts")) :: any
 local viewOf = require(script.Parent:WaitForChild("MonsterView")) :: any -- 나를 쫓는 몬스터만
 local actors = ReplicatedStorage:WaitForChild("Actors")
 local items = ReplicatedStorage:WaitForChild("Items")
@@ -29,8 +30,8 @@ local box = make("Frame", { Name = "Box", AnchorPoint = Vector2.new(0.5, 0), Pos
 make("UICorner", { CornerRadius = UDim.new(0, 18) }, box)
 make("UIStroke", { Color = WHITE, Thickness = 3 }, box)
 local scale = make("UIScale", {}, box)
-local head = make("TextLabel", { Name = "Head", Size = UDim2.new(1, 0, 0.62, 0), BackgroundTransparency = 1, Font = Enum.Font.GothamBlack, TextSize = if touch then 19 else 29, TextColor3 = WHITE, Text = "도망쳐!" }, box)
-local far = make("TextLabel", { Name = "Far", Position = UDim2.fromScale(0, 0.58), Size = UDim2.new(1, 0, 0.36, 0), BackgroundTransparency = 1, Font = Enum.Font.GothamBold, TextSize = if touch then 12 else 16, TextColor3 = WHITE, Text = "" }, box)
+local head = make("TextLabel", { Name = "Head", Size = UDim2.new(1, 0, 0.62, 0), BackgroundTransparency = 1, FontFace = Fonts.title, TextSize = if touch then 19 else 29, TextColor3 = WHITE, Text = "도망쳐!" }, box)
+local far = make("TextLabel", { Name = "Far", RichText = true, Position = UDim2.fromScale(0, 0.58), Size = UDim2.new(1, 0, 0.36, 0), BackgroundTransparency = 1, FontFace = Fonts.title, TextSize = if touch then 12 else 16, TextColor3 = WHITE, Text = "" }, box)
 local function place() -- 세로로 든 휴대폰은 위쪽 버튼 두 줄 아래로
 	box.Position = UDim2.new(0.5, 0, 0, if touch and gui.AbsoluteSize.X < 480 then 182 else 8)
 end
@@ -71,7 +72,7 @@ RunService.Heartbeat:Connect(function(dt: number)
 			local close = danger < CLOSE
 			head.Text = if close then "바로 뒤에 있어요!" else "도망쳐!"
 			box.BackgroundColor3 = if close then DEEP else ROSE
-			far.Text = string.format("마을까지 %d", math.max(0, math.ceil(HOME_Z - root.Position.Z)))
+			far.Text = Fonts.mix(string.format("마을까지 %d", math.max(0, math.ceil(HOME_Z - root.Position.Z))), "run")
 		end
 	end
 	-- 두근거림. 움직임 줄이기를 켠 사람에게는 가만히 둡니다

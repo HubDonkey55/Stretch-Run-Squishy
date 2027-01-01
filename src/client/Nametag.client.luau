@@ -4,6 +4,7 @@
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local TweenService = game:GetService("TweenService")
+local Fonts = require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("Fonts")) :: any
 local Ranks = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Ranks")) :: any
 local INK, WHITE, MINT = Color3.fromRGB(53, 23, 45), Color3.fromRGB(255, 252, 246), Color3.fromRGB(196, 232, 212)
 
@@ -27,12 +28,13 @@ local function attach(player: Player, character: Model)
 	if old then old:Destroy() end
 	local gui = make("BillboardGui", { Name = "Nametag", Adornee = head, Size = UDim2.fromScale(7, 2.5), StudsOffsetWorldSpace = Vector3.new(0, 2.5, 0), MaxDistance = 110, LightInfluence = 0, ResetOnSpawn = false })
 	local function line(name: string, y: number, height: number, color: Color3): any
-		local text = make("TextLabel", { Name = name, Position = UDim2.fromScale(0, y), Size = UDim2.fromScale(1, height), BackgroundTransparency = 1, Font = Enum.Font.GothamBold, TextScaled = true, TextColor3 = color, Text = "" }, gui)
+		local text = make("TextLabel", { Name = name, Position = UDim2.fromScale(0, y), Size = UDim2.fromScale(1, height), BackgroundTransparency = 1, FontFace = Fonts.title, TextScaled = true, TextColor3 = color, Text = "" }, gui)
 		make("UIStroke", { Color = INK, Thickness = 2 }, text)
 		return text
 	end
 	local rankText, nameText, levelText = line("Rank", 0, 0.36, WHITE), line("Name", 0.36, 0.36, WHITE), line("Level", 0.73, 0.27, MINT)
 	nameText.Text = player.DisplayName
+	rankText.FontFace, levelText.RichText = Fonts.rank, true
 	local shown: any = nil
 	local function dress(rank: any) -- 칭호가 바뀔 때만 다시 칠합니다
 		shown = rank
@@ -57,7 +59,7 @@ local function attach(player: Player, character: Model)
 		if rank ~= shown then dress(rank) end
 		local rebirth = (player:GetAttribute("Rebirth") or 0) :: number
 		local level = "Lv." .. ((player:GetAttribute("SpeedLevel") or 0) :: number)
-		levelText.Text = if rebirth > 0 then string.format("환생 %d · %s", rebirth, level) else level
+		levelText.Text = Fonts.mix(if rebirth > 0 then string.format("환생 %d · %s", rebirth, level) else level, "stat")
 	end
 	for _, name in { "Rank", "Rebirth", "SpeedLevel" } do table.insert(links, player:GetAttributeChangedSignal(name):Connect(refresh)) end
 	refresh()

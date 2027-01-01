@@ -36,7 +36,7 @@ def board_text(part, text, size, face, px=40):  # 판 표면에 직접 쓰는 �
     part["Text" + face] = {"$className": "SurfaceGui", "$properties": {"Face": face, "SizingMode": "FixedSize",
         "CanvasSize": [round(size[0] * px), round(size[1] * px)], "LightInfluence": 0, "MaxDistance": 260},
         "Label": {"$className": "TextLabel", "$properties": {"Position": {"UDim2": [[0.05, 0], [0.1, 0]]}, "Size": {"UDim2": [[0.9, 0], [0.8, 0]]},
-            "BackgroundTransparency": 1, "Font": "GothamBold", "TextScaled": True, "TextColor3": [0.2078, 0.0902, 0.1765], "Text": text}}}
+            "BackgroundTransparency": 1, "FontFace": {"Font": {"family": "rbxassetid://12187361718", "weight": "ExtraBold", "style": "Normal"}}, "TextScaled": True, "TextColor3": [0.2078, 0.0902, 0.1765], "Text": text}}}
 
 def shade(c, f): return tuple(max(0, min(255, int(v * f))) for v in c)
 def mix(a, b, t): return tuple(int(a[i] + (b[i] - a[i]) * t) for i in range(3))
@@ -568,7 +568,7 @@ SOUNDS = {"Click": (15675059323, 0.4, False), "Open": (15675028888, 0.35, False)
           "ChaseMusic": (0, 0.5, True), "Death": (0, 0.6, False)}
 proj = {"name": f"Stretch Run Squishy {VERSION}", "tree": {"$className": "DataModel",
     "ReplicatedStorage": {"$className": "ReplicatedStorage", "Shared": {"$className": "Folder", "Catalog": L("shared/Catalog.luau"),
-        "Rules": L("shared/Rules.luau"), "Goals": L("shared/Goals.luau"), "News": L("shared/News.luau"), "Ranks": L("shared/Ranks.luau"), "Daily": L("shared/Daily.luau"), "Looks": L("shared/Looks.luau"), "Models": {"$path": "src/models"},
+        "Rules": L("shared/Rules.luau"), "Goals": L("shared/Goals.luau"), "News": L("shared/News.luau"), "Ranks": L("shared/Ranks.luau"), "Daily": L("shared/Daily.luau"), "Fonts": L("shared/Fonts.luau"), "Looks": L("shared/Looks.luau"), "Models": {"$path": "src/models"},
         "MallangiConfig": {"$className": "Configuration", "$attributes": {**{k: F(v) for k, v in cfg.items()}, "CurrencyName": {"String": "코인"}, "DevShowAll": {"Bool": DEV_SHOW_ALL}, "OwnerShowAll": {"Bool": OWNER_SHOW_ALL}, "OwnerFreeCoins": {"Bool": OWNER_FREE_COINS}}}}},
     "ReplicatedFirst": {"$className": "ReplicatedFirst", "Loading": {**L("loading/Loading.client.luau"), "Toy3D": L("loading/Toy3D.luau"), "Toy2D": L("loading/Toy2D.luau")}},  # 로딩창
     "ServerScriptService": {"$className": "ServerScriptService", "Mallangi": {"$className": "Folder", "Main": L("server/Main.server.luau"),

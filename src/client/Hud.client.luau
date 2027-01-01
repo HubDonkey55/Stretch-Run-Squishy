@@ -9,6 +9,7 @@ local UserInputService = game:GetService("UserInputService")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Catalog = require(Shared:WaitForChild("Catalog")) :: any
 local Rules = require(Shared:WaitForChild("Rules")) :: any
+local Fonts = require(Shared:WaitForChild("Fonts")) :: any
 local Portrait = require(script.Parent:WaitForChild("Portrait")) :: any
 local config = Shared:WaitForChild("MallangiConfig")
 local remote = ReplicatedStorage:WaitForChild("MallangiInput") :: RemoteEvent
@@ -129,8 +130,8 @@ local function refreshMoney()
 	local filled = math.clamp(level / math.max(top, 1), 0, 1)
 	find("Hud/Stats/LevelFill").Size = UDim2.new(filled, 54 * (1 - filled), 0, 50) -- 0단계에도 말랑이 얼굴은 보이게
 	local purse = if player:GetAttribute("FreeCoins") then "무한" else Rules.short(coins) -- 게임 소유자는 무한 코인
-	find("Hud/Stats/Coins").Text = purse .. ' <font size="22">' .. currency .. "</font>"
-	find("Hud/Stats/PerSecond").Text = "+" .. Rules.short((player:GetAttribute("Income") or 0) :: number) .. '<font size="17">/초</font>'
+	find("Hud/Stats/Coins").Text = Fonts.hangul(purse) .. " " .. Fonts.unit(currency, 22)
+	find("Hud/Stats/PerSecond").Text = "+" .. Fonts.hangul(Rules.short((player:GetAttribute("Income") or 0) :: number)) .. Fonts.unit("/초", 17)
 	find("ShopPanel/Coins").Text = purse .. " " .. currency
 	local detail = find("ShopPanel/List/Speed/Detail")
 	if level >= top then

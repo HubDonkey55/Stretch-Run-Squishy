@@ -8,6 +8,7 @@ local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
 local UserInputService = game:GetService("UserInputService")
 local Shared = game:GetService("ReplicatedStorage"):WaitForChild("Shared")
+local Fonts = require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("Fonts")) :: any
 local config = Shared:WaitForChild("MallangiConfig")
 local Rules = require(Shared:WaitForChild("Rules")) :: any
 local ModelKit = require(script.Parent:WaitForChild("ModelKit")) :: any
@@ -130,7 +131,7 @@ local function snore(): (BasePart, { TextLabel }) -- 달 옆으로 떠오르는 
 	local letters = {}
 	for i = 1, 3 do
 		local z = Instance.new("TextLabel")
-		z.BackgroundTransparency, z.Text, z.Font, z.TextScaled = 1, "z", Enum.Font.FredokaOne, true
+		z.BackgroundTransparency, z.Text, z.FontFace, z.TextScaled = 1, "z", Fonts.fun, true
 		z.TextColor3, z.AnchorPoint, z.Parent = Color3.fromRGB(222, 226, 250), Vector2.new(0.5, 0.5), gui
 		letters[i] = z
 	end

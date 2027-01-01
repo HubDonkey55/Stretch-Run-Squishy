@@ -4,6 +4,7 @@
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local UserInputService = game:GetService("UserInputService")
+local Fonts = require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("Fonts")) :: any
 local drawHouse = require(script.Parent:WaitForChild("HomeIcon")) :: any
 local remote = ReplicatedStorage:WaitForChild("MallangiInput") :: RemoteEvent
 local items = ReplicatedStorage:WaitForChild("Items")
@@ -43,7 +44,7 @@ button.Parent = gui
 drawHouse(button)
 if not touch then
 	local word = Instance.new("TextLabel")
-	word.Name, word.Text, word.Font, word.TextSize, word.TextColor3 = "Word", "집으로", Enum.Font.GothamBold, 14, WHITE
+	word.Name, word.Text, word.FontFace, word.TextSize, word.TextColor3 = "Word", "집으로", Fonts.title, 14, WHITE
 	word.BackgroundTransparency, word.Position, word.Size = 1, UDim2.new(0, 0, 1, 3), UDim2.new(1, 0, 0, 18)
 	local edge = Instance.new("UIStroke")
 	edge.Color, edge.Thickness, edge.Parent = INK, 2, word

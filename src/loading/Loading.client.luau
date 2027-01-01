@@ -24,6 +24,7 @@ local TIPS = {
 	"상자 색을 보면 말랑이 등급을 알 수 있어요.",
 	"혼자여도 괜찮아요. 친구가 반대쪽을 잡아 줘요.",
 }
+local KOREAN = Font.new("rbxassetid://12187361718", Enum.FontWeight.ExtraBold) -- Shared/Fonts.luau의 title과 같은 나눔고딕
 local function make(class: string, props: { [string]: any }, parent: Instance?): any
 	local item = Instance.new(class) :: any
 	for key, value in props do item[key] = value end
@@ -38,7 +39,7 @@ local function blob(parent: Instance, color: Color3, z: number, outline: number?
 	return f
 end
 local function text(parent: Instance, words: string, z: number, color: Color3, props: { [string]: any }): any
-	local label = make("TextLabel", { AnchorPoint = Vector2.new(0.5, 0.5), BackgroundTransparency = 1, Font = Enum.Font.GothamBold, TextScaled = true, TextColor3 = color, Text = words, ZIndex = z }, parent)
+	local label = make("TextLabel", { AnchorPoint = Vector2.new(0.5, 0.5), BackgroundTransparency = 1, FontFace = KOREAN, TextScaled = true, TextColor3 = color, Text = words, ZIndex = z }, parent)
 	for key, value in props do label[key] = value end
 	return label
 end
@@ -59,7 +60,7 @@ local function backdrop(on: boolean)
 	root.BackgroundTransparency = if on then 0 else 1
 	for _, d in flat do d.Visible = on end
 end
-text(root, "Stretch Run Squishy", 60, INK, { Position = UDim2.fromScale(0.5, 0.13), Size = UDim2.fromScale(0.8, 0.12), Font = Enum.Font.FredokaOne })
+text(root, "Stretch Run Squishy", 60, INK, { Position = UDim2.fromScale(0.5, 0.13), Size = UDim2.fromScale(0.8, 0.12), FontFace = Font.new("rbxasset://fonts/families/FredokaOne.json") })
 local hint = text(root, "", 60, CHOCO, { Position = UDim2.fromScale(0.5, 0.225), Size = UDim2.fromScale(0.8, 0.045) })
 local bar = blob(root, WHITE, 60, 3)
 bar.Position, bar.Size = UDim2.fromScale(0.5, 0.875), UDim2.fromScale(0.56, 0.042)
@@ -68,11 +69,11 @@ fill.AnchorPoint = Vector2.new(0, 0.5)
 fill.Position, fill.Size = UDim2.fromScale(0, 0.5), UDim2.fromScale(0, 1)
 local percent = text(bar, "0%", 62, INK, { Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(1, 0.74) })
 local tip = text(root, TIPS[1], 60, INK, { Position = UDim2.fromScale(0.5, 0.943), Size = UDim2.fromScale(0.86, 0.036) })
-local skip = make("TextButton", { AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.fromScale(0.98, 0.875), Size = UDim2.fromScale(0.17, 0.062), BackgroundColor3 = CHOCO, BorderSizePixel = 0, Font = Enum.Font.GothamBold, TextScaled = true, TextColor3 = WHITE, Text = "바로 시작", Visible = false, ZIndex = 70 }, root)
+local skip = make("TextButton", { AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.fromScale(0.98, 0.875), Size = UDim2.fromScale(0.17, 0.062), BackgroundColor3 = CHOCO, BorderSizePixel = 0, FontFace = KOREAN, TextScaled = true, TextColor3 = WHITE, Text = "바로 시작", Visible = false, ZIndex = 70 }, root)
 make("UICorner", { CornerRadius = UDim.new(1, 0) }, skip)
 make("UIPadding", { PaddingTop = UDim.new(0.2, 0), PaddingBottom = UDim.new(0.2, 0), PaddingLeft = UDim.new(0.08, 0), PaddingRight = UDim.new(0.08, 0) }, skip)
 -- 로딩이 끝나면 진행 막대 자리에 나오는 시작 버튼. 누를 때까지 말랑이를 계속 만질 수 있습니다.
-local start = make("TextButton", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.863), Size = UDim2.fromScale(0.34, 0.082), BackgroundColor3 = Color3.fromRGB(206, 104, 138), BorderSizePixel = 0, AutoButtonColor = true, Font = Enum.Font.GothamBold, TextScaled = true, TextColor3 = WHITE, Text = "게임 시작!", Visible = false, ZIndex = 72 }, root)
+local start = make("TextButton", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.863), Size = UDim2.fromScale(0.34, 0.082), BackgroundColor3 = Color3.fromRGB(206, 104, 138), BorderSizePixel = 0, AutoButtonColor = true, FontFace = KOREAN, TextScaled = true, TextColor3 = WHITE, Text = "게임 시작!", Visible = false, ZIndex = 72 }, root)
 make("UICorner", { CornerRadius = UDim.new(1, 0) }, start)
 make("UIStroke", { Color = WHITE, Thickness = 4, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, start)
 make("UIPadding", { PaddingTop = UDim.new(0.18, 0), PaddingBottom = UDim.new(0.18, 0), PaddingLeft = UDim.new(0.08, 0), PaddingRight = UDim.new(0.08, 0) }, start)

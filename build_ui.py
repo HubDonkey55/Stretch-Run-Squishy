@@ -51,8 +51,8 @@ MUTED_TXT = rgb("#7A617A")
 
 FONT_BOLD = {
     "Font": {
-        "family": "rbxasset://fonts/families/GothamSSm.json",
-        "weight": "Bold",
+        "family": "rbxassetid://12187361718",  # 나눔고딕. src/shared/Fonts.luau와 같은 글꼴
+        "weight": "ExtraBold",
         "style": "Normal",
     }
 }
@@ -1172,6 +1172,7 @@ def ui():
             BackgroundColor3=PLUM_CARD,
             TextXAlignment="Center",
             TextColor3=CREAM,
+            FontFace={"Font": {"family": "rbxasset://fonts/families/BuilderSans.json", "weight": "ExtraBold", "style": "Normal"}},  # 영어와 숫자만 있는 곳
             ZIndex=4,
         ), U(0.5, -51, 1, -26)),
         "Reward": E(

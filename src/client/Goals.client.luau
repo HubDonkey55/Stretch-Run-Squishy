@@ -4,6 +4,7 @@
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local UserInputService = game:GetService("UserInputService")
+local Fonts = require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("Fonts")) :: any
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local List = require(Shared:WaitForChild("Goals")) :: any
 local Rules = require(Shared:WaitForChild("Rules")) :: any
@@ -28,15 +29,15 @@ local side = if touch then 1 else 0
 local W, H = if touch then 196 else 264, if touch then 28 else 36 -- 폭, 버튼 높이
 local ROW = if touch then 27 else 40
 local holder = make("Frame", { Name = "Holder", AnchorPoint = Vector2.new(side, 0), Position = if touch then UDim2.new(1, -8, 0, 52) else UDim2.new(0, 14, 0.42, 0), Size = UDim2.fromOffset(W, H + 6 + ROW * 3 + (if touch then 8 else 32)), BackgroundTransparency = 1 }, gui)
-local button = make("TextButton", { Name = "Button", AnchorPoint = Vector2.new(side, 0), Position = UDim2.fromScale(side, 0), Size = UDim2.fromOffset(if touch then 116 else 176, H), BackgroundColor3 = PINK, BorderSizePixel = 0, Font = Enum.Font.GothamBold, TextSize = if touch then 13 else 16, TextColor3 = WHITE, Text = "" }, holder)
+local button = make("TextButton", { Name = "Button", AnchorPoint = Vector2.new(side, 0), Position = UDim2.fromScale(side, 0), Size = UDim2.fromOffset(if touch then 116 else 176, H), BackgroundColor3 = PINK, BorderSizePixel = 0, FontFace = Fonts.title, TextSize = if touch then 13 else 16, TextColor3 = WHITE, Text = "" }, holder)
 round(button, H // 2)
 local panel = make("Frame", { Name = "Panel", Position = UDim2.fromOffset(0, H + 6), Size = UDim2.new(1, 0, 1, -H - 6), BackgroundColor3 = WHITE, BackgroundTransparency = 0.08, BorderSizePixel = 0, Visible = not touch }, holder)
 round(panel, 12)
 local rows: { any } = {}
 for i = 1, 3 do
 	local y = 4 + (i - 1) * ROW
-	local text = make("TextLabel", { Name = "Goal" .. i, Position = UDim2.fromOffset(10, y), Size = UDim2.new(1, -58, 0, ROW - 9), BackgroundTransparency = 1, Font = Enum.Font.GothamBold, TextSize = if touch then 11 else 14, TextColor3 = INK, TextXAlignment = Enum.TextXAlignment.Left, Text = "" }, panel)
-	local count = make("TextLabel", { Name = "Count" .. i, AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -10, 0, y), Size = UDim2.fromOffset(40, ROW - 9), BackgroundTransparency = 1, Font = Enum.Font.GothamBold, TextSize = if touch then 11 else 14, TextColor3 = INK, TextXAlignment = Enum.TextXAlignment.Right, Text = "" }, panel)
+	local text = make("TextLabel", { Name = "Goal" .. i, Position = UDim2.fromOffset(10, y), Size = UDim2.new(1, -58, 0, ROW - 9), BackgroundTransparency = 1, FontFace = Fonts.title, TextSize = if touch then 11 else 14, TextColor3 = INK, TextXAlignment = Enum.TextXAlignment.Left, Text = "" }, panel)
+	local count = make("TextLabel", { Name = "Count" .. i, RichText = true, AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -10, 0, y), Size = UDim2.fromOffset(40, ROW - 9), BackgroundTransparency = 1, FontFace = Fonts.title, TextSize = if touch then 11 else 14, TextColor3 = INK, TextXAlignment = Enum.TextXAlignment.Right, Text = "" }, panel)
 	local bar = make("Frame", { Name = "Bar" .. i, Position = UDim2.fromOffset(10, y + ROW - 9), Size = UDim2.new(1, -20, 0, 5), BackgroundColor3 = BACK, BorderSizePixel = 0 }, panel)
 	round(bar, 3)
 	local fill = make("Frame", { Name = "Fill", Size = UDim2.fromScale(0, 1), BackgroundColor3 = FILL, BorderSizePixel = 0 }, bar)
@@ -44,7 +45,7 @@ for i = 1, 3 do
 	rows[i] = { text = text, count = count, fill = fill }
 end
 local foot: any = nil
-if not touch then foot = make("TextLabel", { Name = "Foot", AnchorPoint = Vector2.new(0, 1), Position = UDim2.new(0, 10, 1, -5), Size = UDim2.new(1, -20, 0, 18), BackgroundTransparency = 1, Font = Enum.Font.Gotham, TextSize = 12, TextColor3 = INK, TextTransparency = 0.25, TextXAlignment = Enum.TextXAlignment.Left, Text = "" }, panel) end
+if not touch then foot = make("TextLabel", { Name = "Foot", AnchorPoint = Vector2.new(0, 1), Position = UDim2.new(0, 10, 1, -5), Size = UDim2.new(1, -20, 0, 18), BackgroundTransparency = 1, FontFace = Fonts.body, TextSize = 12, TextColor3 = INK, TextTransparency = 0.25, TextXAlignment = Enum.TextXAlignment.Left, Text = "" }, panel) end
 
 local cheer = 0 -- 보상 글씨를 보여주는 동안의 번호
 local function refresh()
@@ -55,7 +56,7 @@ local function refresh()
 		local n = (player:GetAttribute("GoalProgress" .. i) or 0) :: number
 		local done = n >= goal.need
 		if done then finished += 1 end
-		rows[i].text.Text, rows[i].count.Text = goal.text, if done then "완료" else string.format("%d/%d", n, goal.need)
+		rows[i].text.Text, rows[i].count.Text = goal.text, if done then "완료" else Fonts.mix(string.format("%d/%d", n, goal.need), "stat")
 		rows[i].fill.Size, rows[i].fill.BackgroundColor3 = UDim2.fromScale(math.clamp(n / goal.need, 0, 1), 1), if done then DONE else FILL
 	end
 	if cheer == 0 then button.Text = string.format("오늘의 목표 %d/3", finished) end

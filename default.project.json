@@ -24,6 +24,9 @@
     "Daily": {
      "$path": "src/shared/Daily.luau"
     },
+    "Fonts": {
+     "$path": "src/shared/Fonts.luau"
+    },
     "Looks": {
      "$path": "src/shared/Looks.luau"
     },
@@ -708,8 +711,8 @@
         ],
         "FontFace": {
          "Font": {
-          "family": "rbxasset://fonts/families/GothamSSm.json",
-          "weight": "Bold",
+          "family": "rbxassetid://12187361718",
+          "weight": "ExtraBold",
           "style": "Normal"
          }
         },
@@ -825,8 +828,8 @@
         ],
         "FontFace": {
          "Font": {
-          "family": "rbxasset://fonts/families/GothamSSm.json",
-          "weight": "Bold",
+          "family": "rbxassetid://12187361718",
+          "weight": "ExtraBold",
           "style": "Normal"
          }
         },
@@ -877,8 +880,8 @@
        ],
        "FontFace": {
         "Font": {
-         "family": "rbxasset://fonts/families/GothamSSm.json",
-         "weight": "Bold",
+         "family": "rbxassetid://12187361718",
+         "weight": "ExtraBold",
          "style": "Normal"
         }
        },
@@ -1510,8 +1513,8 @@
         ],
         "FontFace": {
          "Font": {
-          "family": "rbxasset://fonts/families/GothamSSm.json",
-          "weight": "Bold",
+          "family": "rbxassetid://12187361718",
+          "weight": "ExtraBold",
           "style": "Normal"
          }
         },
@@ -1655,8 +1658,8 @@
         ],
         "FontFace": {
          "Font": {
-          "family": "rbxasset://fonts/families/GothamSSm.json",
-          "weight": "Bold",
+          "family": "rbxassetid://12187361718",
+          "weight": "ExtraBold",
           "style": "Normal"
          }
         },
@@ -1763,8 +1766,8 @@
        ],
        "FontFace": {
         "Font": {
-         "family": "rbxasset://fonts/families/GothamSSm.json",
-         "weight": "Bold",
+         "family": "rbxassetid://12187361718",
+         "weight": "ExtraBold",
          "style": "Normal"
         }
        },
@@ -2486,8 +2489,8 @@
         ],
         "FontFace": {
          "Font": {
-          "family": "rbxasset://fonts/families/GothamSSm.json",
-          "weight": "Bold",
+          "family": "rbxassetid://12187361718",
+          "weight": "ExtraBold",
           "style": "Normal"
          }
         },
@@ -2631,8 +2634,8 @@
         ],
         "FontFace": {
          "Font": {
-          "family": "rbxasset://fonts/families/GothamSSm.json",
-          "weight": "Bold",
+          "family": "rbxassetid://12187361718",
+          "weight": "ExtraBold",
           "style": "Normal"
          }
         },
@@ -2903,8 +2906,8 @@
         ],
         "FontFace": {
          "Font": {
-          "family": "rbxasset://fonts/families/GothamSSm.json",
-          "weight": "Bold",
+          "family": "rbxassetid://12187361718",
+          "weight": "ExtraBold",
           "style": "Normal"
          }
         },
@@ -2977,8 +2980,8 @@
          ],
          "FontFace": {
           "Font": {
-           "family": "rbxasset://fonts/families/GothamSSm.json",
-           "weight": "Bold",
+           "family": "rbxassetid://12187361718",
+           "weight": "ExtraBold",
            "style": "Normal"
           }
          },
@@ -4463,8 +4466,8 @@
        ],
        "FontFace": {
         "Font": {
-         "family": "rbxasset://fonts/families/GothamSSm.json",
-         "weight": "Bold",
+         "family": "rbxassetid://12187361718",
+         "weight": "ExtraBold",
          "style": "Normal"
         }
        },
@@ -4555,8 +4558,8 @@
         ],
         "FontFace": {
          "Font": {
-          "family": "rbxasset://fonts/families/GothamSSm.json",
-          "weight": "Bold",
+          "family": "rbxassetid://12187361718",
+          "weight": "ExtraBold",
           "style": "Normal"
          }
         },
@@ -4656,8 +4659,8 @@
         ],
         "FontFace": {
          "Font": {
-          "family": "rbxasset://fonts/families/GothamSSm.json",
-          "weight": "Bold",
+          "family": "rbxassetid://12187361718",
+          "weight": "ExtraBold",
           "style": "Normal"
          }
         },
@@ -4805,8 +4808,8 @@
       ],
       "FontFace": {
        "Font": {
-        "family": "rbxasset://fonts/families/GothamSSm.json",
-        "weight": "Bold",
+        "family": "rbxassetid://12187361718",
+        "weight": "ExtraBold",
         "style": "Normal"
        }
       },
@@ -4902,8 +4905,8 @@
       ],
       "FontFace": {
        "Font": {
-        "family": "rbxasset://fonts/families/GothamSSm.json",
-        "weight": "Bold",
+        "family": "rbxassetid://12187361718",
+        "weight": "ExtraBold",
         "style": "Normal"
        }
       },
@@ -4995,8 +4998,8 @@
       ],
       "FontFace": {
        "Font": {
-        "family": "rbxasset://fonts/families/GothamSSm.json",
-        "weight": "Bold",
+        "family": "rbxasset://fonts/families/BuilderSans.json",
+        "weight": "ExtraBold",
         "style": "Normal"
        }
       },
@@ -5277,8 +5280,8 @@
        ],
        "FontFace": {
         "Font": {
-         "family": "rbxasset://fonts/families/GothamSSm.json",
-         "weight": "Bold",
+         "family": "rbxassetid://12187361718",
+         "weight": "ExtraBold",
          "style": "Normal"
         }
        },
@@ -5329,8 +5332,8 @@
        ],
        "FontFace": {
         "Font": {
-         "family": "rbxasset://fonts/families/GothamSSm.json",
-         "weight": "Bold",
+         "family": "rbxassetid://12187361718",
+         "weight": "ExtraBold",
          "style": "Normal"
         }
        },
@@ -5381,8 +5384,8 @@
        ],
        "FontFace": {
         "Font": {
-         "family": "rbxasset://fonts/families/GothamSSm.json",
-         "weight": "Bold",
+         "family": "rbxassetid://12187361718",
+         "weight": "ExtraBold",
          "style": "Normal"
         }
        },
@@ -5433,8 +5436,8 @@
        ],
        "FontFace": {
         "Font": {
-         "family": "rbxasset://fonts/families/GothamSSm.json",
-         "weight": "Bold",
+         "family": "rbxassetid://12187361718",
+         "weight": "ExtraBold",
          "style": "Normal"
         }
        },
@@ -6079,8 +6082,8 @@
        ],
        "FontFace": {
         "Font": {
-         "family": "rbxasset://fonts/families/GothamSSm.json",
-         "weight": "Bold",
+         "family": "rbxassetid://12187361718",
+         "weight": "ExtraBold",
          "style": "Normal"
         }
        },
@@ -6126,8 +6129,8 @@
        ],
        "FontFace": {
         "Font": {
-         "family": "rbxasset://fonts/families/GothamSSm.json",
-         "weight": "Bold",
+         "family": "rbxassetid://12187361718",
+         "weight": "ExtraBold",
          "style": "Normal"
         }
        },
@@ -6179,8 +6182,8 @@
        ],
        "FontFace": {
         "Font": {
-         "family": "rbxasset://fonts/families/GothamSSm.json",
-         "weight": "Bold",
+         "family": "rbxassetid://12187361718",
+         "weight": "ExtraBold",
          "style": "Normal"
         }
        },
@@ -6596,8 +6599,8 @@
          ],
          "FontFace": {
           "Font": {
-           "family": "rbxasset://fonts/families/GothamSSm.json",
-           "weight": "Bold",
+           "family": "rbxassetid://12187361718",
+           "weight": "ExtraBold",
            "style": "Normal"
           }
          },
@@ -6643,8 +6646,8 @@
          ],
          "FontFace": {
           "Font": {
-           "family": "rbxasset://fonts/families/GothamSSm.json",
-           "weight": "Bold",
+           "family": "rbxassetid://12187361718",
+           "weight": "ExtraBold",
            "style": "Normal"
           }
          },
@@ -6924,8 +6927,8 @@
          ],
          "FontFace": {
           "Font": {
-           "family": "rbxasset://fonts/families/GothamSSm.json",
-           "weight": "Bold",
+           "family": "rbxassetid://12187361718",
+           "weight": "ExtraBold",
            "style": "Normal"
           }
          },
@@ -7131,8 +7134,8 @@
          ],
          "FontFace": {
           "Font": {
-           "family": "rbxasset://fonts/families/GothamSSm.json",
-           "weight": "Bold",
+           "family": "rbxassetid://12187361718",
+           "weight": "ExtraBold",
            "style": "Normal"
           }
          },
@@ -7427,8 +7430,8 @@
          ],
          "FontFace": {
           "Font": {
-           "family": "rbxasset://fonts/families/GothamSSm.json",
-           "weight": "Bold",
+           "family": "rbxassetid://12187361718",
+           "weight": "ExtraBold",
            "style": "Normal"
           }
          },
@@ -7474,8 +7477,8 @@
          ],
          "FontFace": {
           "Font": {
-           "family": "rbxasset://fonts/families/GothamSSm.json",
-           "weight": "Bold",
+           "family": "rbxassetid://12187361718",
+           "weight": "ExtraBold",
            "style": "Normal"
           }
          },
@@ -7582,8 +7585,8 @@
          ],
          "FontFace": {
           "Font": {
-           "family": "rbxasset://fonts/families/GothamSSm.json",
-           "weight": "Bold",
+           "family": "rbxassetid://12187361718",
+           "weight": "ExtraBold",
            "style": "Normal"
           }
          },
@@ -7878,8 +7881,8 @@
          ],
          "FontFace": {
           "Font": {
-           "family": "rbxasset://fonts/families/GothamSSm.json",
-           "weight": "Bold",
+           "family": "rbxassetid://12187361718",
+           "weight": "ExtraBold",
            "style": "Normal"
           }
          },
@@ -7925,8 +7928,8 @@
          ],
          "FontFace": {
           "Font": {
-           "family": "rbxasset://fonts/families/GothamSSm.json",
-           "weight": "Bold",
+           "family": "rbxassetid://12187361718",
+           "weight": "ExtraBold",
            "style": "Normal"
           }
          },
@@ -8033,8 +8036,8 @@
          ],
          "FontFace": {
           "Font": {
-           "family": "rbxasset://fonts/families/GothamSSm.json",
-           "weight": "Bold",
+           "family": "rbxassetid://12187361718",
+           "weight": "ExtraBold",
            "style": "Normal"
           }
          },
@@ -8932,8 +8935,8 @@
        ],
        "FontFace": {
         "Font": {
-         "family": "rbxasset://fonts/families/GothamSSm.json",
-         "weight": "Bold",
+         "family": "rbxassetid://12187361718",
+         "weight": "ExtraBold",
          "style": "Normal"
         }
        },
@@ -8985,8 +8988,8 @@
        ],
        "FontFace": {
         "Font": {
-         "family": "rbxasset://fonts/families/GothamSSm.json",
-         "weight": "Bold",
+         "family": "rbxassetid://12187361718",
+         "weight": "ExtraBold",
          "style": "Normal"
         }
        },
@@ -9484,8 +9487,8 @@
          ],
          "FontFace": {
           "Font": {
-           "family": "rbxasset://fonts/families/GothamSSm.json",
-           "weight": "Bold",
+           "family": "rbxassetid://12187361718",
+           "weight": "ExtraBold",
            "style": "Normal"
           }
          },
@@ -9537,8 +9540,8 @@
         ],
         "FontFace": {
          "Font": {
-          "family": "rbxasset://fonts/families/GothamSSm.json",
-          "weight": "Bold",
+          "family": "rbxassetid://12187361718",
+          "weight": "ExtraBold",
           "style": "Normal"
          }
         },
@@ -9584,8 +9587,8 @@
         ],
         "FontFace": {
          "Font": {
-          "family": "rbxasset://fonts/families/GothamSSm.json",
-          "weight": "Bold",
+          "family": "rbxassetid://12187361718",
+          "weight": "ExtraBold",
           "style": "Normal"
          }
         },
@@ -9663,8 +9666,8 @@
         ],
         "FontFace": {
          "Font": {
-          "family": "rbxasset://fonts/families/GothamSSm.json",
-          "weight": "Bold",
+          "family": "rbxassetid://12187361718",
+          "weight": "ExtraBold",
           "style": "Normal"
          }
         },
@@ -9742,8 +9745,8 @@
         ],
         "FontFace": {
          "Font": {
-          "family": "rbxasset://fonts/families/GothamSSm.json",
-          "weight": "Bold",
+          "family": "rbxassetid://12187361718",
+          "weight": "ExtraBold",
           "style": "Normal"
          }
         },
@@ -9949,8 +9952,8 @@
         ],
         "FontFace": {
          "Font": {
-          "family": "rbxasset://fonts/families/GothamSSm.json",
-          "weight": "Bold",
+          "family": "rbxassetid://12187361718",
+          "weight": "ExtraBold",
           "style": "Normal"
          }
         },
@@ -10156,8 +10159,8 @@
         ],
         "FontFace": {
          "Font": {
-          "family": "rbxasset://fonts/families/GothamSSm.json",
-          "weight": "Bold",
+          "family": "rbxassetid://12187361718",
+          "weight": "ExtraBold",
           "style": "Normal"
          }
         },
@@ -10363,8 +10366,8 @@
         ],
         "FontFace": {
          "Font": {
-          "family": "rbxasset://fonts/families/GothamSSm.json",
-          "weight": "Bold",
+          "family": "rbxassetid://12187361718",
+          "weight": "ExtraBold",
           "style": "Normal"
          }
         },
@@ -10570,8 +10573,8 @@
         ],
         "FontFace": {
          "Font": {
-          "family": "rbxasset://fonts/families/GothamSSm.json",
-          "weight": "Bold",
+          "family": "rbxassetid://12187361718",
+          "weight": "ExtraBold",
           "style": "Normal"
          }
         },
@@ -11934,7 +11937,13 @@
           ]
          },
          "BackgroundTransparency": 1,
-         "Font": "GothamBold",
+         "FontFace": {
+          "Font": {
+           "family": "rbxassetid://12187361718",
+           "weight": "ExtraBold",
+           "style": "Normal"
+          }
+         },
          "TextScaled": true,
          "TextColor3": [
           0.2078,
@@ -12019,7 +12028,13 @@
           ]
          },
          "BackgroundTransparency": 1,
-         "Font": "GothamBold",
+         "FontFace": {
+          "Font": {
+           "family": "rbxassetid://12187361718",
+           "weight": "ExtraBold",
+           "style": "Normal"
+          }
+         },
          "TextScaled": true,
          "TextColor3": [
           0.2078,
@@ -15315,7 +15330,13 @@
           ]
          },
          "BackgroundTransparency": 1,
-         "Font": "GothamBold",
+         "FontFace": {
+          "Font": {
+           "family": "rbxassetid://12187361718",
+           "weight": "ExtraBold",
+           "style": "Normal"
+          }
+         },
          "TextScaled": true,
          "TextColor3": [
           0.2078,
@@ -15399,7 +15420,13 @@
           ]
          },
          "BackgroundTransparency": 1,
-         "Font": "GothamBold",
+         "FontFace": {
+          "Font": {
+           "family": "rbxassetid://12187361718",
+           "weight": "ExtraBold",
+           "style": "Normal"
+          }
+         },
          "TextScaled": true,
          "TextColor3": [
           0.2078,
@@ -15790,7 +15817,13 @@
           ]
          },
          "BackgroundTransparency": 1,
-         "Font": "GothamBold",
+         "FontFace": {
+          "Font": {
+           "family": "rbxassetid://12187361718",
+           "weight": "ExtraBold",
+           "style": "Normal"
+          }
+         },
          "TextScaled": true,
          "TextColor3": [
           0.2078,
@@ -15874,7 +15907,13 @@
           ]
          },
          "BackgroundTransparency": 1,
-         "Font": "GothamBold",
+         "FontFace": {
+          "Font": {
+           "family": "rbxassetid://12187361718",
+           "weight": "ExtraBold",
+           "style": "Normal"
+          }
+         },
          "TextScaled": true,
          "TextColor3": [
           0.2078,
@@ -16265,7 +16304,13 @@
           ]
          },
          "BackgroundTransparency": 1,
-         "Font": "GothamBold",
+         "FontFace": {
+          "Font": {
+           "family": "rbxassetid://12187361718",
+           "weight": "ExtraBold",
+           "style": "Normal"
+          }
+         },
          "TextScaled": true,
          "TextColor3": [
           0.2078,
@@ -16349,7 +16394,13 @@
           ]
          },
          "BackgroundTransparency": 1,
-         "Font": "GothamBold",
+         "FontFace": {
+          "Font": {
+           "family": "rbxassetid://12187361718",
+           "weight": "ExtraBold",
+           "style": "Normal"
+          }
+         },
          "TextScaled": true,
          "TextColor3": [
           0.2078,
@@ -16740,7 +16791,13 @@
           ]
          },
          "BackgroundTransparency": 1,
-         "Font": "GothamBold",
+         "FontFace": {
+          "Font": {
+           "family": "rbxassetid://12187361718",
+           "weight": "ExtraBold",
+           "style": "Normal"
+          }
+         },
          "TextScaled": true,
          "TextColor3": [
           0.2078,
@@ -16824,7 +16881,13 @@
           ]
          },
          "BackgroundTransparency": 1,
-         "Font": "GothamBold",
+         "FontFace": {
+          "Font": {
+           "family": "rbxassetid://12187361718",
+           "weight": "ExtraBold",
+           "style": "Normal"
+          }
+         },
          "TextScaled": true,
          "TextColor3": [
           0.2078,
@@ -37736,7 +37799,13 @@
           ]
          },
          "BackgroundTransparency": 1,
-         "Font": "GothamBold",
+         "FontFace": {
+          "Font": {
+           "family": "rbxassetid://12187361718",
+           "weight": "ExtraBold",
+           "style": "Normal"
+          }
+         },
          "TextScaled": true,
          "TextColor3": [
           0.2078,
@@ -49878,7 +49947,13 @@
           ]
          },
          "BackgroundTransparency": 1,
-         "Font": "GothamBold",
+         "FontFace": {
+          "Font": {
+           "family": "rbxassetid://12187361718",
+           "weight": "ExtraBold",
+           "style": "Normal"
+          }
+         },
          "TextScaled": true,
          "TextColor3": [
           0.2078,
@@ -63892,7 +63967,13 @@
           ]
          },
          "BackgroundTransparency": 1,
-         "Font": "GothamBold",
+         "FontFace": {
+          "Font": {
+           "family": "rbxassetid://12187361718",
+           "weight": "ExtraBold",
+           "style": "Normal"
+          }
+         },
          "TextScaled": true,
          "TextColor3": [
           0.2078,

@@ -3,6 +3,7 @@
 -- 받기는 서버(server/Daily.luau)가 판정합니다. 7일째 말랑이는 기존 획득 화면(Hud)이 보여줍니다.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Fonts = require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("Fonts")) :: any
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local List = require(Shared:WaitForChild("Daily")) :: any
 local Rules = require(Shared:WaitForChild("Rules")) :: any
@@ -24,7 +25,7 @@ local function make(class: string, props: { [string]: any }, parent: Instance?):
 end
 local function round(parent: Instance, size: number) make("UICorner", { CornerRadius = UDim.new(0, size) }, parent) end
 local function text(props: { [string]: any }, parent: Instance): any
-	local all = { BackgroundTransparency = 1, Font = Enum.Font.GothamBold, TextColor3 = INK, TextXAlignment = Enum.TextXAlignment.Center }
+	local all = { BackgroundTransparency = 1, FontFace = Fonts.title, TextColor3 = INK, TextXAlignment = Enum.TextXAlignment.Center }
 	for key, value in props do all[key] = value end
 	return make("TextLabel", all, parent)
 end
@@ -36,8 +37,8 @@ round(panel, 22)
 make("UIStroke", { Color = PINK, Thickness = 4 }, panel)
 local fit = make("UIScale", {}, panel)
 text({ Name = "Title", Text = "일일 보상", TextSize = 26, Position = UDim2.fromOffset(0, 14), Size = UDim2.new(1, 0, 0, 34) }, panel)
-text({ Name = "Hint", Text = "하루 빠져도 이어서 받아요. 7일째에는 말랑이가 와요!", TextSize = 14, Font = Enum.Font.Gotham, Position = UDim2.fromOffset(0, 48), Size = UDim2.new(1, 0, 0, 20) }, panel)
-local close = make("TextButton", { Name = "Close", Text = "X", Font = Enum.Font.GothamBold, TextSize = 20, TextColor3 = WHITE, BackgroundColor3 = Color3.fromRGB(232, 128, 128), AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -14, 0, 14), Size = UDim2.fromOffset(44, 44) }, panel)
+text({ Name = "Hint", Text = "하루 빠져도 이어서 받아요. 7일째에는 말랑이가 와요!", TextSize = 14, FontFace = Fonts.body, Position = UDim2.fromOffset(0, 48), Size = UDim2.new(1, 0, 0, 20) }, panel)
+local close = make("TextButton", { Name = "Close", Text = "X", FontFace = Fonts.fun, TextSize = 20, TextColor3 = WHITE, BackgroundColor3 = Color3.fromRGB(232, 128, 128), AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -14, 0, 14), Size = UDim2.fromOffset(44, 44) }, panel)
 round(close, 12)
 local cells: { any } = {}
 for i, gift in List.LIST do
@@ -52,10 +53,10 @@ for i, gift in List.LIST do
 	else
 		round(make("Frame", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromOffset(24, 24), BackgroundColor3 = Color3.fromRGB(255, 226, 160), BorderSizePixel = 0 }, coin), 12)
 	end
-	local amount = text({ Name = "Amount", TextSize = 13, Position = UDim2.fromOffset(2, 82), Size = UDim2.new(1, -4, 0, 36), Text = "" }, cell)
+	local amount = text({ Name = "Amount", RichText = true, TextSize = 13, Position = UDim2.fromOffset(2, 82), Size = UDim2.new(1, -4, 0, 36), Text = "" }, cell)
 	cells[i] = { frame = cell, edge = edge, amount = amount, gift = gift.gift }
 end
-local take = make("TextButton", { Name = "Take", AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0.5, 0, 1, -18), Size = UDim2.fromOffset(240, 54), BackgroundColor3 = PINK, BorderSizePixel = 0, Font = Enum.Font.GothamBold, TextSize = 21, TextColor3 = WHITE, Text = "받기" }, panel)
+local take = make("TextButton", { Name = "Take", AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0.5, 0, 1, -18), Size = UDim2.fromOffset(240, 54), BackgroundColor3 = PINK, BorderSizePixel = 0, FontFace = Fonts.title, TextSize = 21, TextColor3 = WHITE, Text = "받기" }, panel)
 round(take, 27)
 
 local function ready(): boolean return player:GetAttribute("DailyReady") == true end
@@ -73,7 +74,7 @@ local function refresh()
 		local mine = can and i == step + 1
 		cell.frame.BackgroundColor3 = if i <= got then MINT else CREAM
 		cell.edge.Enabled = mine
-		cell.amount.Text = if i <= got then "받았어요" else Rules.short(List.reward(i - 1, income)) .. (if cell.gift then "\n+ 말랑이" else "\n코인")
+		cell.amount.Text = if i <= got then "받았어요" else Fonts.mix(Rules.short(List.reward(i - 1, income)), "stat") .. (if cell.gift then "\n+ 말랑이" else "\n코인")
 	end
 	local left = (List.day(os.time()) + 1) * 86400 - os.time()
 	local wait = string.format("%d시간 뒤에", math.max(1, math.ceil(left / 3600)))

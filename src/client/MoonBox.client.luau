@@ -5,6 +5,7 @@ local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local UserInputService = game:GetService("UserInputService")
+local Fonts = require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("Fonts")) :: any
 local ModelKit = require(script.Parent:WaitForChild("ModelKit")) :: any
 local items = ReplicatedStorage:WaitForChild("Items")
 local player = Players.LocalPlayer
@@ -56,7 +57,7 @@ local box = make("Frame", { Name = "Box", AnchorPoint = Vector2.new(0.5, 0), Pos
 make("UISizeConstraint", { MaxSize = Vector2.new(if touch then 340 else 480, 80) }, box)
 make("UICorner", { CornerRadius = UDim.new(0, 16) }, box)
 make("UIStroke", { Color = MOON, Thickness = 2 }, box)
-local words = make("TextLabel", { Name = "Words", Position = UDim2.fromOffset(12, 0), Size = UDim2.new(1, -24, 1, 0), BackgroundTransparency = 1, Font = Enum.Font.GothamBold, TextSize = if touch then 13 else 17, TextWrapped = true, TextColor3 = Color3.fromRGB(255, 252, 246), Text = "" }, box)
+local words = make("TextLabel", { Name = "Words", Position = UDim2.fromOffset(12, 0), Size = UDim2.new(1, -24, 1, 0), BackgroundTransparency = 1, FontFace = Fonts.title, TextSize = if touch then 13 else 17, TextWrapped = true, TextColor3 = Color3.fromRGB(255, 252, 246), Text = "" }, box)
 make("UIStroke", { Color = INK, Thickness = 1 }, words)
 gui.Parent = playerGui
 local waiting: string? = nil

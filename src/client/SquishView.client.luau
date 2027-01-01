@@ -8,6 +8,7 @@ local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local UserInputService = game:GetService("UserInputService")
+local Fonts = require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("Fonts")) :: any
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Catalog = require(Shared:WaitForChild("Catalog")) :: any
 local Looks = require(Shared:WaitForChild("Looks")) :: any
@@ -39,11 +40,11 @@ end
 local gui = make("ScreenGui", { Name = "SquishView", IgnoreGuiInset = true, ResetOnSpawn = false, DisplayOrder = 500, Enabled = false })
 local pad = make("Frame", { Name = "Pad", Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, Active = true }, gui)
 local function label(name: string, y: number, height: number, color: Color3): any
-	local text = make("TextLabel", { Name = name, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, y), Size = UDim2.fromScale(0.8, height), BackgroundTransparency = 1, Font = Enum.Font.GothamBold, TextScaled = true, TextColor3 = color, Text = "" }, pad)
+	local text = make("TextLabel", { Name = name, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, y), Size = UDim2.fromScale(0.8, height), BackgroundTransparency = 1, FontFace = Fonts.title, TextScaled = true, TextColor3 = color, Text = "" }, pad)
 	return text
 end
 local title, hint = label("Title", 0.13, 0.08, INK), label("Hint", 0.21, 0.042, Color3.fromRGB(92, 66, 58))
-local back = make("TextButton", { Name = "Back", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.9), Size = UDim2.new(0.24, 40, 0.06, 20), BackgroundColor3 = Color3.fromRGB(206, 104, 138), BorderSizePixel = 0, Font = Enum.Font.GothamBold, TextScaled = true, TextColor3 = WHITE, Text = "도감으로 돌아가기", ZIndex = 5 }, pad)
+local back = make("TextButton", { Name = "Back", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.9), Size = UDim2.new(0.24, 40, 0.06, 20), BackgroundColor3 = Color3.fromRGB(206, 104, 138), BorderSizePixel = 0, FontFace = Fonts.title, TextScaled = true, TextColor3 = WHITE, Text = "도감으로 돌아가기", ZIndex = 5 }, pad)
 make("UICorner", { CornerRadius = UDim.new(1, 0) }, back)
 make("UIStroke", { Color = WHITE, Thickness = 3, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, back)
 make("UIPadding", { PaddingTop = UDim.new(0.24, 0), PaddingBottom = UDim.new(0.24, 0), PaddingLeft = UDim.new(0.1, 0), PaddingRight = UDim.new(0.1, 0) }, back)
@@ -215,7 +216,7 @@ end)
 -- 도감 카드: 모은 말랑이는 앞으로 모으고 "만지기" 표시를 얹습니다. 아직 못 모은 것을 누르면 이유를 알려줍니다(모은 것만 만질 수 있음).
 local indexPanel = mainGui:WaitForChild("IndexPanel")
 local list = indexPanel:WaitForChild("List")
-local note = make("TextLabel", { Name = "TouchNote", AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0.5, 0, 1, -16), Size = UDim2.fromOffset(330, 40), BackgroundColor3 = INK, BackgroundTransparency = 0.1, BorderSizePixel = 0, Font = Enum.Font.GothamBold, TextSize = 16, TextColor3 = WHITE, Text = "", Visible = false, ZIndex = 80 }, indexPanel)
+local note = make("TextLabel", { Name = "TouchNote", AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0.5, 0, 1, -16), Size = UDim2.fromOffset(330, 40), BackgroundColor3 = INK, BackgroundTransparency = 0.1, BorderSizePixel = 0, FontFace = Fonts.title, TextSize = 16, TextColor3 = WHITE, Text = "", Visible = false, ZIndex = 80 }, indexPanel)
 make("UICorner", { CornerRadius = UDim.new(1, 0) }, note)
 local noteId = 0
 local function tell(message: string)
@@ -229,7 +230,7 @@ local function dress(cell: Instance)
 	if not kind or cell:FindFirstChild("Touch") then return end
 	local order = (cell :: any).LayoutOrder
 	local button = make("TextButton", { Name = "Touch", Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, Text = "", AutoButtonColor = false, ZIndex = 50 }, cell)
-	local mark = make("TextLabel", { Name = "Mark", AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0.5, 0, 0, 71), Size = UDim2.fromOffset(84, 24), BackgroundColor3 = Color3.fromRGB(206, 104, 138), BorderSizePixel = 0, Font = Enum.Font.GothamBold, TextSize = 14, TextColor3 = WHITE, Text = "만져보기", ZIndex = 51 }, button)
+	local mark = make("TextLabel", { Name = "Mark", AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0.5, 0, 0, 71), Size = UDim2.fromOffset(84, 24), BackgroundColor3 = Color3.fromRGB(206, 104, 138), BorderSizePixel = 0, FontFace = Fonts.title, TextSize = 14, TextColor3 = WHITE, Text = "만져보기", ZIndex = 51 }, button)
 	make("UICorner", { CornerRadius = UDim.new(1, 0) }, mark)
 	local function mineNow(): boolean return canTouch(kind) end
 	local function refresh()

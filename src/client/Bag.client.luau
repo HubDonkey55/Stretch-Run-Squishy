@@ -4,6 +4,7 @@
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local UserInputService = game:GetService("UserInputService")
+local Fonts = require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("Fonts")) :: any
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Catalog = require(Shared:WaitForChild("Catalog")) :: any
 local Rules = require(Shared:WaitForChild("Rules")) :: any
@@ -24,7 +25,7 @@ local function make(class: string, props: { [string]: any }, parent: Instance?):
 end
 local function round(parent: Instance, size: number, scale: number?) make("UICorner", { CornerRadius = UDim.new(scale or 0, size) }, parent) end
 local function text(props: { [string]: any }, parent: Instance): any
-	local base = { BackgroundTransparency = 1, Font = Enum.Font.GothamBold, TextColor3 = INK, TextXAlignment = Enum.TextXAlignment.Left }
+	local base = { BackgroundTransparency = 1, FontFace = Fonts.title, TextColor3 = INK, TextXAlignment = Enum.TextXAlignment.Left }
 	for key, value in props do base[key] = value end
 	return make("TextLabel", base, parent)
 end
@@ -55,8 +56,8 @@ round(panel, 22)
 make("UIStroke", { Color = PINK, Thickness = 4 }, panel)
 local fit = make("UIScale", {}, panel)
 text({ Name = "Title", Text = "내 가방", TextSize = 24, Position = UDim2.fromOffset(22, 12), Size = UDim2.fromOffset(200, 32) }, panel)
-text({ Name = "Hint", Text = "필요 없는 말랑이를 팔 수 있어요. 도감 기록은 남아요!", TextSize = 13, Font = Enum.Font.Gotham, Position = UDim2.fromOffset(22, 44), Size = UDim2.fromOffset(400, 20) }, panel)
-local closeButton = make("TextButton", { Name = "Close", Text = "X", Font = Enum.Font.GothamBold, TextSize = 20, TextColor3 = WHITE, BackgroundColor3 = WARN, AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -14, 0, 14), Size = UDim2.fromOffset(44, 44) }, panel)
+text({ Name = "Hint", Text = "필요 없는 말랑이를 팔 수 있어요. 도감 기록은 남아요!", TextSize = 13, FontFace = Fonts.body, Position = UDim2.fromOffset(22, 44), Size = UDim2.fromOffset(400, 20) }, panel)
+local closeButton = make("TextButton", { Name = "Close", Text = "X", FontFace = Fonts.fun, TextSize = 20, TextColor3 = WHITE, BackgroundColor3 = WARN, AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -14, 0, 14), Size = UDim2.fromOffset(44, 44) }, panel)
 round(closeButton, 12)
 local list = make("ScrollingFrame", { Name = "List", Position = UDim2.fromOffset(16, 76), Size = UDim2.new(1, -32, 1, -92), BackgroundTransparency = 1, BorderSizePixel = 0, ScrollBarThickness = 6, ScrollBarImageColor3 = PINK, CanvasSize = UDim2.new(), AutomaticCanvasSize = Enum.AutomaticSize.Y }, panel)
 make("UIListLayout", { SortOrder = Enum.SortOrder.LayoutOrder, Padding = UDim.new(0, 8) }, list)
@@ -78,8 +79,8 @@ local function newRow(kind: any): Row
 	round(picture, 10)
 	Portrait.fill(picture, kind)
 	text({ Name = "Title", Text = kind.name .. "  ·  " .. rarity.name, TextSize = 16, Position = UDim2.fromOffset(86, 9), Size = UDim2.new(1, -230, 0, 22), TextTruncate = Enum.TextTruncate.AtEnd }, frame)
-	local stars = text({ Name = "Stars", Text = "", TextSize = 13, Font = Enum.Font.Gotham, Position = UDim2.fromOffset(86, 33), Size = UDim2.new(1, -230, 0, 20) }, frame)
-	local sell = make("TextButton", { Name = "Sell", Text = "", Font = Enum.Font.GothamBold, TextSize = 14, TextColor3 = INK, BackgroundColor3 = GOLD, AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, -10, 0.5, 0), Size = UDim2.fromOffset(124, 44) }, frame)
+	local stars = text({ Name = "Stars", RichText = true, Text = "", TextSize = 13, FontFace = Fonts.body, Position = UDim2.fromOffset(86, 33), Size = UDim2.new(1, -230, 0, 20) }, frame)
+	local sell = make("TextButton", { Name = "Sell", RichText = true, Text = "", FontFace = Fonts.title, TextSize = 14, TextColor3 = INK, BackgroundColor3 = GOLD, AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, -10, 0.5, 0), Size = UDim2.fromOffset(124, 44) }, frame)
 	round(sell, 12)
 	local row: Row = { frame = frame, stars = stars, sell = sell, sure = 0 }
 	sell.Activated:Connect(function()
@@ -117,8 +118,8 @@ refresh = function()
 		if stars <= 0 then continue end
 		any = true
 		row.frame.LayoutOrder = math.floor(math.min(1e8, kind.income * 10)) * 10 + i % 10 -- 수입이 적은 것부터: 팔 만한 것이 위에 옵니다
-		row.stars.Text = string.format("%s  +%s/초", string.rep("★", stars), Rules.short(Rules.income(kind.income, stars) * bonus))
-		row.sell.Text = if row.sure > 0 then (if stars == 1 then "마지막 하나예요!\n정말 팔까요?" else "정말 팔까요?") else string.format("1마리 팔기\n+%s", Rules.short(Rules.sellPrice(kind.income)))
+		row.stars.Text = Fonts.mix(string.format("%s  +%s/초", string.rep("★", stars), Rules.short(Rules.income(kind.income, stars) * bonus)), "card")
+		row.sell.Text = if row.sure > 0 then (if stars == 1 then "마지막 하나예요!\n정말 팔까요?" else "정말 팔까요?") else Fonts.mix(string.format("1마리 팔기\n+%s", Rules.short(Rules.sellPrice(kind.income))), "card")
 		row.sell.BackgroundColor3 = if row.sure > 0 then WARN else GOLD
 	end
 	empty.Visible = not any
