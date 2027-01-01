@@ -2489,6 +2489,10 @@ local News = {}
 export type Entry = { id: number, version: string, date: string, title: string, popup: boolean, lines: { string } }
 News.LIST = {
 	{
+		id = 7, version = "B.0.26", date = "2027.01.01", title = "속도를 더 높이 올려요", popup = false,
+		lines = { "속도를 200단계까지 강화할 수 있어요", "속도 막대에서 다음 구역까지 남은 단계를 볼 수 있어요", "2구역부터 몬스터가 더 바짝 쫓아와요" },
+	},
+	{
 		id = 6, version = "B.0.25", date = "2027.01.01", title = "글씨가 말랑말랑해졌어요", popup = false,
 		lines = { "제목과 버튼 글씨가 더 귀여워졌어요", "구역 입구에서 추천 속도를 확인해 보세요", "새 구역에 들어서면 이름이 크게 떠요" },
 	},
@@ -13190,7 +13194,7 @@ return { w = 82, h = 54, colors = "35172d001d0014ff26061dff262626062a0b22ff33162
             <YS>0</YS>
             <YO>22</YO>
           </UDim2>
-          <string name="Text">B.0.25 · Bakery</string>
+          <string name="Text">B.0.26 · Bakery</string>
           <Color3 name="TextColor3">
             <R>1</R>
             <G>0.9647</G>
