@@ -83,27 +83,6 @@
   ],
   "lockFaceX": false
  },
- "Croissant": {
-  "vertices": 864,
-  "face": [
-   [
-    673,
-    864
-   ]
-  ],
-  "top": [],
-  "bodyCenter": [
-   0.0,
-   0.82943,
-   0.0
-  ],
-  "radii": [
-   1.72165,
-   0.82943,
-   0.97722
-  ],
-  "lockFaceX": false
- },
  "FishMacaron": {
   "vertices": 1430,
   "face": [
@@ -248,6 +227,27 @@
    1.19,
    1.2748,
    0.97992
+  ],
+  "lockFaceX": false
+ },
+ "Croissant": {
+  "vertices": 1470,
+  "face": [
+   [
+    1279,
+    1470
+   ]
+  ],
+  "top": [],
+  "bodyCenter": [
+   0.0,
+   0.90302,
+   0.0153
+  ],
+  "radii": [
+   1.94939,
+   0.90302,
+   0.95154
   ],
   "lockFaceX": false
  },

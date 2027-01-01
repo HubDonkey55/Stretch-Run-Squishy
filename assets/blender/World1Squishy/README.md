@@ -2,8 +2,9 @@
 
 [첫 15종 비교 시안](Collection.jpg) · [Claude 연동 자료](Integration/README.md)
 
-딸기 도넛, 멜론빵과 푸딩은 아래 수정본이 최신이다. 반광과 잔결은 Blender에서 렌더링한 예시다.
+크루아상, 딸기 도넛, 멜론빵과 푸딩은 아래 수정본이 최신이다. 반광과 잔결은 Blender에서 렌더링한 예시다.
 
+![크루아상](Integration/Croissant.jpg)
 ![딸기 도넛](Integration/BerryDonut.jpg)
 ![멜론빵](Integration/Melon.jpg)
 ![푸딩](Integration/Custard.jpg)
@@ -16,7 +17,7 @@
 |---|---|---|---:|---|
 |일반|크림빵|[CreamBun](FBX/CreamBun.fbx)|1384|2.84 × 2.256 × 1.55|
 |일반|우유 식빵|[MilkToast](FBX/MilkToast.fbx)|1404|2.44 × 1.497 × 2.24|
-|일반|크루아상|[Croissant](FBX/Croissant.fbx)|1680|3.443 × 1.954 × 1.659|
+|일반|크루아상|[Croissant](FBX/Croissant.fbx)|2916|3.899 × 1.934 × 1.806|
 |일반|프레첼|[Pretzel](FBX/Pretzel.fbx)|2496|2.97 × 1.226 × 2.245|
 |일반|딸기|[Strawberry](FBX/Strawberry.fbx)|1788|2.38 × 1.96 × 2.55|
 |희귀|딸기 도넛|[BerryDonut](FBX/BerryDonut.fbx)|2988|3.287 × 3.320 × 1.175|
