@@ -5,6 +5,7 @@ local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local UserInputService = game:GetService("UserInputService")
 local Fonts = require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("Fonts")) :: any
+local Words = require(script.Parent:WaitForChild("Words")) :: any
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Catalog = require(Shared:WaitForChild("Catalog")) :: any
 local Rules = require(Shared:WaitForChild("Rules")) :: any
@@ -55,7 +56,7 @@ local panel = make("Frame", { Name = "Panel", AnchorPoint = Vector2.new(0.5, 0.5
 round(panel, 22)
 make("UIStroke", { Color = PINK, Thickness = 4 }, panel)
 local fit = make("UIScale", {}, panel)
-text({ Name = "Title", Text = "내 가방", TextSize = 24, Position = UDim2.fromOffset(22, 12), Size = UDim2.fromOffset(200, 32) }, panel)
+local bagTitle = text({ Name = "Title", Text = "내 가방", TextSize = 24, Position = UDim2.fromOffset(22, 12), Size = UDim2.fromOffset(200, 32) }, panel)
 text({ Name = "Hint", Text = "필요 없는 말랑이를 팔 수 있어요. 도감 기록은 남아요!", TextSize = 13, FontFace = Fonts.body, Position = UDim2.fromOffset(22, 44), Size = UDim2.fromOffset(400, 20) }, panel)
 local closeButton = make("TextButton", { Name = "Close", Text = "X", FontFace = Fonts.fun, TextSize = 20, TextColor3 = WHITE, BackgroundColor3 = WARN, AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -14, 0, 14), Size = UDim2.fromOffset(44, 44) }, panel)
 round(closeButton, 12)
@@ -63,6 +64,7 @@ local list = make("ScrollingFrame", { Name = "List", Position = UDim2.fromOffset
 make("UIListLayout", { SortOrder = Enum.SortOrder.LayoutOrder, Padding = UDim.new(0, 8) }, list)
 local empty = text({ Name = "Empty", Text = "아직 말랑이가 없어요. 데려오면 여기에 담겨요!", TextSize = 16, TextXAlignment = Enum.TextXAlignment.Center, Position = UDim2.fromScale(0, 0.5), Size = UDim2.new(1, 0, 0, 30) }, panel)
 
+Words.put(bagTitle, "bag", 28, "left")
 type Row = { frame: any, stars: any, sell: any, sure: number }
 local rows: { [string]: Row } = {}
 local asked = 0

@@ -290,6 +290,15 @@
     "ChatTag": {
      "$path": "src/client/ChatTag.client.luau"
     },
+    "Words": {
+     "$path": "src/client/Words.luau"
+    },
+    "WordData": {
+     "$path": "src/client/WordData.luau"
+    },
+    "ZoneBanner": {
+     "$path": "src/client/ZoneBanner.client.luau"
+    },
     "MoonBox": {
      "$path": "src/client/MoonBox.client.luau"
     },
@@ -4138,6 +4147,34 @@
          "MaxTextSize": 27,
          "MinTextSize": 9
         }
+       },
+       "Puff": {
+        "$className": "UIGradient",
+        "$properties": {
+         "Color": {
+          "ColorSequence": {
+           "keypoints": [
+            {
+             "time": 0,
+             "color": [
+              1,
+              1,
+              1
+             ]
+            },
+            {
+             "time": 1,
+             "color": [
+              0.8863,
+              0.8235,
+              0.8706
+             ]
+            }
+           ]
+          }
+         },
+         "Rotation": 90
+        }
        }
       },
       "SpeedArt": {
@@ -4250,6 +4287,34 @@
          "MaxTextSize": 29,
          "MinTextSize": 9
         }
+       },
+       "Puff": {
+        "$className": "UIGradient",
+        "$properties": {
+         "Color": {
+          "ColorSequence": {
+           "keypoints": [
+            {
+             "time": 0,
+             "color": [
+              1,
+              1,
+              1
+             ]
+            },
+            {
+             "time": 1,
+             "color": [
+              0.8863,
+              0.8235,
+              0.8706
+             ]
+            }
+           ]
+          }
+         },
+         "Rotation": 90
+        }
        }
       },
       "LevelText": {
@@ -4318,6 +4383,34 @@
         "$properties": {
          "MaxTextSize": 27,
          "MinTextSize": 9
+        }
+       },
+       "Puff": {
+        "$className": "UIGradient",
+        "$properties": {
+         "Color": {
+          "ColorSequence": {
+           "keypoints": [
+            {
+             "time": 0,
+             "color": [
+              1,
+              1,
+              1
+             ]
+            },
+            {
+             "time": 1,
+             "color": [
+              0.8863,
+              0.8235,
+              0.8706
+             ]
+            }
+           ]
+          }
+         },
+         "Rotation": 90
         }
        }
       },

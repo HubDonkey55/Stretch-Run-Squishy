@@ -984,7 +984,7 @@ def ui():
     hud["IndexButton"] = menu_button(True)
 
     def hud_text(pos, size, text, ts, color, side, z=7, edge=3):
-        return T("TextLabel", pos, size, text, ts, {"Edge": text_stroke(HUD_INK, edge), "Fit": text_limit(ts)}, TextScaled=True, TextXAlignment=side, TextColor3=color, RichText=True, FontFace=FONT_FUN, ZIndex=z)
+        return T("TextLabel", pos, size, text, ts, {"Edge": text_stroke(HUD_INK, edge), "Fit": text_limit(ts), "Puff": grad(WHITE, rgb("#E2D2DE"))}, TextScaled=True, TextXAlignment=side, TextColor3=color, RichText=True, FontFace=FONT_FUN, ZIndex=z)
 
     hud["Stats"] = phone(
         E(

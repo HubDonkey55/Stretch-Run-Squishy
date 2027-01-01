@@ -4,6 +4,7 @@
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Fonts = require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("Fonts")) :: any
+local Words = require(script.Parent:WaitForChild("Words")) :: any
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local List = require(Shared:WaitForChild("Daily")) :: any
 local Rules = require(Shared:WaitForChild("Rules")) :: any
@@ -36,10 +37,11 @@ local panel = make("Frame", { Name = "Panel", AnchorPoint = Vector2.new(0.5, 0.5
 round(panel, 22)
 make("UIStroke", { Color = PINK, Thickness = 4 }, panel)
 local fit = make("UIScale", {}, panel)
-text({ Name = "Title", Text = "일일 보상", TextSize = 26, Position = UDim2.fromOffset(0, 14), Size = UDim2.new(1, 0, 0, 34) }, panel)
+local heading = text({ Name = "Title", Text = "일일 보상", TextSize = 26, Position = UDim2.fromOffset(0, 14), Size = UDim2.new(1, 0, 0, 34) }, panel)
 text({ Name = "Hint", Text = "하루 빠져도 이어서 받아요. 7일째에는 말랑이가 와요!", TextSize = 14, FontFace = Fonts.body, Position = UDim2.fromOffset(0, 48), Size = UDim2.new(1, 0, 0, 20) }, panel)
 local close = make("TextButton", { Name = "Close", Text = "X", FontFace = Fonts.fun, TextSize = 20, TextColor3 = WHITE, BackgroundColor3 = Color3.fromRGB(232, 128, 128), AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -14, 0, 14), Size = UDim2.fromOffset(44, 44) }, panel)
 round(close, 12)
+Words.put(heading, "daily", 32)
 local cells: { any } = {}
 for i, gift in List.LIST do
 	local cell = make("Frame", { Name = "Day" .. i, Position = UDim2.fromOffset(14 + (i - 1) * (CELL + 7), 84), Size = UDim2.fromOffset(CELL, 128), BackgroundColor3 = CREAM, BorderSizePixel = 0 }, panel)
@@ -79,6 +81,7 @@ local function refresh()
 	local left = (List.day(os.time()) + 1) * 86400 - os.time()
 	local wait = string.format("%d시간 뒤에", math.max(1, math.ceil(left / 3600)))
 	take.Text, take.BackgroundColor3 = if can then "받기" else wait .. " 또 만나요", if can then PINK else Color3.fromRGB(190, 176, 184)
+	Words.put(take, if can then "take" else nil, 26)
 	rowDetail.Text = if can then (step + 1) .. "일째 보상이 기다려요!" else "오늘 보상을 받았어요"
 	rowButton.Text, rowButton.TextTransparency = if can then "받으러 가기" else "보기", 0
 end
@@ -94,6 +97,7 @@ take.Activated:Connect(function() if ready() then remote:FireServer("daily") els
 for _, name in { "DailyStep", "DailyReady", "Income" } do player:GetAttributeChangedSignal(name):Connect(refresh) end
 player:GetAttributeChangedSignal("DailyReady"):Connect(function()
 	if ready() or not gui.Enabled then return end
+	Words.put(take, nil, 26)
 	take.Text = "+" .. Rules.short((player:GetAttribute("DailyCoins") or 0) :: number) .. " 코인!"
 	if player:GetAttribute("DailyStep") == 0 then gui.Enabled = false return end -- 7일째는 말랑이 획득 화면이 보이게 닫습니다
 	task.delay(1.6, function() if not ready() then gui.Enabled = false end end)

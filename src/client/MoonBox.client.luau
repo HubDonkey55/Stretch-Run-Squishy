@@ -6,6 +6,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local UserInputService = game:GetService("UserInputService")
 local Fonts = require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("Fonts")) :: any
+local Words = require(script.Parent:WaitForChild("Words")) :: any
 local ModelKit = require(script.Parent:WaitForChild("ModelKit")) :: any
 local items = ReplicatedStorage:WaitForChild("Items")
 local player = Players.LocalPlayer
@@ -61,15 +62,17 @@ local words = make("TextLabel", { Name = "Words", Position = UDim2.fromOffset(12
 make("UIStroke", { Color = INK, Thickness = 1 }, words)
 gui.Parent = playerGui
 local waiting: string? = nil
+local picture: string? = nil -- 문구가 정해진 알림은 도현체 그림으로
 local left = 0
 local function hear()
 	local state = ReplicatedStorage:GetAttribute("MoonBox")
 	if state == "on" then
-		waiting = "달빛 박스가 나타났어요!\n해가 뜨기 전에 베이커리 마을로!"
+		waiting, picture = "달빛 박스가 나타났어요!", "moonOn"
 	elseif state == "taken" then
 		waiting = tostring(ReplicatedStorage:GetAttribute("MoonWinner") or "누군가") .. " 님이 달빛 박스를 데려갔어요!"
+		picture = nil
 	elseif state == "gone" then
-		waiting = "해가 떠서 달빛 박스가 사라졌어요"
+		waiting, picture = "달빛 박스가 사라졌어요", "moonGone"
 	end
 end
 ReplicatedStorage:GetAttributeChangedSignal("MoonBox"):Connect(hear)
@@ -78,6 +81,7 @@ while true do
 	local free = mainGui.Enabled and ((player:GetAttribute("TutorialStep") or 0) :: number) == 0
 	if waiting and free then
 		words.Text, waiting, left = waiting, nil, 5
+		Words.put(words, picture, if touch then 21 else 28)
 	end
 	left = math.max(0, left - 0.25)
 	gui.Enabled = left > 0 and free

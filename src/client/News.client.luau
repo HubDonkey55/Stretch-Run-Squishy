@@ -6,6 +6,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local UserInputService = game:GetService("UserInputService")
 local Fonts = require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("Fonts")) :: any
+local Words = require(script.Parent:WaitForChild("Words")) :: any
 local List = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("News")) :: any
 local remote = ReplicatedStorage:WaitForChild("MallangiInput") :: RemoteEvent
 local items = ReplicatedStorage:WaitForChild("Items")
@@ -59,9 +60,11 @@ local function fill(entries: { any })
 	end
 	list.CanvasPosition = Vector2.new()
 end
-local function open(entries: { any }, name: string)
+Words.put(close, "nice", if touch then 20 else 27)
+local function open(entries: { any }, name: string, word: string)
 	if gui.Enabled or not mainGui.Enabled then return end
 	title.Text = name
+	Words.put(title, word, if touch then 24 else 34)
 	fill(entries)
 	mainGui.ShopPanel.Visible, mainGui.IndexPanel.Visible = false, false
 	gui.Enabled = true
@@ -73,7 +76,7 @@ end
 close.Activated:Connect(shut)
 mainGui:GetPropertyChangedSignal("Enabled"):Connect(function() if not mainGui.Enabled then gui.Enabled = false end end)
 local prompt = board:WaitForChild("Panel"):WaitForChild("ReadNews") :: ProximityPrompt
-prompt.Triggered:Connect(function() open(List.LIST, "마을 소식") end)
+prompt.Triggered:Connect(function() open(List.LIST, "마을 소식", "news") end)
 gui.Parent = playerGui
 
 -- 새 소식 띄우기: 로딩과 튜토리얼이 끝나고, 마을에 있고, 말랑이를 들고 있지 않을 때까지 기다렸다가 한 번만
@@ -101,5 +104,5 @@ link = RunService.Heartbeat:Connect(function(dt: number)
 	clock = if calm() then clock + dt else 0
 	if clock < 1 then return end
 	(link :: RBXScriptConnection):Disconnect()
-	open(entries, "새 소식이 있어요!")
+	open(entries, "새 소식이 있어요!", "newsNew")
 end)

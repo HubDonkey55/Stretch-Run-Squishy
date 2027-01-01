@@ -10,6 +10,7 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Catalog = require(Shared:WaitForChild("Catalog")) :: any
 local Rules = require(Shared:WaitForChild("Rules")) :: any
 local Fonts = require(Shared:WaitForChild("Fonts")) :: any
+local Words = require(script.Parent:WaitForChild("Words")) :: any
 local Portrait = require(script.Parent:WaitForChild("Portrait")) :: any
 local config = Shared:WaitForChild("MallangiConfig")
 local remote = ReplicatedStorage:WaitForChild("MallangiInput") :: RemoteEvent
@@ -51,6 +52,7 @@ local function open(panel: any)
 	shopPanel.Visible, indexPanel.Visible = false, false
 	if show then panel.Visible = true end
 end
+Words.put(find("ShopPanel/Title"), "shop", 30, "left")
 find("ShopPanel/Close").Activated:Connect(function() open(nil) end)
 find("IndexPanel/Close").Activated:Connect(function() open(nil) end)
 find("Hud/ShopButton").Activated:Connect(function() open(shopPanel) end)

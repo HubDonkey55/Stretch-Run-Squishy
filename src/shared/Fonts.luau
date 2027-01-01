@@ -34,6 +34,14 @@ function Fonts.mix(words: string, role: string): string
 	table.insert(out, (string.gsub(string.sub(words, last), "[&<>\"']", SAFE)))
 	return table.concat(out)
 end
+-- 통통한 글씨: 어두운 테두리와 위아래 밝기 차이. 바탕이 투명한 큰 글씨에만 씁니다(작은 본문은 뭉개져 읽기 어려움)
+Fonts.SHINE = ColorSequence.new(Color3.new(1, 1, 1), Color3.fromRGB(226, 210, 222))
+function Fonts.puff(label: any, edge: Color3, thick: number)
+	local stroke = Instance.new("UIStroke")
+	stroke.Color, stroke.Thickness, stroke.Parent = edge, thick, label
+	local shine = Instance.new("UIGradient")
+	shine.Color, shine.Rotation, shine.Parent = Fonts.SHINE, 90, label
+end
 -- Fonts.fun을 쓰는 숫자 옆의 한글 단위(코인, /초). size는 글씨 크기
 function Fonts.unit(words: string, size: number): string
 	return string.format('<font family="%s" weight="800" size="%d">%s</font>', NANUM, size, words)
