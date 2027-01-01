@@ -7,6 +7,10 @@ local News = {}
 export type Entry = { id: number, version: string, date: string, title: string, popup: boolean, lines: { string } }
 News.LIST = {
 	{
+		id = 8, version = "B.0.27", date = "2027.01.01", title = "시계가 생겼어요", popup = false,
+		lines = { "화면 위쪽에서 게임 속 시각을 볼 수 있어요", "밤이 오는 시각을 보고 달빛 박스를 노려 보세요" },
+	},
+	{
 		id = 7, version = "B.0.26", date = "2027.01.01", title = "속도를 더 높이 올려요", popup = false,
 		lines = { "속도를 200단계까지 강화할 수 있어요", "속도 막대에서 다음 구역까지 남은 단계를 볼 수 있어요", "2구역부터 몬스터가 더 바짝 쫓아와요" },
 	},
