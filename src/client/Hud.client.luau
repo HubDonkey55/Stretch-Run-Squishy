@@ -121,13 +121,14 @@ end
 local buyOne, buyMax = find("ShopPanel/List/Speed/BuyOne"), find("ShopPanel/List/Speed/BuyMax")
 buyOne.Activated:Connect(function() remote:FireServer("upgrade") end)
 buyMax.Activated:Connect(function() remote:FireServer("upgradeMax") end)
+local UNIT = "스터드/초" -- 로블록스의 WalkSpeed 단위(1초에 가는 거리)
 local function refreshMoney()
 	local coins = (player:GetAttribute("Coins") or 0) :: number
 	local level = (player:GetAttribute("SpeedLevel") or 0) :: number
 	local top = cfg("MaxLevel")
 	local function speedAt(l: number): string return Rules.short(math.floor(Rules.walkSpeed(l, cfg("BaseSpeed"), cfg("SpeedPerLevel")))) end
 	-- 숫자는 크게, 단위는 작게(RichText)
-	find("Hud/Stats/Speed").Text = "속도 " .. speedAt(level)
+	find("Hud/Stats/Speed").Text = "속도 " .. speedAt(level) .. " " .. Fonts.unit(UNIT, 15)
 	find("Hud/Stats/LevelText").Text = level .. "/" .. top
 	local filled = math.clamp(level / math.max(top, 1), 0, 1)
 	find("Hud/Stats/LevelFill").Size = UDim2.new(filled, 54 * (1 - filled), 0, 50) -- 0단계에도 말랑이 얼굴은 보이게
@@ -137,13 +138,13 @@ local function refreshMoney()
 	find("ShopPanel/Coins").Text = purse .. " " .. currency
 	local detail = find("ShopPanel/List/Speed/Detail")
 	if level >= top then
-		detail.Text, buyOne.Text, buyMax.Text = string.format("Lv.%d (최고)  속도 %s", level, speedAt(level)), "완료", "완료"
+		detail.Text, buyOne.Text, buyMax.Text = string.format("Lv.%d (최고)  속도 %s %s", level, speedAt(level), UNIT), "완료", "완료"
 		buyOne.AutoButtonColor, buyMax.AutoButtonColor = false, false
 		return
 	end
 	local cost = Rules.upgradeCost(level)
 	local count, total = Rules.affordable(level, coins, top)
-	detail.Text = string.format("Lv.%d → %d   속도 %s → %s", level, level + 1, speedAt(level), speedAt(level + 1))
+	detail.Text = string.format("Lv.%d → %d   속도 %s → %s %s", level, level + 1, speedAt(level), speedAt(level + 1), UNIT)
 	buyOne.Text = string.format("+1\n%s", Rules.short(cost))
 	buyMax.Text = if count > 1 then string.format("+%d\n%s", count, Rules.short(total)) else "최대"
 	buyOne.TextTransparency = if count > 0 then 0 else 0.5

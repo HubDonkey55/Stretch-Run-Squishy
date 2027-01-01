@@ -46,7 +46,7 @@ local function fillArt()
 		if old then old.Visible = false end
 	end
 	local speed, number = stats:WaitForChild("Speed"), stats:WaitForChild("SpeedNumber")
-	local function copy() number.Text = string.match(speed.Text, "%d[%d%.]*") or "" end
+	local function copy() number.Text = (string.gsub(speed.Text, "^속도 ", "")) end -- "46 스터드/초"처럼 단위까지
 	speed:GetPropertyChangedSignal("Text"):Connect(copy)
 	copy()
 end
