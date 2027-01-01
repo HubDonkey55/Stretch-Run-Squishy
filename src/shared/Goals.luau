@@ -8,12 +8,12 @@ Goals.FAST = 30 -- "빨리 배달"로 보는 시간(초). 처음 잡은 때부�
 Goals.FAST_COURSE = 45 -- 장애물 코스를 이 시간(초) 안에 끝내면 "빠르게"
 Goals.SOLO = 4 -- 친구와 1개 대신 혼자 배달해야 하는 수
 
-local EVERY: Goal = { id = "deliver", text = "말랑이 3개 데려오기", need = 3 }
+local EVERY: Goal = { id = "deliver", text = "말랑이 3개 배달", need = 3 }
 local OTHERS: { Goal } = {
 	{ id = "together", text = "친구와 1개 (혼자면 4개)", need = Goals.SOLO },
-	{ id = "clean", text = "실수 없이 2개", need = 2 },
-	{ id = "fast", text = "빠르게 2개 데려오기", need = 2 },
-	{ id = "rare", text = "희귀 이상 1개", need = 1 },
+	{ id = "clean", text = "안 놓치고 2개 배달", need = 2 },
+	{ id = "fast", text = "30초 안에 2개 배달", need = 2 },
+	{ id = "rare", text = "희귀 이상 1개 배달", need = 1 },
 }
 -- 한국 시간 오전 9시(UTC 0시)에 바뀌는 날짜 번호
 function Goals.day(now: number): number return now // 86400 end
