@@ -498,9 +498,8 @@ def rim(rad, z=5):  # 안쪽의 옅은 흰 테두리
 
 
 def menu_button(index):
-    # 아이콘과 글자를 한 쌍으로 가운데 정렬합니다. 두 메뉴 모두 즉시 구매하는 기능은 없습니다.
-    title, sprite, word = ("도감", "squishy", "word_index") if index else ("상점", "shop", "word_shop")
-    icon = icon_squishy_badge if index else icon_shop_badge
+    # 글자만 가운데에 둡니다(사용자가 말랑이 그림을 빼자고 함). 두 메뉴 모두 즉시 구매하는 기능은 없습니다.
+    title, word = ("도감", "word_index") if index else ("상점", "word_shop")
     shade = grad_many(["#F6DA78", "#A7E68B", "#7BDEED", "#BBA2F5", "#FB93CD"], 8) if index else grad_many(["#FFF18D", "#FFCA38", "#FF9B24"], 90)
     kids = {
         "Bounds": hud_bounds(True),
@@ -511,10 +510,8 @@ def menu_button(index):
         "Rim": rim(12),
         "Lip": E("Frame", U(0, 5, 1, -6), U(1, -10, 0, 5), {"Corner": corner(5)}, BackgroundColor3=HUD_INK, BackgroundTransparency=0.84, ZIndex=4, Active=False),
         "Gloss": gloss_bar(U(0, 6, 0, 3), U(1, -12, 0, 14), 0.79, 4),
-        "Icon": bright(icon(U(0.5, -66, 0.5, -22), 44, 5)),
-        "Label": T("TextLabel", U(0.5, -19, 0, 0), U(0, 88, 1, -2), title, 30, {"Edge": text_stroke(HUD_INK, 3)}, TextColor3=WHITE, ZIndex=6),
-        "IconArt": art(sprite, U(0.5, -74, 0.5, -29), U(0, 58, 0, 58), 7, "Icon"),
-        "WordArt": art(word, U(0.5, -13, 0.5, -23), U(0, 78, 0, 46), 7, "Label"),
+        "Label": T("TextLabel", U(0.5, -60, 0, 0), U(0, 120, 1, -2), title, 34, {"Edge": text_stroke(HUD_INK, 3)}, TextColor3=WHITE, ZIndex=6),
+        "WordArt": art(word, U(0.5, -45, 0.5, -27), U(0, 90, 0, 54), 7, "Label"),
         "Sub": T("TextLabel", U(0, 0, 0, 0), U(0, 0, 0, 0), "", Visible=False),
         "SubArt": E("ImageLabel", U(0, 0, 0, 0), U(0, 0, 0, 0), Visible=False, BackgroundTransparency=1),
     }
@@ -857,31 +854,21 @@ def ui():
         ),
         "Tray": E(
             "Frame",
-            U(0, 12, 0, 140),
-            U(1, -24, 1, -152),
+            U(0, 12, 0, 180),
+            U(1, -24, 1, -192),
             {"Corner": corner(20), "Outline": stroke(CREAM_DARK, 2)},
             BackgroundColor3=CREAM_SOFT,
             ZIndex=5,
         ),
         "List": E(
             "ScrollingFrame",
-            U(0, 20, 0, 148),
-            U(1, -40, 1, -168),
-            {
-                "Layout": {
-                    "$className": "UIGridLayout",
-                    "$properties": {
-                        "SortOrder": "LayoutOrder",
-                        "CellSize": U(0.25, -10, 0, 238),
-                        "CellPadding": U(0, 10, 0, 10),
-                    },
-                }
-            },
+            U(0, 20, 0, 188),
+            U(1, -40, 1, -208),
+            {},  # 카드 자리와 묶음 제목은 DexFilter.client.luau가 정합니다
             BackgroundTransparency=1,
             ScrollBarThickness=6,
             ScrollBarImageColor3=PLUM,
             CanvasSize=U(0, 0, 0, 0),
-            AutomaticCanvasSize="Y",
             ZIndex=6,
         ),
         "Template": cell,
@@ -891,13 +878,37 @@ def ui():
             U(0, 14, 0, 90),
             U(1, -28, 0, 44),
             {
-                n: candy_button(U(k * 0.2, 2, 0, 0), U(0.2, -8, 1, 0), cap, SKY_LT, SKY, SKY_DK, 18, rad=12, z=8)
+                n: candy_button(U(k * 0.2, 2, 0, 0), U(0.2, -8, 1, 0), cap, SKY_LT, SKY, SKY_DK, 18, {"TextLimit": text_limit(18)}, rad=12, z=8)
                 for k, (n, cap) in enumerate((("All", "전체"), ("Zone1", "베이커리"), ("Zone2", "과일 정원"), ("Zone3", "동물 협곡"), ("Zone4", "별빛 동굴")))
             },
             BackgroundTransparency=1,
             ZIndex=7,
         ),
+        # 나눠 보는 기준(월드별, 희귀도별)과 희귀도 고르기. 동작은 DexFilter.client.luau
+        "Filters": E(
+            "Frame",
+            U(0, 14, 0, 140),
+            U(1, -28, 0, 36),
+            {
+                "Group": candy_button(U(0, 2, 0, 0), U(0.25, -8, 1, 0), "월드별로 나눔", PINK_LT, PINK, PLUM, 16, {"TextLimit": text_limit(16)}, rad=12, z=8),
+                **{f"Rarity{k + 1}": T("TextButton", U(0.25 + k * 0.15, 2, 0, 0), U(0.15, -8, 1, 0), cap, 16,
+                                       {"Corner": corner(12), "Outline": {"$className": "UIStroke", "$properties": {"ApplyStrokeMode": "Border", "Color": PLUM, "Thickness": 2.5}}, "TextLimit": text_limit(16)},
+                                       TextScaled=True, BackgroundTransparency=0, BackgroundColor3=CREAM, TextColor3=PLUM, ZIndex=8)
+                   for k, cap in enumerate(("일반", "희귀", "초희귀", "전설", "신화"))},
+            },
+            BackgroundTransparency=1,
+            ZIndex=7,
+        ),
     }
+    for tab in index["Tabs"].values():
+        if isinstance(tab, dict) and "TextLimit" in tab: tab["$properties"]["TextScaled"] = True
+    index["Filters"]["Group"]["$properties"]["TextScaled"] = True
+    # 휴대폰은 화면이 낮아 위쪽을 줄이고 목록을 넓힙니다
+    phone(index["Awning"], hidden=True)
+    for name, pos, size in (("HeaderBand", U(0, 10, 0, 8), U(1, -20, 0, 38)), ("Title", U(0, 24, 0, 8), U(1, -90, 0, 38)), ("Close", U(1, -50, 0, 9), U(0, 36, 0, 36)),
+                            ("Tabs", U(0, 14, 0, 52), U(1, -28, 0, 30)), ("Filters", U(0, 14, 0, 87), U(1, -28, 0, 28)),
+                            ("Tray", U(0, 12, 0, 120), U(1, -24, 1, -130)), ("List", U(0, 18, 0, 125), U(1, -36, 1, -140))):
+        phone(index[name], pos, size)
 
     # --- 상시 노출 PC HUD (기본 채팅창이 있는 좌측 상단을 완전히 피해서 배치!) ---
     hud = {
@@ -1036,33 +1047,15 @@ def ui():
                         "Corner": corner(11),
                         "Shade": grad_many(CANDY_RAINBOW),
                         "Rim": rim(11, 4),
-                        "FaceArt": art("squishy", U(1, -53, 0.5, -26), U(0, 52, 0, 52), 6, "Face"),
-                        # 채워진 끝에 앉은 말랑이
-                        "Face": E(
-                            "Frame",
-                            U(1, -44, 0.5, -19),
-                            U(0, 40, 0, 38),
-                            {
-                                "Corner": corner(999),
-                                "Outline": stroke(PLUM, 3),
-                                "EyeL": E("Frame", U(0.24, 0, 0.34, 0), U(0, 6, 0, 8), {"Corner": corner(999)}, BackgroundColor3=PLUM, ZIndex=6),
-                                "EyeR": E("Frame", U(0.60, 0, 0.34, 0), U(0, 6, 0, 8), {"Corner": corner(999)}, BackgroundColor3=PLUM, ZIndex=6),
-                                "CheekL": E("Frame", U(0.10, 0, 0.60, 0), U(0, 8, 0, 5), {"Corner": corner(999)}, BackgroundColor3=RED_LT, ZIndex=6),
-                                "CheekR": E("Frame", U(0.70, 0, 0.60, 0), U(0, 8, 0, 5), {"Corner": corner(999)}, BackgroundColor3=RED_LT, ZIndex=6),
-                            },
-                            BackgroundColor3=PINK_LT,
-                            ZIndex=5,
-                            Active=False,
-                        ),
                     },
                     BackgroundColor3=WHITE,
                     ZIndex=4,
                     Active=False,
                 ),
-                "Speed": hud_text(U(0, 66, 0, 0), U(0, 200, 0, 50), "속도 22", 27, WHITE, "Left"),
+                "Speed": hud_text(U(0, 18, 0, 0), U(0, 200, 0, 50), "속도 22", 27, WHITE, "Left"),
                 # 그림을 쓸 수 있으면 "속도"는 주아 글씨 그림으로, 숫자는 SpeedNumber로 보여줍니다(HudArt.client.luau)
-                "SpeedArt": art("word_speed", U(0, 64, 0, 5), U(0, 61, 0, 40), 7, "Speed"),
-                "SpeedNumber": hud_text(U(0, 132, 0, 0), U(0, 104, 0, 50), "", 29, WHITE, "Left"),
+                "SpeedArt": art("word_speed", U(0, 16, 0, 5), U(0, 61, 0, 40), 7, "Speed"),
+                "SpeedNumber": hud_text(U(0, 84, 0, 0), U(0, 116, 0, 50), "", 29, WHITE, "Left"),
                 "LevelText": hud_text(U(1, -204, 0, 0), U(0, 136, 0, 50), "2구역 0/6", 27, WHITE, "Right"),
             },
             AnchorPoint=[0.5, 1],

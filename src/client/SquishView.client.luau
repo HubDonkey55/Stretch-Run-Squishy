@@ -1,5 +1,6 @@
 --!strict
 -- 도감에서 모은 말랑이를 누르면 크게 띄워 만집니다. 한 번 누르면 들어가고, 톡톡 두 번 누른 채 끌면 당겨집니다(로딩창과 같음).
+-- 돌려 보기(사용자가 요청): PC는 마우스 휠을 누르고, 휴대폰은 말랑이 바깥을 누릅니다. 짧게 누르면 한 바퀴 돌고, 누른 채 끌면 끄는 대로 돕니다.
 -- 내 화면에서만 움직이고 코인이나 수입에는 영향이 없습니다. 도감 UI(build_ui.py)는 고치지 않고, 카드 위에 버튼만 얹습니다.
 local ContextActionService = game:GetService("ContextActionService")
 local GuiService = game:GetService("GuiService")
@@ -24,6 +25,9 @@ local HOME = Vector3.new(0, 7000, 0) -- 아무것도 없는 높은 곳에 작은
 local FOV = 40
 local DOUBLE, NEAR = 0.38, 0.09 -- 두 번 누르기로 보는 시간(초)과 거리(화면 높이 비율)
 local HINT = "꾹 누르면 쏙! 톡톡 두 번 눌러 끌면 쭈욱!"
+local LOOK_HINT = if UserInputService.TouchEnabled then "말랑이 바깥을 누르면 빙글! 끌면 돌려 볼 수 있어요" else "마우스 휠을 누르면 빙글! 누른 채 끌면 돌려 볼 수 있어요"
+local LAP = 2.4 -- 짧게 눌렀을 때 한 바퀴 도는 시간(초)
+local HIGH = math.rad(58) -- 위에서 내려다보는 가장 큰 각도
 local INK, CREAM, PINK, WHITE = Color3.fromRGB(53, 23, 45), Color3.fromRGB(250, 241, 230), Color3.fromRGB(240, 200, 212), Color3.fromRGB(255, 252, 246)
 
 local function make(class: string, props: { [string]: any }, parent: Instance?): any
@@ -46,6 +50,7 @@ local function label(name: string, y: number, height: number, color: Color3): an
 	return text
 end
 local title, hint = label("Title", 0.13, 0.08, INK), label("Hint", 0.21, 0.042, Color3.fromRGB(92, 66, 58))
+label("LookHint", 0.257, 0.034, Color3.fromRGB(122, 92, 84)).Text = LOOK_HINT
 local back = make("TextButton", { Name = "Back", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.9), Size = UDim2.new(0.24, 40, 0.06, 20), BackgroundColor3 = Color3.fromRGB(206, 104, 138), BorderSizePixel = 0, FontFace = Fonts.title, TextScaled = true, TextColor3 = WHITE, Text = "도감으로 돌아가기", ZIndex = 5 }, pad)
 make("UICorner", { CornerRadius = UDim.new(1, 0) }, back)
 make("UIStroke", { Color = WHITE, Thickness = 3, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, back)
@@ -53,11 +58,13 @@ make("UIPadding", { PaddingTop = UDim.new(0.24, 0), PaddingBottom = UDim.new(0.2
 gui.Parent = playerGui
 
 type Follow = { part: BasePart, from: CFrame, at: number }
-type View = { stage: Folder, model: Model, at: CFrame, follows: { Follow }, skin: any, eye: Vector3, look: Vector3 }
+type View = { stage: Folder, model: Model, at: CFrame, follows: { Follow }, skin: any, eye: Vector3, look: Vector3, home: CFrame, base: CFrame, radii: Vector3, yaw: number, goal: number, high: number, highGoal: number, lap: number }
 local jelly: any = nil -- 지금 만지는 몸(soft나 plain)
 local soft: any, plain: any = nil, nil -- 메시로 만든 몸 / 메시 없이 만든 대신할 몸
 local opening = false
 local view: View? = nil
+local turning: any = nil -- 돌리고 있는 손가락(마우스 휠은 "wheel")
+local turnX, turnY, turnFar, turnAt = 0, 0, 0, 0
 local holding: any = nil -- 지금 누르고 있는 손가락(마우스는 "mouse")
 local oldFov = 70
 
@@ -69,7 +76,7 @@ end
 local function close()
 	local now = view
 	if not now then return end
-	view, holding = nil, nil
+	view, holding, turning = nil, nil, nil
 	if jelly then jelly.hide() end
 	if now.skin then now.skin.destroy() end
 	now.stage:Destroy()
@@ -145,7 +152,7 @@ local function open(kind: any)
 	local function block(size: Vector3, where: Vector3, color: Color3): any
 		return make("Part", { Size = size, CFrame = base * CFrame.new(where), Color = color, Material = Enum.Material.SmoothPlastic, Anchored = true, CanCollide = false, CanQuery = false, CanTouch = false, CastShadow = false }, stage)
 	end
-	block(Vector3.new(400, 1, 90), Vector3.new(0, -0.5, 30), PINK)
+	block(Vector3.new(400, 1, 170), Vector3.new(0, -0.5, -10), PINK)
 	block(Vector3.new(400, 200, 1), Vector3.new(0, 0, 45), CREAM)
 	local lamp = block(Vector3.one, Vector3.new(5, 8, -10), WHITE)
 	lamp.Transparency = 1
@@ -170,7 +177,7 @@ local function open(kind: any)
 	local wide = camera.ViewportSize.X / math.max(camera.ViewportSize.Y, 1)
 	local far = math.max(tall, radii.X * 2) * 2.35 * math.max(1, 0.9 / math.max(wide, 0.1)) -- 세로로 긴 화면에서는 뒤로 물러납니다
 	local eye, look = (base * CFrame.new(0, tall * 0.5 + far * 0.13, -far)).Position, (base * CFrame.new(0, tall * 0.5 + far * 0.015, 0)).Position
-	view = { stage = stage, model = model, at = at, follows = follows, skin = skin, eye = eye, look = look }
+	view = { stage = stage, model = model, at = at, follows = follows, skin = skin, eye = eye, look = look, home = at, base = base, radii = radii, yaw = 0, goal = 0, high = 0, highGoal = 0, lap = 0 }
 	title.Text, hint.Text = kind.name, HINT
 	mainGui.Enabled, gui.Enabled = false, true
 	click()
@@ -179,7 +186,7 @@ local function open(kind: any)
 	RunService:BindToRenderStep("SquishView", Enum.RenderPriority.Last.Value, function()
 		local now = view
 		if not now then return end
-		camera.CameraType, camera.FieldOfView, camera.CFrame = Enum.CameraType.Scriptable, FOV, CFrame.lookAt(now.eye, now.look)
+		camera.CameraType, camera.FieldOfView, camera.CFrame = Enum.CameraType.Scriptable, FOV, CFrame.lookAt(now.look + now.base:VectorToWorldSpace(CFrame.Angles(now.high, 0, 0) * now.base:VectorToObjectSpace(now.eye - now.look)), now.look)
 		UserInputService.MouseBehavior = Enum.MouseBehavior.Default
 	end)
 end
@@ -204,17 +211,47 @@ local function aim(input: InputObject): (Vector3, Vector3, Vector3)
 	return now.at:PointToObjectSpace(ray.Origin), now.at:VectorToObjectSpace(ray.Direction), now.at:VectorToObjectSpace(camera.CFrame.LookVector)
 end
 local lastAt, lastX, lastY = -10, 0, 0
+local function startTurn(key: any, x: number, y: number)
+	if turning ~= nil then return end
+	turning, turnX, turnY, turnFar, turnAt = key, x, y, 0, os.clock()
+end
+local function dragTurn(x: number, y: number)
+	local now, tall = view :: View, math.max(pad.AbsoluteSize.Y, 1)
+	local dx, dy = (x - turnX) / tall, (y - turnY) / tall
+	turnX, turnY = x, y
+	turnFar += math.abs(dx) + math.abs(dy)
+	if turnFar < 0.012 then return end -- 손이 살짝 떨린 것은 짧게 누른 것으로 봅니다
+	now.lap = 0
+	now.goal += dx * 5.5
+	now.highGoal = math.clamp(now.highGoal + dy * 3, 0, HIGH)
+end
+local function endTurn()
+	turning = nil
+	local now = view
+	if now and turnFar < 0.012 and os.clock() - turnAt < 0.4 then now.lap = math.pi * 2 end
+end
+-- 마우스 휠 누르기
+UserInputService.InputBegan:Connect(function(input: InputObject)
+	if view and input.UserInputType == Enum.UserInputType.MouseButton3 then startTurn("wheel", input.Position.X, input.Position.Y) end
+end)
 pad.InputBegan:Connect(function(input: InputObject)
 	local touch = input.UserInputType == Enum.UserInputType.Touch
 	if not view or holding ~= nil or not (touch or input.UserInputType == Enum.UserInputType.MouseButton1) then return end
 	local x, y, now = input.Position.X, input.Position.Y, os.clock()
 	local double = now - lastAt < DOUBLE and math.sqrt((x - lastX) ^ 2 + (y - lastY) ^ 2) < NEAR * math.max(pad.AbsoluteSize.Y, 1)
+	local from, way, look = aim(input)
+	if touch and not double and not Jelly.aim(from, way, (view :: View).radii, 1.2) then -- 말랑이 바깥: 돌려 보기
+		startTurn(input, x, y)
+		return
+	end
 	lastAt, lastX, lastY = if double then -10 else now, x, y
 	holding = if touch then input else "mouse"
-	local from, way, look = aim(input)
 	jelly.press(holding, from, way, look, double)
 end)
 UserInputService.InputChanged:Connect(function(input: InputObject)
+	if view and turning ~= nil and (input == turning or (turning == "wheel" and input.UserInputType == Enum.UserInputType.MouseMovement)) then
+		dragTurn(input.Position.X, input.Position.Y)
+	end
 	if holding == nil or not view then return end
 	if input == holding or (holding == "mouse" and input.UserInputType == Enum.UserInputType.MouseMovement) then
 		local from, way, look = aim(input)
@@ -222,6 +259,7 @@ UserInputService.InputChanged:Connect(function(input: InputObject)
 	end
 end)
 UserInputService.InputEnded:Connect(function(input: InputObject)
+	if turning ~= nil and (input == turning or (turning == "wheel" and input.UserInputType == Enum.UserInputType.MouseButton3)) then endTurn() end
 	if holding == nil then return end
 	if input == holding or (holding == "mouse" and input.UserInputType == Enum.UserInputType.MouseButton1) then
 		jelly.lift(holding)
@@ -231,6 +269,19 @@ end)
 RunService.RenderStepped:Connect(function(dt: number)
 	local now = view
 	if not now then return end
+	if now.lap > 0 then -- 짧게 누르면 한 바퀴
+		local part = math.min(now.lap, dt * math.pi * 2 / LAP)
+		now.lap -= part
+		now.goal += part
+	end
+	local yaw = now.yaw + (now.goal - now.yaw) * math.min(1, dt * 12)
+	now.high += (now.highGoal - now.high) * math.min(1, dt * 12)
+	if math.abs(yaw - now.yaw) > 1e-5 then
+		now.yaw = yaw
+		now.at = now.home * CFrame.Angles(0, yaw, 0)
+		jelly.turn(now.at)
+		if now.skin then now.skin.turn(now.at) end
+	end
 	jelly.step(dt)
 	if now.skin and not jelly.isQuiet() then now.skin.draw() end
 	for _, f in now.follows do f.part.CFrame = now.at * (CFrame.new(jelly.moved(f.at)) * f.from) end

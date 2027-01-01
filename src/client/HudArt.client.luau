@@ -68,8 +68,7 @@ local function popper(item: any, size: number): () -> ()
 	end
 end
 local player = game:GetService("Players").LocalPlayer
-local fill = stats:WaitForChild("LevelFill")
-local popCoins, popFace, popLevel = popper(stats:WaitForChild("CoinArt"), 1.18), popper(fill:WaitForChild("FaceArt"), 1.45), popper(stats:WaitForChild("LevelText"), 1.2)
+local popCoins, popLevel = popper(stats:WaitForChild("CoinArt"), 1.18), popper(stats:WaitForChild("LevelText"), 1.2)
 local lastCoins = (player:GetAttribute("Coins") or 0) :: number
 player:GetAttributeChangedSignal("Coins"):Connect(function()
 	local now = (player:GetAttribute("Coins") or 0) :: number
@@ -78,7 +77,6 @@ player:GetAttributeChangedSignal("Coins"):Connect(function()
 	lastCoins = now
 end)
 player:GetAttributeChangedSignal("SpeedLevel"):Connect(function()
-	popFace()
 	popLevel()
 end)
 

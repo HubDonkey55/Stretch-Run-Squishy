@@ -140,7 +140,8 @@ local function refreshMoney()
 	local from, to, place = nextGoal(level, top)
 	find("Hud/Stats/LevelText").Text = Fonts.hangul(place) .. level .. "/" .. to
 	local filled = math.clamp((level - from) / math.max(to - from, 1), 0, 1)
-	find("Hud/Stats/LevelFill").Size = UDim2.new(filled, 54 * (1 - filled), 0, 50) -- 0단계에도 말랑이 얼굴은 보이게
+	find("Hud/Stats/LevelFill").Size = UDim2.new(filled, 0, 0, 50)
+	find("Hud/Stats/LevelFill").Visible = filled > 0.03 -- 거의 비었을 때는 모서리가 찌그러져 보여 숨깁니다
 	local purse = if player:GetAttribute("FreeCoins") then "무한" else Rules.short(coins) -- 게임 소유자는 무한 코인
 	find("Hud/Stats/Coins").Text = Fonts.hangul(purse) .. " " .. Fonts.unit(currency, 22)
 	find("Hud/Stats/PerSecond").Text = "+" .. Fonts.hangul(Rules.short((player:GetAttribute("Income") or 0) :: number)) .. Fonts.unit("/초", 17)
@@ -168,16 +169,16 @@ template.Visible = false
 local fresh, known = 0, {} :: { [string]: boolean }
 -- 모으지 않은 말랑이도 보여줄 사람인지. 서버가 정합니다(Main.server.luau의 welcome): 지금은 게임 소유자만.
 local function showAll(): boolean return player:GetAttribute("IndexUnlocked") == true end
-local zoneShown = 0 -- 0이면 전체
 local function refreshTitle()
 	local count, total = 0, 0
+	local zone, rarity = (indexPanel:GetAttribute("Zone") or 0) :: number, (indexPanel:GetAttribute("Rarity") or 0) :: number -- 0이면 전체
 	for _, kind in Catalog.list do
-		if zoneShown == 0 or kind.zone == zoneShown then
+		if (zone == 0 or kind.zone == zone) and (rarity == 0 or kind.rarity == rarity) then
 			total += 1
 			if player:GetAttribute("Star_" .. kind.id) then count += 1 end
 		end
 	end
-	find("IndexPanel/Title").Text = string.format("말랑이 도감 %s%d/%d", if zoneShown == 0 then "" else zoneShown .. "구역 ", count, total)
+	find("IndexPanel/Title").Text = string.format("말랑이 도감 %s%s%d/%d", if zone == 0 then "" else zone .. "구역 ", if rarity == 0 then "" else Catalog.rarities[rarity].name .. " ", count, total)
 	badge.Visible, badge.Text = fresh > 0, tostring(fresh)
 end
 for i, kind in Catalog.list do
@@ -218,17 +219,9 @@ for i, kind in Catalog.list do
 	player:GetAttributeChangedSignal("Star_" .. kind.id):Connect(refresh)
 	for _, name in { "StandTier", "Rebirth" } do player:GetAttributeChangedSignal(name):Connect(function() if type(player:GetAttribute("Star_" .. kind.id)) == "number" then refresh() end end) end
 end
--- 구역별로 골라 보기
-local tabs = { [0] = find("IndexPanel/Tabs/All"), find("IndexPanel/Tabs/Zone1"), find("IndexPanel/Tabs/Zone2"), find("IndexPanel/Tabs/Zone3"), find("IndexPanel/Tabs/Zone4") }
-local function showZone(zone: number)
-	zoneShown = zone
-	for _, kind in Catalog.list do grid:WaitForChild(kind.id).Visible = zone == 0 or kind.zone == zone end
-	for i, tab in tabs do tab.TextTransparency = if i == zone then 0 else 0.45 end
-	grid.CanvasPosition = Vector2.new(0, 0)
-	refreshTitle()
-end
-for zone, tab in tabs do tab.Activated:Connect(function() showZone(zone) end) end
-showZone(0)
+-- 월드와 희귀도로 골라 보기, 묶어 보기는 DexFilter.client.luau가 하고, 고른 것을 IndexPanel의 속성(Zone, Rarity)에 적어 둡니다
+for _, name in { "Zone", "Rarity" } do indexPanel:GetAttributeChangedSignal(name):Connect(refreshTitle) end
+refreshTitle()
 find("Hud/IndexButton").Activated:Connect(function()
 	open(indexPanel)
 	fresh = 0

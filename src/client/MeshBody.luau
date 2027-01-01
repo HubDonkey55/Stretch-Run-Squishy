@@ -206,7 +206,10 @@ function MeshBody.touch(parent: Instance, kind: any, at: CFrame, scale: number, 
 		end
 		draw()
 		part.Parent = parent
-		return { draw = draw, destroy = function() part:Destroy() end }
+		return { draw = draw, turn = function(now: CFrame)
+			at = now
+			draw()
+		end, destroy = function() part:Destroy() end }
 	end
 	local mesh, ids, n = live.mesh, live.ids, #live.ids
 	local dirs: { Vector3 } = jelly.dirs
@@ -238,6 +241,7 @@ function MeshBody.touch(parent: Instance, kind: any, at: CFrame, scale: number, 
 	live.part.CFrame = at
 	live.part.Parent = parent
 	return {
+		turn = function(now: CFrame) live.part.CFrame = now end,
 		draw = function()
 			local moved = table.create(#dirs, Vector3.zero)
 			for q = 1, #dirs do moved[q] = jelly.moved(q) end

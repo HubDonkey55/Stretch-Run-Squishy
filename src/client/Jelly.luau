@@ -164,6 +164,10 @@ function Jelly.new(parent: Instance, plain: boolean?): any
 		part.CFrame, part.Material = at, material
 		part.Parent = if visible then parent else nil
 	end
+	function jelly.turn(at: CFrame) -- 몸을 돌려 놓습니다(도감에서 돌려 보기)
+		home = at
+		if part then part.CFrame = at end
+	end
 	function jelly.hide() if simple then simple.hide() else part.Parent = nil end end
 	-- from, way는 말랑이 기준의 광선, look은 말랑이 기준으로 카메라가 보는 방향입니다
 	function jelly.press(key: any, from: Vector3, way: Vector3, look: Vector3, pulling: boolean)
