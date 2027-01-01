@@ -1,5 +1,5 @@
 {
- "name": "Stretch Run Squishy B.1.03",
+ "name": "Stretch Run Squishy B.1.04",
  "tree": {
   "$className": "DataModel",
   "ReplicatedStorage": {
@@ -4059,7 +4059,7 @@
        ]
       },
       "BorderSizePixel": 0,
-      "Text": "B.1.03 · Bakery",
+      "Text": "B.1.04 · Bakery",
       "TextSize": 12,
       "TextColor3": [
        1.0,

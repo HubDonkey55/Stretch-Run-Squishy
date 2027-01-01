@@ -2940,6 +2940,10 @@ local News = {}
 export type Entry = { id: number, version: string, date: string, title: string, popup: boolean, lines: { string } }
 News.LIST = {
 	{
+		id = 12, version = "B.1.04", date = "2027.01.01", title = "경비원들이 돌아왔어요!", popup = true,
+		lines = { "베이커리 마을이 예전 모습으로 돌아왔어요", "박스를 열고 말랑이를 쭈욱 늘려 집까지 달려요", "장애물 코스는 잠시 쉬어요", "모아 둔 말랑이와 코인은 그대로예요" },
+	},
+	{
 		id = 11, version = "B.1.03", date = "2027.01.01", title = "장애물 코스가 열렸어요!", popup = true,
 		lines = { "베이커리 마을이 장애물 코스로 바뀌었어요", "끝까지 가면 말랑이 한 마리를 만나요", "떨어져도 괜찮아요. 체크포인트에서 바로 이어 해요", "친구와 함께 들어오면 둘 다 보너스!" },
 	},
@@ -13567,7 +13571,7 @@ return { w = 82, h = 54, colors = "35172d001d0014ff26061dff262626062a0b22ff33162
             <YS>0</YS>
             <YO>22</YO>
           </UDim2>
-          <string name="Text">B.1.03 · Bakery</string>
+          <string name="Text">B.1.04 · Bakery</string>
           <Color3 name="TextColor3">
             <R>1</R>
             <G>0.9647</G>
